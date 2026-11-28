@@ -34,7 +34,7 @@ function vitrineHTML() {
   return `<h2>🧊 Ma vitrine 3D</h2><div class="panel"><p class="muted" style="margin:0 0 8px">Des objets en vrai volume, à faire tourner du doigt. Bats les boss pour gagner tes souvenirs.</p><div class="v3-vit">${VITRINE.map(
     ([id, ic, n]) => {
       if (!OBJ3D[id]) return '';
-      const ok = n == 'fin' ? !!S.vbDone : !n || !!(S.boss && S.boss[n]),
+      const ok = S.vitTout || (n == 'fin' ? !!S.vbDone : !n || !!(S.boss && S.boss[n])), // (S.vitTout : la triche du mode admin)
         neuf = ok && n !== 0 && !vus.includes(id);
       return ok
         ? `<button class="v3-case${neuf ? ' v3-new' : ''}" onclick="this.classList.remove('v3-new');vue3d('${id}',{${fin}nouveau:${neuf ? 1 : 0}})"><span>${ic}</span><b>${esc(

@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Mode admin : triche « Toute la vitrine 3D » (version 1795909829)
+- Nouveau bouton ON/OFF dans le mode admin : « 🧊 Toute la vitrine 3D (triche) ». Sur ON, tous les souvenirs de la vitrine des Trésors sont ouverts, même ceux des boss pas encore battus. Sur OFF, ils se débloquent de nouveau selon les boss battus. Le réglage est gardé dans la partie (`S.vitTout`) et le suivi le note.
+- Fichiers : `2026/js/admin.js`, `2026/js/tresors.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Vitrine : la blouse de la pharmacie, souvenir du boss Sandrine (version 1795909501)
 - Nouveau souvenir 3D dans la vitrine des Trésors, gagné en battant Sandrine (jour 19, la pharmacie) : la blouse de Célestine. C'est une tunique blanche à manches courtes, col en V, fermeture verte et poches à rabats verts. Elle a été faite avec Meshy à partir de sa photo : d'abord une image de référence validée par Valentin, puis la 3D (39 crédits Meshy en tout).
 - Son badge, épinglé côté cœur, est fabriqué par programme pour que le texte soit net : fond blanc, croix de pharmacie verte, « Célestine NOËL », « Étudiante en pharmacie ». Le logo de l'enseigne n'est pas reproduit. Un détail à toucher sur le badge.

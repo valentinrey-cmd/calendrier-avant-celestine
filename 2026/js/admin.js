@@ -42,6 +42,16 @@ function demGo() {
     }
   }, 350);
 }
+// triche : tous les souvenirs de la vitrine 3D ouverts, même ceux des boss pas encore battus
+function vitToggle() {
+  S.vitTout = !S.vitTout;
+  save();
+  toast(S.vitTout ? '🧊 Vitrine 3D : tous les objets ouverts' : '🔒 Vitrine 3D : objets selon les boss battus');
+  try {
+    slog('🧊', 'Vitrine 3D complète (test) ' + (S.vitTout ? 'ON' : 'OFF'));
+  } catch (_) {}
+  admin();
+}
 function bossTest(d) {
   closePop();
   go('day', d);
@@ -71,6 +81,7 @@ function admin() {
  <p><button class="alt" onclick="vrecExport()">⚔️ Code de mes records (à lui envoyer)</button></p>
  <p><button class="alt" onclick="achReset()">🏆 Réinitialiser les succès</button></p>
  <p><button class="${S.demOn ? '' : 'alt'}" onclick="demToggle()">⚖️ Accusation débloquée (test) : <b>${S.demOn ? 'ON' : 'OFF'}</b></button>${S.demOn ? `<button class="alt" onclick="demGo()">⚖️ Aller au fax du procureur</button>` : ''}</p>
+ <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {
    const B = bossCfg(d);
    return `<button class="alt sm" onclick="bossTest(${d})">${B.ic} Jour ${d}</button>`;
