@@ -44,6 +44,14 @@ const OBJ3D = {
   ongles: { f: '3d/ongles.glb', t: 'Tes ongles étoilés', s: 'Amande nude, petites étoiles noires et points blancs 💅', o: '180deg 80deg auto' },
   lunettes: { f: '3d/lunettes.glb', t: 'Tes lunettes', s: 'Tes grandes lunettes écaille 👓', o: '20deg 75deg auto' },
   tacos: { f: '3d/tacos.glb', t: 'La galette de tacos', s: 'Bien grillée, avec ses frites et sa sauce fromagère 🌯', o: '20deg 60deg auto' },
+  // la blouse de la pharmacie (Meshy) + son badge fabriqué par programme (outils/3d-badge) ; det = le centre du badge
+  blouse: {
+    f: '3d/blouse.glb',
+    t: 'Ta blouse de la pharmacie',
+    s: 'Avec ton badge : Célestine NOËL, étudiante en pharmacie 🥼',
+    o: '10deg 82deg auto',
+    det: [[0.333, 0.4, 0.34, 'Ton badge, épinglé côté cœur : Célestine NOËL, étudiante en pharmacie 💚']]
+  },
   // figurines animées (personnages faits avec Meshy, avec un squelette) : anim = [nom de l'animation dans le fichier, bouton]
   figValentin: {
     f: '3d/fig-valentin.glb',

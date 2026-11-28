@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Vitrine : la blouse de la pharmacie, souvenir du boss Sandrine (version 1795909501)
+- Nouveau souvenir 3D dans la vitrine des Trésors, gagné en battant Sandrine (jour 19, la pharmacie) : la blouse de Célestine. C'est une tunique blanche à manches courtes, col en V, fermeture verte et poches à rabats verts. Elle a été faite avec Meshy à partir de sa photo : d'abord une image de référence validée par Valentin, puis la 3D (39 crédits Meshy en tout).
+- Son badge, épinglé côté cœur, est fabriqué par programme pour que le texte soit net : fond blanc, croix de pharmacie verte, « Célestine NOËL », « Étudiante en pharmacie ». Le logo de l'enseigne n'est pas reproduit. Un détail à toucher sur le badge.
+- Fichiers : `2026/3d/blouse.glb` (nouveau), `outils/3d-badge/` (nouveau : `badge.py`, `ajoute-badge.mjs`, `LISEZMOI.md`), `2026/js/vue-3d.js`, `2026/js/tresors.js`, `2026/js/fichiers.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 28/11/2026 · Toit : la luge ne traverse plus les immeubles (version 1795896179)
 - En fonçant dans la ruelle sans passer par le trampoline, la luge et Célestine traversaient l'immeuble de Valentin : les murs des immeubles n'étaient pas pris en compte pour la luge.
 - Maintenant, sous le niveau d'un toit, la luge bute contre les murs. Lancée assez vite (environ 6 m/s), elle franchit la ruelle et passe le rebord d'en face. Sinon, elle tape dans le mur (bruit de choc, gerbe de neige, « Aïe ! 😵 »), s'arrête net, et Célestine tombe dans la ruelle puis remonte par l'échelle. La luge revient à sa place.
