@@ -4,6 +4,14 @@
 
 ---
 
+## 29/11/2026 · Menu et CGU : plus aucune mention des mini-jeux (version 1795966529)
+- Célestine reçoit le calendrier avant le 1er décembre, cases fermées : elle ne doit pas savoir qu'il y a un mini-jeu derrière chaque case.
+- CGU : article 1 « … une enquête pendant 24 jours, une case par jour » (plus « un jeu par jour ») ; article 4 « Mauvaise foi » remplacé par « Curiosité » : « Se demander ce qui se cache derrière chaque case est autorisé. Le demander à Valentin est inutile : il ne dira rien. »
+- Options du menu et Paramètres : « Sons des mini-jeux » → « Bruitages », « Musique des mini-jeux » → « Musiques ».
+- Emplacements de sauvegarde : la ligne « Mini-jeux réussis · Boss battus » n'apparaît plus tant qu'aucune case n'est ouverte ; ensuite « Cases réussies », et les boss seulement quand un boss est battu.
+- Écran du fichier mystère : « pour pouvoir lancer le jeu » → « pour pouvoir commencer ».
+- Fichiers : `2026/js/menu-demarrer.js`, `2026/js/parametres.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Options : le bouton « Installer l'appli » marche (version 1795966467)
 - Dans ⚙️ Options du menu de démarrage, « 📲 Installer l'appli » ouvrait bien l'écran d'installation, mais **derrière** le menu : on ne voyait rien. Ouvert depuis le menu, il passe maintenant devant (et « Continuer dans le navigateur » ramène au menu).
 - Fichiers : `2026/js/installation.js`, `2026/index.html`, `2026/version.json`.

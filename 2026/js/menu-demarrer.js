@@ -178,7 +178,7 @@ function smOpen(force, at) {
           bs = Object.keys(d.boss || {}).filter(k => d.boss[k]).length,
           lc = op ? Math.max(...d.opened) : 0,
           fin = d.vbDone ? '🏆 Enquête résolue' : (d.story || {}).acc_valentin ? '⚔️ Combat final en cours' : '🕵️‍♀️ Enquête en cours';
-        return `<div class="sm-slotw"><button class="sm-slot" data-slot="${n}"><span class="ic">📁</span><span style="flex:1"><b>Emplacement ${n}${n == SVSL ? ' · en cours' : ''}</b><small>📅 Cases ouvertes : ${op} / 24${lc ? ' (dernière : case ' + lc + ')' : ''}</small><small>🎮 Mini-jeux réussis : ${won} · 👹 Boss battus : ${bs}</small><small>${fin}</small>${d.startDone > 1 ? `<small>🗓️ Commencée le ${fd(d.startDone)}</small>` : ''}${d.lastPlay ? `<small>⏱️ Dernière session : ${fd(d.lastPlay)}</small>` : ''}<span class="sm-prog"><i style="width:${Math.round((op / 24) * 100)}%"></i></span></span></button><button class="sm-del" data-del="${n}" aria-label="Effacer">🗑️</button></div>`;
+        return `<div class="sm-slotw"><button class="sm-slot" data-slot="${n}"><span class="ic">📁</span><span style="flex:1"><b>Emplacement ${n}${n == SVSL ? ' · en cours' : ''}</b><small>📅 Cases ouvertes : ${op} / 24${lc ? ' (dernière : case ' + lc + ')' : ''}</small>${op ? `<small>🎮 Cases réussies : ${won}${bs ? ` · 👹 Boss battus : ${bs}` : ''}</small>` : ''}<small>${fin}</small>${d.startDone > 1 ? `<small>🗓️ Commencée le ${fd(d.startDone)}</small>` : ''}${d.lastPlay ? `<small>⏱️ Dernière session : ${fd(d.lastPlay)}</small>` : ''}<span class="sm-prog"><i style="width:${Math.round((op / 24) * 100)}%"></i></span></span></button><button class="sm-del" data-del="${n}" aria-label="Effacer">🗑️</button></div>`;
       };
       panel('💾 Choisis ta sauvegarde', [1, 2, 3].map(card).join(''), [['← Retour', () => scr('menu'), 'alt']]);
       Q('.sm-pc')
@@ -288,7 +288,7 @@ function smOpen(force, at) {
         '⚙️ Options',
         `
    <h3 class="sm-h">🌍 Langue</h3><div class="sm-row"><span data-notr><button class="sm-tg ${L == 'fr' ? 'on' : ''}" data-l="fr">🇫🇷 FR</button> <button class="sm-tg ${L == 'en' ? 'on' : ''}" data-l="en">🇬🇧 EN</button> <button class="sm-tg ${L == 'br' ? 'on' : ''}" data-l="br">⠃ Braille</button></span></div>
-   <h3 class="sm-h">🔊 Son et vibrations</h3>${tg('sound', '🔊 Sons des mini-jeux', 1)}${tg('music', '🎵 Musique des mini-jeux', 1)}${tg('bgm', '🎶 Musique d’ambiance', 1)}${tg('vib', '📳 Vibrations', 1)}
+   <h3 class="sm-h">🔊 Son et vibrations</h3>${tg('sound', '🔊 Bruitages', 1)}${tg('music', '🎵 Musiques', 1)}${tg('bgm', '🎶 Musique d’ambiance', 1)}${tg('vib', '📳 Vibrations', 1)}
    <h3 class="sm-h">☀️ Affichage</h3><div class="sm-row col"><span>☀️ Luminosité</span><input type="range" class="sm-rg sm-lum" min="35" max="100" step="5" value="${lum}"><small class="sm-rv sm-lumv">${lum} %</small></div>
    <div class="sm-row"><span>🔠 Taille du texte</span><span>${[
      ['s', 'Petit'],
@@ -430,10 +430,10 @@ function smOpen(force, at) {
       panel(
         '📜 Conditions générales d’utilisation',
         `<div class="sm-cgu">
-   <p><b>Article 1 — Objet.</b> Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case et un jeu par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.</p>
+   <p><b>Article 1 — Objet.</b> Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.</p>
    <p><b>Article 2 — Utilisatrice.</b> L’application est réservée à une seule personne au monde. Si tu n’es pas Célestine, ferme cette appli et va t’acheter ton propre calendrier.</p>
    <p><b>Article 3 — Durée.</b> Le contrat est valable du 1er au 24 décembre, et tacitement reconduit pour toujours.</p>
-   <p><b>Article 4 — Mauvaise foi.</b> En cas de défaite à un mini-jeu, la mauvaise foi est autorisée, et même conseillée : le jeu avait forcément un bug.</p>
+   <p><b>Article 4 — Curiosité.</b> Se demander ce qui se cache derrière chaque case est autorisé. Le demander à Valentin est inutile : il ne dira rien.</p>
    <p><b>Article 5 — Données personnelles.</b> L’application collecte tes sourires, tes fous rires et tes « oh non ! ». Ces données ne seront jamais revendues, même contre un tacos.</p>
    <p><b>Article 6 — Triche.</b> Ouvrir une case en avance est puni de 3 secondes de honte. Le brigadier Gérald surveille.</p>
    <p><b>Article 7 — Le chat.</b> Le chat n’est soumis à aucune règle. Il ne l’a jamais été.</p>
@@ -743,7 +743,7 @@ function smOpen(force, at) {
         log('fichier mystère demandé');
         panel(
           '🎁 Fichier mystère',
-          `<div class="sm-c" style="font-size:64px;line-height:1">🎁🔒</div><p class="sm-c big">Avant de commencer…</p><p class="sm-c">Valentin t’a préparé un <b>fichier mystère</b>. Il faut l’ouvrir pour pouvoir lancer le jeu.</p><p class="sm-small center"><b>1.</b> Télécharge-le avec le premier bouton (il est un peu lourd : attends bien la fin du téléchargement).<br><b>2.</b> Reviens ici et touche le second bouton : sur le toit, prends le fichier dans la boîte aux lettres 📮 et choisis-le dans tes téléchargements.</p><p class="center"><a class="sm-tg sm-mysdl" href="${CONTENU.mysLien}" target="_blank" rel="noopener">📥 Télécharger le fichier mystère</a></p><p class="center"><label class="sm-tg on sm-mys sm-mysbig" onclick="mysToit()">🎁 Ouvrir le fichier mystère</label></p>`,
+          `<div class="sm-c" style="font-size:64px;line-height:1">🎁🔒</div><p class="sm-c big">Avant de commencer…</p><p class="sm-c">Valentin t’a préparé un <b>fichier mystère</b>. Il faut l’ouvrir pour pouvoir commencer.</p><p class="sm-small center"><b>1.</b> Télécharge-le avec le premier bouton (il est un peu lourd : attends bien la fin du téléchargement).<br><b>2.</b> Reviens ici et touche le second bouton : sur le toit, prends le fichier dans la boîte aux lettres 📮 et choisis-le dans tes téléchargements.</p><p class="center"><a class="sm-tg sm-mysdl" href="${CONTENU.mysLien}" target="_blank" rel="noopener">📥 Télécharger le fichier mystère</a></p><p class="center"><label class="sm-tg on sm-mys sm-mysbig" onclick="mysToit()">🎁 Ouvrir le fichier mystère</label></p>`,
           [
             ['← Retour', () => scr('menu'), 'alt'],
             ['😢 Je ne l’ai pas', () => toastM('📩 Demande-le à Valentin : sans lui, l’enquête ne peut pas commencer !'), 'alt']

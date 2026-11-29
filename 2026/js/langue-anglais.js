@@ -1653,7 +1653,7 @@ window.TRADUCTIONS_EN = {
   '🔁 Recommencer': '🔁 Start over',
   '🔄 Conversion lancée': '🔄 Conversion started',
   '🔄 Nouvelles pièces ×': '🔄 New pieces ×',
-  '🔊 Sons des mini-jeux': '🔊 Mini-game sounds',
+  '🔊 Bruitages': '🔊 Sound effects',
   '🔐 Accès secret': '🔐 Secret access',
   "🔑 Cette épingle a un cadenas : récupère d'abord la clé de la même couleur":
     '🔑 This pin has a padlock: get the key of the same colour first',
@@ -2657,17 +2657,17 @@ window.TRADUCTIONS_EN = {
   '🎯 Tu as 20 ans, pas 6. La difficulté reste experte. 😌': '🎯 You’re 20, not 6. Difficulty stays expert. 😌',
   '📜 Conditions générales d’utilisation': '📜 Terms and conditions of use',
   'Article 1 — Objet.': 'Article 1 — Purpose.',
-  'Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case et un jeu par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.':
-    'The purpose of this calendar is to have you lead an investigation for 24 days, one box and one game a day. Any attempt to guess the culprit before the 24th remains formally encouraged.',
+  'Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.':
+    'The purpose of this calendar is to have you lead an investigation for 24 days, one box a day. Any attempt to guess the culprit before the 24th remains formally encouraged.',
   'Article 2 — Utilisatrice.': 'Article 2 — User.',
   'L’application est réservée à une seule personne au monde. Si tu n’es pas Célestine, ferme cette appli et va t’acheter ton propre calendrier.':
     'This app is reserved for one single person in the world. If you’re not Célestine, close this app and go buy your own calendar.',
   'Article 3 — Durée.': 'Article 3 — Duration.',
   'Le contrat est valable du 1er au 24 décembre, et tacitement reconduit pour toujours.':
     'The contract is valid from 1 to 24 December, and tacitly renewed forever.',
-  'Article 4 — Mauvaise foi.': 'Article 4 — Bad faith.',
-  'En cas de défaite à un mini-jeu, la mauvaise foi est autorisée, et même conseillée : le jeu avait forcément un bug.':
-    'If you lose a mini-game, bad faith is allowed, even recommended: the game obviously had a bug.',
+  'Article 4 — Curiosité.': 'Article 4 — Curiosity.',
+  'Se demander ce qui se cache derrière chaque case est autorisé. Le demander à Valentin est inutile : il ne dira rien.':
+    'Wondering what hides behind each box is allowed. Asking Valentin is pointless: he won’t say a thing.',
   'Article 5 — Données personnelles.': 'Article 5 — Personal data.',
   'Article 6 — Triche.': 'Article 6 — Cheating.',
   'Article 7 — Le chat.': 'Article 7 — The cat.',
@@ -2723,14 +2723,14 @@ window.TRADUCTIONS_EN = {
   'Impossible d’en commencer une autre : l’enquête n’attend pas.': 'You can’t start another one: the investigation won’t wait.',
   '💾 Continuer ma partie': '💾 Continue my game',
   '📅 Cases ouvertes :': '📅 Boxes opened:',
-  '🎮 Mini-jeux réussis :': '🎮 Mini-games won:',
+  '🎮 Cases réussies :': '🎮 Boxes won:',
   '👹 Boss battus :': '👹 Bosses beaten:',
   '🗓️ Commencée le': '🗓️ Started on',
   '⏱️ Dernière session :': '⏱️ Last session:',
   '(dernière : case': '(last: box',
   '🎮 menu de démarrage → ⚙️ Options → 📥 Coller un code': '🎮 start menu → ⚙️ Options → 📥 Paste a code',
   "Tu peux l'activer ou le couper dans le menu de démarrage → ⚙️ Options.": 'You can turn it on or off in the start menu → ⚙️ Options.',
-  '🎵 Musique des mini-jeux': '🎵 Mini-game music',
+  '🎵 Musiques': '🎵 Music',
   '🎶 Musique d’ambiance': '🎶 Background music',
   '📳 Vibrations': '📳 Vibrations',
   '☀️ Luminosité': '☀️ Brightness',

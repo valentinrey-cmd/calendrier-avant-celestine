@@ -70,7 +70,7 @@ function setView() {
   app.innerHTML = `<h1>⚙️ Paramètres</h1>
  <h2>🌍 Langue</h2><div class="panel"><div class="row setl" data-notr><button class="${L == 'fr' ? '' : 'alt'}" onclick="setLang('fr')">🇫🇷 Français</button><button class="${L == 'en' ? '' : 'alt'}" onclick="setLang('en')">🇬🇧 English</button><button class="${L == 'br' ? '' : 'alt'}" onclick="setLang('br')">⠃⠗⠁⠊⠇⠇⠑ Braille</button></div><p class="muted" style="margin:6px 0 0;font-size:.85rem">La langue change tout le calendrier. L'application va se recharger.</p></div>
  <h2>🔊 Son et vibrations</h2><div class="panel">
-  <p><label><input type="checkbox" ${S.sound !== false ? 'checked' : ''} onchange="S.sound=this.checked;save();if(this.checked)SFX('ok')"> 🔊 Sons des mini-jeux</label></p>
+  <p><label><input type="checkbox" ${S.sound !== false ? 'checked' : ''} onchange="S.sound=this.checked;save();if(this.checked)SFX('ok')"> 🔊 Bruitages</label></p>
   <p><label><input type="checkbox" ${S.music !== false ? 'checked' : ''} onchange="S.music=this.checked;save()"> 🎵 Musique pendant les mini-jeux</label></p>
   <p><label><input type="checkbox" ${S.bgm !== false ? 'checked' : ''} onchange="S.bgm=this.checked;save();if(this.checked)bgm();else MUS.stop()"> 🎶 Musique d'ambiance dans le calendrier</label></p>
   <p><label><input type="checkbox" ${S.vib !== false ? 'checked' : ''} onchange="S.vib=this.checked;save();if(this.checked)try{navigator.vibrate(60)}catch(_){}"> 📳 Vibrations</label></p></div>
