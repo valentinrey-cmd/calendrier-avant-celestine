@@ -607,7 +607,7 @@ function vBoss(test, sp, so) {
       l: ['CÉLESTINE poste sa pire photo dans le groupe famille !', 'Les tantes commentent déjà ❤️❤️❤️']
     },
     { k: 'feet', t: '🧊 Pieds gelés', b: 26, l: ['CÉLESTINE colle ses pieds gelés sur Valentin !', 'Il hurle comme une sirène 🚨'] },
-    { k: 'spoil', t: '📺 Spoiler', b: 32, l: ['CÉLESTINE spoile la fin de LUPIN !', '« NOOOON ! » 😱'] },
+    { k: 'spoil', pr: 1, t: '📺 Spoiler', b: 32, l: ['CÉLESTINE spoile la fin de LUPIN !', '« NOOOON ! » 😱'] },
     {
       k: 'cmm',
       t: '🙄 « Comme tu veux »',
@@ -616,6 +616,7 @@ function vBoss(test, sp, so) {
     },
     {
       k: 'clean',
+      pr: 1,
       t: '🧹 Ménage surprise',
       b: 30,
       l: ['CÉLESTINE range ses habits qui traînent !', 'Valentin ne les retrouvera jamais 👕💀']
@@ -627,7 +628,9 @@ function vBoss(test, sp, so) {
       l: ['CÉLESTINE l’appelle par son prénom ET son nom de famille !', 'Valentin sait qu’il a fait une bêtise 😰']
     }
   ];
-  let ATKQ = shuf(ATKP);
+  // les attaques personnalisées par Valentin (pr: 1) passent en premier, puis les autres ; jamais deux fois la même avant d'avoir tout vu
+  const prio = a => [...shuf(a.filter(x => x.pr)), ...shuf(a.filter(x => !x.pr))];
+  let ATKQ = prio(ATKP);
   const usedA = new Set();
   let fuite = 0,
     bisou = 0,
@@ -668,7 +671,7 @@ function vBoss(test, sp, so) {
       if (c == 0) {
         const avail = ATKQ.filter(a => !usedA.has(a.k)).slice(0, 4);
         if (!avail.length) {
-          ATKQ = shuf(ATKP);
+          ATKQ = prio(ATKP);
           usedA.clear();
           continue;
         }
@@ -757,13 +760,14 @@ function vBoss(test, sp, so) {
     { l: ['VALENTIN utilise MAUVAISE FOI !', '« C’est pas moi, c’est le chat ! »', 'Vous n’avez pas de chat.'], d: [10, 13] },
     { l: ['VALENTIN utilise VOL DE COUETTE !', 'Brrr… Célestine a froid.'], d: [12, 15] },
     {
+      pr: 1,
       l: [
         'VALENTIN demande : « Elle est où, la poignée de la casserole ? »',
         'Ça fait plus d’un an que vous habitez ensemble… et elle est TOUJOURS rangée dans le même tiroir. 🙄'
       ],
       d: [7, 9]
     },
-    { l: ['VALENTIN tourne le dos à Célestine pour dormir !', 'Célestine met 40 minutes de plus à trouver le sommeil. 😴'], d: [11, 14] },
+    { pr: 1, l: ['VALENTIN tourne le dos à Célestine pour dormir !', 'Célestine met 40 minutes de plus à trouver le sommeil. 😴'], d: [11, 14] },
     { l: ['VALENTIN utilise REGARD DE CHIEN BATTU 🥺', 'Célestine fond… sa prochaine attaque sera moins forte.'], d: [0, 0], charm: 1 },
     { l: ['VALENTIN utilise MANSPLAINING !', 'Il explique à Célestine ce qu’elle sait déjà.'], d: [10, 12] },
     { l: ['VALENTIN chante faux sous la douche 🎤', 'C’est une attaque sonore. Ça pique.'], d: [9, 13] },
@@ -772,8 +776,9 @@ function vBoss(test, sp, so) {
     { l: ['VALENTIN utilise CÂLIN ÉTOUFFANT !', 'Célestine ne respire plus… mais c’est mignon.'], d: [9, 12] },
     { l: ['VALENTIN laisse traîner une chaussette…', 'Célestine marche dessus. Elle est mouillée. 🤢'], d: [10, 13] },
     { l: ['VALENTIN répond « Hmm » à un long message.', 'Dégâts émotionnels critiques.'], d: [11, 14] },
-    { l: ['VALENTIN ne remet pas les épices dans le bon ordre…', 'Pour lui, ce n’est rien. Pour Célestine, c’est un COUP CRITIQUE ! 💥'], d: [12, 15] },
+    { pr: 1, l: ['VALENTIN ne remet pas les épices dans le bon ordre…', 'Pour lui, ce n’est rien. Pour Célestine, c’est un COUP CRITIQUE ! 💥'], d: [12, 15] },
     {
+      pr: 1,
       l: [
         'VALENTIN utilise CHAUSSONS D’ESCALADE !',
         'Il te fait sentir ses chaussons d’escalade… ils puent vraiment. 🤢',
@@ -782,7 +787,7 @@ function vBoss(test, sp, so) {
       d: [13, 16]
     }
   ];
-  let VMQ = shuf(VMP);
+  let VMQ = prio(VMP).reverse();
   const turnV = async () => {
     if (!alive) return;
     if (st.stun) {
@@ -797,7 +802,7 @@ function vBoss(test, sp, so) {
       await say('Il récupère 15 PV.');
       return;
     }
-    if (!VMQ.length) VMQ = shuf(VMP);
+    if (!VMQ.length) VMQ = prio(VMP).reverse();
     const v = VMQ.pop();
     for (const x of v.l) await say(x);
     if (v.charm) st.charm = 1;

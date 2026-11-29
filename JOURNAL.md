@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Boss final (combat Pokémon) : les attaques personnalisées passent en premier (version 1795955245)
+- Les attaques réécrites par Valentin sortent en priorité : pour Célestine, « 📺 Spoiler » (Lupin) et « 🧹 Ménage surprise » (les habits) sont proposées dans le premier menu ; pour Valentin, la poignée de la casserole, le dos pour dormir, les épices et les chaussons d'escalade passent avant les autres (dans un ordre au hasard entre elles).
+- Toujours aucune répétition : une attaque ne revient qu'une fois que toutes les autres sont passées, puis le cycle recommence (de nouveau avec les personnalisées en tête). Ces attaques portent la marque `pr: 1` dans `ATKP` / `VMP`, triées par `prio()`.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final (combat Pokémon) : trois attaques en moins, Valentin se soigne sur TikTok (version 1795955134)
 - Attaques de Valentin supprimées : le rêve raconté pendant 20 minutes, le chauffage à 16 °C et « J'arrive dans 5 min ».
 - Quand Valentin se soigne (une fois, +15 PV), il « scrolle sur TikTok des vidéos de fruits faites par IA… 🍓📱 » au lieu de regarder une série sous un plaid.
