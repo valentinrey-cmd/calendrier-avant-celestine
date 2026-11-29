@@ -49,8 +49,7 @@ const PLACES = [
     x: 186,
     y: 446,
     ic: '🚇',
-    who: ['valentin', 'eya'],
-    d: 'Valentin y change toujours de métro. Eya y faisait du shopping vendredi midi.'
+    d: 'La grande place du centre, avec sa station de métro : tout Lyon y passe.'
   },
   {
     id: 'resto',

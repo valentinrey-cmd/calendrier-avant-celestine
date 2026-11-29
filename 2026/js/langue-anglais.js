@@ -482,6 +482,7 @@ window.TRADUCTIONS_EN = {
   'Mauvais code, réessaie 🙈': 'Wrong code, try again 🙈',
   '📨 Convocation spéciale !': '📨 Special summons!',
   '🎙️ Y aller': '🎙️ Go there',
+  'La grande place du centre, avec sa station de métro : tout Lyon y passe.': 'The big square in the city centre, with its metro station: all of Lyon passes through it.',
   '💗✨ Thème Rose & Or débloqué : toute l’appli se pare de rose et d’or !': '💗✨ Pink & Gold theme unlocked: the whole app dresses up in pink and gold!',
   'Et maintenant… tu te souviens de la petite boîte que je t’ai donnée avec le calendrier ?': 'And now… do you remember the little box I gave you with the calendar?',
   'Celle que tu ne devais SURTOUT PAS ouvrir avant que le calendrier te le dise… 🤫': 'The one you must NOT open until the calendar told you to… 🤫',

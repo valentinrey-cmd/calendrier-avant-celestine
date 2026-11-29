@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Plan de Lyon : Bellecour ne trahit plus l'enquête (version 1795961476)
+- L'épingle « Place Bellecour » du plan disait dès le début « Valentin y change toujours de métro. Eya y faisait du shopping vendredi midi. » : ça contredisait tout de suite Eya (qui dit être à la BU) et ça faisait du passage de Valentin à Bellecour un indice énorme. Elle dit maintenant simplement « La grande place du centre, avec sa station de métro : tout Lyon y passe. », sans aucun suspect accroché. Le mensonge d'Eya et le passage de Valentin se découvrent par les pièces du dossier, comme prévu.
+- Fichiers : `2026/js/enquete/plan-liege-notes.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Déco rose : plus de petit gel au toucher, et le coffret qui s'ouvre devient rose (version 1795961169)
 - Toucher l'écran avec la déco des cœurs faisait geler l'appli une demi-seconde : les petits cœurs des paillettes étaient dessinés comme des émojis à chaque image. Ils sont maintenant dessinés une seule fois puis recopiés (`SPKH`), il y en a un peu moins (10 par toucher, 60 au plus), le fond aux lumières flottantes est préparé une fois pour la carte graphique (`will-change`) et le flou derrière les panneaux roses (coûteux sur tablette) est retiré. Mesuré : les images restent à 60 par seconde pendant les touchers.
 - Avec le Fond rose, l'animation d'ouverture d'une case (le gros coffret qui s'ouvre) n'est plus rouge : portes roses comme les cases, fond framboise.
