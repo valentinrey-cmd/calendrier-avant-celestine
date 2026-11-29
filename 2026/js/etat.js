@@ -238,7 +238,7 @@ function today() {
 }
 function unl() {
   if (S.sim) return Math.min(S.sim, 24);
-  if (CONTENU.modeTest) return 24;
+  if (CONTENU.modeTest || S.casesTout) return 24; // S.casesTout : triche du mode admin (casesToggle() dans js/admin.js)
   const [y, m, d] = today();
   if (y > YEAR) return 24;
   if (y < YEAR || m < 12) return 0;

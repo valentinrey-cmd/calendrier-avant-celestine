@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Mode admin : triche « Toutes les cases ouvertes » (version 1795968807)
+- Nouveau bouton dans le mode admin : « 📅 Toutes les cases ouvertes (triche) : ON/OFF ». Sur ON, les 24 cases sont ouvertes tout de suite, sans changer la date (`S.casesTout`, lu par `unl()` dans `js/etat.js`). Sur OFF, elles redeviennent ouvertes selon la date. Le suivi reçoit un message à chaque changement.
+- Fichiers : `2026/js/admin.js`, `2026/js/etat.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Resto de jeudi : plus de bras en trop, et plus de bracelet « vu mercredi » (version 1795967809)
 - Photo du resto (jour 6) : le bras de Célestine qui levait son verre faisait un 3e bras. Maintenant ses deux avant-bras sortent de son corps et sont posés sur la table, de chaque côté de la pizza ; le bracelet (un seul cœur) est à son poignet.
 - Le selfie de la BU ne montre plus le bracelet, donc on ne dit plus qu'on le voit mercredi : accusation de Noémie (« Jeudi au resto, il est encore à votre poignet. Deux jours après… »), accusation d'Erika (« Mercredi, nous quatre à la BU »), fiche de Noémie (« encore au poignet de Célestine le jeudi soir »). Traductions mises à jour.

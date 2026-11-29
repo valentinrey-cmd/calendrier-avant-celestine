@@ -43,6 +43,19 @@ function demGo() {
   }, 350);
 }
 // triche : tous les souvenirs de la vitrine 3D ouverts, même ceux des boss pas encore battus
+// triche : ouvre les 24 cases d'un coup (sans changer la date), ou les referme
+function casesToggle() {
+  S.casesTout = !S.casesTout;
+  save();
+  toast(S.casesTout ? '📅 Les 24 cases sont ouvertes' : '🔒 Cases ouvertes selon la date');
+  try {
+    slog('📅', S.casesTout ? 'Triche : toutes les cases ouvertes' : 'Triche : cases revenues à la date');
+  } catch (_) {}
+  admin();
+  try {
+    render();
+  } catch (_) {}
+}
 function vitToggle() {
   S.vitTout = !S.vitTout;
   save();
@@ -81,6 +94,7 @@ function admin() {
  <p><button class="alt" onclick="vrecExport()">⚔️ Code de mes records (à lui envoyer)</button></p>
  <p><button class="alt" onclick="achReset()">🏆 Réinitialiser les succès</button></p>
  <p><button class="${S.demOn ? '' : 'alt'}" onclick="demToggle()">⚖️ Accusation débloquée (test) : <b>${S.demOn ? 'ON' : 'OFF'}</b></button>${S.demOn ? `<button class="alt" onclick="demGo()">⚖️ Aller au fax du procureur</button>` : ''}</p>
+ <p><button class="${S.casesTout ? '' : 'alt'}" onclick="casesToggle()">📅 Toutes les cases ouvertes (triche) : <b>${S.casesTout ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {
    const B = bossCfg(d);
