@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final, duel de rock : moins de pas (version 1795959164)
+- Il faut maintenant 22 bons pas (au lieu de 30) pour vider la barre de vie de Valentin pendant le duel de rock. Un pas raté ne compte toujours pas.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final, duel de rock : un pas raté ne fait plus de dégâts à Valentin (version 1795959110)
 - Avant, la partie 2 s'arrêtait après 30 pas quoi qu'il arrive, et Valentin perdait toute sa vie à la fin même si Célestine s'était trompée. Maintenant, seuls les bons pas le touchent (un raté coûte 8 PV à Célestine et rien à Valentin), et la danse continue jusqu'à ce que sa barre de vie soit vide : 30 bons pas en tout.
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.

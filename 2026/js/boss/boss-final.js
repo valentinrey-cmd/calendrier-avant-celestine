@@ -1721,8 +1721,8 @@ function vBoss(test, sp, so) {
             TB = el('div', 'vb-tb', '<i></i>'),
             TI = TB.firstChild,
             CB = el('div', 'vb-combo', '');
-          // 30 bons pas pour vider sa vie de cette partie
-          const N = 30,
+          // 22 bons pas pour vider sa vie de cette partie
+          const N = 22,
             per = PER / N;
           let i = 0,
             cur = null,
