@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Agrandissement du selfie : plus d'étiquette « trace de colle ? » (version 1795970278)
+- Sur la photo agrandie par le Dr Rodolphe (jour 20), la flèche et l'étiquette « trace de colle ? » sont retirées : c'est à Célestine de voir la colle sur le cœur.
+- **À faire (demandé par Valentin, pas encore fait)** : rendre la trace de colle plus visible sur le cœur en 3D (`2026/3d/coeur.glb`, bouton « Voir l'objet en 3D » de l'agrandissement), sans que ce soit trop brillant. Piste : ajouter des gouttes translucides au pied de la griffe arrière droite (≈ x 0,12 ; y 0,056 ; z −0,14 dans le modèle) avec gltf-transform. Un premier essai (matériau translucide crème) ne se voyait pas assez : prendre une couleur plus marquée (jaune ambré) et vérifier le rendu.
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Puzzle : le nouveau formulaire s'affiche vraiment (version 1795969862)
 - Sur les appareils, l'ancien formulaire (5 cœurs) restait affiché : l'appli garde les images en mémoire sous leur nom et l'appli Android en a une copie intégrée. Le fichier s'appelle maintenant `formulaire-un-coeur.webp` (nom jamais vu par l'appli, donc forcément téléchargé) ; `formulaire-accusation.webp` n'existe plus.
 - Fichiers : `2026/media/puzzle/formulaire-un-coeur.webp` (renommé), `2026/js/medias.js`, `2026/js/fichiers.js`, `outils/formulaire/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
