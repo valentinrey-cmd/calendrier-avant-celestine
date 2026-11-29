@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final, le cadenas : un peu plus difficile (version 1795959221)
+- Le cadran tourne plus vite (92°/s au départ au lieu de 78, +12°/s à chaque chiffre au lieu de +9) et la zone pour valider un chiffre est plus étroite (de 12,5° à 8° au lieu de 15° à 10,5°).
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final, duel de rock : moins de pas (version 1795959164)
 - Il faut maintenant 22 bons pas (au lieu de 30) pour vider la barre de vie de Valentin pendant le duel de rock. Un pas raté ne compte toujours pas.
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.

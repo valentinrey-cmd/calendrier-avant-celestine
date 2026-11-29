@@ -2110,10 +2110,9 @@ function vBoss(test, sp, so) {
               )
               .join('');
           };
-          // (réglage moyen : plus facile que la version d'origine — pas d'accélérations, zone plus large, plus de temps —
-          // mais le cadran accélère un peu à chaque chiffre et la zone se resserre doucement)
-          const spd = () => (78 + k * 9) * (k % 2 ? -1 : 1);
-          const tol = () => Math.max(10.5, 15 - k * 0.65);
+          // réglage : le cadran tourne un peu plus vite et accélère à chaque chiffre, la zone se resserre (de 12,5° à 8°)
+          const spd = () => (92 + k * 12) * (k % 2 ? -1 : 1);
+          const tol = () => Math.max(8, 12.5 - k * 0.65);
 
           plate();
           msg(`🔒 Chiffre 1/${need} · touche sous ▼`);
