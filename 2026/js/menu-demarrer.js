@@ -588,6 +588,7 @@ function smOpen(force, at) {
    <p><small>Cascades</small><b>Le chat (il a refusé)</b></p>
    <p><small>Musique</small><b>La fanfare de la police (sous-payée)</b></p>
    <p><small>Budget</small><b>3 tacos</b></p>
+   <p><small>Testeurs du jeu</small><b>Justine, Luc et Tiffany</b></p>
    <p><small>Remerciements</small><b>Le commissariat du 8e, la pluie lyonnaise, et toi</b></p>
    <p><small>Aucun brigadier n’a été maltraité pendant le développement.</small><b>(Enfin… presque.)</b></p></div></div>`
       );
