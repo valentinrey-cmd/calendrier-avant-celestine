@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · « Continuer dans le navigateur » ouvre directement l'écran de démarrage (version 1795958859)
+- Après « Continuer dans le navigateur » (ou après le code d'accès dans l'appli), on voyait quelques secondes la grille du calendrier avant l'écran « Le bracelet au cœur rose ». Maintenant l'écran de démarrage s'ouvre tout de suite (`menuDirect()` dans `js/installation.js`).
+- Fichiers : `2026/js/installation.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final (combat Pokémon) : 4 attaques prioritaires pour Célestine (version 1795955378)
 - En plus de « 📺 Spoiler » et « 🧹 Ménage surprise », « 📸 Photo gênante » et « 🧊 Pieds gelés » passent aussi en priorité : le premier menu « Attaque » de Célestine propose exactement ces 4 attaques (dans un ordre au hasard). Toujours sans répétition avant d'avoir tout vu.
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.

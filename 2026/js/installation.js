@@ -158,6 +158,7 @@ function installScreen(force) {
   if (c) c.onclick = () => syncExport();
   o.querySelector('#iskip').onclick = () => {
     sessionStorage.setItem('instSkip', 1);
+    menuDirect();
     o.remove();
   };
 }
@@ -166,6 +167,14 @@ addEventListener('appinstalled', () => {
   const m = document.getElementById('imsg');
   if (m) m.innerHTML = '🎉 Appli installée ! Ouvre <b>Dossier n°24</b> depuis ton écran d’accueil.';
 });
+// ouvre tout de suite l'écran de démarrage (« Le bracelet au cœur rose »), sans montrer la grille du calendrier avant
+function menuDirect() {
+  try {
+    if (!window.__smSeen) smOpen();
+  } catch (e) {
+    console.error(e);
+  }
+}
 /* ---------- Code d'accès (CODE_ACCES dans js/config.js), demandé une seule fois par appareil ---------- */
 function codeOk() {
   try {
@@ -193,9 +202,10 @@ function codeAcces(suite) {
         try {
           slog('🔑', 'Code d’accès entré');
         } catch (_) {}
+        suite();
+        if (!document.getElementById('inst')) menuDirect();
         o.classList.add('fin');
         setTimeout(() => o.remove(), 400);
-        suite();
       } else {
         m.textContent = 'Mauvais code, réessaie 🙈';
         i.value = '';
