@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Notre mot fléché (jour 16) : trois nouveaux indices (version 1795953485)
+- MESSAGES : « Ils parlaient de fleur ». SOIREE : « Lieu de notre première rencontre ». FLEURS : « T'as dû en apprendre une infinité ». Les anciens indices et leurs traductions sont remplacés.
+- Fichiers : `2026/js/jours.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Code d'accès 1601 au démarrage, et le fichier mystère sur la page de téléchargement (version 1795952890)
 - **Code d'accès :** au tout premier lancement, un écran rose demande le code secret **1601** avant d'ouvrir le calendrier (sur le site, dans l'appli Android et sur iPad/iPhone). Un mauvais code fait trembler l'écran (« Mauvais code, réessaie 🙈 »). Le bon code est retenu sur l'appareil : il n'est demandé qu'une fois. Le suivi reçoit « 🔑 Code d'accès entré ». Le code se change dans `CODE_ACCES` (`js/config.js`).
 - **Page de téléchargement :** juste après le code, en ouvrant le lien du site dans le navigateur, on arrive sur la page « Installe ton appli » (téléchargement de l'appli, ou « Continuer dans le navigateur »). Elle propose maintenant aussi le bouton **« Télécharger le fichier mystère »**. La page `app.html` propose en plus « Ou continuer dans le navigateur » sur téléphone et tablette.
