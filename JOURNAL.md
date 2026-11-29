@@ -4,9 +4,14 @@
 
 ---
 
+## 29/11/2026 · Cœur 3D : la trace de colle se voit (version 1795970590)
+- Sur le cœur en 3D (« Voir l'objet en 3D » sous l'agrandissement du selfie), la colle de Noémie est maintenant visible : des gouttes blanc nacré, translucides et brillantes, posées sur la pierre au pied de la griffe arrière droite, avec une petite coulure sur la griffe. Visible sans être éclatante.
+- Fabriqué par `outils/3d-colle/colle.mjs` (relançable, voir son `LISEZMOI.md`).
+- Fichiers : `2026/3d/coeur.glb`, `outils/3d-colle/` (nouveau), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Agrandissement du selfie : plus d'étiquette « trace de colle ? » (version 1795970278)
 - Sur la photo agrandie par le Dr Rodolphe (jour 20), la flèche et l'étiquette « trace de colle ? » sont retirées : c'est à Célestine de voir la colle sur le cœur.
-- **À faire (demandé par Valentin, pas encore fait)** : rendre la trace de colle plus visible sur le cœur en 3D (`2026/3d/coeur.glb`, bouton « Voir l'objet en 3D » de l'agrandissement), sans que ce soit trop brillant. Piste : ajouter des gouttes translucides au pied de la griffe arrière droite (≈ x 0,12 ; y 0,056 ; z −0,14 dans le modèle) avec gltf-transform. Un premier essai (matériau translucide crème) ne se voyait pas assez : prendre une couleur plus marquée (jaune ambré) et vérifier le rendu.
+- (La colle en 3D a été faite juste après : voir l'entrée au-dessus.)
 - Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/index.html`, `2026/version.json`.
 
 ## 29/11/2026 · Puzzle : le nouveau formulaire s'affiche vraiment (version 1795969862)
