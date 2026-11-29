@@ -756,7 +756,13 @@ function vBoss(test, sp, so) {
     },
     { l: ['VALENTIN utilise MAUVAISE FOI !', '« C’est pas moi, c’est le chat ! »', 'Vous n’avez pas de chat.'], d: [10, 13] },
     { l: ['VALENTIN utilise VOL DE COUETTE !', 'Brrr… Célestine a froid.'], d: [12, 15] },
-    { l: ['VALENTIN demande : « On mange quoi ce soir ? »', 'Pour la 5ᵉ fois aujourd’hui.'], d: [7, 9] },
+    {
+      l: [
+        'VALENTIN demande : « Elle est où, la poignée de la casserole ? »',
+        'Ça fait plus d’un an que vous habitez ensemble… et elle est TOUJOURS rangée dans le même tiroir. 🙄'
+      ],
+      d: [7, 9]
+    },
     { l: ['VALENTIN utilise RONFLEMENT SONIQUE !', 'Les murs tremblent.'], d: [11, 14] },
     { l: ['VALENTIN joue à la console : « Encore 5 minutes… »', 'Deux heures plus tard… il ne s’est rien passé.'], d: [0, 0] },
     { l: ['VALENTIN utilise REGARD DE CHIEN BATTU 🥺', 'Célestine fond… sa prochaine attaque sera moins forte.'], d: [0, 0], charm: 1 },

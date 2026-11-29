@@ -825,7 +825,7 @@ window.TRADUCTIONS_EN = {
   'Points doublés': 'Double points',
   'Poissons bombes !': 'Bomb fish!',
   'Poissons rayés !': 'Striped fish!',
-  'Pour la 5ᵉ fois aujourd’hui.': 'For the 5th time today.',
+  'Ça fait plus d’un an que vous habitez ensemble… et elle est TOUJOURS rangée dans le même tiroir. 🙄': 'You’ve lived together for over a year… and it’s ALWAYS kept in the same drawer. 🙄',
   "Pour la regarder, fabrique l'album dans le 💝 coffre à souvenirs du labo 🧪":
     "To watch it, make the album in the lab's 💝 memory chest 🧪",
   "Pour le voir, fabrique l'album dans le 💝 coffre à souvenirs du labo 🧪": "To see it, make the album in the lab's 💝 memory chest 🧪",
@@ -1110,7 +1110,7 @@ window.TRADUCTIONS_EN = {
   'Utilisé': 'Used',
   'VALENTIN ! 😱': 'VALENTIN! 😱',
   'VALENTIN chante faux sous la douche 🎤': 'VALENTIN sings off-key in the shower 🎤',
-  'VALENTIN demande : « On mange quoi ce soir ? »': 'VALENTIN asks: "What are we eating tonight?"',
+  'VALENTIN demande : « Elle est où, la poignée de la casserole ? »': 'VALENTIN asks: “Where’s the saucepan handle?”',
   'VALENTIN est encore sous le choc… il passe son tour !': 'VALENTIN is still in shock… he skips his turn!',
   'VALENTIN est vaincu… par amour 💘': 'VALENTIN is defeated… by love 💘',
   'VALENTIN joue à la console : « Encore 5 minutes… »': 'VALENTIN plays video games: "5 more minutes…"',
