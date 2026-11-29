@@ -764,7 +764,6 @@ function vBoss(test, sp, so) {
       d: [7, 9]
     },
     { l: ['VALENTIN tourne le dos à Célestine pour dormir !', 'Célestine met 40 minutes de plus à trouver le sommeil. 😴'], d: [11, 14] },
-    { l: ['VALENTIN joue à la console : « Encore 5 minutes… »', 'Deux heures plus tard… il ne s’est rien passé.'], d: [0, 0] },
     { l: ['VALENTIN utilise REGARD DE CHIEN BATTU 🥺', 'Célestine fond… sa prochaine attaque sera moins forte.'], d: [0, 0], charm: 1 },
     { l: ['VALENTIN utilise MANSPLAINING !', 'Il explique à Célestine ce qu’elle sait déjà.'], d: [10, 12] },
     { l: ['VALENTIN chante faux sous la douche 🎤', 'C’est une attaque sonore. Ça pique.'], d: [9, 13] },
@@ -773,7 +772,7 @@ function vBoss(test, sp, so) {
     { l: ['VALENTIN utilise CÂLIN ÉTOUFFANT !', 'Célestine ne respire plus… mais c’est mignon.'], d: [9, 12] },
     { l: ['VALENTIN laisse traîner une chaussette…', 'Célestine marche dessus. Elle est mouillée. 🤢'], d: [10, 13] },
     { l: ['VALENTIN répond « Hmm » à un long message.', 'Dégâts émotionnels critiques.'], d: [11, 14] },
-    { l: ['VALENTIN finit le pot de Nutella…', '…et remet le pot VIDE dans le placard.'], d: [12, 15] },
+    { l: ['VALENTIN ne remet pas les épices dans le bon ordre…', 'Pour lui, ce n’est rien. Pour Célestine, c’est un COUP CRITIQUE ! 💥'], d: [12, 15] },
     { l: ['VALENTIN raconte son rêve en détail.', 'Pendant 20 minutes. Sans pause.'], d: [9, 12] },
     { l: ['VALENTIN met le chauffage à 16 °C.', 'Célestine gèle sur place. 🥶'], d: [10, 12] },
     { l: ['VALENTIN utilise « J’arrive dans 5 min » !', 'Il arrive 45 minutes plus tard.'], d: [11, 13] },
