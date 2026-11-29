@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Carnet d'enquête : Jean-Baptiste devient l'ex de Noémie (version 1795959502)
+- Sur la fiche de Noémie, « 💑 En couple avec Jean-Baptiste » devient « 💔 Ex de Jean-Baptiste ». C'était la seule mention de lui comme son copain (le générique dit seulement « Jean-Baptiste — cité dans le dossier »).
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Crédits : les testeurs du jeu (version 1795959479)
 - Justine, Luc et Tiffany, qui ont testé le jeu, sont ajoutés : dans le générique de fin du boss final (« TESTEURS DU JEU · Justine, Luc et Tiffany · merci d'avoir tout essayé avant elle », juste avant les remerciements) et dans 🎬 Crédits du menu de démarrage (« Testeurs du jeu »).
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/js/menu-demarrer.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
