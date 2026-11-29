@@ -738,9 +738,9 @@ const SHOP = [
     k: 'inv'
   },
   { id: 'early', ic: '🔓', n: 'Case en avance', d: "Ouvre la case de demain dès aujourd'hui (pas la 24).", p: 150, k: 'inv' },
-  { id: 'coeurs', ic: '💗', n: 'Tempête de cœurs', d: "Des petits cœurs tombent sur l'écran à la place des flocons.", p: 60, k: 'own' },
-  { id: 'fondrose', ic: '🌸', n: 'Fond rose', d: "Tout le fond de l'appli passe en rose.", p: 80, k: 'own' },
-  { id: 'ordore', ic: '✨', n: 'Écriture dorée', d: "Tous les textes s'écrivent en doré.", p: 80, k: 'own' },
+  { id: 'coeurs', ic: '💗', n: 'Tempête de cœurs', d: "Des cœurs roses et dorés scintillent à la place des flocons, et des paillettes jaillissent sous ton doigt.", p: 60, k: 'own' },
+  { id: 'fondrose', ic: '🌸', n: 'Fond rose', d: "Boudoir rose : un dégradé rose, des lumières dorées qui flottent, et tes cases deviennent des coffrets à ruban doré.", p: 80, k: 'own' },
+  { id: 'ordore', ic: '✨', n: 'Écriture dorée', d: "Or véritable : les textes en doré, des titres qui brillent avec un reflet de lumière, et des liserés dorés partout.", p: 80, k: 'own' },
   {
     id: 'voix',
     ic: '🎙️',

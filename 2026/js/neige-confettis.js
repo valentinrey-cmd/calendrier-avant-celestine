@@ -32,8 +32,42 @@ function snowCount() {
   hdr();
 }
 snowCount();
+// les trois décos de l'atelier (fond rose, écriture dorée, cœurs) réunies : thème « Rose & Or »
+const ROSEOR = () =>
+  ['coeurs', 'fondrose', 'ordore'].every(k => S.own.includes(k)) && S.coeurs !== false && S.fondrose !== false && S.ordore !== false;
+function roseOrVague() {
+  const v = document.createElement('div');
+  v.className = 'rog-vague';
+  document.body.appendChild(v);
+  setTimeout(() => v.remove(), 2000);
+  try {
+    confetti();
+    toast('💗✨ Thème Rose & Or débloqué : toute l’appli se pare de rose et d’or !');
+  } catch (_) {}
+}
+// paillettes dorées et petits cœurs sous le doigt (déco « Tempête de cœurs », hors mini-jeux)
+let SPK = [];
+addEventListener(
+  'pointerdown',
+  e => {
+    try {
+      if (!HEART() || document.body.classList.contains('playing') || document.getElementById('gwin') || document.querySelector('.mysl,#v3z,#vbo'))
+        return;
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      for (let i = 0; i < 12; i++) {
+        const a = Math.random() * 6.28,
+          v = 1.5 + Math.random() * 3.5;
+        SPK.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, t: 0, s: 2 + Math.random() * 3, h: i % 3 == 0 });
+      }
+      if (SPK.length > 120) SPK = SPK.slice(-120);
+    } catch (_) {}
+  },
+  { passive: true }
+);
 function confetti() {
-  const co = ['#ffd76a', '#ff4f6b', '#5cd68a', '#6ab8ff', '#ffffff', '#ff9ec4', '#b48cff'];
+  const co = ROSEOR()
+    ? ['#ffd76a', '#ff4f8b', '#ff9ec4', '#fff3c4', '#e0b44a', '#ffd1e3', '#c41f63']
+    : ['#ffd76a', '#ff4f6b', '#5cd68a', '#6ab8ff', '#ffffff', '#ff9ec4', '#b48cff'];
   const W = cv.width,
     Hh = cv.height;
   for (let i = 0; i < 160; i++) {
@@ -79,11 +113,13 @@ function confetti() {
           cx.globalAlpha = 1;
         } else if (hz) {
           const V = !!S.vbDone,
-            k = f.r * (V ? 2.9 : 2.1),
+            k = f.r * (V ? 2.9 : 1.6 + (i % 5) * 0.45),
             x = f.x,
             y = f.y;
           if (V) f.y += f.s * 0.35;
-          cx.fillStyle = (V ? ['#ff4f8bbb', '#ff9ec4cc', '#e0283fa8', '#ffd1e3cc'] : ['#ff4f8b55', '#ff9ec466', '#e0283f4d', '#ffd1e366'])[
+          // un cœur sur 4 est doré, et chacun scintille doucement
+          cx.globalAlpha = V ? 1 : 0.65 + 0.35 * Math.sin(performance.now() / 400 + i);
+          cx.fillStyle = (V ? ['#ff4f8bbb', '#ff9ec4cc', '#e0283fa8', '#ffd1e3cc'] : ['#ff4f8b88', '#ff9ec499', '#ffd76aaa', '#ffd1e399'])[
             i % 4
           ];
           cx.beginPath();
@@ -93,6 +129,7 @@ function confetti() {
           cx.bezierCurveTo(x, y + k * 1.05, x + k, y + k * 0.8, x + k, y + k * 0.35);
           cx.bezierCurveTo(x + k, y, x, y, x, y + k * 0.35);
           cx.fill();
+          cx.globalAlpha = 1;
         } else {
           cx.beginPath();
           cx.arc(f.x, f.y, f.r, 0, 7);
@@ -100,6 +137,30 @@ function confetti() {
         }
       });
   }
+  // paillettes sous le doigt
+  SPK = SPK.filter(s => s.t < 1);
+  SPK.forEach(s => {
+    s.t += 0.025;
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.12;
+    s.vx *= 0.97;
+    cx.globalAlpha = 1 - s.t;
+    if (s.h) {
+      cx.font = 8 + s.s * 2 + 'px serif';
+      cx.fillText('💗', s.x, s.y);
+    } else {
+      cx.fillStyle = s.t < 0.5 ? '#fff6d0' : '#ffd76a';
+      cx.beginPath();
+      for (let q = 0; q < 8; q++) {
+        const rr = q % 2 ? s.s * 0.35 : s.s,
+          a = (q * Math.PI) / 4 + s.t * 4;
+        cx.lineTo(s.x + Math.cos(a) * rr, s.y + Math.sin(a) * rr);
+      }
+      cx.fill();
+    }
+    cx.globalAlpha = 1;
+  });
   P = P.filter(p => p.y < cv.height + 20);
   P.forEach(p => {
     p.vy = Math.min(p.vy + 0.32, 5.5);

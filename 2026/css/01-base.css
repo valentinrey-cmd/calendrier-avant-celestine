@@ -9,9 +9,9 @@
   --ko: #b3263e;
 }
 :root[data-bg="rose"] {
-  --g: #8a2a5c;
-  --g2: #e06a9e;
-  --r: #b8235a;
+  --g: #7c1d4f;
+  --g2: #ff8cc0;
+  --r: #c41f63;
 }
 :root[data-txt="or"] {
   --c: #ffd977;
@@ -19,6 +19,144 @@
 }
 :root[data-txt="or"] body {
   text-shadow: 0 1px 1px #0005;
+}
+/* ===== 🌸 Boudoir rose (déco « Fond rose » de l'atelier) : dégradé rose, lumières floues roses et dorées, verre nacré, coffrets à ruban doré ===== */
+:root[data-bg="rose"] body {
+  background:
+    radial-gradient(circle at 50% -10%, #ffd3e6 0, transparent 45%),
+    radial-gradient(circle at 50% 0, var(--g2), #e0558f 40%, var(--g) 85%) fixed;
+}
+:root[data-bg="rose"] body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, #ffd97a55 0 2.2%, transparent 3.2%),
+    radial-gradient(circle at 82% 12%, #ffffff55 0 1.6%, transparent 2.6%),
+    radial-gradient(circle at 68% 38%, #ffb3d655 0 3%, transparent 4.4%),
+    radial-gradient(circle at 22% 56%, #ffe9a84d 0 1.8%, transparent 2.8%),
+    radial-gradient(circle at 88% 64%, #ff8cc04d 0 3.4%, transparent 5%),
+    radial-gradient(circle at 40% 82%, #ffd97a44 0 2.4%, transparent 3.6%),
+    radial-gradient(circle at 8% 88%, #ffffff40 0 1.4%, transparent 2.4%),
+    radial-gradient(circle at 58% 8%, #ffb3d644 0 2%, transparent 3%);
+  filter: blur(6px);
+  animation: boudoir 26s ease-in-out infinite alternate;
+}
+@keyframes boudoir {
+  to {
+    transform: translate(4%, -5%) scale(1.06);
+  }
+}
+:root[data-bg="rose"] .panel {
+  background: linear-gradient(150deg, #ffffff2e, #ffb3d61f 55%, #7c1d4f33);
+  border: 1px solid #ffe3ef55;
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    0 6px 18px #5a0f3333;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+:root[data-bg="rose"] #top,
+:root[data-bg="rose"] #tabs {
+  background: #7c1d4f99;
+}
+/* les cases à ouvrir deviennent de petits coffrets roses avec un ruban doré et un nœud 🎀 */
+:root[data-bg="rose"] .day.ok {
+  background:
+    linear-gradient(90deg, transparent 43%, #f6d77a 43% 57%, transparent 57%),
+    linear-gradient(0deg, transparent 43%, #f6d77a 43% 57%, transparent 57%),
+    linear-gradient(145deg, #ff9cc8, #e0457f 60%, #b8235a);
+  border-color: #ffe9a8;
+  text-shadow:
+    0 0 4px #7c1d4f,
+    0 2px 3px #7c1d4f;
+  overflow: visible;
+}
+:root[data-bg="rose"] .day.ok::after {
+  content: '🎀';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.05rem;
+  filter: drop-shadow(0 1px 1px #0005) hue-rotate(-12deg);
+  animation: noeud 2.6s ease-in-out infinite;
+}
+@keyframes noeud {
+  50% {
+    transform: translateX(-50%) rotate(-8deg) scale(1.12);
+  }
+}
+:root[data-bg="rose"] .day.ok:active::after {
+  transform: translateX(-50%) translateY(-6px) rotate(25deg) scale(1.3);
+  opacity: 0;
+  transition: 0.25s;
+}
+/* ===== ✨ Or véritable (déco « Écriture dorée ») : titres dorés qui brillent, reflet qui passe, liserés dorés ===== */
+:root[data-txt="or"] h1,
+:root[data-txt="or"] h2 {
+  color: #ffe08a;
+  text-shadow:
+    0 1px 0 #a8730f,
+    0 2px 2px #0006,
+    0 0 12px #ffd97a88;
+}
+:root[data-txt="or"] h1 {
+  position: relative;
+  overflow: hidden;
+}
+:root[data-txt="or"] h1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #fff7d8aa 48%, transparent 60%);
+  mix-blend-mode: overlay;
+  transform: translateX(-120%);
+  animation: reflet 5.5s ease-in-out infinite;
+}
+@keyframes reflet {
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+:root[data-txt="or"] button:not(.day):not(#logo) {
+  border-color: #f6d77a;
+  box-shadow:
+    0 3px 10px #0006,
+    inset 0 0 0 1px #fff2,
+    0 0 10px #ffd97a44;
+}
+:root[data-txt="or"] .panel {
+  border: 1px solid #f6d77a77;
+  box-shadow:
+    inset 0 0 0 1px #ffffff14,
+    0 0 16px #ffd97a26;
+}
+:root[data-txt="or"] .day:not(.lock) {
+  color: #ffe9a8;
+  border-color: #ffe08a;
+}
+:root[data-txt="or"] .bar i {
+  background: linear-gradient(90deg, #c8901c, #ffe08a 50%, #fff3c4);
+}
+/* ===== 💗✨ Rose & Or : les trois décos réunies ===== */
+.rog-vague {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, #ffd97acc 45%, #fff6d8ee 50%, #ff9cc8cc 56%, transparent 70%);
+  transform: translateX(-110%);
+  animation: rogv 1.8s ease-in-out forwards;
+}
+@keyframes rogv {
+  to {
+    transform: translateX(110%);
+  }
 }
 * {
   box-sizing: border-box;

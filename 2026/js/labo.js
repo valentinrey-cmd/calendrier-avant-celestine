@@ -40,7 +40,7 @@ const MACH = [
     max: 3,
     unlk: 1,
     items: ['coeurs', 'fondrose', 'ordore'],
-    d: "Fabrique des décorations pour embellir l'appli. Chaque amélioration débloque une nouvelle déco."
+    d: "Fabrique des décorations pour embellir l'appli. Chaque amélioration débloque une nouvelle déco. Réunis les trois pour le thème Rose & Or ✨"
   },
   {
     id: 'jeton',

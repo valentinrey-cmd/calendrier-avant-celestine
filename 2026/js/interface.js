@@ -86,6 +86,15 @@ function hdr() {
     R.dataset.theme = 'sapin';
     R.dataset.bg = S.own.includes('fondrose') && S.fondrose !== false ? 'rose' : '';
     R.dataset.txt = S.own.includes('ordore') && S.ordore !== false ? 'or' : '';
+    // la première fois que les trois décos sont réunies : vague dorée « Rose & Or » (une seule fois, S.roseOr)
+    try {
+      if (ROSEOR() && !S.roseOr) {
+        S.roseOr = Date.now();
+        save();
+        setTimeout(roseOrVague, 400);
+        slog('💗', 'Débloque le thème Rose & Or');
+      }
+    } catch (_) {}
   }
   document
     .querySelectorAll('#tabs button')

@@ -4,6 +4,14 @@
 
 ---
 
+## 29/11/2026 · Atelier déco : des décos rose et or bien plus belles, et le thème « Rose & Or » (version 1795960930)
+- **🌸 Fond rose → Boudoir rose :** vrai dégradé rose (poudré → framboise), lumières floues roses et dorées qui flottent lentement derrière l'appli, panneaux en verre rose nacré, barres du haut et du bas rosées, et les cases à ouvrir deviennent de petits coffrets roses avec un ruban doré et un nœud 🎀 qui bouge (il s'envole quand on touche la case).
+- **✨ Écriture dorée → Or véritable :** titres dorés avec un halo et un reflet de lumière qui passe sur le grand titre, liserés et lueur dorés autour des boutons et des panneaux, chiffres des cases en or, barres de progression dorées.
+- **💗 Tempête de cœurs → Pluie de cœurs et paillettes :** cœurs de tailles différentes, un sur quatre doré, qui scintillent ; des paillettes dorées et des petits cœurs jaillissent sous le doigt quand elle touche l'écran (pas pendant les mini-jeux, le toit, les objets 3D ni le boss final).
+- **💗✨ Bonus Rose & Or :** quand les trois décos sont réunies (et activées), une vague dorée traverse l'écran une fois avec des confettis et le message « Thème Rose & Or débloqué ! » (`S.roseOr`, suivi : « 💗 Débloque le thème Rose & Or »), et les confettis des victoires deviennent roses et dorés.
+- Mêmes prix qu'avant. Descriptions de la boutique et de l'atelier mises à jour (+ anglais).
+- Fichiers : `2026/css/01-base.css`, `2026/js/neige-confettis.js` (`ROSEOR`, `roseOrVague()`, paillettes `SPK`), `2026/js/interface.js`, `2026/js/jours.js`, `2026/js/labo.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Générique de fin : les testeurs à leur place (version 1795960038)
 - Justine, Luc et Tiffany sont ajoutés à la ligne existante « TESTEURS DU SITE » du générique de fin : « Gaspard, Alexandre, Victor, Justine, Luc et Tiffany ».
 - La partie « TESTEURS DU JEU » ajoutée juste avant (générique) et la ligne « Testeurs du jeu » des 🎬 Crédits du menu sont retirées, avec leurs traductions : les testeurs ne sont qu'à un seul endroit.
