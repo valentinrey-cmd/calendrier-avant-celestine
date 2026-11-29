@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final, duel de rock : un pas raté ne fait plus de dégâts à Valentin (version 1795959110)
+- Avant, la partie 2 s'arrêtait après 30 pas quoi qu'il arrive, et Valentin perdait toute sa vie à la fin même si Célestine s'était trompée. Maintenant, seuls les bons pas le touchent (un raté coûte 8 PV à Célestine et rien à Valentin), et la danse continue jusqu'à ce que sa barre de vie soit vide : 30 bons pas en tout.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · « Continuer dans le navigateur » ouvre directement l'écran de démarrage (version 1795958859)
 - Après « Continuer dans le navigateur » (ou après le code d'accès dans l'appli), on voyait quelques secondes la grille du calendrier avant l'écran « Le bracelet au cœur rose ». Maintenant l'écran de démarrage s'ouvre tout de suite (`menuDirect()` dans `js/installation.js`).
 - Fichiers : `2026/js/installation.js`, `2026/index.html`, `2026/version.json`.

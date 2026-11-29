@@ -1721,6 +1721,7 @@ function vBoss(test, sp, so) {
             TB = el('div', 'vb-tb', '<i></i>'),
             TI = TB.firstChild,
             CB = el('div', 'vb-combo', '');
+          // 30 bons pas pour vider sa vie de cette partie
           const N = 30,
             per = PER / N;
           let i = 0,
@@ -1739,7 +1740,8 @@ function vBoss(test, sp, so) {
           return await new Promise(done => {
             const next = () => {
               if (!alive) return;
-              if (i >= N) {
+              // la partie n'est gagnée que quand Valentin n'a plus de vie : seuls les bons pas le touchent, un pas raté ne compte pas
+              if (st.e <= st.floor + 0.001) {
                 cur = null;
                 return setTimeout(() => done('ok'), 500);
               }
