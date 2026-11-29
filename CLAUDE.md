@@ -149,6 +149,6 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 - `outils/3d-plaque/` : le script qui fabrique la plaque gravée du bracelet 3D.
 - `outils/3d-badge/` : le script qui fabrique le badge de la blouse 3D et l'épingle dessus.
 - `outils/3d-tablette/` : la tablette de révision 3D (fiche redressée `ecran.jpg` + `fabrique.mjs`).
-- `outils/3d-colle/` : ajoute la trace de colle (gouttes translucides) sur le cœur 3D `2026/3d/coeur-colle.glb`.
+- `outils/3d-colle/` : ajoute la trace de colle (pellicule de vernis miel brillant, intégrée à la surface) sur le cœur 3D `2026/3d/coeur-recolle.glb`, voir son `LISEZMOI.md`.
 - `outils/formulaire/` : le formulaire d'accusation du puzzle (`formulaire.html` → `2026/media/puzzle/formulaire-un-coeur.webp` par `fabrique.mjs`, voir son `LISEZMOI.md`).
 - `outils/verifier.py` : les vérifications avant commit.

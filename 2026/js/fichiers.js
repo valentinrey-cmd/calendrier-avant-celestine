@@ -204,7 +204,7 @@ const FICHIERS = {
     '3d/model-viewer.min.js',
     '3d/bracelet.glb',
     '3d/bracelet-grave.glb',
-    '3d/coeur-colle.glb',
+    '3d/coeur-recolle.glb',
     '3d/vinted.glb',
     '3d/ongles.glb',
     '3d/lunettes.glb',

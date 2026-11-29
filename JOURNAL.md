@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Cœur 3D : la colle refaite, intégrée à la surface (version 1795970872)
+- Les gouttes blanches posées sur le cœur faisaient « du blanco » qui flottait : retirées. La colle est maintenant une fine pellicule qui épouse la surface du modèle (la griffe arrière droite et le bord de la pierre), en vernis miel translucide et brillant, au bord irrégulier. Visible en faisant tourner le cœur, sans être criarde.
+- Fichier renommé `coeur-recolle.glb` (les appareils gardaient `coeur-colle.glb` en mémoire). Script : `outils/3d-colle/colle.mjs` (nouvelle méthode, voir son `LISEZMOI.md`).
+- Fichiers : `2026/3d/coeur-recolle.glb`, `2026/js/vue-3d.js`, `2026/js/fichiers.js`, `outils/3d-colle/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Cœur 3D : nouveau nom de fichier (version 1795970609)
 - `2026/3d/coeur.glb` s'appelle maintenant `coeur-colle.glb`, pour que les applis (qui gardent les fichiers 3D en mémoire sous leur nom) téléchargent forcément la version avec la colle.
 - Fichiers : `2026/3d/coeur-colle.glb` (renommé), `2026/js/vue-3d.js`, `2026/js/fichiers.js`, `outils/3d-colle/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
