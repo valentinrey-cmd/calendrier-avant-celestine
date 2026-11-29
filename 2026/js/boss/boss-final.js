@@ -773,9 +773,6 @@ function vBoss(test, sp, so) {
     { l: ['VALENTIN laisse traîner une chaussette…', 'Célestine marche dessus. Elle est mouillée. 🤢'], d: [10, 13] },
     { l: ['VALENTIN répond « Hmm » à un long message.', 'Dégâts émotionnels critiques.'], d: [11, 14] },
     { l: ['VALENTIN ne remet pas les épices dans le bon ordre…', 'Pour lui, ce n’est rien. Pour Célestine, c’est un COUP CRITIQUE ! 💥'], d: [12, 15] },
-    { l: ['VALENTIN raconte son rêve en détail.', 'Pendant 20 minutes. Sans pause.'], d: [9, 12] },
-    { l: ['VALENTIN met le chauffage à 16 °C.', 'Célestine gèle sur place. 🥶'], d: [10, 12] },
-    { l: ['VALENTIN utilise « J’arrive dans 5 min » !', 'Il arrive 45 minutes plus tard.'], d: [11, 13] },
     {
       l: [
         'VALENTIN utilise CHAUSSONS D’ESCALADE !',
@@ -795,7 +792,7 @@ function vBoss(test, sp, so) {
     }
     if (!st.heal && st.e <= st.eM - 120) {
       st.heal = 1;
-      await say('VALENTIN se cache sous un plaid et regarde une série…');
+      await say('VALENTIN scrolle sur TikTok des vidéos de fruits faites par IA… 🍓📱');
       heal('e', 15);
       await say('Il récupère 15 PV.');
       return;
