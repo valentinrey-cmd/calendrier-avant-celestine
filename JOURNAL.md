@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Fin du boss final : le moment d'ouvrir la vraie petite boîte (version 1795959305)
+- Valentin offre en vrai une petite boîte avec le calendrier (« ne l'ouvre pas tant que le calendrier ne te le dit pas »). Dans la dernière scène, après la révélation de la gravure « 03.07.2025 », Valentin dit : « Et maintenant… tu te souviens de la petite boîte que je t'ai donnée avec le calendrier ? », « Celle que tu ne devais SURTOUT PAS ouvrir avant que le calendrier te le dise… 🤫 », « C'est le moment. Tu peux l'ouvrir. 🎁 », puis la narration : « Prends la petite boîte, ouvre-la… et regarde ce qu'il y a dedans. 💝 » (avec des 🎁 qui s'envolent), avant « Joyeux Noël, Célestine. Je t'aime. 💘 ».
+- Cette dernière scène n'a plus de bouton « Passer », pour que Célestine ne rate pas ce moment.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final, le cadenas : un peu plus difficile (version 1795959221)
 - Le cadran tourne plus vite (92°/s au départ au lieu de 78, +12°/s à chaque chiffre au lieu de +9) et la zone pour valider un chiffre est plus étroite (de 12,5° à 8° au lieu de 15° à 10,5°).
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
