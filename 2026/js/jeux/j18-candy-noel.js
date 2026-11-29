@@ -26,6 +26,24 @@ GAMES.candy = function (p, el, win, fail) {
     R = Math.random,
     rnd = n => Math.floor(R() * n),
     sleep = ms => new Promise(r => setTimeout(r, ms / SPD()));
+  // le fond du plateau (damier) est dessiné une seule fois, puis recopié à chaque image
+  const FOND = document.createElement('canvas');
+  FOND.width = FOND.height = BS * dpr;
+  {
+    const g = FOND.getContext('2d');
+    g.scale(dpr, dpr);
+    g.fillStyle = '#ffffff26';
+    g.beginPath();
+    g.roundRect(0, 0, BS, BS, 16);
+    g.fill();
+    for (let r = 0; r < N; r++)
+      for (let c = 0; c < N; c++) {
+        g.fillStyle = (r + c) % 2 ? '#ffffff1c' : '#ffffff36';
+        g.beginPath();
+        g.roundRect(PAD + c * cs + 1, PAD + r * cs + 1, cs - 2, cs - 2, cs * 0.18);
+        g.fill();
+      }
+  }
   // ---------- sprites ----------
   const SPR = {},
     mkc = () => {
@@ -1306,19 +1324,7 @@ GAMES.candy = function (p, el, win, fail) {
       const m = cs * 0.22 * Math.min(1, SHK / 0.3);
       x.translate((R() - 0.5) * m, (R() - 0.5) * m);
     }
-    x.save();
-    x.fillStyle = '#ffffff26';
-    x.beginPath();
-    x.roundRect(0, 0, BS, BS, 16);
-    x.fill();
-    x.restore();
-    for (let r = 0; r < N; r++)
-      for (let c = 0; c < N; c++) {
-        x.fillStyle = (r + c) % 2 ? '#ffffff1c' : '#ffffff36';
-        x.beginPath();
-        x.roundRect(PAD + c * cs + 1, PAD + r * cs + 1, cs - 2, cs - 2, cs * 0.18);
-        x.fill();
-      }
+    x.drawImage(FOND, 0, 0, BS, BS);
     if (sel) {
       x.save();
       x.strokeStyle = free ? '#ffe14a' : '#fff';

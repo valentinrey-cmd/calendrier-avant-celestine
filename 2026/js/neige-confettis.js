@@ -76,6 +76,7 @@ addEventListener(
         SPK.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, t: 0, s: 2 + Math.random() * 3, h: i % 3 == 0 });
       }
       if (SPK.length > 60) SPK = SPK.slice(-60);
+      fxReveil();
     } catch (_) {}
   },
   { passive: true }
@@ -103,23 +104,72 @@ function confetti() {
       sh: i % 4
     });
   }
+  fxReveil();
 }
-(function loop() {
+// La boucle ne tourne que s'il y a quelque chose à dessiner (cœurs qui tombent, confettis, paillettes) : sinon elle
+// s'endort, et l'écran n'est plus redessiné 60 fois par seconde pour rien (gros gain sur tablette). fxReveil() la relance.
+const FXRED = matchMedia('(prefers-reduced-motion:reduce)');
+let fxOn = false;
+const fxCoeurs = () => HEART() && F.length && !document.body.classList.contains('playing') && !document.getElementById('v3z'); // pause pendant un objet 3D (js/vue-3d.js)
+function fxReveil() {
+  if (fxOn || document.hidden) return;
+  fxOn = true;
+  requestAnimationFrame(loop);
+}
+setInterval(() => {
+  if (!FXRED.matches && fxCoeurs()) fxReveil();
+}, 700);
+addEventListener('visibilitychange', () => document.hidden || fxReveil());
+// chaque couleur de cœur est dessinée une seule fois dans une petite image, puis simplement recopiée (bien plus léger
+// que retracer les courbes de chaque cœur à chaque image)
+const HSPR = {};
+function coeurImg(col) {
+  if (HSPR[col]) return HSPR[col];
+  const c = document.createElement('canvas'),
+    k = 24,
+    x = 26,
+    y = 2;
+  c.width = 52;
+  c.height = 38;
+  const g = c.getContext('2d');
+  g.fillStyle = col;
+  g.beginPath();
+  g.moveTo(x, y + k * 0.35);
+  g.bezierCurveTo(x, y, x - k, y, x - k, y + k * 0.35);
+  g.bezierCurveTo(x - k, y + k * 0.8, x, y + k * 1.05, x, y + k * 1.4);
+  g.bezierCurveTo(x, y + k * 1.05, x + k, y + k * 0.8, x + k, y + k * 0.35);
+  g.bezierCurveTo(x + k, y, x, y, x, y + k * 0.35);
+  g.fill();
+  return (HSPR[col] = c);
+}
+// quand seuls les cœurs tombent (pas de confettis ni de paillettes), l'écran est redessiné 30 fois par seconde au lieu
+// de 60 : ils avancent deux fois plus à chaque image, donc ils tombent exactement à la même vitesse
+let fxT = 0;
+function loop(t) {
+  const seul = !P.length && !SPK.length;
+  if (seul && t - fxT < 28) return requestAnimationFrame(loop);
+  const m = seul && fxT ? Math.min(3, (t - fxT) / 16.7) : 1;
+  fxT = t;
   cx.clearRect(0, 0, cv.width, cv.height);
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    const hz = HEART() && !document.body.classList.contains('playing') && !document.getElementById('v3z'); // pause pendant un objet 3D (js/vue-3d.js)
+  if (document.hidden || !(P.length || SPK.length || (!FXRED.matches && fxCoeurs()))) {
+    fxOn = false;
+    fxT = 0;
+    return;
+  }
+  if (!FXRED.matches) {
+    const hz = fxCoeurs();
     cx.fillStyle = '#fffb';
     if (hz)
       F.forEach((f, i) => {
-        f.y += f.s * 0.55;
-        f.x += Math.sin(f.y / 40) * 0.3;
+        f.y += f.s * 0.55 * m;
+        f.x += Math.sin(f.y / 40) * 0.3 * m;
         if (f.y > cv.height) {
           f.y = -40;
           f.x = Math.random() * cv.width;
         }
         if (hz && S.vbDone && i % 6 == 0) {
           const z = 16 + f.r * 7;
-          f.y += f.s * 0.25;
+          f.y += f.s * 0.25 * m;
           cx.globalAlpha = 0.8;
           cx.save();
           cx.translate(f.x, f.y);
@@ -132,19 +182,17 @@ function confetti() {
             k = f.r * (V ? 2.9 : 1.6 + (i % 5) * 0.45),
             x = f.x,
             y = f.y;
-          if (V) f.y += f.s * 0.35;
+          if (V) f.y += f.s * 0.35 * m;
           // un cœur sur 4 est doré, et chacun scintille doucement
           cx.globalAlpha = V ? 1 : 0.65 + 0.35 * Math.sin(performance.now() / 400 + i);
-          cx.fillStyle = (V ? ['#ff4f8bbb', '#ff9ec4cc', '#e0283fa8', '#ffd1e3cc'] : ['#ff4f8b88', '#ff9ec499', '#ffd76aaa', '#ffd1e399'])[
-            i % 4
-          ];
-          cx.beginPath();
-          cx.moveTo(x, y + k * 0.35);
-          cx.bezierCurveTo(x, y, x - k, y, x - k, y + k * 0.35);
-          cx.bezierCurveTo(x - k, y + k * 0.8, x, y + k * 1.05, x, y + k * 1.4);
-          cx.bezierCurveTo(x, y + k * 1.05, x + k, y + k * 0.8, x + k, y + k * 0.35);
-          cx.bezierCurveTo(x + k, y, x, y, x, y + k * 0.35);
-          cx.fill();
+          const s = k / 24;
+          cx.drawImage(
+            coeurImg((V ? ['#ff4f8bbb', '#ff9ec4cc', '#e0283fa8', '#ffd1e3cc'] : ['#ff4f8b88', '#ff9ec499', '#ffd76aaa', '#ffd1e399'])[i % 4]),
+            x - 26 * s,
+            y - 2 * s,
+            52 * s,
+            38 * s
+          );
           cx.globalAlpha = 1;
         } else {
           cx.beginPath();
@@ -208,4 +256,5 @@ function confetti() {
     cx.restore();
   });
   requestAnimationFrame(loop);
-})();
+}
+fxReveil();

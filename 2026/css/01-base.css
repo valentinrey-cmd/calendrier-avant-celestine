@@ -21,10 +21,10 @@
   text-shadow: 0 1px 1px #0005;
 }
 /* ===== 🌸 Boudoir rose (déco « Fond rose » de l'atelier) : dégradé rose, lumières floues roses et dorées, verre nacré, coffrets à ruban doré ===== */
-:root[data-bg="rose"] body {
+:root[data-bg="rose"] body::after {
   background:
     radial-gradient(circle at 50% -10%, #ffd3e6 0, transparent 45%),
-    radial-gradient(circle at 50% 0, var(--g2), #e0558f 40%, var(--g) 85%) fixed;
+    radial-gradient(circle at 50% 0, var(--g2), #e0558f 40%, var(--g) 85%);
 }
 :root[data-bg="rose"] body::before {
   content: '';
@@ -163,9 +163,18 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+/* le fond dégradé est une couche fixe à part (au lieu d'un « background fixed », qui oblige la tablette à tout repeindre à chaque défilement) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0, var(--g2), var(--g) 70%);
+}
 body {
   margin: 0;
-  background: radial-gradient(circle at 50% 0, var(--g2), var(--g) 70%) fixed;
+  background: var(--g);
   color: var(--c);
   font:
     16px/1.5 system-ui,
@@ -379,7 +388,15 @@ main {
   border-style: dashed;
   border-color: #ffffff40;
 }
-.day.ok {
+.day.ok::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 16px var(--o);
+  opacity: 0;
+  will-change: opacity;
   animation: glow 2s infinite;
 }
 .day.done {
@@ -413,7 +430,7 @@ main {
 }
 @keyframes glow {
   50% {
-    box-shadow: 0 0 16px var(--o);
+    opacity: 1;
   }
 }
 #pop:empty {

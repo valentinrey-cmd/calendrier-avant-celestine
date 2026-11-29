@@ -34,13 +34,19 @@
   height: 10px;
   border-radius: 50%;
   background: var(--c);
-  box-shadow: 0 0 12px 3px var(--c);
   animation: smTw 1.8s ease-in-out infinite;
+}
+/* le halo de l'ampoule est une couche à part qui pâlit avec elle (plus de halo redessiné à chaque image) */
+.sm-garl i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 3px var(--c);
 }
 @keyframes smTw {
   50% {
     opacity: 0.35;
-    box-shadow: 0 0 4px 1px var(--c);
   }
 }
 .sm-lyon {

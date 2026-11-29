@@ -4,6 +4,15 @@
 
 ---
 
+## 29/11/2026 · Fluidité : le calendrier ne travaille plus pour rien (version 1795963511)
+- Rien ne change à l'écran (captures avant/après identiques au pixel près), mais l'appli travaille beaucoup moins quand on ne fait rien. Mesuré sur un ordinateur ralenti 4 fois pour imiter une tablette : écran titre 85 % → 2 % d'occupation, calendrier 48 % → 1 %, calendrier avec les 24 cases qui brillent 2 %, et tous les onglets et pages des jours autour de 1 %.
+- **Effets (neige, cœurs, confettis, paillettes)** : la grande couche de dessin par-dessus l'appli était redessinée 60 fois par seconde même vide. Elle s'endort maintenant quand il n'y a rien à dessiner, et se réveille toute seule (confettis, toucher, cœurs activés, retour d'un jeu ou de l'appli). Quand seuls les cœurs tombent, elle est redessinée 30 fois par seconde au lieu de 60 (ou 120 sur iPad récent) : ils avancent deux fois plus à chaque image, donc même vitesse. Les cœurs sont dessinés une fois dans une petite image puis recopiés.
+- **Écran titre** : le halo des 12 ampoules de la guirlande était recalculé à chaque image ; c'est maintenant une couche fixe qui pâlit avec l'ampoule.
+- **Fond de l'appli** : le dégradé (vert ou Boudoir rose) n'est plus un « fond fixe » que la tablette repeignait à chaque défilement, c'est une couche fixe à part (`body::after`).
+- **Cases à ouvrir** : leur halo doré qui pulse n'est plus une ombre recalculée, c'est une couche dont seule la transparence change (`.day.ok::before`).
+- **Candy Noël** : le damier du plateau est dessiné une seule fois puis recopié, au lieu de 81 petits carrés à chaque image.
+- Fichiers : `2026/js/neige-confettis.js`, `2026/css/01-base.css`, `2026/css/11-menu-demarrer.css`, `2026/js/jeux/j18-candy-noel.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Vitrine : la tablette de révision, souvenir du boss Nora (version 1795961815)
 - Nouveau souvenir 3D gagné en battant Nora (jour 15, les fiches) : la tablette de Célestine (format iPad Air 11 pouces, aluminium, bords arrondis, verre noir, bloc photo au dos) avec son stylet blanc aimanté sur le bord du haut. Sur l'écran, sa vraie fiche « Traitement chez la femme enceinte » (photo envoyée par Valentin, redressée), bien lisible et un peu lumineuse. Un détail à toucher sur la fiche.
 - Tout est fabriqué par programme (pas de crédits Meshy) : `outils/3d-tablette/` (`ecran.py`, `ecran.jpg`, `fabrique.mjs`, `LISEZMOI.md`).
