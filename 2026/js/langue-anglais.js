@@ -3340,7 +3340,7 @@ window.TRADUCTIONS_EN = {
   '🧊 Toute la vitrine 3D (triche) : ': '🧊 Whole 3D showcase (cheat): ',
   '📅 Toutes les cases ouvertes (triche) : ': '📅 All boxes open (cheat): ',
   '📅 Les 24 cases sont ouvertes': '📅 All 24 boxes are open',
-  '🔒 Cases ouvertes selon la date': '🔒 Boxes open according to the date',
+  '🔒 Cases revenues comme avant la triche': '🔒 Boxes back to how they were before the cheat',
   'Avec ton badge : Célestine NOËL, étudiante en pharmacie 🥼': 'With your badge: Célestine NOËL, pharmacy student 🥼',
   'Ton badge, épinglé côté cœur : Célestine NOËL, étudiante en pharmacie 💚': 'Your badge, pinned over your heart: Célestine NOËL, pharmacy student 💚',
   'Bien grillée, avec ses frites et sa sauce fromagère 🌯': 'Nicely grilled, with fries and cheese sauce 🌯',

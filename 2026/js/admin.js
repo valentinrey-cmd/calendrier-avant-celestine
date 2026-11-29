@@ -43,11 +43,16 @@ function demGo() {
   }, 350);
 }
 // triche : tous les souvenirs de la vitrine 3D ouverts, même ceux des boss pas encore battus
-// triche : ouvre les 24 cases d'un coup (sans changer la date), ou les referme
+// triche : ouvre vraiment les 24 cases d'un coup (comme si elle les avait touchées : morceaux du puzzle, labo, roue,
+// casino, pièces du dossier…), sans changer la date. Sur OFF, on remet les cases ouvertes d'avant (S.casesAvant).
 function casesToggle() {
   S.casesTout = !S.casesTout;
+  if (S.casesTout) {
+    S.casesAvant = [...S.opened];
+    S.opened = Array.from({ length: 24 }, (_, i) => i + 1);
+  } else if (S.casesAvant) S.opened = S.casesAvant.filter(d => d >= 1 && d <= 24);
   save();
-  toast(S.casesTout ? '📅 Les 24 cases sont ouvertes' : '🔒 Cases ouvertes selon la date');
+  toast(S.casesTout ? '📅 Les 24 cases sont ouvertes' : '🔒 Cases revenues comme avant la triche');
   try {
     slog('📅', S.casesTout ? 'Triche : toutes les cases ouvertes' : 'Triche : cases revenues à la date');
   } catch (_) {}

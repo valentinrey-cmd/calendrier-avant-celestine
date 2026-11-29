@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Triche « Toutes les cases ouvertes » : vraiment ouvertes (version 1795968932)
+- Sur ON, les 24 cases sont maintenant réellement ouvertes, comme si elle les avait touchées : on voit les morceaux du puzzle derrière, le labo, la roue et le casino sont débloqués, les pièces du dossier arrivent. Sur OFF, on remet exactement les cases ouvertes d'avant la triche (gardées dans `S.casesAvant`).
+- Fichiers : `2026/js/admin.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Mode admin : triche « Toutes les cases ouvertes » (version 1795968807)
 - Nouveau bouton dans le mode admin : « 📅 Toutes les cases ouvertes (triche) : ON/OFF ». Sur ON, les 24 cases sont ouvertes tout de suite, sans changer la date (`S.casesTout`, lu par `unl()` dans `js/etat.js`). Sur OFF, elles redeviennent ouvertes selon la date. Le suivi reçoit un message à chaque changement.
 - Fichiers : `2026/js/admin.js`, `2026/js/etat.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
