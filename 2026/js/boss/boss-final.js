@@ -618,7 +618,7 @@ function vBoss(test, sp, so) {
       k: 'clean',
       t: '🧹 Ménage surprise',
       b: 30,
-      l: ['CÉLESTINE range sa console « pour faire de la place ».', 'Il ne la retrouvera jamais 🎮💀']
+      l: ['CÉLESTINE range ses habits qui traînent !', 'Valentin ne les retrouvera jamais 👕💀']
     },
     {
       k: 'yell',
