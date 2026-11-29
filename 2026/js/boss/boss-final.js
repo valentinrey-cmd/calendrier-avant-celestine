@@ -607,7 +607,7 @@ function vBoss(test, sp, so) {
       l: ['CÉLESTINE poste sa pire photo dans le groupe famille !', 'Les tantes commentent déjà ❤️❤️❤️']
     },
     { k: 'feet', t: '🧊 Pieds gelés', b: 26, l: ['CÉLESTINE colle ses pieds gelés sur Valentin !', 'Il hurle comme une sirène 🚨'] },
-    { k: 'spoil', t: '📺 Spoiler', b: 32, l: ['CÉLESTINE spoile la fin de sa série !', '« NOOOON ! » 😱'] },
+    { k: 'spoil', t: '📺 Spoiler', b: 32, l: ['CÉLESTINE spoile la fin de LUPIN !', '« NOOOON ! » 😱'] },
     {
       k: 'cmm',
       t: '🙄 « Comme tu veux »',

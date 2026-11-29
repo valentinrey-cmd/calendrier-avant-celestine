@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final (combat Pokémon) : le spoiler, c'est LUPIN (version 1795954624)
+- L'attaque « 📺 Spoiler » de Célestine dit maintenant « CÉLESTINE spoile la fin de LUPIN ! » au lieu de « …la fin de sa série ! ».
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final, combat façon Pokémon : nouvelle attaque « chaussons d'escalade » (version 1795953897)
 - Valentin a une nouvelle attaque dans la partie 1 du boss final : « VALENTIN utilise CHAUSSONS D'ESCALADE ! », « Il te fait sentir ses chaussons d'escalade… ils puent vraiment. 🤢 », « Célestine s'évanouit ! 😵 ». Elle perd 13 à 16 PV (un peu plus que les autres attaques).
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.

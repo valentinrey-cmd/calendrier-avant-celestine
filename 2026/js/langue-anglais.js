@@ -2181,7 +2181,7 @@ window.TRADUCTIONS_EN = {
   'CÉLESTINE colle ses pieds gelés sur Valentin !': 'CÉLESTINE puts her frozen feet on Valentin!',
   'Il hurle comme une sirène 🚨': 'He screams like a siren 🚨',
   '📺 Spoiler': '📺 Spoiler',
-  'CÉLESTINE spoile la fin de sa série !': 'CÉLESTINE spoils the end of his series!',
+  'CÉLESTINE spoile la fin de LUPIN !': 'CÉLESTINE spoils the ending of LUPIN!',
   '« NOOOON ! » 😱': '"NOOOO!" 😱',
   '🙄 « Comme tu veux »': '🙄 "Whatever you want"',
   'CÉLESTINE dit : « Fais comme tu veux. »': 'CÉLESTINE says: "Do whatever you want."',
