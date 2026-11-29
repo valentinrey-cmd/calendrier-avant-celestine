@@ -158,7 +158,6 @@ const phCoeur = (p, x, y, s, rot = 0, recolle = false) =>
 // Le vrai a un seul cœur taillé, serti au milieu de la chaîne (griffes) ; o.pend = cœur qui pend au bout d'un anneau (le faux de Vinted)
 const phBracelet = (p, x1, y1, x2, y2, sag, o = {}) => {
   const n = o.n || 34,
-    hearts = o.h || 1,
     hs = o.hs || 9,
     pt = t => {
       const cx = (x1 + x2) / 2,
@@ -175,15 +174,13 @@ const phBracelet = (p, x1, y1, x2, y2, sag, o = {}) => {
   }
   const [fx, fy] = pt(1);
   s += `<g transform="translate(${fx} ${fy})"><ellipse rx="${hs * 0.45}" ry="${hs * 0.3}" fill="none" stroke="url(#${p}or)" stroke-width="${hs * 0.17}"/></g>`;
-  for (let i = 0; i < hearts; i++) {
-    const t = (i + 1) / (hearts + 1),
-      [hx, hy] = pt(t);
-    s += o.pend
-      ? `<circle cx="${hx}" cy="${hy + hs * 0.3}" r="${hs * 0.26}" fill="none" stroke="url(#${p}or)" stroke-width="${hs * 0.1}"/>` +
-        phCoeur(p, hx, hy + hs * 1.25, hs * 0.85, (t - 0.5) * 14, o.recolle == i)
-      : phCoeur(p, hx, hy + hs * 0.15, hs * 0.8, 0, o.recolle == i) +
-        [-0.32, 0.32, 0].map((dx, k) => `<circle cx="${hx + dx * hs}" cy="${hy + hs * (k == 2 ? 0.52 : -0.38)}" r="${hs * 0.07}" fill="url(#${p}or)"/>`).join('');
-  }
+  // un seul cœur, au milieu de la chaîne
+  const [hx, hy] = pt(0.5);
+  s += o.pend
+    ? `<circle cx="${hx}" cy="${hy + hs * 0.3}" r="${hs * 0.26}" fill="none" stroke="url(#${p}or)" stroke-width="${hs * 0.1}"/>` +
+      phCoeur(p, hx, hy + hs * 1.25, hs * 0.85, 0, o.recolle)
+    : phCoeur(p, hx, hy + hs * 0.15, hs * 0.8, 0, o.recolle) +
+      [-0.32, 0.32, 0].map((dx, k) => `<circle cx="${hx + dx * hs}" cy="${hy + hs * (k == 2 ? 0.52 : -0.38)}" r="${hs * 0.07}" fill="url(#${p}or)"/>`).join('');
   if (o.eclat)
     o.eclat.forEach(([ex, ey, er]) => {
       s += `<circle cx="${ex}" cy="${ey}" r="${er}" fill="url(#${p}gl)"/><path d="M${ex - er * 1.4} ${ey} L${ex + er * 1.4} ${ey} M${ex} ${ey - er * 1.4} L${ex} ${ey + er * 1.4}" stroke="#fff" stroke-width="${er * 0.12}" opacity=".9"/>`;
@@ -191,16 +188,17 @@ const phBracelet = (p, x1, y1, x2, y2, sag, o = {}) => {
   return s;
 };
 // Les vraies têtes détourées (media/persos/detoures/…, chemins dans PHTETE de js/medias.js) :
-// position des yeux (x, y), écart entre les yeux, largeur et hauteur de l'image (en pixels), et couleur de peau pour le cou.
+// position des yeux (x, y), écart entre les yeux, largeur et hauteur de l'image (en pixels), couleur de peau pour le cou,
+// et mx = décalage du menton par rapport aux yeux (le corps est placé sous le menton, pas sous les yeux).
 const PHQUI = {
-  celestine: { t: [279.0, 324.0, 234.0, 579, 720], pc: '#efc49f' },
-  noemie: { t: [267.5, 185.5, 213.2, 605, 580], pc: '#deb594' },
-  emma: { t: [227.0, 263.5, 162.7, 572, 565], pc: '#ca9a92' },
-  nora: { t: [204.0, 310.0, 167.4, 422, 620], pc: '#a16340' },
-  erika: { t: [228.5, 360.2, 245.1, 564, 727], pc: '#ac6f4a' },
-  eya: { t: [230.0, 273.0, 167.4, 425, 583], pc: '#b55d3b' }
+  celestine: { t: [279.0, 324.0, 234.0, 579, 720], pc: '#efc49f', mx: 0.2 },
+  noemie: { t: [267.5, 185.5, 213.2, 605, 580], pc: '#deb594', mx: 2.4 },
+  emma: { t: [227.0, 263.5, 162.7, 572, 565], pc: '#ca9a92', mx: 3.1 },
+  nora: { t: [204.0, 310.0, 167.4, 422, 620], pc: '#a16340', mx: -3.3 },
+  erika: { t: [228.5, 360.2, 245.1, 564, 727], pc: '#ac6f4a', mx: 1.5 },
+  eya: { t: [230.0, 273.0, 167.4, 425, 583], pc: '#b55d3b', mx: -6.8 }
 };
-// un personnage : corps dessiné et vraie tête, les yeux en (x, y - 1), échelle s ; o.haut = couleur du haut, o.blouse, o.lunettes = 'labo'
+// un personnage : corps dessiné et vraie tête, les yeux en (x, y - 1), échelle s ; o.haut = couleur du haut, o.blouse, o.lunettes = 'labo', o.filtre = id d'un filtre de couleur pour la tête, o.cs = carrure (corps plus large)
 const phPerso = (p, x, y, s, o) => {
   const q = PHQUI[o.qui],
     sk = q.pc,
@@ -220,12 +218,12 @@ const phPerso = (p, x, y, s, o) => {
       : ''
   }
 <path d="M-28 42 Q-24 54 -26 66 M27 42 Q24 54 27 66 M-14 50 Q-10 58 -12 66" fill="none" stroke="${top2}" stroke-width="1.1" opacity=".55"/>`;
-  const tete = `<image href="${PHTETE[o.qui]}" x="${-ex * k}" y="${-1 - ey * k}" width="${iw * k}" height="${ih * k}"/>`;
+  const tete = `<image href="${PHTETE[o.qui]}" x="${-ex * k}" y="${-1 - ey * k}" width="${iw * k}" height="${ih * k}"${o.filtre ? ` filter="url(#${o.filtre})"` : ''}/>`;
   const labo =
     o.lunettes == 'labo'
       ? `<g fill="#dff4ff40" stroke="#9cc8e0" stroke-width="1.4"><rect x="-17" y="-7" width="34" height="12" rx="5"/></g><path d="M-17 -3 L-21 -4 M17 -3 L21 -4" stroke="#9cc8e0" stroke-width="1.6"/><path d="M-13 -4 l6 -2" stroke="#fff" stroke-width="1.2" opacity=".8"/>`
       : '';
-  return `<g transform="translate(${x} ${y}) scale(${s})">${corps}${tete}${labo}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g transform="translate(${q.mx || 0} 0)">${o.cs ? `<g transform="translate(0 18) scale(${o.cs}) translate(0 -18)">${corps}</g>` : corps}</g>${tete}${labo}</g>`;
 };
 // un bras (épaule → main), avec manche et une vraie main
 const phBras = (x1, y1, x2, y2, peau, manche, w = 9) => {
@@ -371,7 +369,9 @@ ${phStory('og', 'noemie.nails', '19 h 40', 230)}
   // 6. selfie d'Erika à la BU, mercredi 13 h
   bu: phSvg(
     'bu',
-    `<rect width="320" height="220" fill="#d9cbb5"/>
+    `<defs><filter id="buteint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".84 .06 0 0 0  .05 .9 .02 0 0  .04 .05 .9 0 0  0 0 0 1 0"/></filter>
+<linearGradient id="bulum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e4" stop-opacity=".22"/><stop offset="1" stop-color="#fff6e4" stop-opacity="0"/></linearGradient></defs>
+<rect width="320" height="220" fill="#d9cbb5"/>
 ${Array.from(
   { length: 3 },
   (_, r) =>
@@ -379,25 +379,28 @@ ${Array.from(
     Array.from({ length: 34 }, (_, i) => {
       const h = 26 + ((i * 7 + r * 5) % 11),
         c = ['#7a2f3a', '#2f4a6b', '#3f6b4a', '#c9a04a', '#5a3a6b', '#b85a3a', '#2a2a2a', '#8aa0b8'][(i * 3 + r) % 8];
-      return `<rect x="${i * 9.6 + (r % 2) * 3}" y="${r * 44 + 6 + (38 - h)}" width="8.4" height="${h}" fill="${c}"/><rect x="${i * 9.6 + (r % 2) * 3 + 1}" y="${r * 44 + 10 + (38 - h)}" width="6.4" height="2" fill="#fff" opacity=".35"/>`;
+      return `<rect x="${i * 9.6 + (r % 2) * 3}" y="${r * 44 + 6 + (38 - h)}" width="8.4" height="${h}" fill="${c}" opacity=".8"/><rect x="${i * 9.6 + (r % 2) * 3 + 1}" y="${r * 44 + 10 + (38 - h)}" width="6.4" height="2" fill="#fff" opacity=".3"/>`;
     }).join('')
 ).join('')}
+<rect width="320" height="132" fill="#e8dcc8" opacity=".25"/>
 <rect x="0" y="132" width="320" height="88" fill="#cbb9a0"/>
-${phPerso('bu', 50, 120, 1.12, { qui: 'eya', haut: '#d9b36a' })}
-${phPerso('bu', 270, 118, 1.12, { qui: 'nora', haut: '#4a6b8a' })}
-${phPerso('bu', 120, 112, 1.22, { qui: 'celestine', haut: '#f0e6dc' })}
-${phPerso('bu', 196, 116, 1.18, { qui: 'erika', haut: '#7a2f3a' })}
-${phBras(146, 150, 154, 98, '#f3cfb3', '#f0e6dc', 11)}
-<g transform="translate(154 96)"><rect x="-5" y="-20" width="5" height="14" rx="2.5" fill="#f3cfb3"/><rect x="1" y="-22" width="5" height="16" rx="2.5" fill="#f3cfb3"/></g>
-${phBras(220, 160, 236, 214, '#f0c8a8', '#7a2f3a', 12)}
-${phBracelet('bu', 143, 110, 163, 106, 4, { n: 14, h: 3, hs: 5, w: 1, sw: 0.8, eclat: [[156, 114, 2.6]] })}
-<rect x="0" y="150" width="320" height="22" fill="#0007"/><text x="160" y="166" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#fff">pause BU, on survit 📚😵</text>
-${phTampon(312, 210, 'MER. 13:02 · BU ROCKEFELLER', 'end')}`
+<g transform="rotate(4 262 160)">${phPerso('bu', 262, 96, 1.3, { qui: 'nora', haut: '#4a6b8a', cs: 1.3 })}</g>
+<g transform="rotate(-3 134 160)">${phPerso('bu', 134, 94, 1.3, { qui: 'eya', haut: '#d9b36a', filtre: 'buteint', cs: 1.3 })}</g>
+<g transform="rotate(2 199 160)">${phPerso('bu', 199, 93, 1.32, { qui: 'erika', haut: '#7a2f3a', cs: 1.3 })}</g>
+${phPerso('bu', 60, 98, 1.42, { qui: 'celestine', haut: '#f0e6dc', cs: 1.25 })}
+${phBras(30, 152, 2, 226, '#f3cfb3', '#f0e6dc', 16)}
+${phBras(96, 160, 104, 106, '#f3cfb3', '#f0e6dc', 11)}
+<g transform="translate(105 102) rotate(6)"><rect x="-6" y="-21" width="5" height="16" rx="2.5" fill="#f3cfb3" stroke="#d9ab8c" stroke-width=".5"/><rect x="0.5" y="-23" width="5" height="18" rx="2.5" fill="#f3cfb3" stroke="#d9ab8c" stroke-width=".5"/></g>
+${phBracelet('bu', 96, 122, 110, 122, 3.5, { n: 16, hs: 6, w: 1.1, sw: 0.9 })}
+<rect width="320" height="220" fill="url(#bulum)"/>
+<rect x="0" y="176" width="320" height="22" fill="#0007"/><text x="160" y="192" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#fff">pause BU, on survit 📚😵</text>
+${phTampon(312, 212, 'MER. 13:02 · BU ROCKEFELLER', 'end')}`
   ),
   // 7. le resto de jeudi, 21 h 12
   resto: phSvg(
     're',
-    `<rect width="320" height="220" fill="#3a1c14"/>
+    `<defs><radialGradient id="relum" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>
+<rect width="320" height="220" fill="#3a1c14"/>
 ${Array.from({ length: 6 }, (_, r) => Array.from({ length: 9 }, (_, i) => `<rect x="${i * 38 + (r % 2) * 19 - 10}" y="${r * 20}" width="34" height="16" rx="2" fill="#6a2e1e" opacity="${0.5 + ((i + r) % 3) * 0.12}"/>`).join('')).join('')}
 <path d="M0 18 Q80 34 160 20 Q240 6 320 24" fill="none" stroke="#2a1a12" stroke-width="1.2"/>
 ${Array.from({ length: 11 }, (_, i) => {
@@ -405,9 +408,10 @@ ${Array.from({ length: 11 }, (_, i) => {
     y = 22 + Math.sin(i * 0.9) * 7;
   return `<circle cx="${x}" cy="${y}" r="10" fill="#ffcf70" opacity=".25" filter="url(#refl)"/><circle cx="${x}" cy="${y}" r="3" fill="#ffe7a8"/>`;
 }).join('')}
-${phPerso('re', 64, 96, 1.1, { qui: 'noemie', haut: '#2a2a3a' })}
-${phPerso('re', 256, 94, 1.1, { qui: 'emma', haut: '#5a3a7a' })}
-${phPerso('re', 160, 90, 1.16, { qui: 'celestine', haut: '#a8323e' })}
+<rect width="320" height="156" fill="url(#relum)"/>
+<g transform="rotate(-3 72 150)">${phPerso('re', 72, 92, 1.3, { qui: 'noemie', haut: '#2a2a3a', cs: 1.3 })}</g>
+<g transform="rotate(3 250 150)">${phPerso('re', 250, 92, 1.3, { qui: 'emma', haut: '#5a3a7a', cs: 1.3 })}</g>
+${phPerso('re', 160, 88, 1.36, { qui: 'celestine', haut: '#a8323e', cs: 1.28 })}
 <path d="M0 156 L320 156 L320 220 L0 220Z" fill="#7a4a2a"/><path d="M0 156 L320 156" stroke="#9a6a44" stroke-width="3"/>
 <g transform="translate(160 184)"><ellipse cx="0" cy="6" rx="78" ry="16" fill="#000" opacity=".3"/><ellipse cx="0" cy="0" rx="74" ry="15" fill="#d8d8d8"/><ellipse cx="0" cy="-2" rx="62" ry="12" fill="#e0a040"/><ellipse cx="0" cy="-3" rx="54" ry="9.5" fill="#d9472e"/>${[
       [-30, -4],
@@ -435,9 +439,9 @@ ${[
       `<g transform="translate(${a} ${b})"><path d="M-9 -30 Q-9 -12 0 -10 Q9 -12 9 -30Z" fill="#fff" opacity=".35" stroke="#fff8" stroke-width="1"/><path d="M-8.4 -22 Q-8 -12 0 -11 Q8 -12 8.4 -22Z" fill="#8a1a2a"/><path d="M0 -10 V0 M-7 0 h14" stroke="#fff8" stroke-width="1.5"/></g>`
   )
   .join('')}
-${phBras(136, 142, 196, 128, '#f3cfb3', '#a8323e', 10)}
-<g transform="translate(200 126)"><path d="M-7 -26 Q-7 -10 0 -8 Q7 -10 7 -26Z" fill="#fff" opacity=".35" stroke="#fff8"/><path d="M-6.4 -20 Q-6 -10 0 -9 Q6 -10 6.4 -20Z" fill="#8a1a2a"/><path d="M0 -8 V2" stroke="#fff8" stroke-width="1.4"/></g>
-${phBracelet('re', 176, 126, 186, 140, 0, { n: 12, h: 3, hs: 4.6, w: 1, sw: 0.8, eclat: [[184, 136, 2.6]] })}
+${phBras(186, 150, 204, 112, '#f3cfb3', '#a8323e', 11)}
+<g transform="translate(206 106)"><path d="M-7.5 -28 Q-7.5 -11 0 -9 Q7.5 -11 7.5 -28Z" fill="#fff" opacity=".35" stroke="#fff8"/><path d="M-6.8 -21 Q-6.4 -11 0 -10 Q6.4 -11 6.8 -21Z" fill="#8a1a2a"/><path d="M0 -9 V3" stroke="#fff8" stroke-width="1.4"/></g>
+${phBracelet('re', 194, 128, 208, 126, 3.5, { n: 16, hs: 6, w: 1.1, sw: 0.9 })}
 ${phTampon(10, 210, 'JEU. 21:12 · « les meufs 🍕 »')}`
   ),
   // 8. pendant que Célestine est aux toilettes : Emma, le sac sur les genoux
@@ -497,8 +501,7 @@ ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 40} 0 V220" stroke="#d7e1
       3,
       {
         n: 14,
-        h: 3,
-        hs: 4,
+        hs: 5,
         w: 0.9,
         sw: 0.7,
         eclat: [[2, -4, 1.6]]
@@ -520,7 +523,7 @@ ${phTampon(312, 16, 'VEN. 7:51', 'end')}`
 ${Array.from({ length: 17 }, (_, i) => `<path d="M${i * 20} 0 V220" stroke="#2c3e4a" stroke-width="1"/>`).join('')}${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${i * 20} H320" stroke="#2c3e4a" stroke-width="1"/>`).join('')}
 <circle cx="150" cy="112" r="96" fill="#f7d7e0"/><circle cx="150" cy="112" r="96" fill="url(#zmgl)" opacity=".25"/>
 <clipPath id="zmcl"><circle cx="150" cy="112" r="96"/></clipPath><ellipse cx="150" cy="150" rx="140" ry="40" fill="#fbe9ee" stroke="#d9a3b3" stroke-width="5" clip-path="url(#zmcl)"/>
-<g>${phBracelet('zm', 74, 92, 226, 92, 28, { n: 40, hs: 30, w: 3, sw: 1.8, recolle: 0 })}</g>
+<g>${phBracelet('zm', 74, 92, 226, 92, 28, { n: 40, hs: 30, w: 3, sw: 1.8, recolle: true })}</g>
 <circle cx="150" cy="112" r="96" fill="none" stroke="#c9d6de" stroke-width="7"/><circle cx="150" cy="112" r="102" fill="none" stroke="#7d8e99" stroke-width="3"/>
 <g font-family="'Courier New',monospace" font-size="10" fill="#9fe8ff" font-weight="700"><path d="M154 128 L250 178" stroke="#ffb347" stroke-width="1.2"/><text x="252" y="184" fill="#ffb347">trace de</text><text x="252" y="196" fill="#ffb347">colle ?</text></g>
 ${phTampon(8, 16, 'LABO · ×8 · VIDE-POCHE · 7:51')}
@@ -543,26 +546,6 @@ ${phBracelet('vt', 28, 112, 150, 110, 34, { n: 34, hs: 30, w: 2.6, sw: 1.7, pend
   )
 };
 
-// les détails à repérer soi-même en touchant les photos : [x, y, rayon (dessin de 320 × 220), ce qu'on remarque]
-const PHZ = {
-  bracelet: [[160, 128, 70, 'Un seul cœur rose, taillé comme une pierre et tenu par de petites griffes. Et un fermoir.']],
-  storyn: [[152, 174, 40, 'Sur la serviette, à côté des vernis : mon bracelet.']],
-  ongles: [[176, 190, 30, 'À mon poignet : le bracelet.']],
-  bu: [[153, 110, 16, 'À mon poignet, quelque chose de rose qui brille.']],
-  resto: [[181, 133, 16, 'À mon poignet, sur le bras qui lève le verre : le bracelet.']],
-  resto2: [
-    [98, 168, 42, 'Sur ses genoux : mon sac.'],
-    [160, 136, 16, 'Sur son téléphone : un test de vue.'],
-    [192, 162, 22, 'Mes lunettes, sorties de leur étui.']
-  ],
-  tp: [[172, 152, 30, 'Dans les mains de Nora : ma trousse rose.']],
-  snap: [[262, 70, 20, 'Au fond, dans le vide-poche : un petit éclat doré et rose.']],
-  zoom: [[150, 112, 30, 'Autour des griffes du cœur : une trace brillante, comme de la colle.']],
-  vinted: [
-    [89, 162, 22, 'Ce cœur-là est tout plat et lisse : il n’est pas taillé comme une pierre.'],
-    [89, 137, 10, 'Il pend à un gros anneau rond, au lieu d’être serti dans la chaîne.']
-  ]
-};
 // les photos qui ont aussi leur objet en 3D (OBJ3D, js/vue-3d.js) : bouton « Voir en 3D » sous la photo
 const PH3D = { bracelet: 'bracelet', zoom: 'coeur', vinted: 'vinted' };
 /* ---------- les pièces du dossier ---------- */

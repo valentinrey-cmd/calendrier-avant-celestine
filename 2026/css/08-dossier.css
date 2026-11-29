@@ -471,25 +471,7 @@
   color: #2b1d16;
 }
 
-/* photos du dossier : détails à repérer en touchant */
-.ph-w {
-  position: relative;
-  cursor: crosshair;
-}
-.ph-mks i {
-  position: absolute;
-  border: 2.5px dashed #ffd23f;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px #0005;
-  pointer-events: none;
-  animation: phMk 0.4s ease-out;
-}
-@keyframes phMk {
-  from {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
+/* détails à repérer en touchant un objet 3D (js/vue-3d.js) */
 .ph-rien {
   position: absolute;
   width: 22px;

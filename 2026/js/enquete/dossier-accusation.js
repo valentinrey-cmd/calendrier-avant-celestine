@@ -101,52 +101,11 @@ function agTap(d, i) {
   o.innerHTML = `<b>${esc(e[3])}</b><br>${AGJ[e[0]]} · ${agH(e[1])} → ${e[2] >= 24 ? 'minuit' : agH(e[2])}${e[4] ? ' · avec ' + esc(e[4]) : ''}`;
   o.classList.add('on');
 }
-// une photo du dossier : on peut la toucher pour repérer soi-même des détails (zones dans PHZ, js/enquete/suspects-pieces.js)
+// une photo du dossier (dessins dans PH, js/enquete/suspects-pieces.js) : c'est à Célestine de l'observer elle-même
 function phFig(f, cap, id) {
-  const Z = PHZ[f];
-  return `<figure class="pc-ph"><div class="ph-w" ${Z ? `onclick="phTap(event,'${f}')"` : ''}>${PH[f]}<div class="ph-mks" id="phm_${f}">${phMarks(f)}</div></div><figcaption>${esc(cap || '')}</figcaption>${
-    Z ? `<p class="ph-hint">🔍 Touche la photo pour repérer un détail.</p><ul class="ph-det" id="phd_${f}">${phList(f)}</ul>` : ''
-  }${PH3D[f] ? `<button class="sm v3-btn" onclick="vue3d('${PH3D[f]}',{retour:'pieceOpen(\\'${id}\\')'})">🧊 Voir l’objet en 3D</button>` : ''}</figure>`;
-}
-const phMarks = f =>
-  (PHZ[f] || [])
-    .map(([x, y, r], i) =>
-      (S.det || {})[f + i]
-        ? `<i style="left:${((x - r) / 3.2).toFixed(2)}%;top:${((y - r) / 2.2).toFixed(2)}%;width:${((2 * r) / 3.2).toFixed(2)}%;height:${((2 * r) / 2.2).toFixed(2)}%"></i>`
-        : ''
-    )
-    .join('');
-const phList = f => (PHZ[f] || []).map((z, i) => ((S.det || {})[f + i] ? `<li>${esc(z[3])}</li>` : '')).join('');
-function phTap(ev, f) {
-  const w = ev.currentTarget,
-    r = w.querySelector('svg').getBoundingClientRect(),
-    x = ((ev.clientX - r.left) / r.width) * 320,
-    y = ((ev.clientY - r.top) / r.height) * 220,
-    i = (PHZ[f] || []).findIndex(([zx, zy, zr]) => Math.hypot(x - zx, y - zy) <= zr);
-  if (i < 0) {
-    const d = document.createElement('b');
-    d.className = 'ph-rien';
-    d.style.left = (x / 3.2).toFixed(1) + '%';
-    d.style.top = (y / 2.2).toFixed(1) + '%';
-    w.appendChild(d);
-    setTimeout(() => d.remove(), 600);
-    return;
-  }
-  S.det = S.det || {};
-  if (S.det[f + i]) return;
-  S.det[f + i] = 1;
-  save();
-  try {
-    SFX('ok');
-  } catch (_) {}
-  try {
-    slog('🔎', 'Détail repéré : ' + PHZ[f][i][3]);
-  } catch (_) {}
-  toast('🔎 Détail repéré !');
-  const m = document.getElementById('phm_' + f),
-    l = document.getElementById('phd_' + f);
-  if (m) m.innerHTML = phMarks(f);
-  if (l) l.innerHTML = phList(f);
+  return `<figure class="pc-ph"><div class="ph-w">${PH[f]}</div><figcaption>${esc(cap || '')}</figcaption>${
+    PH3D[f] ? `<button class="sm v3-btn" onclick="vue3d('${PH3D[f]}',{retour:'pieceOpen(\\'${id}\\')'})">🧊 Voir l’objet en 3D</button>` : ''
+  }</figure>`;
 }
 function pieceBody(p) {
   const k = p.k;

@@ -4,6 +4,14 @@
 
 ---
 
+## 29/11/2026 · Dossier : selfie de la BU et resto de jeudi refaits, un seul cœur partout, plus de « touche pour repérer » (version 1795967250)
+- **Selfie de la BU (jour 5)** refait : les quatre filles côte à côte (Célestine devant, qui tient le téléphone), un V avec la main, le bracelet à son poignet avec **un seul cœur** et sans gros reflet blanc, le visage d'Eya moins rouge, carrures plus larges sous les visages.
+- **Resto de jeudi (jour 6)** refait de la même façon : Noémie, Célestine et Emma alignées, Célestine qui lève son verre, bracelet à **un seul cœur**, lumière chaude du resto.
+- **Les cous sont sous les visages** dans toutes les photos : chaque vraie tête a son décalage de menton (`mx` dans `PHQUI`), le corps est placé dessous.
+- **Selfie de 7 h 51 (jour 16)** : le bracelet dans le vide-poche avait aussi 3 cœurs, il n'en a plus qu'un. Le dessin du bracelet (`phBracelet`) ne peut plus faire qu'un seul cœur.
+- **Plus de « 🔍 Touche la photo pour repérer un détail »** : les photos du dossier ne sont plus interactives (zones `PHZ`, `phTap`, liste des détails trouvés et leurs styles supprimés, traductions retirées). C'est à Célestine d'observer seule. Les détails à toucher sur les objets 3D de la vitrine restent.
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/js/enquete/dossier-accusation.js`, `2026/css/08-dossier.css`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Menu et CGU : plus aucune mention des mini-jeux (version 1795966529)
 - Célestine reçoit le calendrier avant le 1er décembre, cases fermées : elle ne doit pas savoir qu'il y a un mini-jeu derrière chaque case.
 - CGU : article 1 « … une enquête pendant 24 jours, une case par jour » (plus « un jeu par jour ») ; article 4 « Mauvaise foi » remplacé par « Curiosité » : « Se demander ce qui se cache derrière chaque case est autorisé. Le demander à Valentin est inutile : il ne dira rien. »
