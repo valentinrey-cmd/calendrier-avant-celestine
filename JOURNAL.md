@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Cœur 3D : trace de colle plus petite et rose (version 1795971008)
+- La pellicule de colle est deux fois plus petite (rayon 2,2 cm du modèle au lieu de 4) et teintée rose, proche de la couleur du cœur. Toujours intégrée à la surface, brillante et translucide.
+- Fichier renommé `coeur-trace.glb` pour que les applis téléchargent la nouvelle version.
+- Fichiers : `2026/3d/coeur-trace.glb`, `2026/js/vue-3d.js`, `2026/js/fichiers.js`, `outils/3d-colle/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Cœur 3D : la colle refaite, intégrée à la surface (version 1795970872)
 - Les gouttes blanches posées sur le cœur faisaient « du blanco » qui flottait : retirées. La colle est maintenant une fine pellicule qui épouse la surface du modèle (la griffe arrière droite et le bord de la pierre), en vernis miel translucide et brillant, au bord irrégulier. Visible en faisant tourner le cœur, sans être criarde.
 - Fichier renommé `coeur-recolle.glb` (les appareils gardaient `coeur-colle.glb` en mémoire). Script : `outils/3d-colle/colle.mjs` (nouvelle méthode, voir son `LISEZMOI.md`).

@@ -1,6 +1,6 @@
-// Ajoute la trace de colle de Noémie sur le cœur 3D (2026/3d/coeur-recolle.glb).
+// Ajoute la trace de colle de Noémie sur le cœur 3D (2026/3d/coeur-trace.glb).
 // Ce n'est pas un objet posé dessus : on recopie les triangles du modèle autour du pied de la griffe arrière droite
-// (la griffe et le bord de la pierre), on les décolle à peine de la surface, et on les recouvre d'un vernis miel
+// (la griffe et le bord de la pierre), on les décolle à peine de la surface, et on les recouvre d'un vernis rose
 // translucide et brillant, au bord irrégulier, comme une colle qui a coulé puis séché.
 // Relançable : l'ancienne colle (matériau « colle ») est retirée avant d'en remettre.
 // Usage : node colle.mjs  (@gltf-transform/core et /extensions installés à côté, hors dépôt)
@@ -9,12 +9,12 @@ import { ALL_EXTENSIONS, KHRMaterialsClearcoat } from '@gltf-transform/extension
 import { fileURLToPath } from 'url';
 import path from 'path';
 
-const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../2026/3d/coeur-recolle.glb');
+const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../2026/3d/coeur-trace.glb');
 // réglages (en mètres du modèle) : centre de la colle, rayon, épaisseur du décollement ; couleur et opacité du vernis
 const CENTRE = [0.113, 0.06, -0.127],
-  RAYON = 0.04,
+  RAYON = 0.022,
   DECOLLE = 0.0009,
-  TEINTE = [1, 0.9, 0.62, 0.7];
+  TEINTE = [1, 0.8, 0.88, 0.65];
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const doc = await io.read(f);
