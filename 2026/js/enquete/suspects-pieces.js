@@ -511,18 +511,7 @@ ${phBras(150, 170, 166, 112, '#f3cfb3', '#c9a27a', 13)}
 <rect x="0" y="150" width="320" height="22" fill="#0007"/><text x="160" y="166" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#fff">en retard 😭</text>
 ${phTampon(312, 16, 'VEN. 7:51', 'end')}`
   ),
-  // 11. l'agrandissement ×8 du Dr Rodolphe
-  zoom: phSvg(
-    'zm',
-    `<rect width="320" height="220" fill="#1d2a33"/>
-${Array.from({ length: 17 }, (_, i) => `<path d="M${i * 20} 0 V220" stroke="#2c3e4a" stroke-width="1"/>`).join('')}${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${i * 20} H320" stroke="#2c3e4a" stroke-width="1"/>`).join('')}
-<circle cx="150" cy="112" r="96" fill="#f7d7e0"/><circle cx="150" cy="112" r="96" fill="url(#zmgl)" opacity=".25"/>
-<clipPath id="zmcl"><circle cx="150" cy="112" r="96"/></clipPath><ellipse cx="150" cy="150" rx="140" ry="40" fill="#fbe9ee" stroke="#d9a3b3" stroke-width="5" clip-path="url(#zmcl)"/>
-<g>${phBracelet('zm', 74, 92, 226, 92, 28, { n: 40, hs: 30, w: 3, sw: 1.8, recolle: true })}</g>
-<circle cx="150" cy="112" r="96" fill="none" stroke="#c9d6de" stroke-width="7"/><circle cx="150" cy="112" r="102" fill="none" stroke="#7d8e99" stroke-width="3"/>
-${phTampon(8, 16, 'LABO · ×8 · VIDE-POCHE · 7:51')}
-<g transform="translate(26 196)"><path d="M0 0 h50 M0 -4 v8 M50 -4 v8" stroke="#9fe8ff" stroke-width="1.5"/><text x="25" y="-6" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#9fe8ff">1 cm</text></g>`
-  ),
+
   // 12. une annonce Vinted repérée par Gérald (fausse piste : cœur plat qui pend à un gros anneau)
   vinted: phSvg(
     'vt',
@@ -541,7 +530,7 @@ ${phBracelet('vt', 28, 112, 150, 110, 34, { n: 34, hs: 30, w: 2.6, sw: 1.7, pend
 };
 
 // les photos qui ont aussi leur objet en 3D (OBJ3D, js/vue-3d.js) : bouton « Voir en 3D » sous la photo
-const PH3D = { bracelet: 'bracelet', zoom: 'coeur', vinted: 'vinted' };
+const PH3D = { bracelet: 'bracelet', vinted: 'vinted' };
 /* ---------- les pièces du dossier ---------- */
 const PIECES = [
   {
@@ -819,9 +808,8 @@ const PIECES = [
     ic: '🔬',
     src: 'Dr Rodolphe, police scientifique',
     t: 'Agrandissement du selfie',
-    k: 'photo',
-    ph: ['zoom'],
-    cap: ['Agrandissement ×8 du vide-poche, au fond du selfie de 7 h 51.']
+    k: 'v3',
+    obj: 'coeur'
   },
   {
     id: 'p_badges',

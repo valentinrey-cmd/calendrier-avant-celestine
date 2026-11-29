@@ -140,6 +140,8 @@ function pieceOpen(id) {
   try {
     SFX('tap');
   } catch (_) {}
+  // une pièce en 3D (k: 'v3') s'ouvre directement dans la vue 3D (js/vue-3d.js)
+  if (p.k == 'v3') return vue3d(p.obj, { retour: "enqOpen('pc')" });
   popup(
     `<div class="pc-full"><p class="pc-src">${p.ic} ${esc(p.src)}${p.d ? ` · reçue le ${p.d} déc.` : ''}</p><h2>${esc(p.t)}</h2>${pieceBody(p)}${noteHTML('pc_' + id, 'Ce que j’en pense…')}<button class="alt" onclick="enqOpen('pc')">← Retour au dossier</button></div>`
   );

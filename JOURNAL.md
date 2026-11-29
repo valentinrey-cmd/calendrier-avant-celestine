@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Dossier : l'agrandissement du selfie s'ouvre directement en 3D (version 1795971221)
+- La pièce « Agrandissement du selfie » (jour 20) n'affiche plus le dessin rond du labo : elle ouvre directement le cœur en 3D (avec la trace de colle), titre « Agrandissement du selfie », sous-titre « Le vide-poche de 7 h 51, agrandi par le Dr Rodolphe. Fais-le tourner. ». Nouveau type de pièce `k: 'v3'` (`obj:` = l'objet de `OBJ3D`), ouvert par `pieceOpen()` ; retour au dossier par « Retour ». Le dessin `PH.zoom` et son bouton 3D sont supprimés, traductions mises à jour.
+- Fichiers : `2026/js/enquete/dossier-accusation.js`, `2026/js/enquete/suspects-pieces.js`, `2026/js/vue-3d.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Cœur 3D : trace de colle plus petite et rose (version 1795971008)
 - La pellicule de colle est deux fois plus petite (rayon 2,2 cm du modèle au lieu de 4) et teintée rose, proche de la couleur du cœur. Toujours intégrée à la surface, brillante et translucide.
 - Fichier renommé `coeur-trace.glb` pour que les applis téléchargent la nouvelle version.

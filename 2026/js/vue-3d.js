@@ -25,8 +25,8 @@ const OBJ3D = {
   },
   coeur: {
     f: '3d/coeur-trace.glb',
-    t: 'Le cœur, de très près',
-    s: 'Agrandissement du Dr Rodolphe, en volume.',
+    t: 'Agrandissement du selfie',
+    s: 'Le vide-poche de 7 h 51, agrandi par le Dr Rodolphe. Fais-le tourner.',
     o: '30deg 68deg auto',
     det: [[0.128, 0.052, -0.123, 'Sur une griffe : une trace brillante, comme de la colle. Ce cœur a été recollé.']]
   },
