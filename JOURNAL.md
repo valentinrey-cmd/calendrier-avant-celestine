@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Puzzle : formulaire d'accusation refait, cohérent avec l'enquête (version 1795969388)
+- L'image du formulaire (celle qu'on découvre morceau par morceau derrière les cases) disait « Le bracelet aux cœurs roses », montrait un bracelet à 5 cœurs, « petits cœurs roses », « offert le 24 décembre 2024 », « disparu vendredi 28 novembre » et « Fabien et Valérie ». Refaite à l'identique (même mise en page, 1200 × 1800) avec : « Le bracelet au cœur rose », **un seul cœur rose serti** dans la chaîne, « un cœur rose serti », offert le 24 décembre 2025, « Constaté le : dimanche 29 novembre », et « Valérie ». L'ancienne image est remplacée (même fichier).
+- Source pour la refaire : `outils/formulaire/` (`formulaire.html`, `fabrique.mjs`, `LISEZMOI.md`).
+- Fichiers : `2026/media/puzzle/formulaire-accusation.webp`, `outils/formulaire/` (nouveau), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Enquête : nouvelle timeline, chaque suspect reste crédible jusqu'au jour 20 (version 1795969184)
 - Idée : Célestine ne sait plus quand elle a eu le bracelet au poignet pour la dernière fois. Chaque suspect reste crédible jusqu'à ce qu'une pièce plus tardive l'innocente ; tout se resserre du jour 20 au jour 22.
 - **Prologue et déclaration** : « Je l'enlève tout le temps : pour la douche, les TP, les ongles… », « je pense l'avoir rangé dans ma trousse » (plus de contradiction).

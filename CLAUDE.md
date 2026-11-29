@@ -149,4 +149,5 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 - `outils/3d-plaque/` : le script qui fabrique la plaque gravée du bracelet 3D.
 - `outils/3d-badge/` : le script qui fabrique le badge de la blouse 3D et l'épingle dessus.
 - `outils/3d-tablette/` : la tablette de révision 3D (fiche redressée `ecran.jpg` + `fabrique.mjs`).
+- `outils/formulaire/` : le formulaire d'accusation du puzzle (`formulaire.html` → `2026/media/puzzle/formulaire-accusation.webp` par `fabrique.mjs`, voir son `LISEZMOI.md`).
 - `outils/verifier.py` : les vérifications avant commit.

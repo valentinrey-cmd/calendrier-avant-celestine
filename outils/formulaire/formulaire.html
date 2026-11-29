@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le formulaire d'accusation du puzzle (2026/media/puzzle/formulaire-accusation.webp), 1200 × 1800.
+     Rendu par fabrique.mjs (voir LISEZMOI.md). Un seul cœur rose : c'est le vrai bracelet. -->
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 1800px; position: relative; overflow: hidden; font-family: 'Liberation Serif', 'DejaVu Serif', serif; color: #1f3558;
+    background-color: #f6efdc;
+    background-image:
+      radial-gradient(ellipse at 70% 80%, #ecdcbb66, transparent 60%),
+      linear-gradient(#1f355812 1px, transparent 1px),
+      linear-gradient(90deg, #1f355812 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px; }
+  .cadre { position: absolute; inset: 28px; border: 5px solid #1f3558; }
+  .cadre::after { content: ''; position: absolute; inset: 8px; border: 1.5px solid #1f3558; }
+  .scotch { position: absolute; width: 120px; height: 44px; background: #ffffff8c; box-shadow: 0 1px 3px #0001; }
+  .main { font-family: 'Comic Relief', 'Comic Sans MS', cursive; }
+  .entete { position: absolute; top: 84px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 29px; letter-spacing: 3.2px; }
+  .trait { position: absolute; left: 140px; right: 140px; height: 2px; background: #1f3558; }
+  h1 { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font-family: 'Archivo Black', sans-serif; font-weight: 400; color: #1f3558; line-height: 1; }
+  .sous { position: absolute; top: 336px; left: 0; right: 0; text-align: center; font-style: italic; font-weight: 700; font-size: 38px; color: #c0283f; }
+  .tampon { position: absolute; left: 52px; top: 255px; width: 140px; height: 74px; border: 6px solid #c93a56; border-radius: 10px; color: #c93a56; font-family: 'Archivo Black', sans-serif; font-size: 30px;
+    display: flex; align-items: center; justify-content: center; transform: rotate(-9deg); opacity: .9; }
+  .bandeau { position: absolute; left: 90px; right: 90px; height: 54px; background: #1f3558; color: #fff; font-family: 'Archivo Black', sans-serif; font-size: 30px; letter-spacing: 1.5px;
+    display: flex; align-items: center; padding-left: 24px; }
+  .photo { position: absolute; left: 96px; top: 512px; width: 468px; height: 358px; background: #fffdf6; border: 2px solid #1f3558; }
+  .photo span { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 22px; color: #6b7280; }
+  .champs { position: absolute; left: 600px; top: 528px; }
+  .ch { display: flex; height: 54px; align-items: baseline; }
+  .ch b { width: 220px; font-weight: 700; font-size: 25px; color: #6b7a90; }
+  .ch i { font-style: normal; font-size: 30px; width: 285px; border-bottom: 2px dashed #b9b2a2; padding-bottom: 6px; color: #1f3558; white-space: nowrap; }
+  .cafe { position: absolute; left: 985px; top: 820px; width: 124px; height: 124px; border-radius: 50%; border: 7px solid #8b5a2b55; box-shadow: inset 0 0 0 3px #8b5a2b22, 0 0 0 2px #8b5a2b22; }
+  .noms { position: absolute; left: 118px; top: 978px; display: grid; grid-template-columns: 340px 340px 340px; row-gap: 26px; font-size: 32px; }
+  .noms div { display: flex; align-items: center; gap: 16px; }
+  .noms div::before { content: ''; width: 32px; height: 32px; border: 3px solid #1f3558; border-radius: 3px; background: #fffdf6; flex: none; }
+  .regle { position: absolute; top: 1198px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 25px; color: #4b5563; }
+  .coupable { position: absolute; left: 94px; right: 94px; top: 1330px; height: 138px; border: 4px dashed #c93a56; background: #fffdf6; display: flex; align-items: center; justify-content: center;
+    font-family: 'Archivo Black', sans-serif; font-size: 90px; color: #e7dccb; }
+  .remplir { position: absolute; top: 1480px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 26px; color: #c0283f; }
+  .signes { position: absolute; left: 90px; right: 90px; top: 1556px; height: 150px; border: 2px solid #1f3558; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .signes div { border-right: 2px solid #1f3558; position: relative; }
+  .signes div:last-child { border-right: 0; }
+  .signes small { position: absolute; top: 14px; left: 14px; font-weight: 700; font-size: 19px; color: #4b5563; letter-spacing: .5px; }
+  .signes p { position: absolute; margin: 0; left: 0; right: 0; top: 62px; text-align: center; font-size: 38px; }
+  .postit { position: absolute; left: 888px; top: 1606px; width: 222px; height: 150px; background: #ffe76a; box-shadow: 2px 5px 10px #0003; transform: rotate(5deg); font-size: 26px; color: #2b2b2b;
+    padding: 26px 22px 0 34px; box-sizing: border-box; line-height: 1.35; }
+  .postit::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 18px; background: #f5d84a; }
+</style>
+</head>
+<body>
+  <div class="cadre"></div>
+  <div class="scotch" style="left:20px;top:46px;transform:rotate(-40deg)"></div>
+  <div class="scotch" style="right:20px;top:46px;transform:rotate(40deg)"></div>
+  <div class="scotch" style="left:20px;bottom:46px;transform:rotate(40deg)"></div>
+  <div class="scotch" style="right:20px;bottom:46px;transform:rotate(-40deg)"></div>
+
+  <div class="entete">COMMISSARIAT DU 8e ARRONDISSEMENT · LYON</div>
+  <div class="trait" style="top:130px"></div>
+  <h1 style="top:150px;font-size:94px">FORMULAIRE</h1>
+  <h1 style="top:240px;font-size:94px;padding-left:40px">D’ACCUSATION</h1>
+  <div class="tampon">N°24</div>
+  <div class="sous">Dossier n°24 · « Le bracelet au cœur rose »</div>
+  <div class="trait" style="top:398px"></div>
+
+  <div class="bandeau" style="top:440px">1. OBJET DISPARU</div>
+  <div class="photo">
+    <svg width="468" height="300" viewBox="0 0 468 300">
+      <defs>
+        <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#e2b54a"/><stop offset=".75" stop-color="#b8862a"/><stop offset="1" stop-color="#f3d27a"/></linearGradient>
+        <radialGradient id="co" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd6e6"/><stop offset=".5" stop-color="#ff8fb8"/><stop offset="1" stop-color="#d94f86"/></radialGradient>
+      </defs>
+      <g id="chaine"></g>
+      <g transform="translate(234 236) scale(1.55)">
+        <circle cx="-9" cy="-24" r="3.2" fill="url(#or)"/><circle cx="9" cy="-24" r="3.2" fill="url(#or)"/><circle cx="0" cy="10" r="3.2" fill="url(#or)"/>
+        <path d="M0 8 C-20 -4 -18 -26 -8 -26 C-4 -26 -1 -23 0 -20 C1 -23 4 -26 8 -26 C18 -26 20 -4 0 8Z" fill="url(#co)" stroke="#b83a6c" stroke-width="1.6"/>
+        <path d="M-12 -19 l5 -3 M-10 -12 l3 -6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+        <path d="M0 -20 L0 6 M-14 -16 L0 6 L14 -16" stroke="#fff" stroke-width=".8" opacity=".35" fill="none"/>
+      </g>
+    </svg>
+    <span class="main">Photo jointe au dossier</span>
+  </div>
+  <div class="champs">
+    <div class="ch"><b>Nature :</b><i class="main">Bracelet</i></div>
+    <div class="ch"><b>Description :</b><i class="main">Chaîne fine en or,</i></div>
+    <div class="ch"><b></b><i class="main">un cœur rose serti</i></div>
+    <div class="ch"><b>Offert le :</b><i class="main">24 décembre 2025</i></div>
+    <div class="ch"><b>Constaté le :</b><i class="main">Dimanche 29 novembre</i></div>
+    <div class="ch"><b>Signalé par :</b><i class="main">Célestine</i></div>
+  </div>
+  <div class="cafe"></div>
+
+  <div class="bandeau" style="top:910px">2. PERSONNES ENTENDUES</div>
+  <div class="noms main">
+    <div>Noémie</div><div>Emma</div><div>Nora</div>
+    <div>Erika</div><div>Eya</div><div>Edgar</div>
+    <div>Valérie</div><div>Sandrine</div><div>Valentin</div>
+  </div>
+  <div class="regle">Cocher UNE seule case. Le procureur n’accepte qu’un seul nom.</div>
+
+  <div class="bandeau" style="top:1260px">3. NOM DU COUPABLE</div>
+  <div class="coupable">?</div>
+  <div class="remplir">À remplir le 24 décembre · une seule fois</div>
+
+  <div class="signes main">
+    <div><small style="font-family:'Liberation Serif',serif">ENQUÊTEUR</small><p>Lt Pépin</p></div>
+    <div><small style="font-family:'Liberation Serif',serif">DATE</small><p>Lyon, le 24/12</p></div>
+    <div><small style="font-family:'Liberation Serif',serif">VISA DU PROCUREUR</small></div>
+  </div>
+  <div class="postit main">Pardon pour<br>le broyeur…<br>&nbsp;&nbsp;— Gérald</div>
+
+  <script>
+    // la chaîne (maille forçat) : une ellipse de maillons, le cœur serti en bas au milieu, le fermoir à gauche
+    const g = document.getElementById('chaine'), N = 40, cx = 234, cy = 132, rx = 178, ry = 96;
+    let s = '';
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * Math.PI * 2 + Math.PI / 2, a1 = ((i + 1) / N) * Math.PI * 2 + Math.PI / 2;
+      if (Math.abs(Math.sin(a0) - 1) < 0.004 || Math.abs(Math.sin(a1) - 1) < 0.004) continue; // la place du cœur
+      const x0 = cx + rx * Math.cos(a0), y0 = cy + ry * Math.sin(a0), x1 = cx + rx * Math.cos(a1), y1 = cy + ry * Math.sin(a1);
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ang = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI, L = Math.hypot(x1 - x0, y1 - y0);
+      s += `<ellipse cx="${mx}" cy="${my}" rx="${L * 0.64}" ry="${i % 2 ? 2.6 : 4.4}" transform="rotate(${ang} ${mx} ${my})" fill="none" stroke="url(#or)" stroke-width="3.4"/>`;
+    }
+    s += `<g transform="translate(${cx - rx} ${cy})"><ellipse rx="9" ry="7" fill="none" stroke="url(#or)" stroke-width="3.4"/><rect x="-3" y="-11" width="6" height="7" rx="2" fill="url(#or)"/></g>`;
+    g.innerHTML = s;
+  </script>
+</body>
+</html>
