@@ -631,7 +631,7 @@ window.TRADUCTIONS_EN = {
   'Les fourmis les plus malignes se contentent souvent de deux places.': 'The smartest ants are often happy with two spots.',
   'Les hiboux, eux, ne dorment jamais…': 'Owls, on the other hand, never sleep…',
   'Les meilleures mémoires ne regardent jamais deux fois en vain.': 'The best memories never look twice in vain.',
-  'Les murs tremblent.': 'The walls are shaking.',
+  'Célestine met 40 minutes de plus à trouver le sommeil. 😴': 'Célestine takes 40 more minutes to fall asleep. 😴',
   "Les points gagnés au casino s'ajoutent à ton solde mais ne font pas monter ton niveau.":
     "Points won at the casino are added to your balance but don't raise your level.",
   'Les règles': 'The rules',
@@ -1120,7 +1120,7 @@ window.TRADUCTIONS_EN = {
   'VALENTIN utilise MANSPLAINING !': 'VALENTIN uses MANSPLAINING!',
   'VALENTIN utilise MAUVAISE FOI !': 'VALENTIN uses BAD FAITH!',
   'VALENTIN utilise REGARD DE CHIEN BATTU 🥺': 'VALENTIN uses PUPPY EYES 🥺',
-  'VALENTIN utilise RONFLEMENT SONIQUE !': 'VALENTIN uses SONIC SNORE!',
+  'VALENTIN tourne le dos à Célestine pour dormir !': 'VALENTIN turns his back on Célestine to sleep!',
   'VALENTIN utilise VOL DE COUETTE !': 'VALENTIN uses DUVET THEFT!',
   'Vaincu par amour': 'Defeated by love',
   'Valentin (avec beaucoup trop de nuits blanches)': 'Valentin (with way too many sleepless nights)',

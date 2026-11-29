@@ -763,7 +763,7 @@ function vBoss(test, sp, so) {
       ],
       d: [7, 9]
     },
-    { l: ['VALENTIN utilise RONFLEMENT SONIQUE !', 'Les murs tremblent.'], d: [11, 14] },
+    { l: ['VALENTIN tourne le dos à Célestine pour dormir !', 'Célestine met 40 minutes de plus à trouver le sommeil. 😴'], d: [11, 14] },
     { l: ['VALENTIN joue à la console : « Encore 5 minutes… »', 'Deux heures plus tard… il ne s’est rien passé.'], d: [0, 0] },
     { l: ['VALENTIN utilise REGARD DE CHIEN BATTU 🥺', 'Célestine fond… sa prochaine attaque sera moins forte.'], d: [0, 0], charm: 1 },
     { l: ['VALENTIN utilise MANSPLAINING !', 'Il explique à Célestine ce qu’elle sait déjà.'], d: [10, 12] },

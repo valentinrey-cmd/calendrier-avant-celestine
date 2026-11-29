@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final (combat Pokémon) : Valentin tourne le dos pour dormir (version 1795954917)
+- L'attaque V5 de Valentin (« RONFLEMENT SONIQUE ») est remplacée : « VALENTIN tourne le dos à Célestine pour dormir ! » puis « Célestine met 40 minutes de plus à trouver le sommeil. 😴 ». Mêmes dégâts (11 à 14 PV).
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final (combat Pokémon) : Valentin cherche la poignée de la casserole (version 1795954857)
 - L'attaque V4 de Valentin (« On mange quoi ce soir ? ») est remplacée : « VALENTIN demande : « Elle est où, la poignée de la casserole ? » » puis « Ça fait plus d'un an que vous habitez ensemble… et elle est TOUJOURS rangée dans le même tiroir. 🙄 ». Mêmes dégâts (7 à 9 PV).
 - Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
