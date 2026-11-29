@@ -23,6 +23,7 @@ const VITRINE = [
   ['ongles', '💅', 4], // Noémie
   ['lunettes', '👓', 8], // Emma (le test de vue)
   ['tacos', '🌯', 11], // Edgar
+  ['tablette', '📱', 15], // Nora (les fiches de révision)
   ['blouse', '🥼', 19], // Sandrine (la pharmacie)
   ['figValentin', '🕺', 22], // Valentin (le métro)
   ['figCelestine', '💃', 'fin']

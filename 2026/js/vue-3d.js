@@ -52,6 +52,14 @@ const OBJ3D = {
     o: '10deg 82deg auto',
     det: [[0.333, 0.4, 0.34, 'Ton badge, épinglé côté cœur : Célestine NOËL, étudiante en pharmacie 💚']]
   },
+  // la tablette de révision (Nora) : fabriquée par programme (outils/3d-tablette), avec sa vraie fiche de cours sur l'écran
+  tablette: {
+    f: '3d/tablette.glb',
+    t: 'Ta tablette de révision',
+    s: 'Ta fiche « Traitement chez la femme enceinte », et ton stylet aimanté ✏️',
+    o: '15deg 78deg auto',
+    det: [[-0.06, 0.055, 0.0032, 'Ta fiche de cours, surlignée en rose et en violet comme tu les aimes 💜']]
+  },
   // figurines animées (personnages faits avec Meshy, avec un squelette) : anim = [nom de l'animation dans le fichier, bouton]
   figValentin: {
     f: '3d/fig-valentin.glb',

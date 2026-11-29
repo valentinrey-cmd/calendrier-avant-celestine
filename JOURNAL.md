@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Vitrine : la tablette de révision, souvenir du boss Nora (version 1795961815)
+- Nouveau souvenir 3D gagné en battant Nora (jour 15, les fiches) : la tablette de Célestine (format iPad Air 11 pouces, aluminium, bords arrondis, verre noir, bloc photo au dos) avec son stylet blanc aimanté sur le bord du haut. Sur l'écran, sa vraie fiche « Traitement chez la femme enceinte » (photo envoyée par Valentin, redressée), bien lisible et un peu lumineuse. Un détail à toucher sur la fiche.
+- Tout est fabriqué par programme (pas de crédits Meshy) : `outils/3d-tablette/` (`ecran.py`, `ecran.jpg`, `fabrique.mjs`, `LISEZMOI.md`).
+- Fichiers : `2026/3d/tablette.glb` (nouveau), `outils/3d-tablette/` (nouveau), `2026/js/vue-3d.js`, `2026/js/tresors.js`, `2026/js/fichiers.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Plan de Lyon : Bellecour ne trahit plus l'enquête (version 1795961476)
 - L'épingle « Place Bellecour » du plan disait dès le début « Valentin y change toujours de métro. Eya y faisait du shopping vendredi midi. » : ça contredisait tout de suite Eya (qui dit être à la BU) et ça faisait du passage de Valentin à Bellecour un indice énorme. Elle dit maintenant simplement « La grande place du centre, avec sa station de métro : tout Lyon y passe. », sans aucun suspect accroché. Le mensonge d'Eya et le passage de Valentin se découvrent par les pièces du dossier, comme prévu.
 - Fichiers : `2026/js/enquete/plan-liege-notes.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.

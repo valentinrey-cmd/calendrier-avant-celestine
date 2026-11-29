@@ -210,6 +210,7 @@ const FICHIERS = {
     '3d/lunettes.glb',
     '3d/tacos.glb',
     '3d/blouse.glb',
+    '3d/tablette.glb',
     '3d/fig-valentin.glb',
     '3d/fig-celestine.glb',
     '3d/moteur-3d.min.js',
