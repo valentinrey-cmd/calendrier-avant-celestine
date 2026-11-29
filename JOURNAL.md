@@ -4,6 +4,13 @@
 
 ---
 
+## 29/11/2026 · Conditions générales : plus un mot sur le bracelet (version 1795966357)
+- Les CGU se lisent tout au début : elles ne parlent plus du bracelet, pour ne rien dévoiler.
+- Article 1 (Objet) : « Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case et un jeu par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée. »
+- Article 4 : « Bijoux » (bracelet perdu, volé…) est remplacé par « Mauvaise foi » : « En cas de défaite à un mini-jeu, la mauvaise foi est autorisée, et même conseillée : le jeu avait forcément un bug. »
+- Traductions anglaises ajoutées.
+- Fichiers : `2026/js/menu-demarrer.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Fluidité : le calendrier ne travaille plus pour rien (version 1795963511)
 - Rien ne change à l'écran (captures avant/après identiques au pixel près), mais l'appli travaille beaucoup moins quand on ne fait rien. Mesuré sur un ordinateur ralenti 4 fois pour imiter une tablette : écran titre 85 % → 2 % d'occupation, calendrier 48 % → 1 %, calendrier avec les 24 cases qui brillent 2 %, et tous les onglets et pages des jours autour de 1 %.
 - **Effets (neige, cœurs, confettis, paillettes)** : la grande couche de dessin par-dessus l'appli était redessinée 60 fois par seconde même vide. Elle s'endort maintenant quand il n'y a rien à dessiner, et se réveille toute seule (confettis, toucher, cœurs activés, retour d'un jeu ou de l'appli). Quand seuls les cœurs tombent, elle est redessinée 30 fois par seconde au lieu de 60 (ou 120 sur iPad récent) : ils avancent deux fois plus à chaque image, donc même vitesse. Les cœurs sont dessinés une fois dans une petite image puis recopiés.

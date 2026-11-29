@@ -430,10 +430,10 @@ function smOpen(force, at) {
       panel(
         '📜 Conditions générales d’utilisation',
         `<div class="sm-cgu">
-   <p><b>Article 1 — Objet.</b> Le présent calendrier a pour objet de retrouver le bracelet au cœur rose. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.</p>
+   <p><b>Article 1 — Objet.</b> Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case et un jeu par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.</p>
    <p><b>Article 2 — Utilisatrice.</b> L’application est réservée à une seule personne au monde. Si tu n’es pas Célestine, ferme cette appli et va t’acheter ton propre calendrier.</p>
    <p><b>Article 3 — Durée.</b> Le contrat est valable du 1er au 24 décembre, et tacitement reconduit pour toujours.</p>
-   <p><b>Article 4 — Bijoux.</b> Le commissariat du 8e décline toute responsabilité en cas de bracelet perdu, volé ou « emprunté sans prévenir ».</p>
+   <p><b>Article 4 — Mauvaise foi.</b> En cas de défaite à un mini-jeu, la mauvaise foi est autorisée, et même conseillée : le jeu avait forcément un bug.</p>
    <p><b>Article 5 — Données personnelles.</b> L’application collecte tes sourires, tes fous rires et tes « oh non ! ». Ces données ne seront jamais revendues, même contre un tacos.</p>
    <p><b>Article 6 — Triche.</b> Ouvrir une case en avance est puni de 3 secondes de honte. Le brigadier Gérald surveille.</p>
    <p><b>Article 7 — Le chat.</b> Le chat n’est soumis à aucune règle. Il ne l’a jamais été.</p>

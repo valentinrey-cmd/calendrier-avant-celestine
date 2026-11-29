@@ -2657,12 +2657,17 @@ window.TRADUCTIONS_EN = {
   '🎯 Tu as 20 ans, pas 6. La difficulté reste experte. 😌': '🎯 You’re 20, not 6. Difficulty stays expert. 😌',
   '📜 Conditions générales d’utilisation': '📜 Terms and conditions of use',
   'Article 1 — Objet.': 'Article 1 — Purpose.',
+  'Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case et un jeu par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée.':
+    'The purpose of this calendar is to have you lead an investigation for 24 days, one box and one game a day. Any attempt to guess the culprit before the 24th remains formally encouraged.',
   'Article 2 — Utilisatrice.': 'Article 2 — User.',
   'L’application est réservée à une seule personne au monde. Si tu n’es pas Célestine, ferme cette appli et va t’acheter ton propre calendrier.':
     'This app is reserved for one single person in the world. If you’re not Célestine, close this app and go buy your own calendar.',
   'Article 3 — Durée.': 'Article 3 — Duration.',
   'Le contrat est valable du 1er au 24 décembre, et tacitement reconduit pour toujours.':
     'The contract is valid from 1 to 24 December, and tacitly renewed forever.',
+  'Article 4 — Mauvaise foi.': 'Article 4 — Bad faith.',
+  'En cas de défaite à un mini-jeu, la mauvaise foi est autorisée, et même conseillée : le jeu avait forcément un bug.':
+    'If you lose a mini-game, bad faith is allowed, even recommended: the game obviously had a bug.',
   'Article 5 — Données personnelles.': 'Article 5 — Personal data.',
   'Article 6 — Triche.': 'Article 6 — Cheating.',
   'Article 7 — Le chat.': 'Article 7 — The cat.',
