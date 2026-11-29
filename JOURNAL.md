@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Œuf caché du jour 24 : c'est bien la pièce du cœur de l'image (version 1795953641)
+- Bug trouvé par Valentin : l'indice dit « La pièce du cœur aime faire un tour de plus que les autres », mais l'œuf sortait en faisant tourner la 3e pièce du bord gauche en partant du bas. Le calcul du « centre » ne marchait que pour une grille impaire ; le puzzle fait 6 × 6, il prenait donc une pièce du bord.
+- Maintenant, l'œuf sort en touchant 4 fois de suite (un tour complet) une des pièces du centre de l'image : les 4 du milieu pour une grille paire, celle du milieu pour une grille impaire.
+- Fichiers : `2026/js/jeux/j24-puzzle-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Quiz du jour 23 : nouvelle question sur l'oncle (version 1795953591)
 - « Pierre qui roule n'amasse pas… » (réponse Mousse) est remplacée par « Comment s'appelle le frère de mon père ? » (réponse : Julien). L'ancienne question et ses traductions sont supprimées.
 - Fichiers : `2026/js/contenu.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
