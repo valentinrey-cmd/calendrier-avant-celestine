@@ -387,9 +387,7 @@ ${Array.from(
 <g transform="rotate(4 262 160)">${phPerso('bu', 262, 96, 1.3, { qui: 'nora', haut: '#4a6b8a', cs: 1.3 })}</g>
 <g transform="rotate(-3 134 160)">${phPerso('bu', 134, 94, 1.3, { qui: 'eya', haut: '#d9b36a', filtre: 'buteint', cs: 1.3 })}</g>
 <g transform="rotate(2 199 160)">${phPerso('bu', 199, 93, 1.32, { qui: 'erika', haut: '#7a2f3a', cs: 1.3 })}</g>
-${phBras(92, 150, 128, 136, '#f3cfb3', '#f0e6dc', 12)}
 ${phPerso('bu', 60, 98, 1.42, { qui: 'celestine', haut: '#f0e6dc', cs: 1.25 })}
-${phBracelet('bu', 118, 133, 121, 146, 1, { n: 14, hs: 6, w: 1.1, sw: 0.9 })}
 <rect width="320" height="220" fill="url(#bulum)"/>
 <rect x="0" y="176" width="320" height="22" fill="#0007"/><text x="160" y="192" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#fff">pause BU, on survit 📚😵</text>
 ${phTampon(312, 212, 'MER. 13:02 · BU ROCKEFELLER', 'end')}`

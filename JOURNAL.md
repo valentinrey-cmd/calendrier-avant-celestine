@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Selfie de la BU : plus de bras en trop (version 1795967651)
+- Le bras posé sur l'épaule d'Eya faisait un 3e bras (son corps dessiné a déjà ses deux bras) : retiré, avec le bracelet qu'il portait. Le selfie montre simplement les quatre filles.
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Selfie de la BU : plus de bras en « boudin » (version 1795967410)
 - Les deux bras de Célestine (celui qui tient le téléphone en bas à gauche et celui levé en V) faisaient deux tubes de peau bizarres : retirés. Elle a maintenant le bras autour d'Eya, la main sur son épaule, et le bracelet (un seul cœur) se voit à son poignet.
 - Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/index.html`, `2026/version.json`.
