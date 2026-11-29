@@ -770,7 +770,15 @@ function vBoss(test, sp, so) {
     { l: ['VALENTIN finit le pot de Nutella…', '…et remet le pot VIDE dans le placard.'], d: [12, 15] },
     { l: ['VALENTIN raconte son rêve en détail.', 'Pendant 20 minutes. Sans pause.'], d: [9, 12] },
     { l: ['VALENTIN met le chauffage à 16 °C.', 'Célestine gèle sur place. 🥶'], d: [10, 12] },
-    { l: ['VALENTIN utilise « J’arrive dans 5 min » !', 'Il arrive 45 minutes plus tard.'], d: [11, 13] }
+    { l: ['VALENTIN utilise « J’arrive dans 5 min » !', 'Il arrive 45 minutes plus tard.'], d: [11, 13] },
+    {
+      l: [
+        'VALENTIN utilise CHAUSSONS D’ESCALADE !',
+        'Il te fait sentir ses chaussons d’escalade… ils puent vraiment. 🤢',
+        'Célestine s’évanouit ! 😵'
+      ],
+      d: [13, 16]
+    }
   ];
   let VMQ = shuf(VMP);
   const turnV = async () => {

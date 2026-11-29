@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final, combat façon Pokémon : nouvelle attaque « chaussons d'escalade » (version 1795953897)
+- Valentin a une nouvelle attaque dans la partie 1 du boss final : « VALENTIN utilise CHAUSSONS D'ESCALADE ! », « Il te fait sentir ses chaussons d'escalade… ils puent vraiment. 🤢 », « Célestine s'évanouit ! 😵 ». Elle perd 13 à 16 PV (un peu plus que les autres attaques).
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Suivi : Valentin peut ouvrir un boss à distance (version 1795953869)
 - Nouveau bouton « 🎙️ Ouvrir un boss » dans les actions du site/appli de suivi : on choisit un des 6 boss (avec son état : fermé, déjà accessible, déjà ouvert, battu) et un petit mot facultatif.
 - Côté calendrier, la commande arrive comme les cadeaux (dès qu'elle est libre, pas pendant un jeu) : « 📨 Convocation spéciale ! » avec « 🎙️ Y aller » (ouvre la case du jour) ou « Plus tard ». Le bouton « Auditionner » apparaît alors dans la case même si le mini-jeu n'est pas réussi. C'est gardé dans la partie (`S.bossOk`) et envoyé au suivi ; le journal du suivi note « 🎙️ Valentin ouvre l'audition de … ».
