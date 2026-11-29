@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Boss final (combat Pokémon) : 4 attaques prioritaires pour Célestine (version 1795955378)
+- En plus de « 📺 Spoiler » et « 🧹 Ménage surprise », « 📸 Photo gênante » et « 🧊 Pieds gelés » passent aussi en priorité : le premier menu « Attaque » de Célestine propose exactement ces 4 attaques (dans un ordre au hasard). Toujours sans répétition avant d'avoir tout vu.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Boss final (combat Pokémon) : les attaques personnalisées passent en premier (version 1795955245)
 - Les attaques réécrites par Valentin sortent en priorité : pour Célestine, « 📺 Spoiler » (Lupin) et « 🧹 Ménage surprise » (les habits) sont proposées dans le premier menu ; pour Valentin, la poignée de la casserole, le dos pour dormir, les épices et les chaussons d'escalade passent avant les autres (dans un ordre au hasard entre elles).
 - Toujours aucune répétition : une attaque ne revient qu'une fois que toutes les autres sont passées, puis le cycle recommence (de nouveau avec les personnalisées en tête). Ces attaques portent la marque `pr: 1` dans `ATKP` / `VMP`, triées par `prio()`.

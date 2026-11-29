@@ -602,11 +602,12 @@ function vBoss(test, sp, so) {
     { k: 'pizza', t: '🍕 Dernière part', b: 30, l: ['CÉLESTINE mange la dernière part de pizza… devant lui.', 'Valentin est dévasté 😭'] },
     {
       k: 'pic',
+      pr: 1,
       t: '📸 Photo gênante',
       b: 34,
       l: ['CÉLESTINE poste sa pire photo dans le groupe famille !', 'Les tantes commentent déjà ❤️❤️❤️']
     },
-    { k: 'feet', t: '🧊 Pieds gelés', b: 26, l: ['CÉLESTINE colle ses pieds gelés sur Valentin !', 'Il hurle comme une sirène 🚨'] },
+    { k: 'feet', pr: 1, t: '🧊 Pieds gelés', b: 26, l: ['CÉLESTINE colle ses pieds gelés sur Valentin !', 'Il hurle comme une sirène 🚨'] },
     { k: 'spoil', pr: 1, t: '📺 Spoiler', b: 32, l: ['CÉLESTINE spoile la fin de LUPIN !', '« NOOOON ! » 😱'] },
     {
       k: 'cmm',
