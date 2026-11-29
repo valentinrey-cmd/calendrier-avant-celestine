@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Options : le bouton « Installer l'appli » marche (version 1795966467)
+- Dans ⚙️ Options du menu de démarrage, « 📲 Installer l'appli » ouvrait bien l'écran d'installation, mais **derrière** le menu : on ne voyait rien. Ouvert depuis le menu, il passe maintenant devant (et « Continuer dans le navigateur » ramène au menu).
+- Fichiers : `2026/js/installation.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Conditions générales : plus un mot sur le bracelet (version 1795966357)
 - Les CGU se lisent tout au début : elles ne parlent plus du bracelet, pour ne rien dévoiler.
 - Article 1 (Objet) : « Le présent calendrier a pour objet de te faire mener une enquête pendant 24 jours, une case et un jeu par jour. Toute tentative de deviner le coupable avant le 24 reste formellement encouragée. »

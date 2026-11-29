@@ -106,6 +106,7 @@ function installScreen(force) {
     prog = (S.opened || []).length > 0 || (S.pts || 0) > 0,
     o = document.createElement('div');
   o.id = 'inst';
+  if (document.getElementById('smo')) o.style.zIndex = 10000; // ouvert depuis les options du menu de démarrage : passe devant lui
   const steps = instSteps(env);
   o.innerHTML = `${env == 'ios' ? '<div class="ipt">👆</div>' : ''}<img src="icon-anim.svg" alt=""><h1>Installe ton appli 🎁</h1><p class="sub">Ton calendrier de l’Avent devient une vraie appli : une icône rien qu’à toi, en plein écran, sans le navigateur.</p>${/chromea|samsung|ffa/.test(env) ? `<a class="ibig" href="avent.apk" download="Avent.apk" style="display:inline-block;margin:0 0 6px;color:#fff;text-decoration:none;border-radius:999px">📥 Télécharger l’appli Android</a><p class="sub" style="font-size:.85rem">Ouvre le fichier <b>Avent.apk</b> téléchargé, autorise l’installation si Android le demande, puis touche <b>Installer</b>.</p><p class="sub" style="opacity:.6;font-size:.8rem;margin:4px 0 8px">— ou version web —</p>` : ''}
  <div class="ist">${steps.map((t, i) => `<div><b class="n">${i + 1}</b><span>${t}</span></div>`).join('')}</div>
