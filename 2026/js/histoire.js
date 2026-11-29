@@ -418,7 +418,7 @@ Object.assign(STORY, {
       ['b', 'Et regarde ma photo de 19 h 40 : mes ongles finis… et le bracelet À TON POIGNET.', { fx: 'pop:📸' }],
       [
         'e',
-        'Mercredi à la BU, il est encore à votre poignet. Jeudi au resto aussi. Ça fait beaucoup de poignet pour un vol, madame.',
+        'Jeudi au resto, il est encore à votre poignet. Deux jours après. Ça fait beaucoup de poignet pour un vol, madame.',
         { fx: 'clue' }
       ],
       ['n', 'Le procureur tamponne le dossier.', { fx: 'out:noemie' }],
@@ -492,7 +492,7 @@ Object.assign(STORY, {
       ['n', 'Erika arrive, téléphone déjà dégainé. Évidemment.', { fx: 'bin' }],
       ['b', 'Tu m’accuses ? Parfait. J’ai des preuves. BEAUCOUP de preuves. 🤳'],
       ['n', 'Elle fait défiler sa galerie. Ça dure. Longtemps. Très longtemps.', { fx: 'pop:📱' }],
-      ['b', 'Lundi, mon café. Mardi, mon café. Mercredi, toi à la BU, le bracelet au poignet. Jeudi, mon café.'],
+      ['b', 'Lundi, mon café. Mardi, mon café. Mercredi, nous quatre à la BU. Jeudi, mon café.'],
       ['c', 'Erika… tu prends tout en photo, mais toi, on ne te voit jamais dessus. C’est louche.', { fx: 'cin' }],
       ['b', 'C’est MOI qui tiens le téléphone !! 😤', { fx: 'shake' }],
       ['b', 'Vendredi au TP : 47 photos. Sur aucune je ne m’approche de ton sac. Et sur la 23e, Nora tient ta trousse. De rien.'],

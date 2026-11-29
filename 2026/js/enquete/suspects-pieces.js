@@ -13,7 +13,7 @@ const SUSP = [
     ],
     d: 'Amie de lycée de Célestine. Mardi soir, elle lui a posé ses ongles chez elle.',
     dep: '« Tu avais ton bracelet en arrivant, et tu l’avais en repartant. »',
-    a: 'Le bracelet était au poignet de Célestine le mercredi et le jeudi.'
+    a: 'Le bracelet était encore au poignet de Célestine le jeudi soir.'
   },
   {
     id: 'emma',
@@ -435,9 +435,9 @@ ${[
       `<g transform="translate(${a} ${b})"><path d="M-9 -30 Q-9 -12 0 -10 Q9 -12 9 -30Z" fill="#fff" opacity=".35" stroke="#fff8" stroke-width="1"/><path d="M-8.4 -22 Q-8 -12 0 -11 Q8 -12 8.4 -22Z" fill="#8a1a2a"/><path d="M0 -10 V0 M-7 0 h14" stroke="#fff8" stroke-width="1.5"/></g>`
   )
   .join('')}
-${phBras(186, 150, 204, 112, '#f3cfb3', '#a8323e', 11)}
-<g transform="translate(206 106)"><path d="M-7.5 -28 Q-7.5 -11 0 -9 Q7.5 -11 7.5 -28Z" fill="#fff" opacity=".35" stroke="#fff8"/><path d="M-6.8 -21 Q-6.4 -11 0 -10 Q6.4 -11 6.8 -21Z" fill="#8a1a2a"/><path d="M0 -9 V3" stroke="#fff8" stroke-width="1.4"/></g>
-${phBracelet('re', 194, 128, 208, 126, 3.5, { n: 16, hs: 6, w: 1.1, sw: 0.9 })}
+${phBras(124, 150, 110, 170, '#f3cfb3', '#a8323e', 11)}
+${phBras(196, 150, 210, 170, '#f3cfb3', '#a8323e', 11)}
+${phBracelet('re', 200, 162, 212, 160, 3, { n: 16, hs: 6, w: 1.1, sw: 0.9 })}
 ${phTampon(10, 210, 'JEU. 21:12 · « les meufs 🍕 »')}`
   ),
   // 8. pendant que Célestine est aux toilettes : Emma, le sac sur les genoux

@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Resto de jeudi : plus de bras en trop, et plus de bracelet « vu mercredi » (version 1795967809)
+- Photo du resto (jour 6) : le bras de Célestine qui levait son verre faisait un 3e bras. Maintenant ses deux avant-bras sortent de son corps et sont posés sur la table, de chaque côté de la pizza ; le bracelet (un seul cœur) est à son poignet.
+- Le selfie de la BU ne montre plus le bracelet, donc on ne dit plus qu'on le voit mercredi : accusation de Noémie (« Jeudi au resto, il est encore à votre poignet. Deux jours après… »), accusation d'Erika (« Mercredi, nous quatre à la BU »), fiche de Noémie (« encore au poignet de Célestine le jeudi soir »). Traductions mises à jour.
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/js/histoire.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Enquête : on ne dit plus nulle part qu'Eya est partie tôt du TP (version 1795967707)
 - Seuls les badges de la BU (jour 19) doivent montrer qu'Eya ment : elle dit avoir révisé à la BU vendredi, et elle n'y a jamais badgé.
 - Règlement des TP (jour 10) : « Présents : Célestine, Nora, Erika, Eya » (plus de « partie à 11 h 30 »).

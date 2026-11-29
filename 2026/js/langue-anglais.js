@@ -3000,8 +3000,8 @@ window.TRADUCTIONS_EN = {
     'Nail glue on gold jewellery. Noted: “damage, but done with talent”. 📝',
   'Et regarde ma photo de 19 h 40 : mes ongles finis… et le bracelet À TON POIGNET.':
     'And look at my 7:40 pm photo: your finished nails… and the bracelet ON YOUR WRIST.',
-  'Mercredi à la BU, il est encore à votre poignet. Jeudi au resto aussi. Ça fait beaucoup de poignet pour un vol, madame.':
-    'Wednesday at the library, it’s still on your wrist. Thursday at the restaurant too. That’s a lot of wrist for a theft, madam.',
+  'Jeudi au resto, il est encore à votre poignet. Deux jours après. Ça fait beaucoup de poignet pour un vol, madame.':
+    'On Thursday at the restaurant, it’s still on your wrist. Two days later. That’s a lot of wrist for a theft, madam.',
   'Le procureur tamponne le dossier.': 'The prosecutor stamps the file.',
   'Pour me faire pardonner… de MON innocence, je t’offre une pose gratuite. Attends. C’est toi qui devrais t’excuser !':
     'To make up for… MY innocence, I’ll give you a free manicure. Wait. YOU should be apologising!',
@@ -3041,8 +3041,8 @@ window.TRADUCTIONS_EN = {
   'Erika arrive, téléphone déjà dégainé. Évidemment.': 'Erika arrives, phone already out. Of course.',
   'Tu m’accuses ? Parfait. J’ai des preuves. BEAUCOUP de preuves. 🤳': 'You’re accusing me? Perfect. I have proof. A LOT of proof. 🤳',
   'Elle fait défiler sa galerie. Ça dure. Longtemps. Très longtemps.': 'She scrolls through her gallery. It goes on. And on. And on.',
-  'Lundi, mon café. Mardi, mon café. Mercredi, toi à la BU, le bracelet au poignet. Jeudi, mon café.':
-    'Monday, my coffee. Tuesday, my coffee. Wednesday, you at the library, bracelet on your wrist. Thursday, my coffee.',
+  'Lundi, mon café. Mardi, mon café. Mercredi, nous quatre à la BU. Jeudi, mon café.':
+    'Monday, my coffee. Tuesday, my coffee. Wednesday, the four of us at the library. Thursday, my coffee.',
   'Erika… tu prends tout en photo, mais toi, on ne te voit jamais dessus. C’est louche.':
     'Erika… you photograph everything, but you’re never in the pictures. That’s suspicious.',
   'C’est MOI qui tiens le téléphone !! 😤': 'I’M the one holding the phone!! 😤',
