@@ -1615,7 +1615,7 @@ function mysLancer(cb, fic) {
       matchMedia('(pointer: fine)').matches
         ? 'Clique sur le jeu : la souris tourne la vue (Échap pour la libérer). ZQSD pour marcher, Maj pour courir, Espace pour sauter (en courant, jusque chez Valentin !). Clic droit pour viser, maintiens le clic gauche et relâche au bon moment !'
         : 'Joystick pour marcher, glisse le doigt pour tourner la vue, « Sauter » pour sauter (en courant, jusque chez Valentin !). Maintiens « Lancer » et relâche au bon moment !'
-    }</small><span class="mysl-n">Livré <i>0</i></span><span class="mysl-vent"><i></i><em></em></span><button class="mysl-rec-b" aria-label="Records">🏆</button></div><div class="mysl-rec"></div><p class="mysl-tip"></p><p class="mysl-sec"></p><div class="mysl-joy"><i></i></div><label class="mysl-boite">📮 Choisir un fichier<input type="file"></label><button class="mysl-lance"><b><i></i></b><span>Lancer</span><u></u></button><button class="mysl-saut"><b></b><span>Sauter</span></button><div class="mysl-emo"><button class="mysl-emo-b">😊</button><div><button data-e="salut">👋</button><button data-e="bisou">😘</button><button data-e="danse">💃</button><button data-e="boude">😤</button></div></div>`;
+    }</small><span class="mysl-n">Livré <i>0</i></span><span class="mysl-vent"><i></i><em></em></span><button class="mysl-rec-b" aria-label="Records">🏆</button><button class="mysl-quit" aria-label="Quitter">✕</button></div><div class="mysl-rec"></div><p class="mysl-tip"></p><p class="mysl-sec"></p><div class="mysl-joy"><i></i></div><label class="mysl-boite">📮 Choisir un fichier<input type="file"></label><button class="mysl-lance"><b><i></i></b><span>Lancer</span><u></u></button><button class="mysl-saut"><b></b><span>Sauter</span></button><div class="mysl-emo"><button class="mysl-emo-b">😊</button><div><button data-e="salut">👋</button><button data-e="bisou">😘</button><button data-e="danse">💃</button><button data-e="boude">😤</button></div></div>`;
   try {
     if (S.mysTrophee) o.querySelector('.mysl-n').classList.add('trophee');
   } catch (_) {}
@@ -4891,8 +4891,19 @@ function mysLancer(cb, fic) {
     o.classList.add('out');
     setTimeout(() => {
       o.remove();
-      cb(fc);
+      if (!quitte) cb(fc);
     }, 450);
+  };
+  // bouton ✕ : quitter le toit sans rien livrer (le fichier n'est pas ouvert)
+  let quitte = false;
+  o.querySelector('.mysl-quit').onclick = e => {
+    e.stopPropagation();
+    if (quitte) return;
+    quitte = true;
+    try {
+      slog('🚪', 'Quitte le toit');
+    } catch (_) {}
+    fermer();
   };
   /* ===================== Célestine (commandes de jeu) ===================== */
   // Joystick (ou ZQSD) pour la faire marcher, glisser le doigt (ou la souris, ou les flèches) pour tourner la vue : elle tourne

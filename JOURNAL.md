@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Toit : un bouton ✕ pour quitter (version 1795960014)
+- Sur le toit (« Livraison spéciale »), un bouton rond ✕ sous le 🏆 permet de quitter la partie à tout moment, sans rien livrer : le toit se ferme et on revient là où on était, sans essayer d'ouvrir un fichier. Le suivi note « 🚪 Quitte le toit ». Sur ordinateur, appuyer d'abord sur Échap pour libérer la souris.
+- Fichiers : `2026/js/musiques-jeux.js` (`.mysl-quit`, `quitte` dans `mysLancer()`), `2026/css/06-boss-playlist.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Carnet d'enquête : Jean-Baptiste devient l'ex de Noémie (version 1795959502)
 - Sur la fiche de Noémie, « 💑 En couple avec Jean-Baptiste » devient « 💔 Ex de Jean-Baptiste ». C'était la seule mention de lui comme son copain (le générique dit seulement « Jean-Baptiste — cité dans le dossier »).
 - Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
