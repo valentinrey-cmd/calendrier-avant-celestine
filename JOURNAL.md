@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Cœur 3D : nouveau nom de fichier (version 1795970609)
+- `2026/3d/coeur.glb` s'appelle maintenant `coeur-colle.glb`, pour que les applis (qui gardent les fichiers 3D en mémoire sous leur nom) téléchargent forcément la version avec la colle.
+- Fichiers : `2026/3d/coeur-colle.glb` (renommé), `2026/js/vue-3d.js`, `2026/js/fichiers.js`, `outils/3d-colle/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Cœur 3D : la trace de colle se voit (version 1795970590)
 - Sur le cœur en 3D (« Voir l'objet en 3D » sous l'agrandissement du selfie), la colle de Noémie est maintenant visible : des gouttes blanc nacré, translucides et brillantes, posées sur la pierre au pied de la griffe arrière droite, avec une petite coulure sur la griffe. Visible sans être éclatante.
 - Fabriqué par `outils/3d-colle/colle.mjs` (relançable, voir son `LISEZMOI.md`).

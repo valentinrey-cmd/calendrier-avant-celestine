@@ -24,7 +24,7 @@ const OBJ3D = {
     grt: 245
   },
   coeur: {
-    f: '3d/coeur.glb',
+    f: '3d/coeur-colle.glb',
     t: 'Le cœur, de très près',
     s: 'Agrandissement du Dr Rodolphe, en volume.',
     o: '30deg 68deg auto',

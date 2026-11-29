@@ -1,4 +1,4 @@
-// Ajoute la trace de colle de Noémie sur une griffe du cœur 3D (2026/3d/coeur.glb) : quelques gouttes translucides et
+// Ajoute la trace de colle de Noémie sur une griffe du cœur 3D (2026/3d/coeur-colle.glb) : quelques gouttes translucides et
 // brillantes, aplaties, au pied de la griffe arrière droite, avec une petite coulure. Relançable : l'ancienne colle
 // (nœud « colle ») est retirée avant d'ajouter la nouvelle. Usage : node colle.mjs (gltf-transform installé, hors dépôt).
 import { NodeIO } from '@gltf-transform/core';
@@ -6,7 +6,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { fileURLToPath } from 'url';
 import path from 'path';
 
-const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../2026/3d/coeur.glb');
+const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../2026/3d/coeur-colle.glb');
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const doc = await io.read(f);
 const root = doc.getRoot(),
