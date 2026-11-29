@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Déco rose : plus de petit gel au toucher, et le coffret qui s'ouvre devient rose (version 1795961169)
+- Toucher l'écran avec la déco des cœurs faisait geler l'appli une demi-seconde : les petits cœurs des paillettes étaient dessinés comme des émojis à chaque image. Ils sont maintenant dessinés une seule fois puis recopiés (`SPKH`), il y en a un peu moins (10 par toucher, 60 au plus), le fond aux lumières flottantes est préparé une fois pour la carte graphique (`will-change`) et le flou derrière les panneaux roses (coûteux sur tablette) est retiré. Mesuré : les images restent à 60 par seconde pendant les touchers.
+- Avec le Fond rose, l'animation d'ouverture d'une case (le gros coffret qui s'ouvre) n'est plus rouge : portes roses comme les cases, fond framboise.
+- Fichiers : `2026/js/neige-confettis.js`, `2026/css/01-base.css`, `2026/css/09-cinematiques.css`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Atelier déco : des décos rose et or bien plus belles, et le thème « Rose & Or » (version 1795960930)
 - **🌸 Fond rose → Boudoir rose :** vrai dégradé rose (poudré → framboise), lumières floues roses et dorées qui flottent lentement derrière l'appli, panneaux en verre rose nacré, barres du haut et du bas rosées, et les cases à ouvrir deviennent de petits coffrets roses avec un ruban doré et un nœud 🎀 qui bouge (il s'envole quand on touche la case).
 - **✨ Écriture dorée → Or véritable :** titres dorés avec un halo et un reflet de lumière qui passe sur le grand titre, liserés et lueur dorés autour des boutons et des panneaux, chiffres des cases en or, barres de progression dorées.

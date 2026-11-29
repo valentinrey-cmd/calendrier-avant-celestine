@@ -46,6 +46,22 @@ function roseOrVague() {
   } catch (_) {}
 }
 // paillettes dorées et petits cœurs sous le doigt (déco « Tempête de cœurs », hors mini-jeux)
+// le cœur est dessiné une seule fois dans une petite image (dessiner un émoji à chaque image faisait ramer)
+const SPKH = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const x = c.getContext('2d'),
+    k = 12;
+  x.fillStyle = '#ff5c9a';
+  x.beginPath();
+  x.moveTo(16, 8 + k * 0.35);
+  x.bezierCurveTo(16, 8, 16 - k, 8, 16 - k, 8 + k * 0.35);
+  x.bezierCurveTo(16 - k, 8 + k * 0.8, 16, 8 + k * 1.05, 16, 8 + k * 1.4);
+  x.bezierCurveTo(16, 8 + k * 1.05, 16 + k, 8 + k * 0.8, 16 + k, 8 + k * 0.35);
+  x.bezierCurveTo(16 + k, 8, 16, 8, 16, 8 + k * 0.35);
+  x.fill();
+  return c;
+})();
 let SPK = [];
 addEventListener(
   'pointerdown',
@@ -54,12 +70,12 @@ addEventListener(
       if (!HEART() || document.body.classList.contains('playing') || document.getElementById('gwin') || document.querySelector('.mysl,#v3z,#vbo'))
         return;
       if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 10; i++) {
         const a = Math.random() * 6.28,
           v = 1.5 + Math.random() * 3.5;
         SPK.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, t: 0, s: 2 + Math.random() * 3, h: i % 3 == 0 });
       }
-      if (SPK.length > 120) SPK = SPK.slice(-120);
+      if (SPK.length > 60) SPK = SPK.slice(-60);
     } catch (_) {}
   },
   { passive: true }
@@ -147,8 +163,8 @@ function confetti() {
     s.vx *= 0.97;
     cx.globalAlpha = 1 - s.t;
     if (s.h) {
-      cx.font = 8 + s.s * 2 + 'px serif';
-      cx.fillText('💗', s.x, s.y);
+      const z = 8 + s.s * 2.4;
+      cx.drawImage(SPKH, s.x - z / 2, s.y - z / 2, z, z);
     } else {
       cx.fillStyle = s.t < 0.5 ? '#fff6d0' : '#ffd76a';
       cx.beginPath();

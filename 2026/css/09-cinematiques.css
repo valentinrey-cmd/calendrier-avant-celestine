@@ -928,6 +928,13 @@
 .op-door.r span {
   margin-left: -100%;
 }
+/* déco « Fond rose » : le coffret qui s'ouvre est rose comme les cases, sur un fond framboise */
+:root[data-bg='rose'] #cnOpen {
+  background: radial-gradient(circle at 50% 45%, #a8336eee, #3a0a24f5 70%);
+}
+:root[data-bg='rose'] .op-door {
+  background: linear-gradient(145deg, #ff9cc8, #e0457f 60%, #b8235a);
+}
 #cnOpen.open .op-door.l {
   transform: rotateY(-115deg);
 }
