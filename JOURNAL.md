@@ -4,6 +4,16 @@
 
 ---
 
+## 29/11/2026 · Enquête : nouvelle timeline, chaque suspect reste crédible jusqu'au jour 20 (version 1795969184)
+- Idée : Célestine ne sait plus quand elle a eu le bracelet au poignet pour la dernière fois. Chaque suspect reste crédible jusqu'à ce qu'une pièce plus tardive l'innocente ; tout se resserre du jour 20 au jour 22.
+- **Prologue et déclaration** : « Je l'enlève tout le temps : pour la douche, les TP, les ongles… », « je pense l'avoir rangé dans ma trousse » (plus de contradiction).
+- **Noémie** : photo des ongles finis (jour 4) avec le **poignet nu** ; ses aveux : elle a recollé le cœur et **glissé le bracelet dans la poche du manteau**. Accusation et fiche mises à jour (le bracelet est de retour jeudi soir).
+- **Emma** : photo du resto (jour 6) : Célestine **enlève son bracelet** (« il accroche mon pull »), il pend de sa main ; puis Emma a le sac ouvert (jour 7). Ses aveux : elle n'a touché qu'aux lunettes. Son accusation : Pépin rappelle que vendredi à 7 h 51 le bracelet était à la maison.
+- **Pièces déplacées** : badges de la BU jour 19 → 17, clés de l'appart 17 → 18, agrandissement du selfie 18 → 20, lettre de Valérie 21 → 20, message d'Eya 20 → 21 (daté « Lun. 21 déc. »). Rapports : la lettre de Valérie au jour 20, le message d'Eya au jour 21.
+- **Accusation de Valentin** : le raisonnement complet (selfie + agrandissement avec la colle de Noémie, il part après elle et ferme à clé, seuls à avoir la clé, Eya à Bellecour).
+- Traductions anglaises mises à jour, anciennes retirées.
+- Fichiers : `2026/js/histoire.js`, `2026/js/enquete/suspects-pieces.js`, `2026/js/menu-demarrer.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Triche « Toutes les cases ouvertes » : vraiment ouvertes (version 1795968932)
 - Sur ON, les 24 cases sont maintenant réellement ouvertes, comme si elle les avait touchées : on voit les morceaux du puzzle derrière, le labo, la roue et le casino sont débloqués, les pièces du dossier arrivent. Sur OFF, on remet exactement les cases ouvertes d'avant la triche (gardées dans `S.casesAvant`).
 - Fichiers : `2026/js/admin.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.

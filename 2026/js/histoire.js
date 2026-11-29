@@ -13,9 +13,9 @@ Object.assign(STORY, {
         { fx: 'cin' }
       ],
       ['e', 'D’accord. Je prends votre déclaration. Vous l’avez depuis quand ? 📝', { fx: 'pop:📝' }],
-      ['c', 'C’est Valentin, mon copain, qui me l’a offert à Noël dernier. Je l’enlève seulement pour les TP et pour la douche.'],
+      ['c', 'C’est Valentin, mon copain, qui me l’a offert à Noël dernier. Je l’enlève tout le temps : pour la douche, les TP, les ongles…'],
       ['e', 'Et la dernière fois que vous l’avez vu ?'],
-      ['c', 'Vendredi matin, je crois. Je pensais l’avoir rangé dans ma trousse pour mon TP. Et dimanche soir, en rentrant… plus rien.'],
+      ['c', 'Honnêtement ? Je ne sais plus. Vendredi matin, je crois l’avoir rangé dans ma trousse pour mon TP. Et dimanche soir… plus rien.'],
       ['e', 'Un vol ou une perte ?'],
       ['c', 'Je ne sais pas. Cette semaine, j’ai vu plein de monde.'],
       ['e', 'Alors donnez-moi des noms. Tous. Même ceux qui vous paraissent impossibles. 🖊️', { fx: 'pop:🖊️' }],
@@ -115,7 +115,7 @@ Object.assign(STORY, {
       ['n', 'Noémie souffle sur ses ongles.', { fx: 'bin' }],
       [
         'b',
-        'Bon… je t’ai fait l’enlever pour le gel. Et je l’ai fait tomber. Le cœur est sorti de ses griffes, je l’ai recollé à la colle à ongles. Pardon ! Mais je te l’ai remis au poignet à 19 h 40, juré.'
+        'Bon… je t’ai fait l’enlever pour le gel. Et je l’ai fait tomber. Le cœur est sorti de ses griffes, je l’ai recollé à la colle à ongles. Pardon ! Ton vernis séchait, alors je l’ai glissé dans la poche de ton manteau. Tu ne l’as pas vu ?'
       ],
       ['e', 'Je note sa déposition. À vous de voir ce qu’elle vaut. 🗂️', { fx: 'ein' }]
     ]
@@ -148,7 +148,7 @@ Object.assign(STORY, {
       ['n', 'Emma croise les bras.', { fx: 'bin' }],
       [
         'b',
-        'Ok, j’ai pris ton sac. J’ai sorti tes lunettes pour tester tes verres avec mon appli : je voulais t’en offrir des nouvelles pour Noël. Ta correction a bougé, d’ailleurs. Et ton bracelet, tu l’avais au poignet, en face de moi.'
+        'Ok, j’ai ouvert ton sac. J’ai sorti tes lunettes pour tester tes verres avec mon appli : je voulais t’en offrir des nouvelles pour Noël. Ta correction a bougé, d’ailleurs. Ton bracelet ? Je ne l’ai pas vu, je n’ai touché qu’à tes lunettes.'
       ],
       ['e', 'Je note sa déposition. À vous de voir ce qu’elle vaut. 🗂️', { fx: 'ein' }]
     ]
@@ -389,10 +389,10 @@ Object.assign(STORY, {
       ['v', 'Moi ?! 😇 Je n’ai jamais touché à ton sac !'],
       [
         'c',
-        'Justement : il n’a jamais été dans mon sac. Sur mon selfie de 7 h 51, il est dans le vide-poche de la salle de bain.',
+        'Justement : vendredi, il n’a jamais été dans mon sac. Sur mon selfie de 7 h 51, il est dans le vide-poche de la salle de bain. Le labo l’a agrandi : c’est bien le mien, avec la colle de Noémie.',
         { fx: 'pop:🤳' }
       ],
-      ['c', 'Je pars à 7 h 55. Toi, à 8 h 05. Et après toi, personne n’entre jusqu’à dimanche.'],
+      ['c', 'Je pars à 7 h 55. Toi, à 8 h 05, et tu fermes à clé. Après toi, personne n’entre jusqu’à dimanche : on est les deux seuls à avoir la clé.'],
       ['c', 'Et à midi, Eya t’a vu sortir d’une boutique à Bellecour. Toi qui « ne t’es arrêté nulle part ».'],
       ['n', 'Le fax du labo crépite : ACCUSATION VALIDÉE. ✅', { fx: 'clue' }],
       ['v', '…Bon. D’accord. C’était moi. 😇'],
@@ -415,10 +415,10 @@ Object.assign(STORY, {
         { fx: 'pop:💅' }
       ],
       ['e', 'Colle à ongles sur un bijou en or. Je note : « dégradation, mais avec talent ». 📝', { fx: 'ein' }],
-      ['b', 'Et regarde ma photo de 19 h 40 : mes ongles finis… et le bracelet À TON POIGNET.', { fx: 'pop:📸' }],
+      ['b', 'Ton vernis séchait ! Je l’ai glissé dans la poche de ton manteau. Tu as fouillé ton manteau, au moins ?', { fx: 'pop:🧥' }],
       [
         'e',
-        'Jeudi au resto, il est encore à votre poignet. Deux jours après. Ça fait beaucoup de poignet pour un vol, madame.',
+        'Et jeudi au resto, le bracelet est de nouveau avec vous : Emma l’a en photo. Ça fait beaucoup de retours pour un vol, madame.',
         { fx: 'clue' }
       ],
       ['n', 'Le procureur tamponne le dossier.', { fx: 'out:noemie' }],
@@ -436,7 +436,7 @@ Object.assign(STORY, {
       ['b', 'Laisse-moi deviner. C’est Valentin qui t’a soufflé mon nom ? 🙄'],
       [
         'c',
-        'Jeudi au resto, pendant que j’étais aux toilettes, tu avais mon sac sur les genoux. Noémie a une photo.',
+        'Jeudi au resto, j’ai enlevé mon bracelet. Puis je suis allée aux toilettes, et toi, tu avais mon sac ouvert sur les genoux. Noémie a une photo.',
         { fx: ['cin', 'pop:📸'] }
       ],
       ['b', 'Bien sûr que j’avais ton sac. J’y cherchais… ça.', { fx: 'pop:👓' }],
@@ -448,9 +448,10 @@ Object.assign(STORY, {
       ['e', 'Et le bracelet, pendant ce temps ? 🧐', { fx: 'ein' }],
       [
         'b',
-        'À son poignet, en face de moi. Photo de 21 h 12 : chaîne dorée, petit cœur rose. Même Valentin l’aurait vu. Enfin… peut-être.',
-        { fx: 'pop:🍕' }
+        'Pas dans mon sac à moi, en tout cas. Tu peux le fouiller. Mes lunettes, ma carte du cabinet, un ticket de pizza.',
+        { fx: 'pop:👜' }
       ],
+      ['e', 'Et vendredi matin à 7 h 51, votre bracelet était chez vous, dans le vide-poche. Il est bien rentré du resto, Célestine. 🧐', { fx: ['ein', 'clue'] }],
       ['n', 'Le procureur tamponne le dossier.', { fx: 'out:emma' }],
       ['c', 'Emma… je suis la pire. 😳', { fx: 'cin' }],
       ['b', 'Je sais. Avec tes nouvelles lunettes, tu liras mieux ton prochain suspect. 😌'],
@@ -628,8 +629,8 @@ const STORD = [
   's17',
   'b19',
   'w19',
-  's20',
   's21',
+  's20',
   'b22',
   'w22',
   'eggs24',

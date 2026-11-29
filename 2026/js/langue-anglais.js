@@ -2998,10 +2998,6 @@ window.TRADUCTIONS_EN = {
     '…Okay. It fell. The heart came out of its prongs. I glued it back with nail glue. Nobody can tell, it’s pro work. 💅',
   'Colle à ongles sur un bijou en or. Je note : « dégradation, mais avec talent ». 📝':
     'Nail glue on gold jewellery. Noted: “damage, but done with talent”. 📝',
-  'Et regarde ma photo de 19 h 40 : mes ongles finis… et le bracelet À TON POIGNET.':
-    'And look at my 7:40 pm photo: your finished nails… and the bracelet ON YOUR WRIST.',
-  'Jeudi au resto, il est encore à votre poignet. Deux jours après. Ça fait beaucoup de poignet pour un vol, madame.':
-    'On Thursday at the restaurant, it’s still on your wrist. Two days later. That’s a lot of wrist for a theft, madam.',
   'Le procureur tamponne le dossier.': 'The prosecutor stamps the file.',
   'Pour me faire pardonner… de MON innocence, je t’offre une pose gratuite. Attends. C’est toi qui devrais t’excuser !':
     'To make up for… MY innocence, I’ll give you a free manicure. Wait. YOU should be apologising!',
@@ -3009,16 +3005,12 @@ window.TRADUCTIONS_EN = {
   'Emma entre en salle d’audition, lunettes sur le nez, regard d’ophtalmo qui a déjà tout vu.':
     'Emma walks into the interview room, glasses on her nose, with the look of an eye doctor who has seen it all.',
   'Laisse-moi deviner. C’est Valentin qui t’a soufflé mon nom ? 🙄': 'Let me guess. Valentin gave you my name? 🙄',
-  'Jeudi au resto, pendant que j’étais aux toilettes, tu avais mon sac sur les genoux. Noémie a une photo.':
-    'Thursday at the restaurant, while I was in the toilets, you had my bag on your lap. Noémie has a photo.',
   'Bien sûr que j’avais ton sac. J’y cherchais… ça.': 'Of course I had your bag. I was looking for… this.',
   'Elle pose sur la table un étui à lunettes… et un petit paquet cadeau.':
     'She puts a glasses case on the table… and a small wrapped present.',
   'J’ai testé tes verres avec mon appli. Ta correction a bougé, au fait. Je voulais t’offrir de nouvelles lunettes pour Noël. Surprise. Ratée. Merci.':
     'I tested your lenses with my app. Your prescription has changed, by the way. I wanted to give you new glasses for Christmas. Surprise. Ruined. Thanks.',
   'Et le bracelet, pendant ce temps ? 🧐': 'And the bracelet, meanwhile? 🧐',
-  'À son poignet, en face de moi. Photo de 21 h 12 : chaîne dorée, petit cœur rose. Même Valentin l’aurait vu. Enfin… peut-être.':
-    'On her wrist, right in front of me. 9:12 pm photo: gold chain, a little pink heart. Even Valentin would have seen it. Well… maybe.',
   'Emma… je suis la pire. 😳': 'Emma… I’m the worst. 😳',
   'Je sais. Avec tes nouvelles lunettes, tu liras mieux ton prochain suspect. 😌':
     'I know. With your new glasses, you’ll read your next suspect better. 😌',
@@ -3145,7 +3137,6 @@ window.TRADUCTIONS_EN = {
   'Amélioration des cinématiques': 'Improved cutscenes',
   'Corrections dans les textes': 'Text fixes',
   'Amie de lycée de Célestine. Mardi soir, elle lui a posé ses ongles chez elle.': "Célestine's high-school friend. On Tuesday evening, she did her nails at her place.",
-  '« Tu avais ton bracelet en arrivant, et tu l’avais en repartant. »': '“You had your bracelet when you arrived, and you had it when you left.”',
   'Amie de lycée de Célestine. Jeudi soir, elles ont dîné au resto avec Noémie.': "Célestine's high-school friend. On Thursday evening, they had dinner at a restaurant with Noémie.",
   '« Pizza, potins, dessert. Une soirée normale. »': '“Pizza, gossip, dessert. A normal evening.”',
   'Copine de promo. Au TP du vendredi matin, elle était à côté de Célestine.': "Classmate. At Friday morning's lab, she was next to Célestine.",
@@ -3219,7 +3210,6 @@ window.TRADUCTIONS_EN = {
   'Mardi 18 h 05 · story de Noémie.': "Tuesday 6:05 pm · Noémie's story.",
   'Mardi 19 h 40 · story de Noémie.': "Tuesday 7:40 pm · Noémie's story.",
   'Mercredi 13 h · BU Rockefeller · photo d’Erika.': "Wednesday 1 pm · Rockefeller library · Erika's photo.",
-  'Jeudi 21 h 12 · au resto · photo d’Emma.': "Thursday 9:12 pm · at the restaurant · Emma's photo.",
   'Jeudi 21 h 40 · au resto · photo de Noémie.': "Thursday 9:40 pm · at the restaurant · Noémie's photo.",
   'Vendredi 8 h 50 · TP, salle 214 · Snapchat d’Erika.': "Friday 8:50 am · lab, room 214 · Erika's Snapchat.",
   'Vendredi 7 h 51 · souvenir Snapchat de Célestine.': "Friday 7:51 am · Célestine's Snapchat memory.",
@@ -3350,5 +3340,37 @@ window.TRADUCTIONS_EN = {
   '⚔️ Bats Emma': '⚔️ Beat Emma',
   '⚔️ Bats Valentin': '⚔️ Beat Valentin',
   '🔄 Tourne-le du doigt': '🔄 Spin it with your finger',
-  '🎵 Cette musique ne se lit pas sur cet appareil': '🎵 This song can’t play on this device'
+  '🎵 Cette musique ne se lit pas sur cet appareil': '🎵 This song can’t play on this device',
+  'C’est Valentin, mon copain, qui me l’a offert à Noël dernier. Je l’enlève tout le temps : pour la douche, les TP, les ongles…':
+    'It was Valentin, my boyfriend, who gave it to me last Christmas. I take it off all the time: for the shower, lab classes, my nails…',
+  'Honnêtement ? Je ne sais plus. Vendredi matin, je crois l’avoir rangé dans ma trousse pour mon TP. Et dimanche soir… plus rien.':
+    'Honestly? I don’t know any more. On Friday morning, I think I put it in my pencil case for my lab class. And on Sunday evening… nothing.',
+  'Je l’enlève souvent : pour la douche, les TP, les ongles. Je ne sais plus exactement quand je l’ai eu au poignet pour la dernière fois. Vendredi matin, j’avais TP : je pense l’avoir rangé dans ma trousse, comme d’habitude.':
+    'I take it off often: for the shower, lab classes, my nails. I no longer know exactly when I last had it on my wrist. On Friday morning I had a lab class: I think I put it in my pencil case, as usual.',
+  'Bon… je t’ai fait l’enlever pour le gel. Et je l’ai fait tomber. Le cœur est sorti de ses griffes, je l’ai recollé à la colle à ongles. Pardon ! Ton vernis séchait, alors je l’ai glissé dans la poche de ton manteau. Tu ne l’as pas vu ?':
+    'Okay… I made you take it off for the gel. And I dropped it. The heart came out of its claws, I glued it back with nail glue. Sorry! Your polish was drying, so I slipped it into your coat pocket. Didn’t you see it?',
+  'Ton vernis séchait ! Je l’ai glissé dans la poche de ton manteau. Tu as fouillé ton manteau, au moins ?':
+    'Your polish was drying! I slipped it into your coat pocket. Did you even check your coat?',
+  'Et jeudi au resto, le bracelet est de nouveau avec vous : Emma l’a en photo. Ça fait beaucoup de retours pour un vol, madame.':
+    'And on Thursday at the restaurant, the bracelet is back with you: Emma has it on camera. That’s a lot of comebacks for a theft, madam.',
+  '« Je te l’ai rendu, juré. Enfin… je l’ai mis dans ta poche. »':
+    '“I gave it back, I swear. Well… I put it in your pocket.”',
+  'Le bracelet était de retour avec Célestine le jeudi soir.':
+    'The bracelet was back with Célestine on Thursday evening.',
+  'Ok, j’ai ouvert ton sac. J’ai sorti tes lunettes pour tester tes verres avec mon appli : je voulais t’en offrir des nouvelles pour Noël. Ta correction a bougé, d’ailleurs. Ton bracelet ? Je ne l’ai pas vu, je n’ai touché qu’à tes lunettes.':
+    'Okay, I opened your bag. I took out your glasses to test the lenses with my app: I wanted to get you new ones for Christmas. Your prescription has changed, by the way. Your bracelet? I didn’t see it, I only touched your glasses.',
+  'Jeudi au resto, j’ai enlevé mon bracelet. Puis je suis allée aux toilettes, et toi, tu avais mon sac ouvert sur les genoux. Noémie a une photo.':
+    'On Thursday at the restaurant, I took my bracelet off. Then I went to the toilets, and you had my bag open on your lap. Noémie has a photo.',
+  'Pas dans mon sac à moi, en tout cas. Tu peux le fouiller. Mes lunettes, ma carte du cabinet, un ticket de pizza.':
+    'Not in MY bag, anyway. You can search it. My glasses, my practice card, a pizza receipt.',
+  'Et vendredi matin à 7 h 51, votre bracelet était chez vous, dans le vide-poche. Il est bien rentré du resto, Célestine. 🧐':
+    'And on Friday morning at 7:51, your bracelet was at home, in the tray. It did come home from the restaurant, Célestine. 🧐',
+  'Le bracelet est bien rentré du resto : vendredi matin, il était dans le vide-poche.':
+    'The bracelet did come home from the restaurant: on Friday morning, it was in the tray.',
+  'Justement : vendredi, il n’a jamais été dans mon sac. Sur mon selfie de 7 h 51, il est dans le vide-poche de la salle de bain. Le labo l’a agrandi : c’est bien le mien, avec la colle de Noémie.':
+    'Exactly: on Friday, it was never in my bag. On my 7:51 selfie, it’s in the bathroom tray. The lab enlarged it: it’s definitely mine, with Noémie’s glue.',
+  'Je pars à 7 h 55. Toi, à 8 h 05, et tu fermes à clé. Après toi, personne n’entre jusqu’à dimanche : on est les deux seuls à avoir la clé.':
+    'I leave at 7:55. You leave at 8:05, and you lock up. After you, nobody comes in until Sunday: we’re the only two with a key.',
+  'Jeudi 21 h 12 · au resto · photo d’Emma. Célestine : « il accroche mon pull, je l’enlève ».':
+    'Thursday 9:12 pm · at the restaurant · Emma’s photo. Célestine: “it keeps catching on my sweater, I’m taking it off”.',
 };

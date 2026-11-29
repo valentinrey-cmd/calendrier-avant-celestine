@@ -12,8 +12,8 @@ const SUSP = [
       '💔 Ex de Jean-Baptiste'
     ],
     d: 'Amie de lycée de Célestine. Mardi soir, elle lui a posé ses ongles chez elle.',
-    dep: '« Tu avais ton bracelet en arrivant, et tu l’avais en repartant. »',
-    a: 'Le bracelet était encore au poignet de Célestine le jeudi soir.'
+    dep: '« Je te l’ai rendu, juré. Enfin… je l’ai mis dans ta poche. »',
+    a: 'Le bracelet était de retour avec Célestine le jeudi soir.'
   },
   {
     id: 'emma',
@@ -29,7 +29,7 @@ const SUSP = [
     ],
     d: 'Amie de lycée de Célestine. Jeudi soir, elles ont dîné au resto avec Noémie.',
     dep: '« Pizza, potins, dessert. Une soirée normale. »',
-    a: 'Pendant qu’elle avait le sac, le bracelet était au poignet de Célestine.'
+    a: 'Le bracelet est bien rentré du resto : vendredi matin, il était dans le vide-poche.'
   },
   {
     id: 'nora',
@@ -332,7 +332,7 @@ ${phBracelet('sn', 112, 168, 192, 164, 14, { n: 30, hs: 9, w: 1.4, eclat: [[150,
 ${phStory('sn', 'noemie.nails', '18 h 05', 96)}
 <g transform="translate(160 66) rotate(-4)"><rect x="-86" y="-15" width="172" height="28" rx="8" fill="#fff"/><text x="0" y="5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="#c0234a">Prête pour le gel 💅</text></g>`
   ),
-  // 5. les ongles finis, le bracelet de nouveau au poignet
+  // 5. les ongles finis (poignet nu : le bracelet n'a pas été remis)
   ongles: phSvg(
     'og',
     `<rect width="320" height="220" fill="#f4e3ec"/><circle cx="70" cy="60" r="90" fill="#fff" opacity=".5" filter="url(#ogfl)"/>
@@ -361,7 +361,6 @@ ${(() => {
 <path d="M-11 -26 Q-10 -6 -7 12 M-1 -28 L0 12 M9 -26 Q8 -6 5 12" fill="none" stroke="${om}" stroke-width=".9" opacity=".35"/>
 <path d="M-17 40 Q0 45 17 40" fill="none" stroke="${om}" stroke-width=".9" opacity=".6"/>`;
 })()}
-${phBracelet('og', -18, 34, 18, 34, 10, { n: 24, hs: 7.5, w: 1.4, sw: 1, eclat: [[-3, 52, 3]] })}
 </g>
 ${phStory('og', 'noemie.nails', '19 h 40', 230)}
 <g transform="translate(78 82) rotate(-6)"><rect x="-58" y="-15" width="116" height="28" rx="14" fill="#fff"/><text x="0" y="5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="#e0567f">Baby pink 💗</text></g>`
@@ -437,7 +436,7 @@ ${[
   .join('')}
 ${phBras(124, 150, 110, 170, '#f3cfb3', '#a8323e', 11)}
 ${phBras(196, 150, 210, 170, '#f3cfb3', '#a8323e', 11)}
-${phBracelet('re', 200, 162, 212, 160, 3, { n: 16, hs: 6, w: 1.1, sw: 0.9 })}
+${phBracelet('re', 213, 173, 233, 174, 22, { n: 22, hs: 8, w: 1.3, sw: 1 })}
 ${phTampon(10, 210, 'JEU. 21:12 · « les meufs 🍕 »')}`
   ),
   // 8. pendant que Célestine est aux toilettes : Emma, le sac sur les genoux
@@ -557,7 +556,7 @@ const PIECES = [
       'MAIN COURANTE · n° 2026/8e/12-018 · mardi 1er décembre 2026, 8 h 40',
       'Déclarante : Célestine, étudiante en pharmacie, Lyon 8e.',
       '« J’ai perdu, ou on m’a volé, mon bracelet : une chaîne fine en or avec un petit cœur rose serti. Valentin me l’a offert le 24 décembre dernier.',
-      'Je l’enlève pour les TP et pour la douche. Vendredi matin, j’avais TP : je l’ai rangé dans ma trousse, comme d’habitude.',
+      'Je l’enlève souvent : pour la douche, les TP, les ongles. Je ne sais plus exactement quand je l’ai eu au poignet pour la dernière fois. Vendredi matin, j’avais TP : je pense l’avoir rangé dans ma trousse, comme d’habitude.',
       'Je suis partie le vendredi soir chez mes parents, à Reyrieux. J’ai travaillé samedi à la pharmacie. Dimanche à 21 h 30, en vidant mon sac : plus de bracelet. Ni dans la trousse, ni dans le sac, ni dans le vide-poche. »',
       'Personnes vues dans la semaine : Noémie, Emma, Nora, Erika, Eya, Edgar, Valérie, Sandrine, Valentin.'
     ]
@@ -673,7 +672,7 @@ const PIECES = [
     t: 'Le resto de jeudi',
     k: 'photo',
     ph: ['resto'],
-    cap: ['Jeudi 21 h 12 · au resto · photo d’Emma.'],
+    cap: ['Jeudi 21 h 12 · au resto · photo d’Emma. Célestine : « il accroche mon pull, je l’enlève ».'],
     ev: [['262112', 'Jeu. 26 · 21 h 12', 'Photo au resto']]
   },
   {
@@ -798,7 +797,7 @@ const PIECES = [
   },
   {
     id: 'p_cles',
-    d: 17,
+    d: 18,
     ic: '🔑',
     src: 'Vérifications de Gérald',
     t: 'Qui entre à l’appart',
@@ -817,7 +816,7 @@ const PIECES = [
   },
   {
     id: 'p_zoom',
-    d: 18,
+    d: 20,
     ic: '🔬',
     src: 'Dr Rodolphe, police scientifique',
     t: 'Agrandissement du selfie',
@@ -827,7 +826,7 @@ const PIECES = [
   },
   {
     id: 'p_badges',
-    d: 19,
+    d: 17,
     ic: '🪪',
     src: 'Relevé de la BU Rockefeller',
     t: 'Les badges de la BU, vendredi',
@@ -856,14 +855,14 @@ const PIECES = [
   },
   {
     id: 'p_eya',
-    d: 20,
+    d: 21,
     ic: '💬',
     src: 'Message d’Eya',
     t: 'Ce qu’Eya a vu',
     k: 'sms',
     who: 'Eya (fac)',
     m: [
-      ['d', 'Dim. 20 déc.'],
+      ['d', 'Lun. 21 déc.'],
       ['them', '19:12', 'Je voulais rien dire parce que j’avais séché… mais vendredi midi j’étais à Bellecour'],
       ['them', '19:12', 'Et j’ai vu Valentin sortir d’une petite boutique, vers 12 h 35. Il avait l’air de cacher un truc 👀']
     ],
@@ -871,7 +870,7 @@ const PIECES = [
   },
   {
     id: 'p_valerie2',
-    d: 21,
+    d: 20,
     ic: '✉️',
     src: 'Lettre de Valérie',
     t: 'Le sac rangé',
@@ -893,7 +892,7 @@ const PIECES = [
     t: 'Aveux · Noémie',
     k: 'aveu',
     who: 'noemie',
-    body: '« Bon… je t’ai fait l’enlever pour le gel. Et je l’ai fait tomber. Le cœur est sorti de ses griffes, je l’ai recollé à la colle à ongles. Pardon ! Mais je te l’ai remis au poignet à 19 h 40, juré. »'
+    body: '« Bon… je t’ai fait l’enlever pour le gel. Et je l’ai fait tomber. Le cœur est sorti de ses griffes, je l’ai recollé à la colle à ongles. Pardon ! Ton vernis séchait, alors je l’ai glissé dans la poche de ton manteau. Tu ne l’as pas vu ? »'
   },
   {
     id: 'a8',
@@ -903,7 +902,7 @@ const PIECES = [
     t: 'Aveux · Emma',
     k: 'aveu',
     who: 'emma',
-    body: '« Ok, j’ai pris ton sac. J’ai sorti tes lunettes pour tester tes verres avec mon appli : je voulais t’en offrir des nouvelles pour Noël. Ta correction a bougé, d’ailleurs. Et ton bracelet, tu l’avais au poignet, en face de moi. »'
+    body: '« Ok, j’ai ouvert ton sac. J’ai sorti tes lunettes pour tester tes verres avec mon appli : je voulais t’en offrir des nouvelles pour Noël. Ta correction a bougé, d’ailleurs. Ton bracelet ? Je ne l’ai pas vu, je n’ai touché qu’à tes lunettes. »'
   },
   {
     id: 'a11',
