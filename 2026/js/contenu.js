@@ -320,7 +320,7 @@ const CONTENU = {
       a: ['Chocolat aphrodisiaque', 'Chocolat à étaler', 'aphrodisiaque', 'chocolat a tartiner']
     },
     { q: 'Quel est mon légume préféré ?', a: ['Aubergine'] },
-    { q: "Pierre qui roule n'amasse pas…", a: ['Mousse'] }
+    { q: 'Comment s’appelle le frère de mon père ?', a: ['Julien'] }
   ],
   // Bons de la boutique (prix en points) — modifiables
   bons: [

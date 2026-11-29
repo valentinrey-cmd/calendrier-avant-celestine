@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Quiz du jour 23 : nouvelle question sur l'oncle (version 1795953591)
+- « Pierre qui roule n'amasse pas… » (réponse Mousse) est remplacée par « Comment s'appelle le frère de mon père ? » (réponse : Julien). L'ancienne question et ses traductions sont supprimées.
+- Fichiers : `2026/js/contenu.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Notre mot fléché (jour 16) : trois nouveaux indices (version 1795953485)
 - MESSAGES : « Ils parlaient de fleur ». SOIREE : « Lieu de notre première rencontre ». FLEURS : « T'as dû en apprendre une infinité ». Les anciens indices et leurs traductions sont remplacés.
 - Fichiers : `2026/js/jours.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
