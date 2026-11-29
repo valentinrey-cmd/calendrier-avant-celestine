@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:#ffffff14;border:1px solid var(--li
 .err{display:none;color:#ffb3c1;font-size:.85rem;margin-bottom:10px}
 @media(max-width:420px){.tile b{font-size:.98rem}.tile{padding:8px 4px}}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.big{padding:12px 8px;border-radius:14px;font-weight:700;font-size:.95rem}.big.atk{background:#2f6b1f;border-color:#58b13b}.big.gft{background:#8f1a3a;border-color:#ff7ab6}.big.on{outline:2px solid var(--or)}
+.big{padding:12px 8px;border-radius:14px;font-weight:700;font-size:.95rem}.big.atk{background:#2f6b1f;border-color:#58b13b}.big.gft{background:#8f1a3a;border-color:#ff7ab6}.big.on{outline:2px solid var(--or)}.big.bos{grid-column:1/-1;background:#4a2a7a;border-color:#a77bff}
 .frm{margin-top:12px;padding:12px;border-radius:14px;background:#00000033}
 .frm h3{margin:0 0 4px;font-size:.95rem}.frm .hint{color:var(--mut);font-size:.8rem;margin:0 0 10px}
 .it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.it .ic{width:26px;text-align:center;font-size:1.15rem}.it .nm{flex:1}.it .nm small{display:block;color:var(--mut);font-size:.72rem}
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:#ffffff14;border:1px solid var(--li
  <div class="card"><div class="live"><span class="dot" id="dot"></span><div><b id="st">Connexion…</b><small id="st2"></small></div></div><div id="game"></div><div id="fin"></div></div>
  <div class="card"><h2>🔔 Notifications</h2><div id="nbox"></div></div>
  <div class="card" id="bcard" hidden><h2>📊 Bilan de l'aventure</h2><div id="bbox"></div></div>
- <div class="card"><h2>🎮 Actions</h2><div class="acts"><button class="big atk" id="bAtk">😈 Lancer une attaque</button><button class="big gft" id="bGift">🎁 Envoyer un cadeau</button></div><div id="form"></div><div id="sent"></div></div>
+ <div class="card"><h2>🎮 Actions</h2><div class="acts"><button class="big atk" id="bAtk">😈 Lancer une attaque</button><button class="big gft" id="bGift">🎁 Envoyer un cadeau</button><button class="big bos" id="bBoss">🎙️ Ouvrir un boss</button></div><div id="form"></div><div id="sent"></div></div>
  <div class="card"><h2>⭐ Ses compteurs</h2><div class="tiles" id="tiles"></div><div class="lvl"><span id="lvn"></span><div class="bar"><i id="lvb"></i></div><span class="muted" id="lvp"></span></div></div>
  <div class="card"><h2>📅 Le calendrier</h2><div class="grid" id="grid"></div>
   <div class="leg"><span style="--c:#ffffff22">Fermée</span><span style="--c:#6bb6ff">Ouverte</span><span style="--c:#3ddc84">Réussi</span><span style="--c:#ff5c7a">Raté</span><span>👹 boss · 🏆 boss battu</span></div></div>
@@ -135,8 +135,11 @@ function renderLog(){const L=Object.entries(DB.log||{}).map(([k,v])=>({k,...v}))
 const BONS=[["🍫","Un goûter surprise"],["🧽","Je fais la vaisselle (une semaine)"],["💆","Un massage"],["📺","Soirée série : tu choisis, je ne râle pas"],["🍝","Un repas maison préparé par moi"],["🎬","Un ciné de ton choix"],["🎁","Un Lego mystère"],["🔐","Un escape game"],["🍽️","Un resto de ton choix"],["🏴󠁧󠁢󠁳󠁣󠁴󠁿","Une activité en Écosse"]];
 const IT=[['pts','⭐','Étoiles',s=>s.pts,10],['scr','🔩','Clés à molette',s=>s.scr,5],['gem','💎','Gemmes',s=>s.gem,1],['hint','💡','Indices',s=>(s.inv||{}).hint||0,1],['joker','🃏','Jokers',s=>(s.inv||{}).joker||0,1],['dbl','✨','Points doublés',s=>(s.inv||{}).dbl||0,1],['jeton','🎟️','Jetons casino',s=>(s.inv||{}).jeton||0,1]];
 let MODE=null;
-function openForm(m){MODE=MODE==m?null:m;$('#bAtk').classList.toggle('on',MODE=='attack');$('#bGift').classList.toggle('on',MODE=='gift');drawForm()}
+function openForm(m){MODE=MODE==m?null:m;$('#bAtk').classList.toggle('on',MODE=='attack');$('#bGift').classList.toggle('on',MODE=='gift');$('#bBoss').classList.toggle('on',MODE=='boss');drawForm()}
 function drawForm(){const f=$('#form');if(!MODE){f.innerHTML='';return}const s=DB.state||{},atk=MODE=='attack';
+ if(MODE=='boss'){const Bt=s.boss||{},Ok=s.bossOk||{},D=s.days||{};
+  f.innerHTML=`<div class="frm"><h3>🎙️ Quel boss lui ouvrir ?</h3><p class="hint">Elle pourra l'auditionner même si elle n'a pas réussi le mini-jeu du jour. Une convocation apparaîtra dès qu'elle sera libre (pas pendant un jeu).</p>`+Object.keys(BOSS).map(d=>{const st=Bt[d]?'battu 🏆':Ok[d]?'déjà ouvert par toi':(D[d]&&D[d].d&&!D[d].l)?'déjà accessible (jeu réussi)':'fermé';return`<label class="ck"><input type="radio" name="bd" value="${d}" ${Bt[d]?'disabled':''}> ${esc(BOSS[d])} <small class="muted">· jour ${d} · ${st}</small></label>`}).join('')+`<textarea id="msg" placeholder="Un petit mot avec la convocation (facultatif)…"></textarea><button class="go" id="send">🎙️ Ouvrir ce boss</button></div>`;
+  $('#send').onclick=sendBoss;return}
  let h=`<div class="frm"><h3>${atk?'🦹 Que doit voler le pickpocket ?':'🎁 Que mettre dans le cadeau ?'}</h3><p class="hint">${atk?"Il attaquera dès qu'elle aura fini ce qu'elle fait (pas pendant un jeu). Elle devra taper sur lui pendant 10 s… mais il volera quand même ce que tu choisis.":"Un cadeau apparaîtra dès qu'elle sera libre ; elle l'ouvre en tapant dessus."}</p>`;
  for(const [k,ic,n,get,st] of IT){const have=get(s)||0;h+=`<div class="it"><span class="ic">${ic}</span><span class="nm">${n}<small>elle en a ${have}</small></span><span class="step"><button data-k="${k}" data-d="-${st}">−</button><input id="q_${k}" type="number" min="0" ${atk?`max="${have}"`:''} value="0" inputmode="numeric"><button data-k="${k}" data-d="${st}">+</button>${atk?`<button data-k="${k}" data-all="${have}" title="Tout">Tout</button>`:''}</span></div>`}
  if(atk){const B=(s.bons||[]).filter(b=>!b.u);h+=`<div class="sub">Ses bons pas encore utilisés</div>`+(B.length?B.map((b,i)=>`<label class="ck"><input type="checkbox" data-b="${i}"> ${esc(b.ic)} ${esc(b.n)}</label>`).join(''):'<p class="hint" style="margin:4px 0">Elle n\'a aucun bon à voler.</p>');f._bons=B}
@@ -151,10 +154,14 @@ async function send(){const f=$('#form'),items={};let any=false;for(const [k] of
  const msg=$('#msg').value.trim();if(!any&&!bons.length&&!msg){alert('Choisis au moins une chose.');return}
  const b=$('#send');b.disabled=true;b.textContent='Envoi…';
  try{const r=await fetch(URL0+'/cmd.json',{method:'POST',body:JSON.stringify({type:MODE,at:Date.now(),items,bons,msg})});if(!r.ok)throw 0;MODE=null;drawForm();$('#bAtk').classList.remove('on');$('#bGift').classList.remove('on')}catch(e){alert("L'envoi a échoué, réessaie.");b.disabled=false;b.textContent='Réessayer'}}
+async function sendBoss(){const r0=$('#form').querySelector('[name=bd]:checked');if(!r0){alert('Choisis un boss.');return}
+ const b=$('#send');b.disabled=true;b.textContent='Envoi…';
+ try{const r=await fetch(URL0+'/cmd.json',{method:'POST',body:JSON.stringify({type:'boss',d:+r0.value,at:Date.now(),msg:$('#msg').value.trim()})});if(!r.ok)throw 0;MODE=null;drawForm();$('#bBoss').classList.remove('on')}catch(e){alert("L'envoi a échoué, réessaie.");b.disabled=false;b.textContent='Réessayer'}}
 function renderSent(){const C=Object.entries(DB.cmd||{}).map(([k,v])=>({k,...v})).sort((a,b)=>b.at-a.at).slice(0,8);if(!C.length){$('#sent').innerHTML='';return}
  $('#sent').innerHTML='<div class="sub">Derniers envois</div>'+C.map(c=>{const what=[...Object.entries(c.items||{}).map(([k,v])=>{const x=IT.find(i=>i[0]==k);return(x?x[1]:k)+' '+v}),...(c.bons||[]).map(b=>b.ic+' '+b.n)].join(', ')||'un petit mot';
+  if(c.type=='boss')return`<div class="row"><span class="ic">🎙️</span><span class="tx">${esc(c.done?(c.done.res||''):'Ouvrir : '+(BOSS[c.d]||'jour '+c.d))}</span><span class="tm">${c.done?'✅ '+hm(c.done.at):'⏳ en attente'}</span></div>`;
   return`<div class="row"><span class="ic">${c.type=='attack'?'😈':'🎁'}</span><span class="tx">${esc(c.done?(c.done.res||'rien'):what)}${c.done&&c.type=='attack'?`<br><small class="muted">elle a tapé ${c.done.taps} fois</small>`:''}</span><span class="tm">${c.done?'✅ '+hm(c.done.at):'⏳ en attente'}</span></div>`}).join('')}
-$('#bAtk').onclick=()=>openForm('attack');$('#bGift').onclick=()=>openForm('gift');
+$('#bAtk').onclick=()=>openForm('attack');$('#bGift').onclick=()=>openForm('gift');$('#bBoss').onclick=()=>openForm('boss');
 function render(){renderLive();renderState();renderBoss();renderLog();renderSent();first=false}
 setInterval(()=>{renderLive();const g=$('#gdur');if(g&&DB.live&&DB.live.game)g.textContent=dur(DB.live.game.at)},1000);
 function connect(){let es;try{es=new EventSource(URL0+'.json')}catch(e){return fail()}

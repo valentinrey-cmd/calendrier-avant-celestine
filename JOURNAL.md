@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Suivi : Valentin peut ouvrir un boss à distance (version 1795953869)
+- Nouveau bouton « 🎙️ Ouvrir un boss » dans les actions du site/appli de suivi : on choisit un des 6 boss (avec son état : fermé, déjà accessible, déjà ouvert, battu) et un petit mot facultatif.
+- Côté calendrier, la commande arrive comme les cadeaux (dès qu'elle est libre, pas pendant un jeu) : « 📨 Convocation spéciale ! » avec « 🎙️ Y aller » (ouvre la case du jour) ou « Plus tard ». Le bouton « Auditionner » apparaît alors dans la case même si le mini-jeu n'est pas réussi. C'est gardé dans la partie (`S.bossOk`) et envoyé au suivi ; le journal du suivi note « 🎙️ Valentin ouvre l'audition de … ».
+- Fichiers : `suivi/index.html`, `2026/js/pickpocket.js`, `2026/js/jeu-du-jour.js`, `2026/js/etat.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Œuf caché du jour 24 : c'est bien la pièce du cœur de l'image (version 1795953641)
 - Bug trouvé par Valentin : l'indice dit « La pièce du cœur aime faire un tour de plus que les autres », mais l'œuf sortait en faisant tourner la 3e pièce du bord gauche en partant du bas. Le calcul du « centre » ne marchait que pour une grille impaire ; le puzzle fait 6 × 6, il prenait donc une pièce du bord.
 - Maintenant, l'œuf sort en touchant 4 fois de suite (un tour complet) une des pièces du centre de l'image : les 4 du milieu pour une grille paire, celle du milieu pour une grille impaire.

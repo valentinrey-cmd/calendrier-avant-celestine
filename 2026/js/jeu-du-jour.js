@@ -71,6 +71,8 @@ function startBox(d, msg) {
           ? `<p class="center"><span class="ribbon">✨ Points doublés activés pour ce jeu</span> <button class="alt sm" onclick="S.dblOn=0;save();startBox(${d})">Annuler</button></p>`
           : `<button class="alt" onclick="S.dblOn=${d};save();SFX('ok');startBox(${d})">✨ Utiliser Points doublés sur ce jeu (${S.inv.dbl})</button>`;
   }
+  // boss ouvert à distance par Valentin (suivi) même si le mini-jeu n'est pas réussi
+  if (!(st.done && !st.lost) && (S.bossOk || {})[d]) h += bossBtn(d);
   $('#gmsg').innerHTML = h + bossDev(d);
 }
 let lockY = 0;

@@ -170,6 +170,31 @@ function rcRun(c) {
         fin(took.map(t => t[0] + ' ' + t[1].replace(/<[^>]+>/g, '')).join(', '), taps);
       };
     };
+  } else if (c.type == 'boss') {
+    const d = +c.d,
+      B = bossCfg(d);
+    if (!B) {
+      ov.remove();
+      return fin('boss inconnu');
+    }
+    S.bossOk = S.bossOk || {};
+    S.bossOk[d] = Date.now();
+    save();
+    slog('🎙️', `Valentin ouvre l’audition de ${B.n} (jour ${d})`);
+    try {
+      SFX('ok');
+    } catch (_) {}
+    const res = `Audition de ${B.n} ouverte`;
+    ov.innerHTML = `<div class="rcbox"><div class="rcopen">${B.ic}</div><h2>📨 Convocation spéciale !</h2><p>Valentin t’ouvre l’audition de <b>${esc(B.n)}</b> (jour ${d}), même sans avoir réussi le mini-jeu. Tu la retrouves dans la case du jour ${d}.</p>${msg}<button id="rcgo">🎙️ Y aller</button><button class="alt" id="rcok">Plus tard</button></div>`;
+    $('#rcok').onclick = () => {
+      ov.remove();
+      fin(res);
+    };
+    $('#rcgo').onclick = () => {
+      ov.remove();
+      fin(res);
+      go('day', d);
+    };
   } else {
     const got = [];
     ov.innerHTML = `<div class="rcbox"><h2>🎁 Un cadeau est arrivé !</h2><p>Quelqu'un a pensé à toi… Touche le paquet pour l'ouvrir !</p><button class="rcgift" id="rcgf" aria-label="Ouvrir le cadeau">🎁</button></div>`;

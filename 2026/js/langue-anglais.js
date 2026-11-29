@@ -482,6 +482,8 @@ window.TRADUCTIONS_EN = {
   'Ce calendrier est protégé. Entre le code secret pour l’ouvrir.': 'This calendar is protected. Enter the secret code to open it.',
   '🔓 Ouvrir': '🔓 Open',
   'Mauvais code, réessaie 🙈': 'Wrong code, try again 🙈',
+  '📨 Convocation spéciale !': '📨 Special summons!',
+  '🎙️ Y aller': '🎙️ Go there',
   'Installer ce site en tant qu’application': 'Install this site as an app',
   'Installer la page en tant qu’appli': 'Install the page as an app',
   "J'ai hâte ❤️": "I can't wait ❤️",

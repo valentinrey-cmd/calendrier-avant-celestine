@@ -174,6 +174,7 @@ function syncSnap() {
     secret: S.secret ? { done: !!S.secret.done, score: S.secret.score || 0 } : null,
     boss: S.boss || {},
     bossTry: S.bossTry || {},
+    bossOk: S.bossOk || {},
     vids: (() => {
       try {
         return vidN();
