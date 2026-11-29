@@ -3055,9 +3055,9 @@ window.TRADUCTIONS_EN = {
   'CLIC. CLIC. CLIC. CLIC. Elle en a fait 34.': 'CLICK. CLICK. CLICK. CLICK. She took 34.',
   'Bellecour, la nuit. Eya sort d’une boutique, les bras chargés de sacs.':
     'Bellecour, at night. Eya comes out of a shop, arms full of bags.',
-  'Eya. Vendredi, tu es partie du TP à 11 h 30. Avant tout le monde. Pile quand…':
-    'Eya. On Friday, you left the lab class at 11:30. Before everyone else. Right when…',
-  '…quand je suis allée faire du shopping à Bellecour, oui. 🛍️': '…when I went shopping at Bellecour, yes. 🛍️',
+  'Eya. Vendredi, tu m’as dit que tu révisais à la BU. Les badges disent que tu n’y as jamais mis les pieds. Tu étais où ?':
+    'Eya. On Friday, you told me you were studying at the library. The badges say you never set foot there. Where were you?',
+  '…À Bellecour. Faire du shopping. Oui. 🛍️': '…At Bellecour. Shopping. Yes. 🛍️',
   'Attends. ATTENDS. Tu m’accuses, moi ?! C’est MOI qui t’ai envoyé le message !':
     'Wait. WAIT. You’re accusing ME?! I’m the one who sent you the message!',
   'Quel message ?': 'What message?',
@@ -3152,7 +3152,6 @@ window.TRADUCTIONS_EN = {
   '« J’étais à fond sur ma manip, je n’ai rien remarqué. »': "“I was fully into my experiment, I didn't notice anything.”",
   'Copine de promo. Elle était aussi au TP du vendredi matin.': "Classmate. She was also at Friday morning's lab.",
   '« J’ai pris quelques photos, comme d’hab. Je te les envoie si ça peut aider ! »': "“I took a few photos, as usual. I'll send them if it helps!”",
-  'Copine de promo. Vendredi, elle a quitté le TP avant la fin.': 'Classmate. On Friday, she left the lab before the end.',
   'Son grand frère, deux ans de plus qu’elle. Il était à Reyrieux tout le week-end.': 'Her big brother, two years older. He was in Reyrieux all weekend.',
   'Sa mère. Elle a accueilli Célestine à Reyrieux tout le week-end.': 'Her mother. She had Célestine over in Reyrieux all weekend.',
   'Collègue de Célestine à la pharmacie de Reyrieux, le samedi.': "Célestine's colleague at the Reyrieux pharmacy, on Saturdays.",
@@ -3201,7 +3200,7 @@ window.TRADUCTIONS_EN = {
   'Cours de pharmacie clinique': 'Clinical pharmacy class',
   'TD de statistiques': 'Statistics tutorial',
   'Cours de toxicologie': 'Toxicology class',
-  '« Je suis partie un peu plus tôt pour réviser à la BU. »': '“I left a bit early to study at the library.”',
+  '« Vendredi après le TP ? J’étais à la BU, à réviser. »': '“Friday after the lab? I was at the library, studying.”',
   'Je note sa déposition. À vous de voir ce qu’elle vaut. 🗂️': "I'm noting the statement. Up to you to judge what it's worth. 🗂️",
   'Dernière audition de la liste. Votre copain.': 'Last interview on the list. Your boyfriend.',
   'Lisez.': 'Read.',

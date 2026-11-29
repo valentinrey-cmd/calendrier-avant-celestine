@@ -56,9 +56,9 @@ const SUSP = [
     n: 'Eya',
     img: 'eya',
     r: 'Copine de fac (pharma)',
-    tr: ['🛍️ Adore Bellecour', '🧪 A quitté le TP en avance vendredi'],
-    d: 'Copine de promo. Vendredi, elle a quitté le TP avant la fin.',
-    dep: '« Je suis partie un peu plus tôt pour réviser à la BU. »',
+    tr: ['🛍️ Adore Bellecour', '🧪 Au TP vendredi matin'],
+    d: 'Copine de promo. Elle était aussi au TP du vendredi matin.',
+    dep: '« Vendredi après le TP ? J’étais à la BU, à réviser. »',
     a: 'Elle était à Bellecour… et c’est elle qui a vu quelque chose.'
   },
   {
@@ -713,7 +713,7 @@ const PIECES = [
       ['Bijoux', 'Interdits pendant les manipulations'],
       ['Où les ranger', 'Dans son sac ou sa trousse, avant d’entrer'],
       ['Vendredi 27', 'TP de 8 h 30 à 12 h 30, salle 214'],
-      ['Présents', 'Célestine, Nora, Erika, Eya (partie à 11 h 30)']
+      ['Présents', 'Célestine, Nora, Erika, Eya']
     ]
   },
   {
@@ -1000,7 +1000,7 @@ const AUD = {
       'Vendredi, on avait TP de 8 h 30 à 12 h 30.',
       'J’étais juste à côté de toi, sur la paillasse.',
       'Ta trousse ? Je ne l’ai jamais ouverte.',
-      'Eya est partie avant la fin, vers 11 h 30.'
+      'On a fini la manip pile à 12 h 30, comme d’hab.'
     ],
     lie: 2,
     ok: ['p_tp'],

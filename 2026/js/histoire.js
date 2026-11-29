@@ -510,8 +510,8 @@ Object.assign(STORY, {
     p: 'eya',
     l: [
       ['n', 'Bellecour, la nuit. Eya sort d’une boutique, les bras chargés de sacs.', { fx: 'bin' }],
-      ['c', 'Eya. Vendredi, tu es partie du TP à 11 h 30. Avant tout le monde. Pile quand…', { fx: 'cin' }],
-      ['b', '…quand je suis allée faire du shopping à Bellecour, oui. 🛍️'],
+      ['c', 'Eya. Vendredi, tu m’as dit que tu révisais à la BU. Les badges disent que tu n’y as jamais mis les pieds. Tu étais où ?', { fx: 'cin' }],
+      ['b', '…À Bellecour. Faire du shopping. Oui. 🛍️'],
       ['b', 'Attends. ATTENDS. Tu m’accuses, moi ?! C’est MOI qui t’ai envoyé le message !', { fx: ['shake', 'pop:💬'] }],
       ['c', 'Quel message ?'],
       [

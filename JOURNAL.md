@@ -4,6 +4,15 @@
 
 ---
 
+## 29/11/2026 · Enquête : on ne dit plus nulle part qu'Eya est partie tôt du TP (version 1795967707)
+- Seuls les badges de la BU (jour 19) doivent montrer qu'Eya ment : elle dit avoir révisé à la BU vendredi, et elle n'y a jamais badgé.
+- Règlement des TP (jour 10) : « Présents : Célestine, Nora, Erika, Eya » (plus de « partie à 11 h 30 »).
+- Fiche d'Eya : trait « 🧪 Au TP vendredi matin », description « Elle était aussi au TP du vendredi matin », déposition « Vendredi après le TP ? J'étais à la BU, à réviser. »
+- Audition de Nora : « Eya est partie avant la fin, vers 11 h 30 » remplacé par « On a fini la manip pile à 12 h 30, comme d'hab. »
+- Accusation d'Eya : Célestine lui oppose les badges (« Les badges disent que tu n'y as jamais mis les pieds. Tu étais où ? ») au lieu de son départ à 11 h 30.
+- Traductions anglaises mises à jour.
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/js/histoire.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Selfie de la BU : plus de bras en trop (version 1795967651)
 - Le bras posé sur l'épaule d'Eya faisait un 3e bras (son corps dessiné a déjà ses deux bras) : retiré, avec le bracelet qu'il portait. Le selfie montre simplement les quatre filles.
 - Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/index.html`, `2026/version.json`.
