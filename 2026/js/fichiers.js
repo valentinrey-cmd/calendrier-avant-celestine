@@ -173,7 +173,7 @@ const FICHIERS = {
     'media/photos/photo-32.jpg',
     'media/photos/photo-33.jpg',
     'media/photos/photo-34.jpg',
-    'media/puzzle/formulaire-accusation.webp',
+    'media/puzzle/formulaire-un-coeur.webp',
     'media/jeux/bar-1.jpg',
     'media/jeux/bar-2.jpg',
     'media/jeux/canyon.jpg',

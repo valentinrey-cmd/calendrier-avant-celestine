@@ -33,7 +33,7 @@ const ALIMG = {
 };
 /* ===================================================================== */
 
-const DEF_IMG = 'media/puzzle/formulaire-accusation.webp';
+const DEF_IMG = 'media/puzzle/formulaire-un-coeur.webp';
 const IMG_BAR = 'media/jeux/bar-1.jpg',
   IMG_BAR2 = 'media/jeux/bar-2.jpg',
   IMG_CANYON = 'media/jeux/canyon.jpg';
