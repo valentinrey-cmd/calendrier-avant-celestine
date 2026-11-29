@@ -475,6 +475,13 @@ window.TRADUCTIONS_EN = {
   'Installation annulée. Retouche le bouton quand tu veux, ou passe par le menu du navigateur.':
     'Installation cancelled. Tap the button again whenever you like, or use the browser menu.',
   'Installe ton appli 🎁': 'Install your app 🎁',
+  '🎁 Le fichier mystère': '🎁 The mystery file',
+  'Télécharge aussi le fichier mystère de Valentin : tu en auras besoin dans le jeu, sur le toit, dans la boîte aux lettres 📮. Il est un peu lourd : attends bien la fin du téléchargement.':
+    'Also download Valentin’s mystery file: you will need it in the game, on the roof, in the mailbox 📮. It is a bit heavy: wait until the download is complete.',
+  'Dossier n°24 🔒': 'Case file n°24 🔒',
+  'Ce calendrier est protégé. Entre le code secret pour l’ouvrir.': 'This calendar is protected. Enter the secret code to open it.',
+  '🔓 Ouvrir': '🔓 Open',
+  'Mauvais code, réessaie 🙈': 'Wrong code, try again 🙈',
   'Installer ce site en tant qu’application': 'Install this site as an app',
   'Installer la page en tant qu’appli': 'Install the page as an app',
   "J'ai hâte ❤️": "I can't wait ❤️",

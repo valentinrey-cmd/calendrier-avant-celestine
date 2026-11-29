@@ -6,6 +6,8 @@ const CLE_SAUVEGARDE = VERSION_TEST ? 'avent_test' : 'avent_v5';
 // Remise à zéro générale : changer cette date efface, une seule fois sur chaque appareil (au prochain lancement),
 // toute la progression : les 3 sauvegardes, la vraie partie et la version de test, la signature des CGU, la photo et les musiques importées.
 const REMISE_A_ZERO = '2026-11-26';
+// Code demandé au tout début pour ouvrir le calendrier (une seule fois par appareil, voir codeAcces() dans js/installation.js).
+const CODE_ACCES = '1601';
 try {
   if (localStorage.getItem('avent_raz') !== REMISE_A_ZERO) {
     Object.keys(localStorage)

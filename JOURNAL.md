@@ -4,6 +4,12 @@
 
 ---
 
+## 29/11/2026 · Code d'accès 1601 au démarrage, et le fichier mystère sur la page de téléchargement (version 1795952890)
+- **Code d'accès :** au tout premier lancement, un écran rose demande le code secret **1601** avant d'ouvrir le calendrier (sur le site, dans l'appli Android et sur iPad/iPhone). Un mauvais code fait trembler l'écran (« Mauvais code, réessaie 🙈 »). Le bon code est retenu sur l'appareil : il n'est demandé qu'une fois. Le suivi reçoit « 🔑 Code d'accès entré ». Le code se change dans `CODE_ACCES` (`js/config.js`).
+- **Page de téléchargement :** juste après le code, en ouvrant le lien du site dans le navigateur, on arrive sur la page « Installe ton appli » (téléchargement de l'appli, ou « Continuer dans le navigateur »). Elle propose maintenant aussi le bouton **« Télécharger le fichier mystère »**. La page `app.html` propose en plus « Ou continuer dans le navigateur » sur téléphone et tablette.
+- **Nouveau lien SwissTransfer** pour le fichier mystère (l'ancien expirait) : il sert partout (jeu, page de téléchargement, `app.html`).
+- Fichiers : `2026/js/config.js`, `2026/js/installation.js`, `2026/js/etat.js`, `2026/js/contenu.js`, `2026/css/05-album.css`, `2026/app.html`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Mode admin : triche « Toute la vitrine 3D » (version 1795909829)
 - Nouveau bouton ON/OFF dans le mode admin : « 🧊 Toute la vitrine 3D (triche) ». Sur ON, tous les souvenirs de la vitrine des Trésors sont ouverts, même ceux des boss pas encore battus. Sur OFF, ils se débloquent de nouveau selon les boss battus. Le réglage est gardé dans la partie (`S.vitTout`) et le suivi le note.
 - Fichiers : `2026/js/admin.js`, `2026/js/tresors.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.

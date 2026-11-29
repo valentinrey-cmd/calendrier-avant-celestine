@@ -25,6 +25,107 @@
   font-size: 0.85rem;
   min-height: 0;
 }
+#inst .imys {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 440px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #fff6;
+  box-shadow: inset 0 0 0 1px #fff9;
+  color: #5a0f33;
+  font-size: 0.9rem;
+}
+#inst .imys b {
+  font-size: 1.1rem;
+  color: #8a0f47;
+}
+#inst .imys .ibig {
+  margin-top: 8px;
+  color: #5a2a00;
+  text-decoration: none;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffd76a, #f0a020);
+  box-shadow: 0 5px 0 #a8650a;
+}
+#acces {
+  position: fixed;
+  inset: 0;
+  z-index: 10200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 20%, #ffe3ef, #ff9cc6 55%, #f0609c);
+  transition: opacity 0.4s;
+}
+#acces.fin {
+  opacity: 0;
+}
+#acces.non {
+  animation: anon 0.4s;
+}
+@keyframes anon {
+  25%,
+  75% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+#acces img {
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px #0008;
+}
+#acces h1 {
+  font:
+    2rem "Lilita One",
+    system-ui,
+    sans-serif;
+  color: #fff;
+  text-shadow: 0 3px 0 #0006;
+  margin: 14px 0 4px;
+}
+#acces .sub {
+  color: #5a0f33;
+  max-width: 360px;
+  margin: 6px 0;
+  min-height: 1.2em;
+}
+#acces input {
+  width: 180px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 2rem;
+  letter-spacing: 0.4em;
+  color: #5a0f33;
+  background: #fffd;
+  box-shadow: inset 0 2px 6px #0003;
+}
+#acces .ibig {
+  margin-top: 16px;
+  font:
+    1.2rem "Lilita One",
+    system-ui,
+    sans-serif;
+  padding: 12px 30px;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #4ff0a0, #0b9a52);
+  box-shadow: 0 5px 0 #064a2a;
+}
 #inst .ipt {
   position: fixed;
   top: calc(6px + env(safe-area-inset-top));

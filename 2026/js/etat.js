@@ -115,7 +115,7 @@ function syncReq(p, m, b) {
 }
 function instPend() {
   try {
-    return !!document.getElementById('inst') || (APP.web() && !APP.standalone() && !sessionStorage.getItem('instSkip'));
+    return !codeOk() || !!document.getElementById('inst') || (APP.web() && !APP.standalone() && !sessionStorage.getItem('instSkip'));
   } catch (_) {
     return false;
   }

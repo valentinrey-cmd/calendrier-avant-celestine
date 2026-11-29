@@ -111,6 +111,7 @@ function installScreen(force) {
  <div class="ist">${steps.map((t, i) => `<div><b class="n">${i + 1}</b><span>${t}</span></div>`).join('')}</div>
  ${canBtn ? `<button class="ibig" id="iand">📲 Installer</button>` : ''}${env == 'inapp' ? `<button class="ibig" id="ilink">🔗 Copier le lien</button>` : ''}
  <p class="sub" id="imsg" style="font-size:.85rem;margin-top:10px"></p>
+ <div class="imys"><b>🎁 Le fichier mystère</b><span>Télécharge aussi le fichier mystère de Valentin : tu en auras besoin dans le jeu, sur le toit, dans la boîte aux lettres 📮. Il est un peu lourd : attends bien la fin du téléchargement.</span><a class="ibig" href="${CONTENU.mysLien}" target="_blank" rel="noopener">📥 Télécharger le fichier mystère</a></div>
  ${prog ? `<button class="ibig" style="background:linear-gradient(145deg,#ffe27a,#ff9f1a);color:#3a1a00;box-shadow:0 5px 0 #a85a00" id="icode">📤 J’ai déjà joué ici : copier ma progression</button><p class="sub" style="font-size:.8rem;margin-top:6px">Dans l’appli, ouvre le menu de démarrage → ⚙️ Options → 📥 Coller un code pour la retrouver.</p>` : ''}
  <button class="ilow" id="iskip">Continuer dans le navigateur</button>`;
   document.body.appendChild(o);
@@ -165,10 +166,55 @@ addEventListener('appinstalled', () => {
   const m = document.getElementById('imsg');
   if (m) m.innerHTML = '🎉 Appli installée ! Ouvre <b>Dossier n°24</b> depuis ton écran d’accueil.';
 });
+/* ---------- Code d'accès (CODE_ACCES dans js/config.js), demandé une seule fois par appareil ---------- */
+function codeOk() {
+  try {
+    return localStorage.getItem('avent_code') === CODE_ACCES;
+  } catch (_) {
+    return true;
+  }
+}
+function codeAcces(suite) {
+  if (codeOk()) return suite();
+  if (document.getElementById('acces')) return;
+  const o = document.createElement('div');
+  o.id = 'acces';
+  o.innerHTML = `<img src="icon-anim.svg" alt=""><h1>Dossier n°24 🔒</h1><p class="sub">Ce calendrier est protégé. Entre le code secret pour l’ouvrir.</p>
+ <input id="acode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">
+ <button class="ibig" id="aok">🔓 Ouvrir</button><p class="sub" id="amsg"></p>`;
+  document.body.appendChild(o);
+  const i = o.querySelector('#acode'),
+    m = o.querySelector('#amsg'),
+    ok = () => {
+      if (i.value.trim() === CODE_ACCES) {
+        try {
+          localStorage.setItem('avent_code', CODE_ACCES);
+        } catch (_) {}
+        try {
+          slog('🔑', 'Code d’accès entré');
+        } catch (_) {}
+        o.classList.add('fin');
+        setTimeout(() => o.remove(), 400);
+        suite();
+      } else {
+        m.textContent = 'Mauvais code, réessaie 🙈';
+        i.value = '';
+        o.classList.remove('non');
+        o.offsetWidth;
+        o.classList.add('non');
+        i.focus();
+      }
+    };
+  o.querySelector('#aok').onclick = ok;
+  i.onkeydown = e => {
+    if (e.key == 'Enter') ok();
+  };
+  setTimeout(() => i.focus(), 100);
+}
 addEventListener('load', () =>
   setTimeout(() => {
     try {
-      installScreen();
+      codeAcces(installScreen);
     } catch (e) {
       console.error(e);
     }
