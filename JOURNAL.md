@@ -4,6 +4,11 @@
 
 ---
 
+## 29/11/2026 · Générique de fin : les testeurs à leur place (version 1795960038)
+- Justine, Luc et Tiffany sont ajoutés à la ligne existante « TESTEURS DU SITE » du générique de fin : « Gaspard, Alexandre, Victor, Justine, Luc et Tiffany ».
+- La partie « TESTEURS DU JEU » ajoutée juste avant (générique) et la ligne « Testeurs du jeu » des 🎬 Crédits du menu sont retirées, avec leurs traductions : les testeurs ne sont qu'à un seul endroit.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/menu-demarrer.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Toit : un bouton ✕ pour quitter (version 1795960014)
 - Sur le toit (« Livraison spéciale »), un bouton rond ✕ sous le 🏆 permet de quitter la partie à tout moment, sans rien livrer : le toit se ferme et on revient là où on était, sans essayer d'ouvrir un fichier. Le suivi note « 🚪 Quitte le toit ». Sur ordinateur, appuyer d'abord sur Échap pour libérer la souris.
 - Fichiers : `2026/js/musiques-jeux.js` (`.mysl-quit`, `quitte` dans `mysLancer()`), `2026/css/06-boss-playlist.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
