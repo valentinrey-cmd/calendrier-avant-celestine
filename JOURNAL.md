@@ -4,6 +4,10 @@
 
 ---
 
+## 29/11/2026 · Selfie de la BU : plus de bras en « boudin » (version 1795967410)
+- Les deux bras de Célestine (celui qui tient le téléphone en bas à gauche et celui levé en V) faisaient deux tubes de peau bizarres : retirés. Elle a maintenant le bras autour d'Eya, la main sur son épaule, et le bracelet (un seul cœur) se voit à son poignet.
+- Fichiers : `2026/js/enquete/suspects-pieces.js`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Dossier : selfie de la BU et resto de jeudi refaits, un seul cœur partout, plus de « touche pour repérer » (version 1795967250)
 - **Selfie de la BU (jour 5)** refait : les quatre filles côte à côte (Célestine devant, qui tient le téléphone), un V avec la main, le bracelet à son poignet avec **un seul cœur** et sans gros reflet blanc, le visage d'Eya moins rouge, carrures plus larges sous les visages.
 - **Resto de jeudi (jour 6)** refait de la même façon : Noémie, Célestine et Emma alignées, Célestine qui lève son verre, bracelet à **un seul cœur**, lumière chaude du resto.
