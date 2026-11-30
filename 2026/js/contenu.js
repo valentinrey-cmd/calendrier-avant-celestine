@@ -189,8 +189,8 @@ const CONTENU = {
     {
       titre: 'Notre voyage à Tenerife',
       date: '29 août 2026',
-      src: 'videos/4-tenerife.mp4',
-      poster: 'videos/4-tenerife.jpg',
+      src: 'videos/4-tenerife-souvenirs.mp4',
+      poster: 'videos/4-tenerife-souvenirs.jpg',
       ch: 'Nos voyages',
       apres: 'Tenerife'
     },

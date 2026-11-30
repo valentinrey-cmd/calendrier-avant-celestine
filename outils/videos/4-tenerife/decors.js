@@ -139,10 +139,11 @@ function sIntro(u, D) {
   x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('AOÛT 2026', W / 2, 142); x.restore();
 }
 
-function sPlage(u, D) {
-  const dive = smooth(2.9, 3.7, u); // 0 = plage, 1 = sous l'eau
+// m = 'plage' (sur le sable) ou 'mer' (sous l'eau, avec la tortue) : deux étapes séparées de la vidéo
+function sPlage(u, D, m) {
+  const dive = m == 'mer' ? 1 : 0;
   if (dive < 1) {
-    x.save(); x.translate(0, -dive * H);
+    x.save();
     x.fillStyle = vgrad([[0, '#3f8fd6'], [0.55, '#9fd0f2'], [0.7, '#e6f3fa']], 0, 330); x.fillRect(0, 0, W, 340);
     glow(230, 90, 260, '#fff6d8', 0.75); x.fillStyle = '#fffbe9'; circ(230, 90, 26);
     // le Teide au loin dans la brume
@@ -167,8 +168,8 @@ function sPlage(u, D) {
     x.restore();
   }
   if (dive > 0) { // sous l'eau : snorkeling avec une tortue
-    const v = u - 2.9;
-    x.save(); x.translate(0, (1 - dive) * H);
+    const v = u;
+    x.save();
     x.fillStyle = vgrad([[0, '#3fc0dd'], [0.45, '#1784b5'], [1, '#08355f']]); x.fillRect(0, 0, W, H);
     x.save(); x.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 7; i++) { const a = 80 + i * 140 + Math.sin(v * 0.7 + i) * 30; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(200,250,255,.22)'); g.addColorStop(1, 'rgba(200,250,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(a, 0); x.lineTo(a + 50, 0); x.lineTo(a - 60, H); x.lineTo(a - 150, H); x.fill(); }
@@ -430,15 +431,11 @@ function sMasca(u, D) {
 function sOutro(u, D) {
   x.fillStyle = vgrad([[0, '#141a30'], [1, '#2a1a2c']]); x.fillRect(0, 0, W, H);
   const R = rand(71); x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 22; i++) glow(R() * W, R() * H + Math.sin(u * 0.6 + i) * 10, 30 + R() * 50, ['#ff9a6a', '#ffd36b', '#9ab8ff'][i % 3], 0.12); x.restore();
-  // la vraie photo, en polaroïd
-  const a = smooth(0.2, 1.2, u), z = lerp(0.96, 1.02, u / D);
-  x.save(); x.globalAlpha = a; x.translate(W / 2, 270); x.rotate(-0.035); x.scale(z, z);
-  const pw = 430, ph = 288;
-  x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 30; x.shadowOffsetY = 12; x.fillStyle = '#fbf8f2'; x.fillRect(-pw / 2 - 16, -ph / 2 - 16, pw + 32, ph + 86); x.shadowBlur = 0; x.shadowOffsetY = 0;
-  const im = IMG.photo; if (im) { const s = Math.max(pw / im.width, ph / im.height); x.save(); x.beginPath(); x.rect(-pw / 2, -ph / 2, pw, ph); x.clip(); x.drawImage(im, -im.width * s / 2, -im.height * s / 2 + 10, im.width * s, im.height * s); x.restore(); }
-  x.fillStyle = '#3a3040'; x.font = 'italic 600 26px "Crimson Text"'; x.textAlign = 'center'; x.fillText('Tenerife · août 2026', 0, ph / 2 + 46);
-  x.restore();
-  const b = smooth(1.6, 2.6, u); x.save(); x.globalAlpha = b; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 12;
+  // les vraies photos, en polaroïds qui se posent l'une après l'autre (polaroid() est dans tenerife-bd.html)
+  polaroid(IMG['p_selfie-anaga'], 230, 300, 300, -0.12, (u - 0.1) / 0.8, null);
+  polaroid(IMG['p_combis'], 735, 290, 300, 0.1, (u - 0.5) / 0.8, null);
+  polaroid(IMG.photo, W / 2, 280, 430, -0.03, (u - 0.9) / 0.8, 'Tenerife · août 2026', lerp(1, 1.04, u / D));
+  const b = smooth(2.0, 3.0, u); x.save(); x.globalAlpha = b; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 12;
   x.font = 'italic 600 34px "Crimson Text"'; x.fillText('Notre plus beau voyage ❤', W / 2, 600); x.restore();
 }
 

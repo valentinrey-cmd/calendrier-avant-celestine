@@ -8,7 +8,15 @@
 window.SANS_SILHOUETTES = true; // on cache les petites silhouettes des décors
 const SKIN = '#f2c3a2', SKINL = '#d99b78';
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
-window.ready = Promise.all([window.ready, load('v', '../../../2026/media/persos/valentin.webp'), load('c', '../../../2026/media/persos/celestine.webp')]);
+// les vraies photos du voyage (dossier photos/) et la vraie vidéo du parapente (images extraites par render.py dans vframes/)
+const PHOTOS = ['crique', 'combis', 'coucher', 'etoiles', 'siam', 'rappel', 'groupe', 'arbre', 'selfie-anaga', 'santiago'];
+window.ready = Promise.all([window.ready, load('v', '../../../2026/media/persos/valentin.webp'), load('c', '../../../2026/media/persos/celestine.webp'),
+  ...PHOTOS.map(n => load('p_' + n, 'photos/' + n + '.jpg')), document.fonts.load('italic 600 26px "Crimson Text"')]);
+const VID = { t0: 0, n: 0 }; // segment de la vraie vidéo : début dans le montage, nombre d'images
+window.prep = t => { // avant chaque image : charge l'image de la vraie vidéo dont on a besoin
+  const i = Math.floor((t - VID.t0) * 30); if (!VID.n || i < 0 || i >= VID.n) return Promise.resolve();
+  return load('vid', 'vframes/v' + String(i + 1).padStart(4, '0') + '.jpg');
+};
 
 // ---------- personnage (même style que les autres vidéos de l'album) ----------
 // o : X,Y (pieds), rot, s, face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
@@ -74,24 +82,19 @@ const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
 
 // ---------- les étapes : le décor de la version illustrée + vous deux par-dessus ----------
 function bPlage(u, D) {
-  sPlage(u, D);
-  const dive = smooth(2.9, 3.7, u);
-  if (dive < 1) {
-    x.save(); x.translate(0, -dive * H);
-    person({ ...V, X: 330, Y: 610, s: 0.62, topSkin: 1, shorts: '#e0283f', armL: 0.3, armR: u > 1.6 ? 2.6 : 0.3 });
-    person({ ...C, X: 640, Y: 612, s: 0.58, topSkin: 1, bikini: '#ff6fa8', shorts: '#ff6fa8', mask: u > 1.8, armL: 0.3, armR: 0.3 + Math.sin(u * 4) * 0.1 });
-    B(u, 0.4, 1.8, 'On va voir les tortues ? 🐢', 330, 330);
-    B(u, 1.7, 2.9, 'Masque, tuba… c’est parti ! 🤿', 640, 340);
-    x.restore();
-  }
-  if (dive > 0) {
-    const v = u - 2.9; x.save(); x.translate(0, (1 - dive) * H);
-    const sw = Math.sin(v * 5) * 0.25;
-    person({ ...C, X: 300 + v * 22, Y: 200, rot: -Math.PI / 2 + 0.1, s: 0.4, topSkin: 1, bikini: '#ff6fa8', shorts: '#ff6fa8', mask: 1, armL: 2.6, armR: 0.3, legL: sw, legR: -sw, feet: '#2b6fe0' });
-    person({ ...V, X: 360 + v * 22, Y: 300, rot: -Math.PI / 2 + 0.05, s: 0.42, topSkin: 1, shorts: '#e0283f', mask: 1, armL: 2.8, armR: 0.2, legL: -sw, legR: sw, feet: '#2b6fe0' });
-    B(u, 4.4, 6.0, 'Une tortue !! 🐢', 330, 120);
-    x.restore();
-  }
+  sPlage(u, D, 'plage');
+  person({ ...V, X: 330, Y: 610, s: 0.62, topSkin: 1, shorts: '#e0283f', armL: 0.3, armR: u > 1.6 ? 2.6 : 0.3 });
+  person({ ...C, X: 640, Y: 612, s: 0.58, topSkin: 1, bikini: '#ff6fa8', shorts: '#ff6fa8', armL: 0.3, armR: 0.3 + Math.sin(u * 4) * 0.1 });
+  B(u, 0.5, 2.3, 'Enfin la plage ! ☀️', 330, 330);
+  B(u, 2.5, 4.3, 'On se baigne ? 🌊', 640, 340);
+}
+function bTortues(u, D) {
+  sPlage(u, D, 'mer');
+  const sw = Math.sin(u * 5) * 0.25;
+  person({ ...C, X: 300 + u * 22, Y: 200, rot: -Math.PI / 2 + 0.1, s: 0.4, topSkin: 1, bikini: '#ff6fa8', shorts: '#ff6fa8', mask: 1, armL: 2.6, armR: 0.3, legL: sw, legR: -sw, feet: '#2b6fe0' });
+  person({ ...V, X: 360 + u * 22, Y: 300, rot: -Math.PI / 2 + 0.05, s: 0.42, topSkin: 1, shorts: '#e0283f', mask: 1, armL: 2.8, armR: 0.2, legL: -sw, legR: sw, feet: '#2b6fe0' });
+  B(u, 1.6, 3.4, 'Une tortue !! 🐢', 330, 120);
+  B(u, 3.6, 5.2, 'Elle est énorme 😍', 420, 220);
 }
 function bCoucher(u, D) {
   sCoucher(u, D);
@@ -156,7 +159,7 @@ function bSantiago(u, D) {
   person({ ...V, X: 690, Y: 620, s: 0.56, top: '#ffffff', bot: '#26365e', phone: 1, armL: -0.5, armR: 2.5 });
   if (u > 2.4 && u < 2.75) { x.fillStyle = 'rgba(255,255,255,' + (1 - (u - 2.4) / 0.35) * 0.8 + ')'; x.fillRect(0, 0, W, H); }
   B(u, 0.5, 2.3, 'Une photo devant l’église ! 📸', 690, 340);
-  B(u, 2.9, 4.6, 'Elle est trop belle avec ses coupoles 😍', 600, 360);
+  B(u, 2.9, 4.6, 'Elle est trop belle 😍', 600, 360);
 }
 function bMasca(u, D) {
   sMasca(u, D);
@@ -166,23 +169,86 @@ function bMasca(u, D) {
   B(u, 2.9, 5.0, 'On reviendra, promis ? 🥹', 380, 350);
 }
 
+// ---------- le réel : les vraies photos et la vraie vidéo, par-dessus le dessin animé ----------
+// une photo en polaroïd : im, centre X,Y, côté max m, rotation r, k = arrivée (0 → 1), légende
+function polaroid(im, X, Y, m, r, k, cap, z = 1) {
+  if (!im || k <= 0) return;
+  const sc = Math.min(m / im.width, m / im.height), pw = im.width * sc, ph = im.height * sc, a = clamp(k * 2, 0, 1);
+  x.save(); x.globalAlpha = a; x.translate(X, Y + (1 - ease(k)) * -70); x.rotate(r + (1 - ease(k)) * 0.25); const e = lerp(1.18, 1, ease(k)); x.scale(e, e);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 28; x.shadowOffsetY = 12; x.fillStyle = '#fbf8f2';
+  x.fillRect(-pw / 2 - 14, -ph / 2 - 14, pw + 28, ph + (cap ? 70 : 28)); x.shadowBlur = 0; x.shadowOffsetY = 0;
+  x.save(); x.beginPath(); x.rect(-pw / 2, -ph / 2, pw, ph); x.clip(); x.drawImage(im, -pw * z / 2, -ph * z / 2, pw * z, ph * z); x.restore();
+  if (cap) { x.fillStyle = '#3a3040'; x.font = 'italic 600 25px "Crimson Text"'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(cap, 0, ph / 2 + 42); }
+  x.restore();
+}
+// fond : la photo floutée et assombrie, qui couvre l'écran
+function flou(im, a, z = 1.08) {
+  if (!im || a <= 0) return;
+  const s = Math.max(W / im.width, H / im.height) * z; x.save(); x.globalAlpha = a; x.filter = 'blur(18px) brightness(.55) saturate(1.1)';
+  x.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); x.restore();
+}
+// une scène « vraies photos » : L = [[photo, légende], …], dit = [qui, texte] (le personnage animé qui commente, en bas)
+const reel = (L, dit) => Object.assign((u, D) => {
+  const n = L.length, per = D / n, im0 = IMG['p_' + L[0][0]];
+  x.fillStyle = '#141a30'; x.fillRect(0, 0, W, H);
+  L.forEach(([p], i) => flou(IMG['p_' + p], i ? smooth(i * per - 0.2, i * per + 0.6, u) : 1, 1.08 + u * 0.01));
+  const deux = n == 2, m = deux ? 400 : 470;
+  L.forEach(([p, cap], i) => {
+    const k = (u - i * per - 0.15) / 0.8, im = IMG['p_' + p]; if (k <= 0) return;
+    const port = im.height > im.width;
+    // à deux photos : la 1re arrive au centre puis glisse à gauche quand la 2e arrive à droite
+    const X = deux ? (i ? W / 2 + 205 : lerp(W / 2, W / 2 - 205, smooth(per - 0.1, per + 0.7, u))) : W / 2;
+    polaroid(im, X, port ? 296 : 300, port ? m : (deux ? 400 : 560), i % 2 ? 0.045 : -0.04, clamp(k, 0, 1), cap, 1 + (u - i * per) * 0.012);
+  });
+  if (dit) { // vous deux, en dessin animé, qui regardez vos photos
+    const ap = smooth(0.6, 1.3, u), dy = (1 - ap) * 160;
+    x.save(); x.translate(0, dy);
+    person({ ...C, X: 80, Y: 735, s: 0.5, top: '#e8577a', bot: '#3a3f5a', armL: 0.2, armR: 2.3 + Math.sin(u * 3) * 0.15 });
+    person({ ...V, X: W - 80, Y: 735, s: 0.54, top: '#3a6aa0', bot: '#26365e', armL: 2.3 + Math.sin(u * 3 + 1) * 0.15, armR: 0.2 });
+    x.restore();
+    const [qui, txt] = dit; B(u, 1.0, D - 0.6, txt, qui == 'c' ? 140 : W - 140, 470 + dy);
+  }
+}, { nom: 'reel' + L.length });
+// la vraie vidéo du parapente, plein écran, dans un cadre de photo
+function rParapente(u, D) {
+  x.fillStyle = '#0d1424'; x.fillRect(0, 0, W, H);
+  const im = IMG.vid, k = smooth(0, 0.8, u), m = lerp(60, 0, k);
+  if (im) { x.save(); x.beginPath(); x.roundRect(m, m * 0.67, W - 2 * m, H - 1.34 * m, lerp(24, 0, k)); x.clip(); x.drawImage(im, 0, 0, W, H); x.restore(); }
+  x.save(); x.globalAlpha = smooth(0.5, 1.2, u) * (1 - smooth(D - 1.4, D - 0.8, u));
+  x.font = '800 22px Inter, system-ui'; x.textAlign = 'left'; x.textBaseline = 'middle';
+  x.fillStyle = 'rgba(0,0,0,.45)'; rr(24, H - 74, 290, 46, 23); x.fill(); x.fillStyle = '#fff'; x.fillText('🎥  Pour de vrai, au-dessus du Teide', 42, H - 51);
+  x.restore();
+}
+
 // ---------- le montage ----------
+// chaque étape : le dessin animé, puis les vraies photos (ou la vraie vidéo) qui arrivent par-dessus
 const SC_BD = [ // [fonction, durée, titre en haut]
   [sIntro, 4.6, null],
-  [bPlage, 6.4, 'La plage 🏖️'],
+  [bPlage, 5.0, 'La plage 🏖️'],
+  [reel([['crique', 'La plage']], ['v', 'Quelle vue ! 😍']), 4.2, null],
+  [bTortues, 6.0, 'Snorkeling avec les tortues 🐢'],
+  [reel([['combis', 'Prêts pour voir les tortues 🐢']], ['c', 'Nos combis 😎']), 4.2, null],
   [bCoucher, 5.6, 'Coucher de soleil sur le Teide 🌅'],
+  [reel([['coucher', 'Au-dessus de la mer de nuages']], ['v', 'Ta tête 😂']), 4.2, null],
   [bEtoiles, 6.2, 'Sous les étoiles ✨'],
+  [reel([['etoiles', 'Stargazing · la Voie lactée']]), 4.2, null],
   [bSiam, 5.2, 'Siam Park 🌊'],
+  [reel([['siam', 'Siam Park']], ['v', 'Trop bien, ce parc ! 💦']), 4.0, null],
   [bRappel, 5.2, 'Descente en rappel 🧗'],
+  [reel([['rappel', 'Célestine sur la corde'], ['groupe', 'Toute l’équipe du canyoning']], ['v', 'Trop fier de toi ❤️']), 7.0, null],
   [bAnaga, 5.4, 'La forêt d’Anaga 🌿'],
+  [reel([['arbre', 'Valentin, version singe 🐒'], ['selfie-anaga', 'Les crêtes d’Anaga']], ['c', 'N’importe quoi 🙄😂']), 7.0, null],
   [bParapente, 5.6, 'Parapente au-dessus des nuages 🪂'],
+  [rParapente, 12.0, null],
   [bSantiago, 5.0, 'Santiago del Teide ⛪'],
+  [reel([['santiago', 'Santiago del Teide']]), 4.2, null],
   [bMasca, 5.8, 'Masca 🏞️'],
-  [sOutro, 6.0, null],
+  [sOutro, 6.5, null],
 ];
 const XF = 0.9;
 const PLAN = []; { let t = 0; SC_BD.forEach(([f, d, n], i) => { PLAN.push({ f, t0: t, t1: t + d, n }); t += d - XF; }); }
 const DUR = PLAN[PLAN.length - 1].t1;
+{ const p = PLAN.find(p => p.f === rParapente); VID.t0 = p.t0; VID.n = 359; }
 function titre(txt, u, D) {
   const a = smooth(0.3, 0.9, u) * (1 - smooth(D - 1.1, D - 0.5, u)); if (a <= 0) return;
   x.save(); x.globalAlpha = a; x.font = 'italic 700 34px Georgia, "Times New Roman", serif'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = '#1d2a4a'; x.shadowOffsetY = 3; x.shadowBlur = 0;
@@ -202,5 +268,5 @@ function draw(t) {
   if (t < 0.6) { M.fillStyle = 'rgba(0,0,0,' + (1 - t / 0.6) + ')'; M.fillRect(0, 0, W, H); }
   if (t > DUR - 1.0) { M.fillStyle = 'rgba(0,0,0,' + clamp((t - (DUR - 1.0)) / 1.0, 0, 1) + ')'; M.fillRect(0, 0, W, H); }
 }
-window.draw = draw; window.DUR = DUR; window.PLAN = PLAN.map(p => [p.n, +p.t0.toFixed(2), +p.t1.toFixed(2)]);
+window.draw = draw; window.DUR = DUR; window.VID = VID; window.PLAN = PLAN.map(p => [p.f.nom || p.f.name, +p.t0.toFixed(2), +p.t1.toFixed(2)]);
 </script></body></html>

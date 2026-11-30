@@ -4,6 +4,13 @@
 
 ---
 
+## 30/11/2026 · Vidéo de Tenerife : dessin animé + vraies photos + vraie vidéo, musique « Riptide » (version 1796053322)
+- La vidéo n°4 de l'album mélange maintenant le dessin animé et le réel (1 min 39). Chaque étape commence dessinée, puis les vraies photos arrivent en polaroïds, et vos personnages animés passent la tête en bas avec une bulle : la crique, les combinaisons pour aller voir les tortues, le selfie au coucher de soleil, la photo stargazing, le plan de Siam Park, Célestine sur la corde du rappel et le groupe du canyoning, Valentin dans l'arbre et le selfie d'Anaga, l'église de Santiago del Teide. Le parapente montre 12 s de la vraie vidéo, avec son vrai son de vent. La fin est un collage de trois vrais polaroïds.
+- La plage et le snorkeling avec les tortues sont deux étapes séparées.
+- Musique : « Riptide » de Vance Joy (fichier envoyé par Valentin, gardé hors du dépôt), avec des bruitages synthétisés par-dessus (vagues, mouettes, plongeon et bulles, grillons, toboggan et splash, corde, oiseaux, cloches, déclic des polaroïds…).
+- La vidéo s'appelle maintenant `4-tenerife-souvenirs.mp4` (nouveau nom pour que les appareils ne gardent pas l'ancienne) ; l'ancienne `4-tenerife.mp4` et sa miniature sont supprimées, ainsi que l'ancienne musique au piano (`outils/videos/musique-nostalgique.py`).
+- Fichiers : `2026/videos/4-tenerife-souvenirs.mp4` et `.jpg`, `2026/js/contenu.js`, `outils/videos/4-tenerife/` (`tenerife-bd.html`, `decors.js`, `render.py`, `bruitages.py`, `photos/`, `parapente.mp4`, `parapente-son.wav`, `LISEZMOI.md`), `outils/videos/musique-nostalgique.py` (supprimé), `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Playlist : message de l'aléatoire raccourci (version 1796037702)
 - En mettant l'aléatoire, le message dit simplement « 🔀 Lecture aléatoire » (plus « jamais deux fois la même avant d'avoir tout écouté »). Traduction anglaise ajoutée.
 - Fichiers : `2026/js/musiques-jeux.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
