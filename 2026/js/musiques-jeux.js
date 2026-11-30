@@ -149,15 +149,25 @@ const MDB = (() => {
       if (L.length) slog('🎵', `Musiques passées dans les fichiers de l’appli Android (${L.length})`);
     }
     const o = {};
+    let pb = '';
     for (const it of L)
       try {
         const r = await fetch(NURL + encodeURIComponent(it.d), { cache: 'no-store' });
-        if (!r.ok) continue;
+        if (!r.ok) {
+          pb = pb || 'statut ' + r.status;
+          continue;
+        }
         const buf = await r.arrayBuffer();
         o[it.d] = { blob: new Blob([buf], { type: mime(buf, it.type, it.name) }), name: it.name, at: it.at };
-      } catch (_) {}
+      } catch (e) {
+        pb = pb || (e && e.name) || 'erreur';
+      }
     const nb = Object.keys(o).length;
-    if (nb < L.length) slog('⚠️', `Musiques de l’appli Android : ${nb}/${L.length} relues`);
+    if (nb < L.length)
+      slog(
+        '⚠️',
+        `Musiques de l’appli Android : ${nb}/${L.length} relues (${pb}${navigator.serviceWorker && navigator.serviceWorker.controller ? ', mode hors-ligne encore actif' : ''})`
+      );
     return o;
   };
   const lireIdb = async () => {

@@ -16,7 +16,22 @@ addEventListener('beforeinstallprompt', e => {
   const b = document.getElementById('iand');
   if (b) b.hidden = false;
 });
-if ('serviceWorker' in navigator && APP.web()) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// le mode hors-ligne du site (sw.js) : pas dans l'appli Android, qui a sa propre copie du site, et dont les musiques
+// (adresses …/__mus/) ne peuvent pas passer par lui. S'il y était déjà, on le retire et on recharge une fois.
+if ('serviceWorker' in navigator && APP.web() && !APP.native()) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && APP.native())
+  navigator.serviceWorker
+    .getRegistrations()
+    .then(rs => Promise.all(rs.map(r => r.unregister())))
+    .then(() => {
+      let deja = 1;
+      try {
+        deja = sessionStorage.getItem('avent_sansw');
+        sessionStorage.setItem('avent_sansw', '1');
+      } catch (_) {}
+      if (navigator.serviceWorker.controller && !deja) location.reload();
+    })
+    .catch(() => {});
 const SHARE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 function instEnv() {

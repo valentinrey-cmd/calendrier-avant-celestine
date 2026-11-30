@@ -4,6 +4,12 @@
 
 ---
 
+## 30/11/2026 · Appli Android : plus de mode hors-ligne du site dans l'appli (musiques « 0/24 ») (version 1796036906)
+- Le suivi affichait « Musiques de l'appli Android : 0/24 relues » : les 24 musiques sont rangées dans l'appli, mais l'ancien mode hors-ligne du site (`sw.js`) était encore actif et bloquait leur relecture.
+- Dans l'appli Android, le mode hors-ligne du site n'est plus installé (l'appli a déjà sa propre copie du site pour le hors-ligne). S'il était déjà là, il est retiré et la page se recharge une fois toute seule (`js/installation.js`). Sur le site et sur iPad, rien ne change.
+- Le message du suivi dit maintenant pourquoi une musique n'a pas pu être relue (statut, mode hors-ligne encore actif ou non).
+- Fichiers : `2026/js/installation.js`, `2026/js/musiques-jeux.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Appli Android : les musiques du fichier mystère sont bien retrouvées (version 1796036747)
 - Après l'ouverture du fichier mystère dans l'appli Android, la playlist disait « Cette chanson n'est pas encore sur cet appareil ». Les musiques étaient bien rangées dans les fichiers de l'appli, mais la page les redemande par l'adresse `…/__mus/<clé>`, et le mode hors-ligne (`sw.js`) attrapait cette demande et la renvoyait sur Internet (où elles n'existent pas) : l'appli ne la voyait jamais. Le mode hors-ligne laisse maintenant passer ces adresses jusqu'à l'appli.
 - Si certaines musiques ne peuvent pas être relues, le suivi reçoit « ⚠️ Musiques de l'appli Android : x/y relues ».
