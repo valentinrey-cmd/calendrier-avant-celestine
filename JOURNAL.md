@@ -4,6 +4,10 @@
 
 ---
 
+## 30/11/2026 · Page de téléchargement : la nouvelle icône s'affiche vraiment (version 1796036197)
+- Sur la page de téléchargement (et les écrans du code et de l'installation), les téléphones gardaient l'ancienne image en mémoire sous son nom. Le fichier s'appelle maintenant `icone-bracelet.svg` (nom jamais vu, donc forcément téléchargé) ; `icon-anim.svg` n'existe plus.
+- Fichiers : `2026/icone-bracelet.svg` (renommé), `2026/app.html`, `2026/js/installation.js`, `2026/sw.js`, `outils/icone/`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Nouvelle icône : le vrai bracelet, sur fond rose (version 1796036113)
 - L'ancienne icône (dossier en kraft, nuit bleu-noir, bracelet à plusieurs cœurs) est remplacée partout. La nouvelle montre **le vrai bracelet** en gros plan : son cœur rose taillé, serti dans ses griffes, et la maille forçat dorée, sur un fond rose framboise lumineux (plus de fond sombre), avec « N°24 » en doré et quelques étoiles. Elle est photographiée à partir du modèle 3D du bracelet (fait avec les photos du vrai).
 - Partout : écran d'accueil iPad/iPhone (profil `avent.mobileconfig` refait), appli Android, icône du site, écran du code et de l'installation (version animée : les étoiles scintillent), fausse mise à jour.

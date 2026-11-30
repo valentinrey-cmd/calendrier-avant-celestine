@@ -108,7 +108,7 @@ def main():
         f'<animateTransform attributeName="transform" type="scale" additive="sum" values=".4;1;.4" dur="2.4s" begin="{dl}s" repeatCount="indefinite"/></path>'
     )
     stars = ''.join(star(x * 512, y * 512, r / 2, dl) for x, y, r, dl in ((0.66, 0.36, 34, 0), (0.33, 0.62, 20, 0.8), (0.74, 0.6, 16, 1.5), (0.24, 0.3, 14, 1.1)))
-    open(os.path.join(APP, 'icon-anim.svg'), 'w').write(
+    open(os.path.join(APP, 'icone-bracelet.svg'), 'w').write(
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">'
         '<defs><clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath></defs>'
         f'<g clip-path="url(#r)"><image width="512" height="512" href="data:image/jpeg;base64,{j}" xlink:href="data:image/jpeg;base64,{j}"/>{stars}</g></svg>\n'

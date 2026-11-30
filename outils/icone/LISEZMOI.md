@@ -4,7 +4,7 @@ L'icône montre **le vrai bracelet** (son modèle 3D `2026/3d/bracelet.glb`, fai
 
 - `photo.html` : la prise de vue du bracelet (model-viewer, angle et cadrage).
 - `fabrique.py` : prend la photo, compose l'icône et écrit tout d'un coup :
-  `2026/icon-512.png`, `icon-192.png`, `icon-180.png`, `icon.svg`, `icon-anim.svg` (étoiles qui scintillent, écran du code et de l'installation) et les icônes Android (`android/app/src/main/res/mipmap-*/ic_launcher.png`).
+  `2026/icon-512.png`, `icon-192.png`, `icon-180.png`, `icon.svg`, `icone-bracelet.svg` (étoiles qui scintillent, écran du code et de l'installation) et les icônes Android (`android/app/src/main/res/mipmap-*/ic_launcher.png`).
 
 Lancer depuis la racine du dépôt : `python3 outils/icone/fabrique.py` (Google Chrome, playwright, Pillow).
 

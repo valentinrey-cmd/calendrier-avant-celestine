@@ -108,7 +108,7 @@ function installScreen(force) {
   o.id = 'inst';
   if (document.getElementById('smo')) o.style.zIndex = 10000; // ouvert depuis les options du menu de démarrage : passe devant lui
   const steps = instSteps(env);
-  o.innerHTML = `${env == 'ios' ? '<div class="ipt">👆</div>' : ''}<img src="icon-anim.svg" alt=""><h1>Installe ton appli 🎁</h1><p class="sub">Ton calendrier de l’Avent devient une vraie appli : une icône rien qu’à toi, en plein écran, sans le navigateur.</p>${/chromea|samsung|ffa/.test(env) ? `<a class="ibig" href="avent.apk" download="Avent.apk" style="display:inline-block;margin:0 0 6px;color:#fff;text-decoration:none;border-radius:999px">📥 Télécharger l’appli Android</a><p class="sub" style="font-size:.85rem">Ouvre le fichier <b>Avent.apk</b> téléchargé, autorise l’installation si Android le demande, puis touche <b>Installer</b>.</p><p class="sub" style="opacity:.6;font-size:.8rem;margin:4px 0 8px">— ou version web —</p>` : ''}
+  o.innerHTML = `${env == 'ios' ? '<div class="ipt">👆</div>' : ''}<img src="icone-bracelet.svg" alt=""><h1>Installe ton appli 🎁</h1><p class="sub">Ton calendrier de l’Avent devient une vraie appli : une icône rien qu’à toi, en plein écran, sans le navigateur.</p>${/chromea|samsung|ffa/.test(env) ? `<a class="ibig" href="avent.apk" download="Avent.apk" style="display:inline-block;margin:0 0 6px;color:#fff;text-decoration:none;border-radius:999px">📥 Télécharger l’appli Android</a><p class="sub" style="font-size:.85rem">Ouvre le fichier <b>Avent.apk</b> téléchargé, autorise l’installation si Android le demande, puis touche <b>Installer</b>.</p><p class="sub" style="opacity:.6;font-size:.8rem;margin:4px 0 8px">— ou version web —</p>` : ''}
  <div class="ist">${steps.map((t, i) => `<div><b class="n">${i + 1}</b><span>${t}</span></div>`).join('')}</div>
  ${canBtn ? `<button class="ibig" id="iand">📲 Installer</button>` : ''}${env == 'inapp' ? `<button class="ibig" id="ilink">🔗 Copier le lien</button>` : ''}
  <p class="sub" id="imsg" style="font-size:.85rem;margin-top:10px"></p>
@@ -189,7 +189,7 @@ function codeAcces(suite) {
   if (document.getElementById('acces')) return;
   const o = document.createElement('div');
   o.id = 'acces';
-  o.innerHTML = `<img src="icon-anim.svg" alt=""><h1>Dossier n°24 🔒</h1><p class="sub">Ce calendrier est protégé. Entre le code secret pour l’ouvrir.</p>
+  o.innerHTML = `<img src="icone-bracelet.svg" alt=""><h1>Dossier n°24 🔒</h1><p class="sub">Ce calendrier est protégé. Entre le code secret pour l’ouvrir.</p>
  <input id="acode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">
  <button class="ibig" id="aok">🔓 Ouvrir</button><p class="sub" id="amsg"></p>`;
   document.body.appendChild(o);
