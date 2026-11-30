@@ -4,6 +4,10 @@
 
 ---
 
+## 30/11/2026 · Playlist : message de l'aléatoire raccourci (version 1796037702)
+- En mettant l'aléatoire, le message dit simplement « 🔀 Lecture aléatoire » (plus « jamais deux fois la même avant d'avoir tout écouté »). Traduction anglaise ajoutée.
+- Fichiers : `2026/js/musiques-jeux.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Playlist : l'ordre aléatoire est tiré une fois, comme sur Spotify (version 1796037562)
 - Avant, en aléatoire, chaque « Suivant » tirait une musique au hasard parmi celles qui restaient, et « Précédent » ne la remettait pas dans l'ordre : en avançant, reculant puis ré-avançant, on n'avait pas les mêmes musiques.
 - Maintenant, mettre l'aléatoire (ou toucher « 🔀 Aléatoire ») tire **un ordre complet une seule fois**. Suivant / Précédent avancent et reculent dans cet ordre : deux en avant puis deux en arrière redonnent les mêmes musiques. Choisir une musique à la main se place dessus sans changer l'ordre. En boucle, on recommence le même ordre. Seul le fait de décocher puis remettre l'aléatoire tire un nouvel ordre. La file « À suivre » ajoutée à la main passe avant, puis on reprend l'ordre là où on était.

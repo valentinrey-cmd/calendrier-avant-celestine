@@ -341,7 +341,7 @@ const YTM = (() => {
             seqNeuve(); // nouvel ordre (aléatoire ou normal), en partant de la musique en cours
             b.classList.toggle('on', S.shuf !== false);
             toast(
-              S.shuf !== false ? '🔀 Lecture aléatoire : jamais deux fois la même avant d’avoir tout écouté' : "➡️ Lecture dans l'ordre"
+              S.shuf !== false ? '🔀 Lecture aléatoire' : "➡️ Lecture dans l'ordre"
             );
             qPaint();
           } else if (a == 'r') {

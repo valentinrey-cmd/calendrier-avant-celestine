@@ -637,6 +637,7 @@ window.TRADUCTIONS_EN = {
   'Les flammes': 'Flames',
   'Les fourmis les plus malignes se contentent souvent de deux places.': 'The smartest ants are often happy with two spots.',
   'Les hiboux, eux, ne dorment jamais…': 'Owls, on the other hand, never sleep…',
+  '🔀 Lecture aléatoire': '🔀 Shuffle',
   'Les meilleures mémoires ne regardent jamais deux fois en vain.': 'The best memories never look twice in vain.',
   'Célestine met 40 minutes de plus à trouver le sommeil. 😴': 'Célestine takes 40 more minutes to fall asleep. 😴',
   "Les points gagnés au casino s'ajoutent à ton solde mais ne font pas monter ton niveau.":
