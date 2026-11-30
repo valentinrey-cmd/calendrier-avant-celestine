@@ -336,7 +336,7 @@ function smOpen(force, at) {
                 if (k == 'fxbg') snowCount();
               }
               if (k == 'music') {
-                v ? MUS.play('noir', 0.035) : MUS.stop();
+                v ? MUS.play(MUS.fond(), 0.035) : MUS.stop();
               }
             } catch (_) {}
           })

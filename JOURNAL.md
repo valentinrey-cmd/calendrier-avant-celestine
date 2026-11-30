@@ -4,6 +4,11 @@
 
 ---
 
+## 30/11/2026 · Jeu terminé : une musique de fond festive (version 1796056340)
+- Une fois le boss final battu (`S.vbDone`), la musique de fond du calendrier n'est plus le thème « noir » mais **« fete »** : la même mélodie, passée en majeur, plus vive (126 au lieu de 96), avec des clochettes deux octaves plus haut. Elle démarre dès la fermeture du générique.
+- `MUS.fond()` (`js/musique.js`) choisit le thème du calendrier ; `bgm()` ne relance plus la musique si le bon thème joue déjà ; l'interrupteur Musique du menu utilise aussi `MUS.fond()`.
+- Fichiers : `2026/js/musique.js`, `2026/js/records-missions-transfert.js`, `2026/js/menu-demarrer.js`, `2026/js/boss/boss-final.js`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Album : enregistrer les photos et les vidéos dans la galerie (version 1796055005)
 - Dans l'album ouvert, nouveau bouton **« 📥 Enregistrer dans la galerie »** : on choisit les photos ou les vidéos (seulement celles déjà débloquées). Dans le zoom d'une photo, « 📥 Enregistrer la photo » ; dans le lecteur vidéo, « 📥 Enregistrer ».
 - **iPad / iPhone** : un 2e bouton « 📲 Enregistrer dans Photos » ouvre le menu de partage d'Apple → « Enregistrer l'image / la vidéo / N éléments » → app Photos.

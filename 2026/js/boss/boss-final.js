@@ -2765,6 +2765,9 @@ function vCredits() {
     setTimeout(() => {
       o.remove();
       try {
+        bgm(); // la musique de fête du calendrier (le jeu est fini)
+      } catch (_) {}
+      try {
         go('cal');
       } catch (_) {
         try {

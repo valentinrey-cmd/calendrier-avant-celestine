@@ -131,6 +131,13 @@ const MUS = (() => {
       w: 'triangle',
       n: 'C5:2 B4:1.5 A4:.5 G4:3 F4:1 E4:2 D4:2 C4:3 G4:1 A4:3 A4:1 B4:3 B4:1 C5:6 R:1 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 E4:1 E4:1 E4:1 E4:.5 F4:.5 G4:3 F4:.5 E4:.5 D4:1 D4:1 D4:1 D4:.5 E4:.5 F4:3 E4:.5 D4:.5 C4:1 C5:2 A4:1 G4:1.5 F4:.5 E4:1 F4:1 E4:2 D4:2 C4:4'
     },
+    // le thème de fond quand le jeu est terminé : la mélodie de « noir », passée en majeur, plus vive, avec des clochettes (o2)
+    fete: {
+      bpm: 126,
+      w: 'triangle',
+      o2: 1,
+      n: 'A3:.75 C#4:.25 E4:.5 F#4:.5 E4:1 R:.5 A3:.5 C#4:.75 E4:.25 A4:.5 G#4:.5 F#4:.5 E4:1.5 R:.5 E4:.5 F#4:.75 E4:.25 D4:.5 C#4:.5 B3:1 E4:1 A3:.75 C#4:.25 E4:.5 A4:.5 B4:1 C#5:.5 R:.5 D5:.5 C#5:.5 B4:.5 G#4:.5 A4:.5 B4:.5 A4:1.5 E5:.5 A5:1 R:1'
+    },
     rest: {
       bpm: 132,
       w: 'triangle',
@@ -229,6 +236,19 @@ const MUS = (() => {
           o.connect(g).connect(out);
           o.start(tt);
           o.stop(tt + dur + 0.05);
+          if (sg.o2) {
+            // clochettes : la même note, deux octaves plus haut, très courte
+            const c = A.createOscillator(),
+              k = A.createGain();
+            c.type = 'sine';
+            c.frequency.value = f * 4;
+            k.gain.setValueAtTime(0.0001, tt);
+            k.gain.exponentialRampToValueAtTime(0.16, tt + 0.01);
+            k.gain.exponentialRampToValueAtTime(0.0001, tt + 0.35);
+            c.connect(k).connect(out);
+            c.start(tt);
+            c.stop(tt + 0.4);
+          }
           if (Math.abs(beat - Math.round(beat)) < 0.01 && Math.round(beat) % 2 == 0) {
             const b = A.createOscillator(),
               h = A.createGain();
@@ -259,6 +279,7 @@ const MUS = (() => {
     play,
     stop,
     day: d => play(BY[d] || 'enquete'),
+    fond: () => (typeof S != 'undefined' && S.vbDone ? 'fete' : 'noir'), // la musique du calendrier : festive une fois le jeu fini
     get cur() {
       return cur;
     },

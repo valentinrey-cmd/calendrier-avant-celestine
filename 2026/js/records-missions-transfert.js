@@ -407,8 +407,9 @@ function bgm() {
   } catch (_) {}
   try {
     if (!bgmOn() || document.getElementById('gwin')) return;
-    if (MUS.cur && MUS.cur.startsWith('bg')) return;
-    MUS.play('noir', 0.025);
+    const f = MUS.fond();
+    if (MUS.cur == f) return;
+    MUS.play(f, 0.025);
     MUS._bg = 1;
   } catch (_) {}
 }
