@@ -4,6 +4,12 @@
 
 ---
 
+## 30/11/2026 · Nouvelle icône : le vrai bracelet, sur fond rose (version 1796036113)
+- L'ancienne icône (dossier en kraft, nuit bleu-noir, bracelet à plusieurs cœurs) est remplacée partout. La nouvelle montre **le vrai bracelet** en gros plan : son cœur rose taillé, serti dans ses griffes, et la maille forçat dorée, sur un fond rose framboise lumineux (plus de fond sombre), avec « N°24 » en doré et quelques étoiles. Elle est photographiée à partir du modèle 3D du bracelet (fait avec les photos du vrai).
+- Partout : écran d'accueil iPad/iPhone (profil `avent.mobileconfig` refait), appli Android, icône du site, écran du code et de l'installation (version animée : les étoiles scintillent), fausse mise à jour.
+- Nouvel outil `outils/icone/` pour la refaire (voir son `LISEZMOI.md`).
+- Fichiers : `2026/icon-512.png`, `icon-192.png`, `icon-180.png`, `icon.svg`, `icon-anim.svg`, `2026/avent.mobileconfig`, `android/app/src/main/res/mipmap-*/ic_launcher.png`, `outils/icone/` (nouveau), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · iPad : passage en revue et corrections préventives (version 1796035923)
 - Vérifié pour la tablette Apple de Célestine : la syntaxe du code passe jusqu'à Safari 12, et le vibreur, le plein écran, le son, le partage et la sélection du fichier mystère sont bien protégés. Aucune date lue d'une façon que Safari refuse.
 - **Boîtes à pizza (boss final)** : même piège que pour Valentin (une animation pouvait empêcher la boîte de se soulever sur iPad, et donc cacher où est le bracelet). Corrigé.
