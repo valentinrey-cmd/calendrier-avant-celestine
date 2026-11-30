@@ -4,6 +4,11 @@
 
 ---
 
+## 30/11/2026 · Vidéo de Tenerife : le parapente à la fin (version 1796053711)
+- Le parapente (le dessin puis la vraie vidéo) passe à la fin du voyage, après Masca et juste avant le collage final. Musique et bruitages recalés.
+- Nouveau nom `4-tenerife-voyage.mp4` / `.jpg` (pour que les appareils ne gardent pas la version d'avant) ; `4-tenerife-souvenirs.*` supprimés.
+- Fichiers : `2026/videos/4-tenerife-voyage.mp4` et `.jpg`, `2026/js/contenu.js`, `outils/videos/4-tenerife/tenerife-bd.html`, `outils/videos/4-tenerife/LISEZMOI.md`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Vidéo de Tenerife : dessin animé + vraies photos + vraie vidéo, musique « Riptide » (version 1796053322)
 - La vidéo n°4 de l'album mélange maintenant le dessin animé et le réel (1 min 39). Chaque étape commence dessinée, puis les vraies photos arrivent en polaroïds, et vos personnages animés passent la tête en bas avec une bulle : la crique, les combinaisons pour aller voir les tortues, le selfie au coucher de soleil, la photo stargazing, le plan de Siam Park, Célestine sur la corde du rappel et le groupe du canyoning, Valentin dans l'arbre et le selfie d'Anaga, l'église de Santiago del Teide. Le parapente montre 12 s de la vraie vidéo, avec son vrai son de vent. La fin est un collage de trois vrais polaroïds.
 - La plage et le snorkeling avec les tortues sont deux étapes séparées.

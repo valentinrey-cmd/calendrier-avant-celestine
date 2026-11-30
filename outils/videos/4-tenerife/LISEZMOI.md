@@ -14,9 +14,9 @@ Ordre du voyage :
 6. Siam Park, puis le vrai plan du parc.
 7. La descente en rappel, puis Célestine sur la corde et le groupe du canyoning sous l'arche.
 8. La forêt d'Anaga, puis Valentin accroché à l'arbre et le selfie sur les crêtes.
-9. Le parapente (dessin), puis 12 s de la vraie vidéo (`parapente.mp4`, son d'origine dans `parapente-son.wav`).
-10. Santiago del Teide, puis la vraie photo de l'église.
-11. Masca (dessin seulement).
+9. Santiago del Teide, puis la vraie photo de l'église.
+10. Masca (dessin seulement).
+11. Le parapente (dessin), puis 12 s de la vraie vidéo (`parapente.mp4`, son d'origine dans `parapente-son.wav`) : le final.
 12. Fin : collage de trois vrais polaroïds, « Notre plus beau voyage ».
 
 Fichiers :
@@ -36,8 +36,8 @@ python3 render.py frames          # les images + plan.json
 python3 bruitages.py              # bruitages.wav
 ffmpeg -y -i riptide.mp3 -i bruitages.wav -filter_complex "[0:a]atrim=0:99.1,asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st=95.6:d=3.5,volume=0.8,aresample=44100,aformat=channel_layouts=mono[m];[1:a]volume=1.0[b];[m][b]amix=inputs=2:normalize=0,alimiter=limit=0.95[o]" -map "[o]" -ac 1 -ar 44100 son.wav
 ffmpeg -y -framerate 30 -i frames/f%04d.png -i son.wav -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -ac 1 -ar 44100 -shortest -movflags +faststart ../../../2026/videos/4-tenerife-souvenirs.mp4
-ffmpeg -y -ss 95 -i ../../../2026/videos/4-tenerife-souvenirs.mp4 -frames:v 1 -vf scale=640:427 -q:v 3 ../../../2026/videos/4-tenerife-souvenirs.jpg
+  -c:a aac -b:a 128k -ac 1 -ar 44100 -shortest -movflags +faststart ../../../2026/videos/4-tenerife-voyage.mp4
+ffmpeg -y -ss 95 -i ../../../2026/videos/4-tenerife-voyage.mp4 -frames:v 1 -vf scale=640:427 -q:v 3 ../../../2026/videos/4-tenerife-voyage.jpg
 ```
 
 - Si la durée change (affichée par `render.py`), adapte `atrim` et le fondu (`afade=…:st=`) de la musique.
