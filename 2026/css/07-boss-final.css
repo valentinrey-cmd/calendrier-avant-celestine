@@ -1622,9 +1622,13 @@ body.fini h1 {
 
 .vb-cc.off-l {
   transform: translateX(-170%) !important;
+  opacity: 0 !important;
+  animation: none !important;
 }
 .vb-cv.off-r {
   transform: translateX(170%) !important;
+  opacity: 0 !important;
+  animation: none !important;
 }
 .vb-cc.gone {
   transform: translateX(260%) !important;

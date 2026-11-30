@@ -4,6 +4,11 @@
 
 ---
 
+## 30/11/2026 · Installation iPad/iPhone : la bonne icône ; plus de Valentin qui traîne dans les scènes (version 1796035048)
+- **Installation iPad/iPhone** (« ⚡ Installer l'appli » sur la page de téléchargement) : le profil `avent.mobileconfig` contenait encore l'ancienne icône (le sapin avec la photo de Célestine). Il a maintenant l'icône actuelle (le dossier n°24), et de nouveaux identifiants internes pour que l'iPad le reprenne bien. Le nom et l'adresse ne changent pas. L'appli Android avait déjà le bon visuel.
+- **Scènes de l'histoire** (prologue où Célestine présente les suspects à Pépin, etc.) : Valentin, caché hors de l'image tant qu'il n'entre pas, pouvait apparaître et glisser de gauche à droite sur certains appareils (une animation passait par-dessus sa position « hors de l'image »). Un personnage pas encore entré est maintenant aussi invisible et sans animation (même chose pour Célestine avant son entrée).
+- Fichiers : `2026/avent.mobileconfig`, `2026/css/07-boss-final.css`, `2026/index.html`, `2026/version.json`.
+
 ## 29/11/2026 · Dossier : l'agrandissement du selfie s'ouvre directement en 3D (version 1795971221)
 - La pièce « Agrandissement du selfie » (jour 20) n'affiche plus le dessin rond du labo : elle ouvre directement le cœur en 3D (avec la trace de colle), titre « Agrandissement du selfie », sous-titre « Le vide-poche de 7 h 51, agrandi par le Dr Rodolphe. Fais-le tourner. ». Nouveau type de pièce `k: 'v3'` (`obj:` = l'objet de `OBJ3D`), ouvert par `pieceOpen()` ; retour au dossier par « Retour ». Le dessin `PH.zoom` et son bouton 3D sont supprimés, traductions mises à jour.
 - Fichiers : `2026/js/enquete/dossier-accusation.js`, `2026/js/enquete/suspects-pieces.js`, `2026/js/vue-3d.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
