@@ -775,6 +775,7 @@
   padding: 20px;
   background: #07030ad9;
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   animation: alnf 0.3s ease-out;
 }
 #alnew.out {
@@ -1030,6 +1031,7 @@
   justify-content: center;
   background: #07030ae8;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   transition: opacity 0.25s;
 }

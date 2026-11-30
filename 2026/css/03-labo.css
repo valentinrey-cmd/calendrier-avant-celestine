@@ -1009,6 +1009,7 @@ label,
   }
 }
 #gwin .pgwrap {
+  max-width: min(340px, calc((100vh - 270px) * 300 / 520));
   max-width: min(340px, calc((100dvh - 270px) * 300 / 520));
 }
 .okb {

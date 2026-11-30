@@ -4,6 +4,16 @@
 
 ---
 
+## 30/11/2026 · iPad : passage en revue et corrections préventives (version 1796035923)
+- Vérifié pour la tablette Apple de Célestine : la syntaxe du code passe jusqu'à Safari 12, et le vibreur, le plein écran, le son, le partage et la sélection du fichier mystère sont bien protégés. Aucune date lue d'une façon que Safari refuse.
+- **Boîtes à pizza (boss final)** : même piège que pour Valentin (une animation pouvait empêcher la boîte de se soulever sur iPad, et donc cacher où est le bracelet). Corrigé.
+- **Panneaux flous** (tuto, nouvelles photos de l'album, zoom de l'album, joie du toit, CGU) : le flou n'existait pas sur les iPad avant iPadOS 18, il est ajouté pour eux.
+- **Tailles d'écran** : 6 jeux (et le labo) calculaient leur taille avec une unité inconnue des iPad avant iPadOS 15.4 ; ils ont maintenant une taille de secours.
+- **Appui long** : dans les jeux et les scènes, un appui long ne sélectionne plus le texte et n'ouvre plus le menu « Enregistrer l'image » (on peut toujours écrire dans les champs). **Double toucher** : il ne zoome plus la page (on peut toujours pincer pour zoomer).
+- `CLAUDE.md` : nouvelle règle « iPad (Safari) » pour ne plus refaire ces erreurs.
+- Rien ne change à l'écran sur ordinateur.
+- Fichiers : `2026/css/01-base.css`, `2026/css/02-mini-jeux.css`, `2026/css/03-labo.css`, `2026/css/04-oeufs-casino-succes.css`, `2026/css/05-album.css`, `2026/css/06-boss-playlist.css`, `2026/css/07-boss-final.css`, `2026/css/11-menu-demarrer.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Installation iPad/iPhone : la bonne icône ; plus de Valentin qui traîne dans les scènes (version 1796035048)
 - **Installation iPad/iPhone** (« ⚡ Installer l'appli » sur la page de téléchargement) : le profil `avent.mobileconfig` contenait encore l'ancienne icône (le sapin avec la photo de Célestine). Il a maintenant l'icône actuelle (le dossier n°24), et de nouveaux identifiants internes pour que l'iPad le reprenne bien. Le nom et l'adresse ne changent pas. L'appli Android avait déjà le bon visuel.
 - **Scènes de l'histoire** (prologue où Célestine présente les suspects à Pépin, etc.) : Valentin, caché hors de l'image tant qu'il n'entre pas, pouvait apparaître et glisser de gauche à droite sur certains appareils (une animation passait par-dessus sa position « hors de l'image »). Un personnage pas encore entré est maintenant aussi invisible et sans animation (même chose pour Célestine avant son entrée).

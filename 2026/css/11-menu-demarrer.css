@@ -860,6 +860,7 @@ html.sm-lock #warmz {
   z-index: 9992;
   background: #0c1035e6;
   backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   animation: smIn 0.3s;
   overflow: hidden;
   cursor: pointer;

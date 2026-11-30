@@ -162,6 +162,8 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  /* iPad : pas de zoom quand on touche vite deux fois (on peut toujours pincer pour zoomer) */
+  touch-action: manipulation;
 }
 /* le fond dégradé est une couche fixe à part (au lieu d'un « background fixed », qui oblige la tablette à tout repeindre à chaque défilement) */
 body::after {

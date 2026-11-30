@@ -1384,6 +1384,7 @@
   justify-content: center;
   background: #0b0620b3;
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   color: #fff;
   text-align: center;
   padding: 20px;

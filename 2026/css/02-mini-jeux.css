@@ -1491,6 +1491,10 @@ html.gl body {
   position: fixed;
   inset: 0;
   z-index: 15;
+  /* iPad : un appui long dans un jeu ne sélectionne pas le texte et n'ouvre pas le menu des images */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   background: #000c;
   display: flex;
   align-items: center;
@@ -1498,6 +1502,12 @@ html.gl body {
   padding: calc(env(safe-area-inset-top, 0px) + 8px) 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
   overscroll-behavior: contain;
   animation: gwi 0.22s ease;
+}
+#gwin input,
+#gwin textarea,
+#gwin [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 @keyframes gwi {
   from {
@@ -2117,6 +2127,7 @@ html.gl body {
   touch-action: none;
 }
 .tet2 canvas {
+  width: min(70vw, 290px, calc((100vh - 250px) * 0.555));
   width: min(70vw, 290px, calc((100dvh - 250px) * 0.555));
   height: auto;
   border-radius: 12px;
@@ -2219,6 +2230,7 @@ html.gl body {
 }
 .phw img {
   max-width: 100%;
+  max-height: calc(100vh - 230px);
   max-height: calc(100dvh - 230px);
   border-radius: 14px;
   border: 3px solid var(--o);
@@ -2246,6 +2258,7 @@ html.gl body {
 }
 .spi {
   position: relative;
+  width: min(100%, 560px, calc((100vh - 250px) / 2 / 0.58));
   width: min(100%, 560px, calc((100dvh - 250px) / 2 / 0.58));
   line-height: 0;
   border-radius: 10px;
@@ -2312,6 +2325,7 @@ html.gl body {
     flex-direction: row;
   }
   .spi {
+    width: min(48%, calc((100vh - 230px) / 0.58));
     width: min(48%, calc((100dvh - 230px) / 0.58));
   }
 }
@@ -2572,6 +2586,7 @@ body.playing #vbtn {
   -webkit-user-select: none;
 }
 .fbw canvas {
+  width: min(100%, 360px, calc((100vh - 230px) * 0.667));
   width: min(100%, 360px, calc((100dvh - 230px) * 0.667));
   height: auto;
   border-radius: 14px;

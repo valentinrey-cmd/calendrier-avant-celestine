@@ -1571,6 +1571,7 @@ p.vc-b {
     inset 0 0 18px #0003;
   touch-action: none;
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 .mysl-joy i {
   position: absolute;
