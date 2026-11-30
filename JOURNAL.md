@@ -4,6 +4,12 @@
 
 ---
 
+## 30/11/2026 · Appli Android : les musiques du fichier mystère sont bien retrouvées (version 1796036747)
+- Après l'ouverture du fichier mystère dans l'appli Android, la playlist disait « Cette chanson n'est pas encore sur cet appareil ». Les musiques étaient bien rangées dans les fichiers de l'appli, mais la page les redemande par l'adresse `…/__mus/<clé>`, et le mode hors-ligne (`sw.js`) attrapait cette demande et la renvoyait sur Internet (où elles n'existent pas) : l'appli ne la voyait jamais. Le mode hors-ligne laisse maintenant passer ces adresses jusqu'à l'appli.
+- Si certaines musiques ne peuvent pas être relues, le suivi reçoit « ⚠️ Musiques de l'appli Android : x/y relues ».
+- Pas besoin de réinstaller l'appli ni de rouvrir le fichier : fermer et rouvrir l'appli (deux fois si besoin, le temps que le mode hors-ligne se mette à jour).
+- Fichiers : `2026/sw.js`, `2026/js/musiques-jeux.js`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Page de téléchargement : la nouvelle icône s'affiche vraiment (version 1796036197)
 - Sur la page de téléchargement (et les écrans du code et de l'installation), les téléphones gardaient l'ancienne image en mémoire sous son nom. Le fichier s'appelle maintenant `icone-bracelet.svg` (nom jamais vu, donc forcément téléchargé) ; `icon-anim.svg` n'existe plus.
 - Fichiers : `2026/icone-bracelet.svg` (renommé), `2026/app.html`, `2026/js/installation.js`, `2026/sw.js`, `outils/icone/`, `2026/index.html`, `2026/version.json`.

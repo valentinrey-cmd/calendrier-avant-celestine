@@ -156,6 +156,8 @@ const MDB = (() => {
         const buf = await r.arrayBuffer();
         o[it.d] = { blob: new Blob([buf], { type: mime(buf, it.type, it.name) }), name: it.name, at: it.at };
       } catch (_) {}
+    const nb = Object.keys(o).length;
+    if (nb < L.length) slog('⚠️', `Musiques de l’appli Android : ${nb}/${L.length} relues`);
     return o;
   };
   const lireIdb = async () => {

@@ -10,6 +10,8 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.pathname.endsWith('.mp4') || u.pathname.endsWith('version.json') || r.headers.has('range')) return;
+  // musiques gardées par l'appli Android (…/__mus/<clé>) : seule l'appli sait les servir, il ne faut pas les demander à Internet
+  if (u.pathname.includes('/__mus/')) return;
   // pages et code : réseau d'abord (toujours la dernière version), le cache si pas de connexion
   if (r.mode === 'navigate' || /(\.html|\.js|\.css|\/)$/.test(u.pathname)) {
     e.respondWith(fetch(r.url, { cache: 'no-store', credentials: 'same-origin' })
