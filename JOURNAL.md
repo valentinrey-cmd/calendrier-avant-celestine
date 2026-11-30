@@ -4,6 +4,13 @@
 
 ---
 
+## 30/11/2026 · Playlist : l'ordre aléatoire est tiré une fois, comme sur Spotify (version 1796037562)
+- Avant, en aléatoire, chaque « Suivant » tirait une musique au hasard parmi celles qui restaient, et « Précédent » ne la remettait pas dans l'ordre : en avançant, reculant puis ré-avançant, on n'avait pas les mêmes musiques.
+- Maintenant, mettre l'aléatoire (ou toucher « 🔀 Aléatoire ») tire **un ordre complet une seule fois**. Suivant / Précédent avancent et reculent dans cet ordre : deux en avant puis deux en arrière redonnent les mêmes musiques. Choisir une musique à la main se place dessus sans changer l'ordre. En boucle, on recommence le même ordre. Seul le fait de décocher puis remettre l'aléatoire tire un nouvel ordre. La file « À suivre » ajoutée à la main passe avant, puis on reprend l'ordre là où on était.
+- Le bouton « 🔀 Aléatoire » de l'onglet playlist met bien l'aléatoire (avant, si l'aléatoire était coupé, il lisait dans l'ordre).
+- L'ordre est gardé dans la partie (`S.mseq`, nouveau champ ; `S.mord` n'est plus utilisé).
+- Fichiers : `2026/js/musiques-jeux.js` (`SEQ`, `pos`, `seqNeuve()`, `seqMaj()`, `voisine()`, `next()`, `playCtx()`), `2026/js/playlist-voix.js`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Appli Android : plus de mode hors-ligne du site dans l'appli (musiques « 0/24 ») (version 1796036906)
 - Le suivi affichait « Musiques de l'appli Android : 0/24 relues » : les 24 musiques sont rangées dans l'appli, mais l'ancien mode hors-ligne du site (`sw.js`) était encore actif et bloquait leur relecture.
 - Dans l'appli Android, le mode hors-ligne du site n'est plus installé (l'appli a déjà sa propre copie du site pour le hors-ligne). S'il était déjà là, il est retiré et la page se recharge une fois toute seule (`js/installation.js`). Sur le site et sur iPad, rien ne change.

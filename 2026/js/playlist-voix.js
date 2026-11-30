@@ -81,7 +81,7 @@ function plInner() {
   const last = S.mlast && !YTM.on() ? L.find(x => String(x.jour) == String(S.mlast.j)) : null;
   return `${
     nAll
-      ? `<div class="plhd"><button onclick="YTM.playCtx(window.__plTab=='fav'?'fav':'all')">🔀 Aléatoire</button><button class="alt" onclick="S.shuf=false;save();YTM.playCtx(window.__plTab=='fav'?'fav':'all')">▶ Tout lire</button></div>${last ? `<button class="plres" onclick="YTM.resume()">⏯ Reprendre <b>${esc(songOf(last.jour, { t: last.titre }).t)}</b> à ${Math.floor((S.mlast.p || 0) / 60)}:${String(Math.floor((S.mlast.p || 0) % 60)).padStart(2, '0')}</button>` : ''}
+      ? `<div class="plhd"><button onclick="S.shuf=true;save();YTM.playCtx(window.__plTab=='fav'?'fav':'all')">🔀 Aléatoire</button><button class="alt" onclick="S.shuf=false;save();YTM.playCtx(window.__plTab=='fav'?'fav':'all')">▶ Tout lire</button></div>${last ? `<button class="plres" onclick="YTM.resume()">⏯ Reprendre <b>${esc(songOf(last.jour, { t: last.titre }).t)}</b> à ${Math.floor((S.mlast.p || 0) / 60)}:${String(Math.floor((S.mlast.p || 0) % 60)).padStart(2, '0')}</button>` : ''}
  <div class="pltb">${[
    ['all', 'Tout', nAll],
    ['fav', '❤️ Favoris', nFav],

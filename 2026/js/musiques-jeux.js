@@ -338,7 +338,7 @@ const YTM = (() => {
           } else if (a == 's') {
             S.shuf = S.shuf === false;
             save();
-            ORD = [];
+            seqNeuve(); // nouvel ordre (aléatoire ou normal), en partant de la musique en cours
             b.classList.toggle('on', S.shuf !== false);
             toast(
               S.shuf !== false ? '🔀 Lecture aléatoire : jamais deux fois la même avant d’avoir tout écouté' : "➡️ Lecture dans l'ordre"
@@ -574,11 +574,10 @@ const YTM = (() => {
   function stopGame() {
     if (mode == 'game') stop();
   }
-  function list(i, keep, back) {
-    if (!keep) {
+  function list(i, keep, fq) {
+    if (!keep && ctx != 'all') {
       ctx = 'all';
-      HIST.push(li);
-      ORD = ORD.filter(j => j !== i);
+      SEQ = [];
     }
     const L = CONTENU.playlist || [],
       x = L[i];
@@ -588,19 +587,24 @@ const YTM = (() => {
       return;
     }
     li = i;
+    dansQ = !!fq;
+    // une musique choisie à la main : on se place dessus dans l'ordre déjà tiré (l'ordre ne change pas)
+    if (!fq) {
+      seqMaj();
+      if (!SEQ.includes(i)) SEQ.splice(pos + 1, 0, i);
+      pos = SEQ.indexOf(i);
+      S.mseq = SEQ.slice();
+    }
     try {
       MUS.stop();
       MUS._bg = 0;
     } catch (_) {}
-    if (HIST.length > 60) HIST.splice(0, HIST.length - 60);
     mode = 'list';
     ui(songOf(x.jour, { t: x.titre, a: x.artiste }), 1, x.jour);
     go(URLS[String(x.jour)], S.mvol == null ? 0.85 : S.mvol / 100, 0);
     S.mplays = S.mplays || {};
     S.mplays[x.jour] = (S.mplays[x.jour] || 0) + 1;
     S.mlast = { j: x.jour, p: 0 };
-    ORD = ORD.filter(j => j !== i);
-    S.mord = ORD.slice();
     save();
     try {
       plMark();
@@ -608,9 +612,14 @@ const YTM = (() => {
     setTimeout(msync, 300);
     qPaint();
   }
-  let ORD = [],
+  // L'ordre de lecture est tiré UNE fois (comme Spotify / Deezer) : SEQ = toute la liste dans l'ordre de lecture
+  // (mélangée si l'aléatoire est mis), pos = où on en est. Suivant / Précédent avancent et reculent dedans,
+  // donc deux en avant puis deux en arrière redonnent les mêmes musiques. Un nouvel ordre n'est tiré que si on
+  // remet l'aléatoire (ou « Aléatoire » / « Tout lire »). La file « À suivre » (Q) passe avant, sans changer l'ordre.
+  let SEQ = [],
+    pos = 0,
     Q = [],
-    HIST = [],
+    dansQ = false,
     slp = 0,
     ctx = 'all';
   const mrep = () => (S.mrep == null ? 1 : S.mrep);
@@ -627,34 +636,56 @@ const YTM = (() => {
     }
     return a;
   };
-  function ordFill() {
+  // un nouvel ordre, qui commence par la musique en cours (si elle en fait partie)
+  function seqNeuve() {
+    const A = avail(),
+      reste = A.filter(j => j !== li);
+    SEQ = S.shuf === false ? A.slice() : (A.includes(li) ? [li] : []).concat(shuf(reste));
+    pos = SEQ.indexOf(li); // -1 si elle n'en fait pas partie : « Suivant » donne alors la 1re de l'ordre
+    S.mseq = SEQ.slice();
+    save();
+  }
+  // l'ordre gardé, mis à jour sans le mélanger : les nouvelles musiques (case ouverte) vont à la fin
+  function seqMaj() {
+    if (!SEQ.length && Array.isArray(S.mseq) && ctx == 'all') SEQ = S.mseq.filter(j => L_()[j]);
     const A = avail();
-    if (!ORD.length && Array.isArray(S.mord)) ORD = S.mord.filter(j => A.includes(j));
-    ORD = ORD.filter(j => A.includes(j) && j !== li);
-    if (!ORD.length) {
-      ORD = shuf(A.filter(j => j !== li));
+    if (!SEQ.length) return seqNeuve();
+    if (S.shuf === false) {
+      SEQ = A.slice();
+    } else for (const j of A) if (!SEQ.includes(j)) SEQ.push(j);
+    const p = SEQ.indexOf(li);
+    if (p >= 0 && !dansQ) pos = p;
+  }
+  // la musique à l'écart d de la position (en sautant celles qui ne sont plus disponibles), ou -1
+  function voisine(d, boucle) {
+    seqMaj();
+    const n = SEQ.length;
+    let p = pos;
+    for (let k = 0; k < n; k++) {
+      p += d;
+      if (p < 0 || p >= n) {
+        if (!boucle) return -1;
+        p = (p + n) % n;
+      }
+      if (okI(SEQ[p])) return p;
     }
-    S.mord = ORD.slice();
-    return ORD;
+    return -1;
   }
   function upcoming(n) {
-    const A = avail(),
-      out = [...Q];
-    if (S.shuf !== false) {
-      out.push(...ordFill());
-    } else {
-      const k = A.indexOf(li);
-      for (let i = 1; i <= A.length && out.length < n; i++) {
-        const j = A[(k + i) % A.length];
-        if (j !== li) out.push(j);
-      }
+    seqMaj();
+    const out = [...Q],
+      N = SEQ.length;
+    for (let k = 1; k < N && out.length < n; k++) {
+      const p = pos + k;
+      if (p >= N && mrep() == 0) break;
+      const j = SEQ[p % N];
+      if (okI(j) && j !== li) out.push(j);
     }
     return out.slice(0, n);
   }
   function next(dir, auto) {
-    const A = avail();
-    if (!A.length) return;
-    if (auto && mrep() == 2) return list(li, 1, 1);
+    if (!avail().length) return;
+    if (auto && mrep() == 2) return list(li, 1, dansQ);
     if (auto && slp === 'end') {
       slp = 0;
       pz = 'jeu';
@@ -667,50 +698,26 @@ const YTM = (() => {
         au.currentTime = 0;
         return;
       }
-      if (HIST.length) return list(HIST.pop(), 1, 1);
-      if (S.shuf === false) {
-        const k = A.indexOf(li);
-        return list(A[(k - 1 + A.length) % A.length], 1, 1);
-      }
-      au.currentTime = 0;
-      return;
-    }
-    if (Q.length) {
-      HIST.push(li);
-      return list(Q.shift(), 1);
-    }
-    if (S.shuf !== false) {
-      if (!ORD.length && Array.isArray(S.mord)) ORD = S.mord.slice();
-      let O = ORD.filter(j => A.includes(j) && j !== li);
-      if (!O.length) {
-        if (auto && mrep() == 0) {
-          pz = 'jeu';
-          au.pause();
-          toast('🎵 Tout a été écouté !');
-          return;
-        }
-        O = shuf(A.slice());
-        if (O[0] === li && O.length > 1) [O[0], O[1]] = [O[1], O[0]];
-      }
-      const j = O.shift();
-      ORD = O;
-      S.mord = O.slice();
-      HIST.push(li);
-      return list(j, 1);
-    }
-    const k = A.indexOf(li);
-    let p = k + 1;
-    if (p >= A.length) {
-      if (auto && mrep() == 0) {
-        pz = 'jeu';
-        au.pause();
-        toast('🎵 Fin de la playlist');
+      // depuis une musique de la file « À suivre » : on revient à celle de l'ordre
+      if (dansQ && okI(SEQ[pos])) return list(SEQ[pos], 1);
+      const p = voisine(-1, true);
+      if (p < 0 || SEQ[p] === li) {
+        au.currentTime = 0;
         return;
       }
-      p = 0;
+      pos = p;
+      return list(SEQ[p], 1);
     }
-    HIST.push(li);
-    return list(A[p], 1);
+    if (Q.length) return list(Q.shift(), 1, 1);
+    const p = voisine(1, !(auto && mrep() == 0));
+    if (p < 0 || (p <= pos && auto && mrep() == 0)) {
+      pz = 'jeu';
+      au.pause();
+      toast(S.shuf !== false ? '🎵 Tout a été écouté !' : '🎵 Fin de la playlist');
+      return;
+    }
+    pos = p;
+    return list(SEQ[p], 1);
   }
   function playCtx(c, first) {
     ctx = c || 'all';
@@ -719,17 +726,13 @@ const YTM = (() => {
       toast(ctx == 'fav' ? '🤍 Aucun favori pour l’instant' : '🎵 Aucune chanson disponible');
       return;
     }
-    ORD = [];
-    S.mord = null;
     Q = [];
-    HIST = [];
     if (first == null) {
       if (S.shuf === false) first = A[0];
       else first = A[Math.floor(Math.random() * A.length)];
     }
     li = first;
-    ORD = shuf(A.filter(j => j !== first));
-    S.mord = ORD.slice();
+    seqNeuve();
     list(first, 1);
   }
   function qAdd(i) {
@@ -756,10 +759,13 @@ const YTM = (() => {
         (e.onclick = ev => {
           ev.stopPropagation();
           const j = +e.dataset.j;
-          Q = Q.filter(z => z !== j);
-          ORD = ORD.filter(z => z !== j);
-          HIST.push(li);
-          list(j, 1);
+          if (Q.includes(j)) {
+            Q = Q.filter(z => z !== j);
+            list(j, 1, 1);
+          } else {
+            pos = Math.max(0, SEQ.indexOf(j));
+            list(j, 1);
+          }
         })
     );
   }
