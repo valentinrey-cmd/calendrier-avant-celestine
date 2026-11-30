@@ -205,6 +205,34 @@ public class MainActivity extends Activity {
       new File(musDir(), c + ".txt").delete();
       return new File(musDir(), c + ".bin").delete();
     }
+    // Album : le fichier reçu par fileBegin/fileChunk va dans la galerie du téléphone
+    // (Images ou Vidéos, dossier « Dossier 24 »). Avant Android 10 : dans le dossier de l'appli.
+    @JavascriptInterface public String galEnd(String mime) {
+      try {
+        os.close(); os = null;
+        if (Build.VERSION.SDK_INT < 29) { // vieux Android : dans le dossier de l'appli
+          File d = getExternalFilesDir(Environment.DIRECTORY_PICTURES); File f = new File(d, tmp.getName());
+          try (InputStream in = new FileInputStream(tmp); OutputStream out = new FileOutputStream(f)) {
+            byte[] buf = new byte[1 << 16]; int n; while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+          }
+          tmp.delete();
+          return "path:" + f.getAbsolutePath();
+        }
+        boolean vid = mime != null && mime.startsWith("video");
+        ContentValues v = new ContentValues();
+        v.put(MediaStore.MediaColumns.DISPLAY_NAME, tmp.getName());
+        v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+        v.put(MediaStore.MediaColumns.RELATIVE_PATH, (vid ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES) + "/Dossier 24");
+        v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri u = getContentResolver().insert(vid ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+        try (InputStream in = new FileInputStream(tmp); OutputStream out = getContentResolver().openOutputStream(u)) {
+          byte[] buf = new byte[1 << 16]; int n; while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        }
+        v.clear(); v.put(MediaStore.MediaColumns.IS_PENDING, 0); getContentResolver().update(u, v, null, null);
+        tmp.delete();
+        return "ok";
+      } catch (Exception e) { return "err:" + e.getMessage(); }
+    }
     @JavascriptInterface public void fileShare() {
       runOnUiThread(() -> {
         try {

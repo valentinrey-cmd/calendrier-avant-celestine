@@ -4,6 +4,14 @@
 
 ---
 
+## 30/11/2026 · Album : enregistrer les photos et les vidéos dans la galerie (version 1796055005)
+- Dans l'album ouvert, nouveau bouton **« 📥 Enregistrer dans la galerie »** : on choisit les photos ou les vidéos (seulement celles déjà débloquées). Dans le zoom d'une photo, « 📥 Enregistrer la photo » ; dans le lecteur vidéo, « 📥 Enregistrer ».
+- **iPad / iPhone** : un 2e bouton « 📲 Enregistrer dans Photos » ouvre le menu de partage d'Apple → « Enregistrer l'image / la vidéo / N éléments » → app Photos.
+- **Appli Android** : directement dans la galerie, album « Dossier 24 » (nouveau pont `galEnd` dans `MainActivity.java`, il faut la nouvelle appli ; l'ancienne les met dans Téléchargements).
+- **Ordinateur** : les fichiers sont téléchargés.
+- Les fichiers sont nommés `dossier24-01-titre-de-la-photo.jpg`, etc. Le suivi note « 📥 Enregistre … dans sa galerie ».
+- Fichiers : `2026/js/album.js`, `2026/js/album-videos.js`, `2026/css/05-album.css`, `2026/js/langue-anglais.js`, `android/app/src/main/java/io/github/valentinrey/avent/MainActivity.java`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Vidéo de Tenerife : le parapente à la fin (version 1796053711)
 - Le parapente (le dessin puis la vraie vidéo) passe à la fin du voyage, après Masca et juste avant le collage final. Musique et bruitages recalés.
 - Nouveau nom `4-tenerife-voyage.mp4` / `.jpg` (pour que les appareils ne gardent pas la version d'avant) ; `4-tenerife-souvenirs.*` supprimés.

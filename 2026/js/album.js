@@ -513,7 +513,7 @@ function alOpenHTML() {
     cur = sp ? p / 2 + 1 : p + 1;
   return `<div class="al-book open ${sp ? 'sp' : ''}" id="alb">${sp ? `<div class="al-half L" id="alL">${alPageHTML(P, p)}</div><div class="al-half R" id="alR">${alPageHTML(P, p + 1)}</div><div class="al-gut"></div>` : `<div class="al-half S" id="alS">${alPageHTML(P, p)}</div>`}</div>
  <div class="bk-nav"><button class="alt sm" id="bkprev" ${cur <= 1 ? 'disabled' : ''}>‹</button><span id="bkpn">${cur} / ${tot}</span><button class="alt sm" id="bknext" ${cur >= tot ? 'disabled' : ''}>›</button></div>
- <p class="bk-hint2"><button class="alt sm" onclick="alClose()">📕 Refermer l’album</button></p>`;
+ <p class="bk-hint2"><button class="alt sm" onclick="galMenu()">📥 Enregistrer dans la galerie</button> <button class="alt sm" onclick="alClose()">📕 Refermer l’album</button></p>`;
 }
 let alBusy = false;
 function alBind(first) {
@@ -697,7 +697,7 @@ function alZoom(i) {
     document.body.appendChild(o);
   }
   const x = A[i];
-  o.innerHTML = `<button class="alz-x" aria-label="Fermer">✕</button><div class="alz-in">${x.src ? `<img src="${x.src}" alt="">` : `<div class="alz-v"><span>📷</span><small>Photo à venir</small></div>`}<p class="alz-t">${x.titre || ''}</p>${x.date ? `<p class="alz-c" style="color:#f2cf6e">${x.date}</p>` : ''}${x.txt ? `<p class="alz-c" style="font-size:1.15rem;margin-top:4px;color:#f4e6c8">${x.txt}</p>` : ''}<p class="alz-c">${x.ch} · ${i + 1} / ${A.length}</p></div>${i > 0 ? `<button class="alz-a l">‹</button>` : ''}${i < A.length - 1 ? `<button class="alz-a r">›</button>` : ''}`;
+  o.innerHTML = `<button class="alz-x" aria-label="Fermer">✕</button><div class="alz-in">${x.src ? `<img src="${x.src}" alt="">` : `<div class="alz-v"><span>📷</span><small>Photo à venir</small></div>`}<p class="alz-t">${x.titre || ''}</p>${x.date ? `<p class="alz-c" style="color:#f2cf6e">${x.date}</p>` : ''}${x.txt ? `<p class="alz-c" style="font-size:1.15rem;margin-top:4px;color:#f4e6c8">${x.txt}</p>` : ''}<p class="alz-c">${x.ch} · ${i + 1} / ${A.length}</p>${x.src ? `<button class="alt sm alz-dl">📥 Enregistrer la photo</button>` : ''}</div>${i > 0 ? `<button class="alz-a l">‹</button>` : ''}${i < A.length - 1 ? `<button class="alz-a r">›</button>` : ''}`;
   {
     const im = o.querySelector('.alz-in img');
     if (im) {
@@ -722,6 +722,13 @@ function alZoom(i) {
     setTimeout(() => o.remove(), 250);
   };
   o.querySelector('.alz-x').onclick = cl;
+  const dl = o.querySelector('.alz-dl');
+  if (dl)
+    dl.onclick = e => {
+      e.stopPropagation();
+      cl(); // la fenêtre d'enregistrement passe sinon derrière le zoom
+      galEnreg([{ url: x.src, nom: galNom(String(i + 1).padStart(2, '0') + '-' + (x.titre || ''), x.src) }]);
+    };
   o.onclick = e => {
     if (e.target == o) cl();
   };
@@ -746,4 +753,101 @@ function alZoom(i) {
     if (dx < -50 && i < A.length - 1) alZoom(i + 1);
     else if (dx > 50 && i > 0) alZoom(i - 1);
   };
+}
+
+/* ---------- Enregistrer l'album dans la galerie ----------
+   Seulement ce qui est déjà débloqué. iPad/iPhone : menu de partage d'Apple (« Enregistrer l'image / la vidéo » → Photos).
+   Appli Android : pont AventAndroid.galEnd (galerie, dossier « Dossier 24 ») ; ancienne appli : Téléchargements.
+   Ordinateur (et navigateur Android) : téléchargement des fichiers. */
+const galNom = (t, url) =>
+  'dossier24-' +
+  (String(t || 'souvenir')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^A-Za-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase()
+    .slice(0, 40) || 'souvenir') +
+  '.' +
+  url.split('?')[0].split('.').pop();
+function galListe(k) {
+  if (k == 'videos') return (CONTENU.videos || []).slice(0, vidN()).map(V => ({ url: V.src, nom: galNom(V.titre, V.src) }));
+  return alPhotos()
+    .slice(0, alRev())
+    .filter(x => x.src)
+    .map((x, i) => ({ url: x.src, nom: galNom(String(i + 1).padStart(2, '0') + '-' + (x.titre || ''), x.src) }));
+}
+function galMenu() {
+  const np = galListe('photos').length,
+    nv = galListe('videos').length;
+  popup(
+    `<h2>📥 Enregistrer l’album</h2><p class="center">Dans ta galerie, pour les garder pour toujours 💝</p>${np ? `<button onclick="galEnreg(galListe('photos'))">📷 Les photos (${np})</button>` : ''}${nv ? `<button onclick="galEnreg(galListe('videos'))">🎬 Les vidéos (${nv})</button>` : ''}${np || nv ? '' : '<p class="muted center">Rien à enregistrer pour l’instant.</p>'}<button class="alt" onclick="closePop()">Plus tard</button>`
+  );
+}
+async function galEnreg(L) {
+  if (!L || !L.length) return;
+  popup(`<h2>📥 Préparation…</h2><p class="center" id="galq">0 / ${L.length}</p>`);
+  const F = [];
+  for (const it of L) {
+    try {
+      const b = await (await fetch(it.url)).blob();
+      F.push(new File([b], it.nom, { type: b.type || (/\.mp4$/.test(it.url) ? 'video/mp4' : 'image/jpeg') }));
+    } catch (_) {}
+    const q = $('#galq');
+    if (q) q.textContent = F.length + ' / ' + L.length;
+  }
+  if (!F.length) {
+    popup('<h2>Oups</h2><p class="center">Impossible de récupérer les fichiers. Vérifie la connexion et réessaie.</p><button onclick="closePop()">OK</button>');
+    return;
+  }
+  const qui = F.length > 1 ? `${F.length} souvenirs` : F[0].type.startsWith('video') ? 'la vidéo' : 'la photo';
+  try {
+    slog('📥', `Enregistre ${qui} de l’album dans sa galerie`);
+  } catch (_) {}
+  // appli Android
+  if (window.AventAndroid && AventAndroid.fileBegin) {
+    const gal = !!AventAndroid.galEnd;
+    let ok = 0;
+    for (const [i, f] of F.entries()) {
+      const q = $('#galq');
+      if (q) q.textContent = `Enregistrement ${i + 1} / ${F.length}…`;
+      if (!AventAndroid.fileBegin(f.name)) continue;
+      let bon = true;
+      for (let o = 0; o < f.size && bon; o += 786432) bon = AventAndroid.fileChunk(await b64(f.slice(o, o + 786432)));
+      const r = bon ? (gal ? AventAndroid.galEnd(f.type) : AventAndroid.fileEnd()) : 'err';
+      if (!r.startsWith('err')) ok++;
+    }
+    popup(
+      `<h2>${ok ? '✅ C’est enregistré !' : 'Oups'}</h2><p class="center">${ok ? (gal ? `${ok > 1 ? ok + ' souvenirs sont' : 'Le souvenir est'} dans ta galerie, dans l’album <b>« Dossier 24 »</b> 📸` : `${ok > 1 ? ok + ' souvenirs sont' : 'Le souvenir est'} dans tes <b>Téléchargements</b>. (Mets à jour l’appli pour qu’ils aillent directement dans la galerie.)`) : 'L’enregistrement n’a pas marché. Il reste peut-être peu de place sur le téléphone ?'}</p><button onclick="closePop()">OK</button>`
+    );
+    return;
+  }
+  // iPad / iPhone : le menu de partage d'Apple (il doit s'ouvrir sur un toucher, d'où le 2e bouton)
+  if (APP.ios() && navigator.canShare && navigator.canShare({ files: F })) {
+    popup(
+      `<h2>📥 C’est prêt !</h2><p class="center">Touche le bouton, puis choisis <b>« ${F.length > 1 ? `Enregistrer ${F.length} éléments` : F[0].type.startsWith('video') ? 'Enregistrer la vidéo' : 'Enregistrer l’image'} »</b> : ${qui} ira dans l’app Photos 📸</p><button id="galgo">📲 Enregistrer dans Photos</button><button class="alt" onclick="closePop()">Annuler</button>`
+    );
+    $('#galgo').onclick = () =>
+      navigator
+        .share({ files: F })
+        .then(() => {
+          closePop();
+          toast('✅ Enregistré dans Photos');
+        })
+        .catch(() => {});
+    return;
+  }
+  // ordinateur : on télécharge les fichiers
+  F.forEach((f, i) =>
+    setTimeout(() => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(f);
+      a.download = f.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }, i * 400)
+  );
+  popup(`<h2>✅ Téléchargement lancé</h2><p class="center">${qui[0].toUpperCase() + qui.slice(1)} ${F.length > 1 ? 'arrivent' : 'arrive'} dans tes <b>Téléchargements</b>.</p><button onclick="closePop()">OK</button>`);
 }

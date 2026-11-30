@@ -98,7 +98,7 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 | Les succès | `js/succes.js` |
 | Les œufs cachés (indices, dessins, panier) / le niveau secret | `js/oeufs-indices.js`, `js/oeufs.js` / `js/niveau-secret.js` |
 | Les records, missions, coffres, tutos, transfert de progression | `js/records-missions-transfert.js` |
-| L'album photo (livre, pages, zoom) / les vidéos de l'album | `js/album.js` / `js/album-videos.js` |
+| L'album photo (livre, pages, zoom) / les vidéos de l'album | `js/album.js` / `js/album-videos.js`. Enregistrer dans la galerie (seulement ce qui est débloqué) : `galMenu()`, `galListe()`, `galEnreg()` dans `js/album.js` ; iPad/iPhone par le menu de partage d'Apple (`navigator.share`, 2e toucher obligatoire), appli Android par `AventAndroid.galEnd(mime)` (`MainActivity.java`, dossier « Dossier 24 » de la galerie), ordinateur par téléchargement |
 | La musique d'ambiance (synthétisée) / les chansons du jour, le fichier mystère, le lecteur | `js/musique.js` / `js/musiques-jeux.js` |
 | Les bruitages / la playlist et le pack de voix | `js/sons.js` / `js/playlist-voix.js` |
 | Les gags (chat, pubs, carte de détective, arrêt maladie de Pépin…) | `js/gags.js` |
