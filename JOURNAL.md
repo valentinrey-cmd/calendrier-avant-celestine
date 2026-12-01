@@ -4,6 +4,11 @@
 
 ---
 
+## 01/12/2026 · Premier message le 1er mai, Noémie remise avec Jean-Baptiste (version 1796160957)
+- Le premier message de Valentin date du **1er mai 2025** (et non du 1er avril) : la photo « Mon premier message » de l'album et l'agenda du bureau de Pépin (la page d'avril devient une page de mai, avec le 1er entouré).
+- Fiche de Noémie : « 💔 Ex de Jean-Baptiste » devient « 💑 Remise avec Jean-Baptiste » (traduction anglaise mise à jour).
+- Fichiers : `2026/js/contenu.js`, `2026/js/cinematiques.js` (`AGENDA`), `2026/js/enquete/suspects-pieces.js` (`SUSP`), `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · iPad en paysage : les scènes de l'histoire aussi (version 1796159783)
 - Correction : le réglage « paysage » ne touchait que le cadre du boss final (`#vbo`), pas celui des scènes de l'histoire (`#storyo` : Pépin, œufs du brigadier, rapports…). Sur l'iPad couché, le haut de ces scènes était encore coupé. Maintenant, elles gardent aussi les proportions d'un téléphone : sapin, liège, calendrier mural et fenêtre sont visibles, même dans Safari avec sa barre d'onglets.
 - Fichiers : `2026/css/13-tablettes.css`, `2026/index.html`, `2026/version.json`.

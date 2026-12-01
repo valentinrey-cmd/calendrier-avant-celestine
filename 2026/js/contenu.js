@@ -26,7 +26,7 @@ const CONTENU = {
           },
           {
             titre: 'Mon premier message',
-            date: '1er avril 2025',
+            date: '1er mai 2025',
             txt: 'Grâce à cette plante, tu es tombée sous mon charme.',
             src: ALIMG.message,
             o: 'p',

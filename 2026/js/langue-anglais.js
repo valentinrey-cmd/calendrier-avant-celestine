@@ -2497,7 +2497,7 @@ window.TRADUCTIONS_EN = {
   '💃 Fait beaucoup de danse': '💃 Dances a lot',
   '💅 Lance son entreprise d’ongles · ongles longs, toujours impeccables': '💅 Starting her own nail business · long nails, always perfect',
   '💑 En couple avec Emma': '💑 Dating Emma',
-  '💔 Ex de Jean-Baptiste': '💔 Jean-Baptiste’s ex',
+  '💑 Remise avec Jean-Baptiste': '💑 Back together with Jean-Baptiste',
   '📏 1,60 m': '📏 1.60 m',
   '📏 1,91 m': '📏 1.91 m',
   '🔑 Seuls elle et Valentin ont les clés de cette voiture': '🔑 Only she and Valentin have keys to that car',

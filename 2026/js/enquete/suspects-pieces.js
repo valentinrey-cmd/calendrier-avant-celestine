@@ -9,7 +9,7 @@ const SUSP = [
       '💅 Lui fait les ongles chez elle',
       '🍕 Au resto jeudi soir',
       '💼 Lance son entreprise d’ongles',
-      '💔 Ex de Jean-Baptiste'
+      '💑 Remise avec Jean-Baptiste'
     ],
     d: 'Amie de lycée de Célestine. Mardi soir, elle lui a posé ses ongles chez elle.',
     dep: '« Je te l’ai rendu, juré. Enfin… je l’ai mis dans ta poche. »',
