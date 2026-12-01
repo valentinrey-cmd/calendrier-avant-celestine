@@ -651,6 +651,192 @@ const CINE = (() => {
   }
   /* ---------- mise en scène ---------- */
   const NAMES = { c: 'Célestine', e: 'Pépin' };
+  /* ---------- 🥚 Secrets des scènes : petits objets cachés à toucher dans les décors ----------
+     Chaque décor peut avoir des secrets : [id, profondeur de la couche, dessin SVG (viewBox 480×900)].
+     Le dessin contient une zone touchable (class « cn-egg »). Toucher ne fait pas avancer la scène.
+     Trouvés : S.sEggs (compteur, succès « Œil de détective », note dans le suivi). */
+  const EGGN = { cadre: 'le cadre de Pépin', mug: 'le café de Pépin', cal: 'le calendrier mural', postit: 'le post-it en cœur', radio: 'la radio', cv: '« C + V » à la fac', valentinol: 'le Valentinol', danse: 'la silhouette qui danse', pigeon: 'le pigeon à bonnet' };
+  const EGGNB = Object.keys(EGGN).length;
+  const hit = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity=".001"/>`;
+  const EGGS = {
+    pole: [
+      // le calendrier mural, avec vos dates entourées
+      ['cal', 0, `<g class="cn-egg" data-egg="cal"><rect x="80" y="318" width="80" height="88" rx="3" fill="#f4efe2" stroke="#b9ae96"/><rect x="80" y="318" width="80" height="18" fill="#c8283c"/><text x="120" y="331" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2025</text>${Array.from({ length: 20 }, (_, i) => `<rect x="${86 + (i % 5) * 14.5}" y="${342 + Math.floor(i / 5) * 15}" width="10" height="10" fill="#e2dccb"/>`).join('')}<circle cx="105" cy="362" r="7.5" fill="none" stroke="#e0356f" stroke-width="2"/><circle cx="148" cy="377" r="7.5" fill="none" stroke="#e0356f" stroke-width="2"/><path d="M118 392 c-3 -4 -9 -1 -6 3 l6 5 6 -5 c3 -4 -3 -7 -6 -3z" fill="#e0356f"/>${hit(76, 314, 88, 96)}</g>`],
+      // la radio, sur le classeur
+      ['radio', 0.45, `<g class="cn-egg" data-egg="radio"><line x1="392" y1="404" x2="404" y2="380" stroke="#555" stroke-width="2"/><rect x="358" y="404" width="44" height="27" rx="5" fill="#8a5a32" stroke="#5a3a1e" stroke-width="2"/><circle cx="371" cy="417" r="8" fill="#3a2a1a"/><circle cx="371" cy="417" r="5" fill="none" stroke="#6a5a4a" stroke-width="1.5"/><rect x="384" y="410" width="12" height="7" rx="1" fill="#ffe29a" class="cn-radl"/><circle cx="390" cy="424" r="2.5" fill="#d9b45f"/>${hit(352, 376, 56, 60)}</g><g class="cn-notes" data-n="radio"></g>`],
+      // un post-it en forme de cœur, collé sur le classeur
+      ['postit', 0.45, `<g class="cn-egg" data-egg="postit"><path d="M388 540 c-14 -10 -20 -18 -16 -26 c3 -7 13 -7 16 1 c3 -8 13 -8 16 -1 c4 8 -2 16 -16 26z" fill="#ff8fb8" transform="rotate(-8 388 525)"/><path d="M380 522 h14 M381 528 h11" stroke="#c0396b" stroke-width="1.2" transform="rotate(-8 388 525)"/>${hit(366, 504, 44, 42)}</g>`],
+      // la photo de vous deux dans un petit cadre, sur le bureau ; et le mug de Pépin
+      ['cadre', 0.8, `<g class="cn-egg" data-egg="cadre"><path d="M196 682 l8 -14" stroke="#5a3a1e" stroke-width="3"/><rect x="170" y="634" width="34" height="44" rx="2" fill="#c9a66b" stroke="#8a6a3a" stroke-width="2"/><image href="${SCENEMED.cadre}" x="174" y="638" width="26" height="36" preserveAspectRatio="xMidYMid slice"/>${hit(164, 628, 46, 58)}</g>`],
+      ['mug', 0.8, `<g class="cn-egg cn-mug" data-egg="mug"><path d="M343 658 c-2 -3 -6 -1 -4 2 l4 4 4 -4 c2 -3 -2 -5 -4 -2z" fill="#e0356f"/><text x="349" y="672" text-anchor="middle" font-size="5.5" font-weight="800" fill="#e0356f">N°1</text>${hit(330, 640, 40, 42)}</g><ellipse class="cn-spill" cx="335" cy="686" rx="30" ry="6" fill="#6b3d1a" opacity=".85"/>`]
+    ],
+    // « C + V » gravé sur la paillasse de la fac
+    fac: [['cv', 0.45, `<g class="cn-egg" data-egg="cv"><g class="cn-cv" stroke="#9aa8b4" stroke-width="1.3" fill="none" opacity=".55"><path d="M238 594 c-14 -9 -20 -16 -16 -23 c3 -6 12 -6 16 1 c4 -7 13 -7 16 -1 c4 7 -2 14 -16 23z"/><path d="M231 579 q-4 0 -4 4 q0 4 4 4 M237 583 h5 M239.5 580.5 v5 M246 579 l3 8 3 -8"/></g>${hit(214, 562, 48, 36)}</g>`]],
+    // la boîte de Valentinol, dans la vitrine de la pharmacie
+    pharma: [['valentinol', 0.45, `<g class="cn-egg" data-egg="valentinol"><rect x="216" y="522" width="36" height="38" rx="2" fill="#fff" stroke="#c9a66b"/><rect x="216" y="522" width="36" height="9" fill="#e0356f"/><path d="M234 536 v12 M228 542 h12" stroke="#2fd06b" stroke-width="3.5"/><text x="234" y="556" text-anchor="middle" font-size="5" font-weight="800" fill="#7a1f33">VALENTINOL</text>${hit(210, 516, 48, 50)}</g>`]],
+    // une fenêtre allumée de la rue, où une silhouette se met à danser
+    night: [['danse', 0, `<g class="cn-egg" data-egg="danse"><rect x="220" y="396" width="32" height="44" rx="2" fill="#ffcf6a" class="cn-win"/><g class="cn-sil" fill="#3a2a2a"><circle cx="236" cy="412" r="4"/><path d="M231 418 h10 l2 16 h-14z"/><path class="cn-silb" d="M232 420 l-6 6 M240 420 l6 6" stroke="#3a2a2a" stroke-width="2.5"/></g>${hit(214, 390, 44, 56)}</g><g class="cn-notes" data-n="danse"></g>`]],
+    // un pigeon de Lyon à bonnet de Noël, sur le rebord de la fenêtre
+    ecully: [['pigeon', 0.45, `<g class="cn-egg cn-pig" data-egg="pigeon"><g class="cn-pigb"><ellipse cx="124" cy="482" rx="12" ry="8" fill="#8a94a6"/><circle cx="134" cy="474" r="5.5" fill="#9aa4b6"/><path d="M134 472 c2 -3 8 -2 6 2z" fill="#5a9a8a"/><circle cx="135.5" cy="473" r="1.2" fill="#e07a2a"/><path d="M139 475 l4 1 -4 1z" fill="#f0a0a0"/><path d="M112 480 l-8 -2 8 6z" fill="#4a5466"/><path d="M130 469 q4 -9 10 -2 z" fill="#d8283c"/><circle cx="141" cy="466" r="2" fill="#fff"/><rect x="129" y="468" width="10" height="2.5" rx="1" fill="#fff"/><path d="M121 490 v3 M127 490 v3" stroke="#f0a0a0" stroke-width="1.5"/></g>${hit(104, 460, 46, 36)}</g>`]]
+  };
+  const POSTITS = [
+    'Tu es ma plus belle enquête. 💕',
+    'Je t’aime plus que la raclette. (Et c’est beaucoup.) 🧀',
+    'Ton sourire, c’est ma pièce à conviction préférée. 😊',
+    'Coupable d’être trop mignonne. 🚨',
+    'Même Pépin trouve que tu es la meilleure détective.',
+    'Pense à boire de l’eau et à me faire un câlin. 💧🤗',
+    'Tu es la plus jolie personne de tout Lyon.',
+    'Le meilleur moment de ma journée, c’est toi. ☀️',
+    'Tu vas tout déchirer en pharma. 💊💪',
+    'Merci d’être toi. Tout simplement. 💗',
+    'J’ai de la chance de t’avoir. 🍀',
+    'Tu es mon cœur rose préféré. 💖',
+    'Ce soir, câlin obligatoire. C’est la loi.',
+    'Rappel : tu es incroyable. 🌟',
+    'Je suis fier de toi, tous les jours.',
+    'Tu me fais rire comme personne. 😂',
+    'Encore un jour de plus à t’aimer. ❤️',
+    'Tu es mon endroit préféré.',
+    'Avec toi, même la pluie de Lyon est jolie. 🌧️',
+    'Tu as les plus beaux yeux (derrière les plus belles lunettes). 👓',
+    'Je t’aime, mamour. 💕',
+    'Plus que quelques cases… et toujours autant d’amour.',
+    'Tu es mon plus beau cadeau de Noël. 🎁',
+    'Joyeux Noël, mon amour. 🎄❤️'
+  ];
+  let radioA = null;
+  const notesFx = (g, n) => {
+    if (!g) return;
+    for (let i = 0; i < n; i++)
+      setTimeout(() => {
+        if (!g.isConnected) return;
+        const b = g.parentNode.querySelector(`[data-egg="${g.dataset.n}"]`).getBBox(),
+          t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', b.x + b.width * (0.3 + Math.random() * 0.4));
+        t.setAttribute('y', b.y);
+        t.setAttribute('class', 'cn-note');
+        t.setAttribute('font-size', 12);
+        t.textContent = ['♪', '♫', '♬'][i % 3];
+        g.appendChild(t);
+        setTimeout(() => t.remove(), 2000);
+      }, i * 380);
+  };
+  function eggPop(html) {
+    const o = document.createElement('div');
+    o.className = 'cn-eggpop';
+    o.innerHTML = `<div class="cn-eggc">${html}<button class="sm">OK</button></div>`;
+    o.onclick = e => {
+      e.stopPropagation();
+      if (e.target == o || e.target.tagName == 'BUTTON') o.remove();
+    };
+    document.body.appendChild(o);
+  }
+  function eggFound(id) {
+    S.sEggs = S.sEggs || {};
+    if (S.sEggs[id]) return;
+    S.sEggs[id] = Date.now();
+    save();
+    const n = Object.keys(S.sEggs).filter(k => EGGN[k]).length;
+    try {
+      SFX('ok');
+    } catch (_) {}
+    toast(`🥚 Secret des scènes trouvé ! (${n}/${EGGNB})`);
+    try {
+      slog('🥚', `Secret des scènes : ${EGGN[id]} (${n}/${EGGNB})`);
+    } catch (_) {}
+    try {
+      achCheck();
+    } catch (_) {}
+  }
+  function eggTap(id, g, c) {
+    const L = g.ownerSVGElement;
+    if (id == 'cadre')
+      eggPop(`<img class="cn-eggimg" src="${SCENEMED.cadre}" alt=""><p>Pépin garde une photo de vous deux sur son bureau… 🥹</p>`);
+    else if (id == 'cal')
+      eggPop(
+        `<h3>📅 Les dates entourées</h3><p><b>10 mars 2025</b> · la première fois qu’on s’est vus, à l’anniversaire d’Emma et Antoine</p><p><b>1er avril 2025</b> · ton premier message (et ce n’était pas une blague 🐟)</p><p><b>3 juillet 2025</b> · le début de nous ❤️</p><p><b>24 décembre 2025</b> · le bracelet au cœur rose</p>`
+      );
+    else if (id == 'postit') {
+      const [, , d] = today();
+      eggPop(`<p class="cn-eggpost">${POSTITS[(Math.max(1, Math.min(24, d)) - 1) % POSTITS.length]}</p><small>Un nouveau mot chaque jour 💌</small>`);
+    } else if (id == 'mug') {
+      g.__n = (g.__n || 0) + 1;
+      g.classList.remove('shk');
+      void g.getBBox();
+      g.classList.add('shk');
+      if (g.__n < 5) return;
+      const sp = L.querySelector('.cn-spill');
+      if (sp) sp.classList.add('on');
+      try {
+        sfx('splash');
+      } catch (_) {}
+      toast('☕ Oups… le café de Pépin est par terre !');
+    } else if (id == 'radio') {
+      if (radioA && !radioA.paused) {
+        radioA.pause();
+        g.classList.remove('on');
+        return;
+      }
+      try {
+        radioA = radioA || new Audio(SCENEMED.radio);
+        radioA.currentTime = 0;
+        radioA.volume = 0.7;
+        radioA.play().catch(() => {});
+        g.classList.add('on');
+        radioA.onended = () => g.classList.remove('on');
+        notesFx(L.querySelector('.cn-notes[data-n="radio"]'), 12);
+        // la radio s'arrête quand la scène se ferme
+        const iv2 = setInterval(() => {
+          if (!c.isConnected || !g.isConnected) {
+            clearInterval(iv2);
+            try {
+              radioA.pause();
+            } catch (_) {}
+          }
+        }, 500);
+      } catch (_) {}
+    } else if (id == 'cv') {
+      g.classList.add('on');
+      try {
+        sfx('magic');
+      } catch (_) {}
+      toast('✍️ « C + V » gravé dans la paillasse… Qui a bien pu faire ça ? 😏');
+    } else if (id == 'valentinol')
+      eggPop(
+        `<h3>💊 VALENTINOL® 500 mg</h3><p><b>Indications :</b> manque de câlins, pieds froids, envie soudaine de raclette.</p><p><b>Posologie :</b> un câlin matin et soir, à renouveler sans modération.</p><p><b>Effets indésirables :</b> sourire niais, envie de bisous, fous rires.</p><p><b>Précautions :</b> ne pas tenir hors de portée de Valentin.</p>`
+      );
+    else if (id == 'danse') {
+      g.classList.remove('on');
+      void g.getBBox();
+      g.classList.add('on');
+      notesFx(L.querySelector('.cn-notes[data-n="danse"]'), 8);
+      setTimeout(() => g.classList.remove('on'), 4000);
+    } else if (id == 'pigeon') {
+      if (g.classList.contains('on')) return;
+      try {
+        sfx && sfx('pop');
+      } catch (_) {}
+      g.classList.add('on');
+      setTimeout(() => g.classList.remove('on'), 7000);
+    }
+    eggFound(id);
+  }
+  function eggs(bg, c, sc) {
+    (EGGS[sc] || []).forEach(([id, d, svg]) => {
+      const l = document.createElement('div');
+      l.className = 'cn-l cn-egl';
+      l.style.setProperty('--d', d);
+      l.innerHTML = sv(svg);
+      bg.insertBefore(l, bg.querySelector('.cn-pt'));
+    });
+    bg.querySelectorAll('.cn-egg').forEach(g =>
+      g.addEventListener('click', e => {
+        e.stopPropagation();
+        eggTap(g.dataset.egg, g, c);
+      })
+    );
+  }
   function build(c, sc) {
     const S0 = SC[sc] || SC.pole;
     let bg = c.querySelector('.cn-bg');
@@ -665,6 +851,9 @@ const CINE = (() => {
       S0.L.map(([d, s]) => `<div class="cn-l" style="--d:${d}">${s}</div>`).join('') +
       '<canvas class="cn-pt"></canvas><div class="cn-spot"></div><div class="cn-vg"></div>';
     c.insertBefore(bg, c.firstChild);
+    try {
+      eggs(bg, c, sc);
+    } catch (_) {}
     requestAnimationFrame(() => {
       try {
         bg.__pt = parts(bg.querySelector('.cn-pt'), S0.pt || {});
@@ -788,7 +977,7 @@ const CINE = (() => {
   }
   const elf = () => `<i class="cn-char cn-elf">${ELF}</i>`;
   const boss = e => (BOSS[e] ? `<i class="cn-char cn-boss">${BOSS[e][1]}</i>` : e);
-  return { stage, line, fx, blip, sfx, elf, boss, SHADOW, build, parts, SC, BOSS };
+  return { stage, line, fx, blip, sfx, elf, boss, SHADOW, build, parts, SC, BOSS, EGGN };
 })();
 /* ================= 🎁 Ouverture de case, arène, confettis ================= */
 function openAnim(d, cb) {

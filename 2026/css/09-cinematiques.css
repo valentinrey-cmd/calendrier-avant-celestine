@@ -1171,3 +1171,152 @@
     transform: scale(0) rotate(-180deg);
   }
 }
+
+/* ===== secrets cachés dans les décors (js/cinematiques.js, EGGS) ===== */
+.cn-egg {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cn-arena .cn-egl {
+  display: none;
+}
+.cn-egg.shk {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cnEggShk 0.4s ease;
+}
+@keyframes cnEggShk {
+  25% { transform: rotate(-9deg); }
+  60% { transform: rotate(7deg); }
+}
+.cn-spill {
+  transform-box: fill-box;
+  transform-origin: 80% 50%;
+  transform: scale(0);
+  transition: transform 0.8s ease-out;
+}
+.cn-spill.on {
+  transform: scale(1);
+}
+.cn-egg[data-egg='radio'].on .cn-radl {
+  animation: cnRadL 0.5s steps(2) infinite;
+}
+@keyframes cnRadL {
+  50% { opacity: 0.35; }
+}
+.cn-note {
+  fill: #ffe29a;
+  font-weight: 700;
+  animation: cnNote 2s ease-out forwards;
+  transform-box: fill-box;
+}
+@keyframes cnNote {
+  from { opacity: 1; transform: translate(0, 0); }
+  to { opacity: 0; transform: translate(14px, -46px); }
+}
+.cn-cv {
+  transition: opacity 0.6s, stroke 0.6s;
+}
+.cn-egg.on .cn-cv {
+  opacity: 1;
+  stroke: #ff6fa3;
+}
+.cn-sil {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cn-egg.on .cn-sil {
+  animation: cnDanse 0.5s ease-in-out infinite alternate;
+}
+.cn-egg.on .cn-silb {
+  animation: cnBras 0.25s steps(2) infinite;
+}
+@keyframes cnDanse {
+  from { transform: rotate(-12deg) translateY(0); }
+  to { transform: rotate(12deg) translateY(-3px); }
+}
+@keyframes cnBras {
+  50% { transform: translateY(-6px); }
+}
+.cn-pigb {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cn-egg.on .cn-pigb {
+  animation: cnPig 7s ease-in forwards;
+}
+@keyframes cnPig {
+  0% { transform: none; }
+  6% { transform: translateY(-2px) rotate(-6deg); }
+  12% { transform: none; }
+  18% { transform: translateY(-2px) rotate(-6deg); }
+  26% { transform: none; opacity: 1; }
+  40% { transform: translate(140px, -160px) rotate(-20deg); opacity: 0; }
+  85% { transform: translate(140px, -160px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.cn-eggpop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 6, 20, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: cnEggIn 0.25s ease-out backwards;
+}
+@keyframes cnEggIn {
+  from { opacity: 0; }
+}
+.cn-eggc {
+  max-width: 340px;
+  width: 100%;
+  max-height: 80vh;
+  max-height: 80dvh;
+  overflow: auto;
+  background: #fffaf2;
+  color: #3a2430;
+  border-radius: 16px;
+  padding: 16px 18px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.cn-eggc h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.cn-eggc p {
+  margin: 6px 0;
+}
+.cn-eggc button {
+  margin-top: 10px;
+}
+.cn-eggimg {
+  width: 100%;
+  border-radius: 10px;
+  border: 6px solid #c9a66b;
+  display: block;
+}
+.cn-eggpost {
+  background: #ff8fb8;
+  color: #4a1426;
+  font-weight: 700;
+  padding: 18px 12px;
+  border-radius: 6px;
+  transform: rotate(-2deg);
+  font-size: 16px;
+}
+/* les personnages laissent passer le toucher, pour qu'un secret derrière eux reste touchable */
+.vb-cut .cn-char,
+.vb-cut .vb-cc,
+.vb-cut .vb-cv,
+.vb-cut .st-boss,
+.vb-cut .st-elf {
+  pointer-events: none;
+}

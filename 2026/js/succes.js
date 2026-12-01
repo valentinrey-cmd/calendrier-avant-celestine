@@ -150,6 +150,16 @@ const ACHS = [
   },
   {
     g: 'Secrets',
+    id: 'sEggs',
+    ic: '🥚',
+    n: 'Œil de détective',
+    d: 'Trouve les 9 secrets cachés dans les décors des scènes.',
+    t: 'M',
+    s: 'Dans les scènes, certains objets du décor se touchent…',
+    p: () => [Object.keys(S.sEggs || {}).filter(k => CINE.EGGN[k]).length, Object.keys(CINE.EGGN).length]
+  },
+  {
+    g: 'Secrets',
     id: 'candyMega',
     ic: '🌋',
     n: 'Apocalypse sucrée',

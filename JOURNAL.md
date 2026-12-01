@@ -4,6 +4,17 @@
 
 ---
 
+## 01/12/2026 · Scènes : 9 secrets cachés dans les décors (version 1796113869)
+- Dans les scènes de l'histoire, des objets du décor se touchent (toucher ne fait pas avancer la scène) :
+  - **Commissariat** : le petit cadre sur le bureau de Pépin (votre selfie dans le métro), le calendrier mural avec vos dates entourées (10 mars, 1er avril, 3 juillet, 24 décembre 2025), le post-it en cœur sur le classeur (un mot doux différent chaque jour, 24 en tout), le mug « N°1 » de Pépin (5 touchers : le café se renverse), la radio qui joue « Dance Dance » de Cage The Elephant (un extrait de 40 s).
+  - **Fac** : « C + V » gravé dans un cœur sur la paillasse, qui s'allume.
+  - **Pharmacie** : une boîte de « Valentinol » dans la vitrine, avec sa notice drôle.
+  - **Rue de nuit** : une fenêtre allumée où une silhouette se met à danser.
+  - **Écully** : un pigeon à bonnet de Noël sur le rebord de la fenêtre, qui roucoule et s'envole.
+- Chaque secret trouvé : petit message « Secret des scènes trouvé ! (n/9) », note dans le suivi, champ `S.sEggs`. Nouveau succès « Œil de détective » (les 9 trouvés).
+- Les personnages des scènes laissent passer le toucher (pour toucher un secret derrière eux). Les secrets ne s'affichent pas dans l'arène du boss final.
+- Fichiers : `2026/js/cinematiques.js` (`EGGS`, `eggs()`, `eggTap()`, `eggFound()`, `POSTITS`), `2026/css/09-cinematiques.css`, `2026/js/succes.js`, `2026/js/medias.js` (`SCENEMED`), `2026/js/fichiers.js`, `2026/js/langue-anglais.js`, nouveaux `2026/media/scenes/cadre.webp` et `2026/media/scenes/radio-dance-dance.mp3`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Boss final, cadenas : zone comme avant, plus d'indice après une erreur (version 1796112432)
 - La zone pour valider un chiffre reprend sa taille d'avant (de 12,5° à 8°) ; la vitesse plus rapide est gardée.
 - Une erreur (ou « Trop lent ! ») ne montre plus le bon chiffre : plus de chiffre barré sur la plaque ni de chiffre surligné en doré sur le cadran. La réplique « Je t'ai mis un indice sur la plaque. » devient « Concentre-toi… 🤭 ». Le style du chiffre barré (`.vb-lkplate b s`) est retiré.

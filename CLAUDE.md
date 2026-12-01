@@ -85,6 +85,7 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 | Le boss final contre Valentin (4 parties, scènes, générique) | `js/boss/boss-final.js` |
 | L'histoire : scènes du lieutenant Pépin, prologue, rapports, épilogue | `js/histoire.js` (`STORY`, ordre dans `STORD`) |
 | Le moteur des cinématiques (décors, personnages, voix « charabia », ouverture des cases) | `js/cinematiques.js` |
+| Les secrets cachés dans les décors des scènes (cadre, calendrier, post-it, mug, radio, « C + V », Valentinol, silhouette, pigeon) | `js/cinematiques.js` : dessins par décor dans `EGGS` (`[id, profondeur, svg]`, zone touchable `.cn-egg`), noms `EGGN`, mots du post-it `POSTITS` (un par jour), actions `eggTap()`, compteur `eggFound()` → `S.sEggs`, toast, suivi, succès `sEggs` (`js/succes.js`). Médias dans `SCENEMED` (`js/medias.js`, `media/scenes/`). Styles `.cn-egg…` dans `css/09-cinematiques.css` |
 | L'enquête : suspects, pièces du dossier, auditions et aveux | `js/enquete/suspects-pieces.js` (`SUSP`, `PIECES`, `AUD`) |
 | Le plan de Lyon, le tableau en liège, les notes | `js/enquete/plan-liege-notes.js` |
 | L'affichage du dossier, le carnet, l'accusation | `js/enquete/dossier-accusation.js` |

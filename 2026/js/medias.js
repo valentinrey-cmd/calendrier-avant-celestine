@@ -61,3 +61,8 @@ const SIMG = {
   'parents': 'media/persos/valerie.webp',
   'sandrine': 'media/persos/sandrine.webp'
 };
+// secrets cachés dans les décors des scènes (js/cinematiques.js)
+const SCENEMED = {
+  cadre: 'media/scenes/cadre.webp',
+  radio: 'media/scenes/radio-dance-dance.mp3'
+};

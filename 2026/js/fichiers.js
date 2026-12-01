@@ -106,6 +106,8 @@ const FICHIERS = {
   ],
   // images, photos et voix (gardées en cache pour marcher sans connexion)
   medias: [
+    'media/scenes/cadre.webp',
+    'media/scenes/radio-dance-dance.mp3',
     'media/album/f_diplome.jpg',
     'media/album/f_vieux.jpg',
     'media/album/f_officine.jpg',
