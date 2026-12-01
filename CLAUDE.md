@@ -108,7 +108,7 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 | Le mode admin (toucher 7 fois la photo en haut à gauche, puis code 2412 ; triches « Toutes les cases ouvertes » `casesToggle()` / `S.casesTout` et « Toute la vitrine 3D ») | `js/admin.js` |
 | Le code d'accès du début (`CODE_ACCES` dans `js/config.js`, écran `codeAcces()`, retenu par `avent_code`) puis l'écran d'installation de l'appli (avec le bouton du fichier mystère) | `js/installation.js` (+ page `app.html`, qui propose aussi de télécharger le fichier mystère : elle lit le lien `mysLien` dans `js/contenu.js`) |
 | La neige, les confettis, les cœurs et paillettes de la déco, le thème « Rose & Or » (`ROSEOR`, `roseOrVague()`, `S.roseOr`) | `js/neige-confettis.js` (styles du Boudoir rose / Or véritable dans `css/01-base.css`, `data-bg` / `data-txt` posés par `hdr()`) |
-| L'adaptation téléphone / tablette | `js/ecran.js` |
+| L'adaptation téléphone / tablette | `js/ecran.js` (classes `tab`, `tabp` = tablette en portrait, `tabl` = tablette en paysage : calendrier qui tient dans l'écran via `calFit()`, scènes aux proportions d'un téléphone ; styles dans `css/13-tablettes.css`) |
 | La mise à jour automatique de l'appli | `js/mise-a-jour.js` |
 | Le lancement final (dernière ligne exécutée) | `js/demarrage.js` |
 | Les petites fonctions communes (`$`, `esc`, `shuffle`) | `js/outils.js`, `js/jeux/_aides.js`, `js/boss/_aides-dessin.js` |

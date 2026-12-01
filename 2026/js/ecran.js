@@ -1,4 +1,4 @@
-// Adapte l’affichage à la taille de l’écran (téléphone / tablette en portrait).
+// Adapte l’affichage à la taille de l’écran (téléphone / tablette en portrait ou en paysage).
 (function () {
   const R = document.documentElement;
   let mode = null,
@@ -17,12 +17,13 @@
     const m = M();
     if (m && m.getAttribute('content') != c) m.setAttribute('content', c);
   };
-  const vars = (tk, tab, tabp) => {
+  const vars = (tk, tab, tabp, tabl) => {
     R.style.setProperty('--W', innerWidth + 'px');
     R.style.setProperty('--H', innerHeight + 'px');
     R.style.setProperty('--tk', tk);
     R.classList.toggle('tab', tab);
     R.classList.toggle('tabp', tabp);
+    R.classList.toggle('tabl', !!tabl);
     R.classList.toggle('vp', mode == 'vp');
     try {
       window.calFit && calFit();
@@ -72,7 +73,8 @@
       }, 350);
       return;
     }
-    vars(big ? k.toFixed(3) : '1', big, big && port);
+    // tablette en paysage (iPad couché) : le calendrier tient dans l’écran, les scènes gardent leurs proportions (css/13-tablettes.css)
+    vars(big ? k.toFixed(3) : '1', big, big && port, !port && Math.min(W, H) >= 600);
   };
   f();
   addEventListener('resize', f);

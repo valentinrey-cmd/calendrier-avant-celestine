@@ -12,7 +12,7 @@ function calFit() {
   const R = document.documentElement,
     c = document.querySelector('main .cal');
   if (!c) return;
-  if (!R.classList.contains('tabp')) {
+  if (!R.classList.contains('tabp') && !R.classList.contains('tabl')) {
     c.style.removeProperty('--calh');
     return;
   }
@@ -22,7 +22,7 @@ function calFit() {
       nh = nv && getComputedStyle(nv).position == 'fixed' ? nv.offsetHeight : 70,
       av = innerHeight - top - nh - 14,
       gap = parseFloat(getComputedStyle(c).rowGap) || 8,
-      rows = Math.ceil(24 / 4),
+      rows = Math.ceil(24 / (getComputedStyle(c).gridTemplateColumns.split(' ').length || 4)),
       h = Math.max(c.children[0] ? c.children[0].offsetWidth * 0.5 : 80, (av - gap * (rows - 1)) / rows);
     c.style.setProperty('--calh', h.toFixed(1) + 'px');
   });

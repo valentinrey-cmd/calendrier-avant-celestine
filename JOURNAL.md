@@ -4,6 +4,12 @@
 
 ---
 
+## 01/12/2026 · iPad en paysage : tout est visible (version 1796152212)
+- Sur une tablette tenue en paysage (iPad couché), le **calendrier tient entièrement dans l'écran** : les 24 cases (6 × 4) sont calculées pour rentrer entre le haut et la barre d'onglets, plus rien n'est caché dessous.
+- Les **scènes** (Pépin, auditions, boss final…) gardent les proportions d'un téléphone : la colonne est un peu moins large et le décor n'est plus rogné sur les côtés, donc **le haut des scènes se voit** (sapin, liège, calendrier mural, fenêtre…).
+- Nouvelle classe `tabl` posée par `js/ecran.js` (écran en paysage d'au moins 600 px de haut) ; les jeux ne changent pas.
+- Fichiers : `2026/js/ecran.js`, `2026/js/calendrier.js` (`calFit()` compte les colonnes), `2026/css/13-tablettes.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Premier message : le 1er avril 2025 (version 1796151355)
 - Dans l'agenda du bureau de Pépin, le premier message n'est plus le 31 mars : il est le **1er avril 2025**, comme dans l'album. L'agenda a maintenant une page d'avril (le 1er entouré) entre mars (le 10) et juin (le 3).
 - Fichiers : `2026/js/cinematiques.js` (`AGENDA`), `2026/index.html`, `2026/version.json`.

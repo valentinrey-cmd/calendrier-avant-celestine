@@ -277,3 +277,16 @@ html.tab.tabp {
   cursor: pointer;
   text-align: left;
 }
+
+/* 📲↔️ Tablette en paysage (iPad couché) : le calendrier tient dans l’écran, les scènes gardent leurs proportions de téléphone */
+html.tabl main .cal .day {
+  aspect-ratio: auto;
+  height: var(--calh, auto);
+}
+html.tabl #vbo > .vb-cut {
+  width: min(100%, 480px, calc(var(--H) / var(--tk) * 0.56)) !important;
+}
+html.tabl .vb-cut.cine .cn-l {
+  left: 0;
+  right: 0;
+}
