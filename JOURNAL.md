@@ -4,6 +4,13 @@
 
 ---
 
+## 01/12/2026 · Décors des scènes redessinés : chaque objet posé à sa place (version 1796116444)
+- **Commissariat** (`pole`) redessiné : un vrai dessus de bureau en bois (veinures, rebord, tiroirs devant), et tout ce qui est dessus y est posé avec son ombre (machine à écrire, cadre, dossiers « CLASSÉ », mug, plaque « Lt PÉPIN ») : plus rien ne flotte. Le sapin est posé sur le classeur (pot rouge, étoile dessinée) au lieu de le traverser. Machine à café dessinée (boutons, bec, tasse) sur un petit meuble, avec la radio dessus, au lieu de l'emoji ☕. Le texte « COMMISSARIAT · LYON 8e » qui flottait sur le mur devient une plaque émaillée bleue avec le drapeau. Rebord de fenêtre, soubassement du mur, étiquettes des tiroirs.
+- **Pharmacie** : les triangles marron de la vitrine sont remplacés par deux étagères de vrais produits (boîtes, flacons, pots) ; la boîte de Valentinol est rangée parmi eux. La devanture descend jusqu'au trottoir sur un soubassement en bois (plaque « Reyrieux »).
+- **Reyrieux** (maison de Valérie) : la maison, la porte, le garage et l'arbre descendent dans la neige au lieu de flotter au-dessus.
+- **Salon** : la cheminée est posée sur le parquet, avec un âtre.
+- Fichiers : `2026/js/cinematiques.js` (`SC.pole`, `SC.pharma`, `SC.ecully`, `SC.salon`, nouveau `pharmaRayon()`), `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Secrets des scènes : refaits, mieux intégrés et animés (version 1796115357)
 - Les objets sont maintenant dessinés **dans les couches du décor** (même profondeur, mêmes couleurs, ombres portées), au lieu d'une couche posée par-dessus. Le mug d'origine de Pépin et sa fumée sont remplacés par le nouveau mug (retirés du décor `pole`).
 - **Calendrier mural** : vrai calendrier accroché à un clou (image de Fourvière la nuit, page de juillet 2025, le 3 entouré). Le toucher ouvre un **agenda 2025** : la couverture se soulève, puis on tourne les pages (flèches, glisser ou toucher la page) : mars (10 : anniversaire d'Emma et Antoine, la première fois qu'on se voit ; **31 : ton premier message**), juillet (3 : **le jour où tout a vraiment commencé**), décembre (24 : le bracelet). Les dates s'entourent au feutre rouge, les notes s'écrivent à la main.
