@@ -108,6 +108,7 @@ const FICHIERS = {
   medias: [
     'media/scenes/cadre.webp',
     'media/scenes/radio-dance-dance.mp3',
+    'media/polices/ecriture-caveat.woff2',
     'media/album/f_diplome.jpg',
     'media/album/f_vieux.jpg',
     'media/album/f_officine.jpg',

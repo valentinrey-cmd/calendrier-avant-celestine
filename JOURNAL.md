@@ -4,6 +4,20 @@
 
 ---
 
+## 01/12/2026 · Secrets des scènes : refaits, mieux intégrés et animés (version 1796115357)
+- Les objets sont maintenant dessinés **dans les couches du décor** (même profondeur, mêmes couleurs, ombres portées), au lieu d'une couche posée par-dessus. Le mug d'origine de Pépin et sa fumée sont remplacés par le nouveau mug (retirés du décor `pole`).
+- **Calendrier mural** : vrai calendrier accroché à un clou (image de Fourvière la nuit, page de juillet 2025, le 3 entouré). Le toucher ouvre un **agenda 2025** : la couverture se soulève, puis on tourne les pages (flèches, glisser ou toucher la page) : mars (10 : anniversaire d'Emma et Antoine, la première fois qu'on se voit ; **31 : ton premier message**), juillet (3 : **le jour où tout a vraiment commencé**), décembre (24 : le bracelet). Les dates s'entourent au feutre rouge, les notes s'écrivent à la main.
+- **Mug « N°1 »** : il vacille de plus en plus à chaque toucher (le café éclabousse), et au 5e il bascule, le café coule, s'étale sur le bureau et goutte par le bord (bruitages).
+- **Radio** (posée sur la machine à café) : jolie radio ancienne ; elle joue « Dance Dance », le cadran s'allume, des notes s'envolent tant qu'elle joue, avec le titre affiché.
+- **Cadre** : cadre en bois avec passe-partout et reflet ; il s'agrandit depuis le bureau, un reflet passe sur la vitre.
+- **Post-it en cœur** (déplacé sur le classeur, bien visible) : il s'ouvre en grand cœur avec le mot du jour écrit à la main.
+- **« C + V »** gravé à la fac : en gros plan, la gravure se dessine trait par trait (avec la flèche de Cupidon), puis devient rose.
+- **Valentinol** : vraie petite boîte en 3D sur l'étagère ; en gros, la boîte tombe puis la notice se déplie (notice façon pharmacie).
+- **Fenêtre** de la rue : une silhouette se balance ; au toucher, lumières de fête, une 2e silhouette arrive, ils dansent puis se font un bisou (cœur).
+- **Pigeon à bonnet** sur un rebord enneigé : il picore la tête, roucoule, s'envole (une plume tombe) puis revient se poser.
+- Nouvelle écriture manuscrite (police Caveat, `media/polices/ecriture-caveat.woff2`, nom `EgMain`) pour les mots écrits à la main.
+- Fichiers : `2026/js/cinematiques.js`, `2026/css/09-cinematiques.css`, `2026/js/fichiers.js`, `2026/js/langue-anglais.js`, nouveau `2026/media/polices/ecriture-caveat.woff2`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Scènes : 9 secrets cachés dans les décors (version 1796113869)
 - Dans les scènes de l'histoire, des objets du décor se touchent (toucher ne fait pas avancer la scène) :
   - **Commissariat** : le petit cadre sur le bureau de Pépin (votre selfie dans le métro), le calendrier mural avec vos dates entourées (10 mars, 1er avril, 3 juillet, 24 décembre 2025), le post-it en cœur sur le classeur (un mot doux différent chaque jour, 24 en tout), le mug « N°1 » de Pépin (5 touchers : le café se renverse), la radio qui joue « Dance Dance » de Cage The Elephant (un extrait de 40 s).
