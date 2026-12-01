@@ -1841,7 +1841,7 @@ function vBoss(test, sp, so) {
             W = r.width,
             H = r.height,
             y0 = H * 0.64,
-            need = 4; // 3 manches, puis un dernier mélange plus dur
+            need = 5; // 4 manches, puis un dernier mélange plus dur
           const V = im(VIMG.v, 'vb-pzv vv'),
             SP = el('div', 'vb-pzsay', ''),
             MSG = el('div', 'vb-pzmsg', ''),
@@ -2117,9 +2117,9 @@ function vBoss(test, sp, so) {
               )
               .join('');
           };
-          // réglage : le cadran tourne un peu plus vite et accélère à chaque chiffre, la zone se resserre (de 12,5° à 8°)
-          const spd = () => (92 + k * 12) * (k % 2 ? -1 : 1);
-          const tol = () => Math.max(8, 12.5 - k * 0.65);
+          // réglage : le cadran tourne un peu plus vite et accélère à chaque chiffre, la zone se resserre (de 12° à 7,5°)
+          const spd = () => (98 + k * 13) * (k % 2 ? -1 : 1);
+          const tol = () => Math.max(7.5, 12 - k * 0.7);
 
           plate();
           msg(`🔒 Chiffre 1/${need} · touche sous ▼`);
