@@ -62,6 +62,8 @@ const SIMG = {
   'sandrine': 'media/persos/sandrine.webp'
 };
 // secrets cachés dans les décors des scènes (js/cinematiques.js)
+// bruitages des objets des scènes (un fichier par son : media/sons-scenes/<nom>.mp3)
+const SONSCENE = 'media/sons-scenes/';
 const SCENEMED = {
   cadre: 'media/scenes/cadre.webp',
   radio: 'media/scenes/radio-dance-dance.mp3'

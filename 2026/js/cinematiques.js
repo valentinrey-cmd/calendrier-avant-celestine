@@ -867,126 +867,43 @@ const CINE = (() => {
       };
     requestAnimationFrame(st);
   };
-  // bruitages des secrets (synthétisés)
-  const bruit = n => {
+  // bruitages des objets des scènes : de vrais sons (media/sons-scenes/, fabriqués par outils/sons-scenes/fabrique.py)
+  const SONVOL = { clac: 0.4, retour: 0.5, ding: 0.5, machine: 0.75, verse: 0.7, goutte: 0.5, tinte: 0.7, choc: 0.8, cloche: 0.45, grelots: 0.55, sapin: 0.6, crepite: 0.7, gresil: 0.45, hibou: 0.75, miaou: 0.7, rou: 0.7, sifflet: 0.5, bip: 0.5, toc: 0.9, garage: 0.7, stores: 0.6 };
+  const SONS_SCENES = ['ailes', 'bip', 'buee', 'bulles', 'choc', 'clac', 'clink', 'cloche', 'clonk', 'craie', 'crepite', 'ding', 'garage', 'goutte', 'grav', 'grelots', 'gresil', 'grince', 'hibou', 'hop', 'machine', 'miaou', 'ploc', 'porte', 'pouf', 'rec', 'retour', 'rou', 'sapin', 'sifflet', 'stores', 'tinte', 'tiroir', 'toc', 'verse'];
+  const SONB = {};
+  const sonCharge = n => {
     const A = ac();
-    if (!A) return;
-    const t = A.currentTime;
-    try {
-      ({
-        tinte: () => {
-          tn(A, t, 2100, 0.08, 'triangle', 0.05);
-          tn(A, t + 0.01, 3150, 0.06, 'sine', 0.03);
-        },
-        choc: () => {
-          tn(A, t, 2400, 0.14, 'triangle', 0.07);
-          tn(A, t, 180, 0.25, 'sine', 0.18, 70);
-          nz(A, t, 0.12, 1800, 600, 0.8, 0.12);
-        },
-        verse: () => nz(A, t, 1.4, 700, 360, 2.5, 0.1),
-        goutte: () => tn(A, t, 1300, 0.09, 'sine', 0.06, 520),
-        rou: () => {
-          tn(A, t, 310, 0.22, 'sine', 0.12, 250);
-          tn(A, t + 0.26, 330, 0.32, 'sine', 0.12, 240);
-          tn(A, t + 0.62, 300, 0.3, 'sine', 0.09, 230);
-        },
-        ailes: () => {
-          for (let i = 0; i < 7; i++) nz(A, t + i * 0.085, 0.07, 900, 400, 1, 0.09);
-        },
-        tiroir: () => {
-          nz(A, t, 0.3, 520, 240, 0.7, 0.13, 'lowpass');
-          tn(A, t + 0.26, 90, 0.12, 'sine', 0.12);
-        },
-        sapin: () => {
-          [1568, 2093, 2637, 2093].forEach((f, i) => tn(A, t + i * 0.07, f, 0.5, 'sine', 0.035));
-          nz(A, t, 0.5, 3200, 1500, 1, 0.05);
-        },
-        machine: () => {
-          nz(A, t, 1.6, 170, 260, 0.8, 0.14, 'lowpass');
-          for (let i = 0; i < 7; i++) tn(A, t + 0.3 + i * 0.17, 260 + Math.random() * 220, 0.08, 'sine', 0.04, 140);
-        },
-        clac: () => {
-          nz(A, t, 0.035, 3200, 1600, 1, 0.12, 'highpass');
-          tn(A, t, 170, 0.04, 'square', 0.025);
-        },
-        retour: () => nz(A, t, 0.32, 1200, 4200, 1.5, 0.06),
-        ding: () => {
-          tn(A, t, 2637, 0.9, 'triangle', 0.06);
-          tn(A, t, 3520, 0.6, 'sine', 0.03);
-        },
-        stores: () => {
-          for (let i = 0; i < 9; i++) nz(A, t + i * 0.05, 0.035, 2600, 1800, 2, 0.06);
-        },
-        clink: () => {
-          tn(A, t, 1800, 0.12, 'triangle', 0.05);
-          tn(A, t + 0.05, 2400, 0.1, 'triangle', 0.04);
-        },
-        clonk: () => {
-          tn(A, t, 220, 0.18, 'sine', 0.16, 120);
-          nz(A, t, 0.08, 900, 400, 1, 0.1);
-        },
-        porte: () => tn(A, t, 150, 0.45, 'sawtooth', 0.02, 200),
-        sifflet: () => {
-          tn(A, t, 700, 0.32, 'sine', 0.12, 1700);
-          tn(A, t + 0.32, 1700, 0.45, 'sine', 0.12, 420);
-        },
-        buee: () => nz(A, t, 1.2, 600, 300, 0.6, 0.06, 'lowpass'),
-        rec: () => {
-          tn(A, t, 880, 0.08, 'square', 0.03);
-          nz(A, t + 0.05, 0.5, 1800, 2600, 4, 0.04);
-        },
-        grince: () => {
-          tn(A, t, 320, 0.5, 'sawtooth', 0.015, 260);
-          tn(A, t + 0.6, 300, 0.5, 'sawtooth', 0.012, 250);
-        },
-        bip: () => {
-          tn(A, t, 1400, 0.12, 'square', 0.04);
-          tn(A, t + 0.2, 1400, 0.12, 'square', 0.04);
-          tn(A, t + 0.45, 160, 0.45, 'sawtooth', 0.06);
-        },
-        craie: () => nz(A, t, 0.06, 4200, 2400, 3, 0.04, 'highpass'),
-        bulles: () => {
-          for (let i = 0; i < 8; i++) tn(A, t + i * 0.09, 500 + Math.random() * 700, 0.06, 'sine', 0.04, 1400);
-        },
-        pouf: () => {
-          nz(A, t, 0.5, 900, 200, 0.8, 0.16, 'lowpass');
-          tn(A, t, 220, 0.2, 'sine', 0.1, 90);
-        },
-        hop: () => tn(A, t, 400, 0.15, 'sine', 0.08, 900),
-        toc: () => {
-          for (let i = 0; i < 3; i++) {
-            tn(A, t + i * 0.28, 140, 0.1, 'sine', 0.2, 90);
-            nz(A, t + i * 0.28, 0.05, 900, 400, 1, 0.12);
-          }
-        },
-        garage: () => nz(A, t, 1.4, 160, 240, 0.8, 0.12, 'lowpass'),
-        hibou: () => {
-          tn(A, t, 420, 0.35, 'sine', 0.1, 360);
-          tn(A, t + 0.5, 400, 0.6, 'sine', 0.1, 330);
-        },
-        gresil: () => nz(A, t, 0.6, 120, 120, 8, 0.08),
-        ploc: () => tn(A, t, 1200, 0.12, 'sine', 0.08, 400),
-        crepite: () => {
-          for (let i = 0; i < 12; i++) nz(A, t + Math.random() * 0.9, 0.03, 2500, 1500, 1, 0.12);
-        },
-        cloche: () => {
-          tn(A, t, 523, 1.6, 'sine', 0.08);
-          tn(A, t, 1046, 1.2, 'sine', 0.03);
-          tn(A, t, 1568, 0.8, 'sine', 0.02);
-        },
-        grelots: () => {
-          for (let i = 0; i < 10; i++) tn(A, t + i * 0.08, 2600 + (i % 3) * 300, 0.15, 'triangle', 0.025);
-        },
-        miaou: () => {
-          tn(A, t, 600, 0.25, 'sawtooth', 0.03, 1000);
-          tn(A, t + 0.25, 1000, 0.35, 'sawtooth', 0.03, 520);
-        },
-        grav: () => {
-          for (let i = 0; i < 5; i++) nz(A, t + i * 0.16, 0.12, 5200, 3000, 3, 0.05, 'highpass');
-        }
-      })[n]();
-    } catch (_) {}
+    if (!A) return null;
+    if (!SONB[n])
+      SONB[n] = fetch(SONSCENE + n + '.mp3')
+        .then(r => r.arrayBuffer())
+        .then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko)))
+        .catch(() => {
+          delete SONB[n];
+          return null;
+        });
+    return SONB[n];
   };
+  const bruit = n => {
+    const A = ac(),
+      p = sonCharge(n);
+    if (!A || !p) return;
+    p.then(buf => {
+      if (!buf) return;
+      try {
+        const s = A.createBufferSource(),
+          g = A.createGain();
+        s.buffer = buf;
+        // un peu de variation pour les sons répétés (touches, gouttes…)
+        if (/^(clac|goutte|ploc|tinte|hop)$/.test(n)) s.playbackRate.value = 0.92 + Math.random() * 0.16;
+        g.gain.value = SONVOL[n] || 0.6;
+        s.connect(g);
+        g.connect(A.destination);
+        s.start();
+      } catch (_) {}
+    });
+  };
+
   // position d'un objet du décor dans la scène (pour y poser des notes, un cœur…)
   const posIn = (c, el) => {
     const a = c.getBoundingClientRect(),
@@ -2195,7 +2112,9 @@ const CINE = (() => {
   }
   // pose les secrets du décor dans ses couches, et les rend touchables
   function eggs(bg, c, sc) {
-    if (!EGGS[sc] || c.classList.contains('cn-arena')) return;
+    if (c.classList.contains('cn-arena')) return;
+    SONS_SCENES.forEach(sonCharge);
+    if (!EGGS[sc]) return;
     const Ls = [...bg.querySelectorAll('.cn-l svg')];
     EGGS[sc].forEach(([i, s]) => Ls[i] && Ls[i].insertAdjacentHTML('beforeend', s));
     bg.querySelectorAll('.cn-egg').forEach(g =>

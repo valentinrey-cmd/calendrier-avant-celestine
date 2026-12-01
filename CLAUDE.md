@@ -155,4 +155,5 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 - `outils/3d-colle/` : ajoute la trace de colle (petite pellicule de vernis rose brillant, intégrée à la surface) sur le cœur 3D `2026/3d/coeur-trace.glb`, voir son `LISEZMOI.md`.
 - `outils/formulaire/` : le formulaire d'accusation du puzzle (`formulaire.html` → `2026/media/puzzle/formulaire-un-coeur.webp` par `fabrique.mjs`, voir son `LISEZMOI.md`).
 - `outils/icone/` : l'icône de l'appli, faite à partir du vrai bracelet en 3D (toutes les tailles, les SVG et les icônes Android d'un coup), voir son `LISEZMOI.md`. Après l'avoir refaite, remettre `icon-512.png` dans `2026/avent.mobileconfig`.
+- `outils/sons-scenes/` : les bruitages des objets des scènes (`fabrique.py` → `2026/media/sons-scenes/*.mp3` : vrais sons CC0 + sons fabriqués), voir son `LISEZMOI.md`. Joués par `bruit()` dans `js/cinematiques.js` (`SONS_SCENES`, volumes `SONVOL`).
 - `outils/verifier.py` : les vérifications avant commit.

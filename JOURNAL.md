@@ -4,6 +4,14 @@
 
 ---
 
+## 01/12/2026 · Vrais bruitages pour tous les objets des scènes (version 1796128483)
+- Les bruitages des objets des scènes (secrets et objets qui réagissent) ne sont plus des « bips » synthétisés à la volée : ce sont de vrais sons, un fichier par bruit dans `2026/media/sons-scenes/` (35 sons, 450 Ko, chargés à l'ouverture d'une scène).
+  - Vrais enregistrements libres (CC0) : mug qui tinte et se casse sur le bureau (céramique), touches et « ding » de la machine à écrire, porte du placard, grincements (lampe, grille), coups à la porte (bois), métal (plaques, tiroirs), ailes du pigeon, gravure, buée, caméra, détecteur de mensonge, bulles, « pouf », produit qui sautille, goutte dans la flaque.
+  - Sons fabriqués avec soin quand rien de libre n'existait : **machine à café** (pompe qui vibre, glouglous, vapeur, filet de café), café renversé et gouttes, pigeon qui roucoule, hibou, chat qui miaule, feu qui crépite, grelots, cloche de l'horloge, sifflet, lampadaire qui grésille, stores, retour chariot, craie, porte de garage, tiroir qui glisse.
+- Supprimé : l'ancienne synthèse des bruitages des secrets dans `cinematiques.js`.
+- Nouveau : `outils/sons-scenes/` (`fabrique.py` + `LISEZMOI.md` : d'où viennent les sons et comment les refaire).
+- Fichiers : `2026/js/cinematiques.js` (`bruit()`, `SONS_SCENES`, `SONVOL`, `sonCharge()`), `2026/js/medias.js` (`SONSCENE`), `2026/js/fichiers.js`, nouveaux `2026/media/sons-scenes/*.mp3`, `outils/sons-scenes/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · 3 secrets dans la salle d'audition, succès « tous les secrets » (version 1796126729)
 - Trois nouveaux secrets dans la salle d'audition (`EGGS.audit`), qui comptent dans « Secret des scènes trouvé (n/12) » et dans le suivi :
   - **Valentin derrière le miroir** : une trace de main dans le coin en bas à droite du miroir ; touchée, la silhouette de Valentin apparaît derrière la vitre, fait coucou, envoie un cœur, puis disparaît.
