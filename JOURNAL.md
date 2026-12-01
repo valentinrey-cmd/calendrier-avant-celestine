@@ -4,6 +4,11 @@
 
 ---
 
+## 01/12/2026 · Bureau de Pépin : un ticket de métro dans le 3e tiroir (version 1796118426)
+- Le 3e tiroir du classeur ne montre plus la photo du premier message : il contient un **ticket de métro TCL** « Aller simple · valable pour une vie à deux · Départ : Célestine → Arrivée : Valentin · composté le 3 juillet 2025 ». Un bout du ticket dépasse quand le tiroir s'ouvre.
+- Supprimés : l'ancien souvenir (photo imprimée, enveloppe « s'ouvre avec l'album »), ses styles `.eg-imp…` / `.eg-env…` et leurs traductions.
+- Fichiers : `2026/js/cinematiques.js` (`SOUVENIR.tir3`, `tirC()`), `2026/css/09-cinematiques.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Bureau de Pépin : le décor ne bouge plus, et chaque objet réagit (version 1796117777)
 - **Le décor ne glisse plus** quand quelqu'un parle ou entre : le mouvement de caméra des couches (`--cam`) et leur lente dérive (`cnDrift`) sont supprimés ; les objets restent posés.
 - **Chaque objet du bureau réagit au toucher** (`ACT` dans `js/cinematiques.js`) :

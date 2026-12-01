@@ -56,7 +56,7 @@ const CINE = (() => {
       dep = [
         `<rect x="384" y="${y - 12}" width="40" height="13" fill="#f6efe2"/><rect x="386" y="${y - 10}" width="36" height="7" fill="#f2a65a"/><rect x="386" y="${y - 5}" width="36" height="2" fill="#c8507a"/><circle cx="404" cy="${y - 6}" r="2.2" fill="#ffe08a"/>`,
         `<rect x="390" y="${y - 12}" width="38" height="13" fill="#1c2340"/><rect x="391.5" y="${y - 10.5}" width="35" height="12" fill="none" stroke="#d9b45f" stroke-width=".9"/><text x="409" y="${y - 3.5}" font-size="4.2" text-anchor="middle" fill="#d9b45f" font-family="Georgia">GALA</text>`,
-        `<rect x="382" y="${y - 13}" width="34" height="14" fill="#fbfaf6"/><path d="M386 ${y - 9} h24 M386 ${y - 6} h18" stroke="#b8c0cc" stroke-width="1"/>`
+        `<rect x="384" y="${y - 12}" width="36" height="13" fill="#f4f6fa"/><rect x="384" y="${y - 12}" width="36" height="4" fill="#d8283c"/><rect x="384" y="${y - 3}" width="36" height="1.6" fill="#2f6fd0"/><text x="392" y="${y - 8.8}" font-size="3.2" font-weight="800" fill="#fff" font-family="system-ui">TCL</text>`
       ][i];
     return `<g class="cn-egg eg-tir" data-egg="tir${i + 1}" data-y="${y}"><g class="eg-tin" opacity="0"><path d="M366 ${y + 2} L456 ${y + 2} L450 ${y - 15} L372 ${y - 15}Z" fill="#4a535f"/><rect x="372" y="${y - 15}" width="78" height="5" fill="#2a3038"/><rect x="376" y="${y - 12}" width="10" height="10" fill="#d9bf80"/><rect x="438" y="${y - 12}" width="8" height="10" fill="#c9ad6a"/>${dep}<path d="M366 ${y + 2} L372 ${y - 15} M456 ${y + 2} L450 ${y - 15}" stroke="#97a1ae" stroke-width="2"/></g><g class="eg-tfr"><rect x="364" y="${y}" width="94" height="66" rx="2" fill="#7f8a98" stroke="#5a6472" stroke-width="3"/><rect x="364" y="${y + 63}" width="94" height="3" fill="#000" opacity=".12"/><rect x="398" y="${y + 28}" width="26" height="8" rx="3" fill="#c9d1dc"/><rect x="398" y="${y + 34}" width="26" height="2" rx="1" fill="#000" opacity=".2"/><rect x="403" y="${y + 14}" width="16" height="9" fill="#e8e2d2" stroke="#9aa4b2" stroke-width=".8"/><text x="411" y="${y + 20.6}" font-size="4.4" text-anchor="middle" fill="#5a5a5a" font-family="Georgia">${['A–F', 'G–O', 'P–Z'][i]}</text></g>${hit(362, y - 2, 98, 70)}</g>`;
   };
@@ -1276,15 +1276,10 @@ const CINE = (() => {
       'eg-pop-gala',
       `<div class="eg-gala"><div class="eg-gi"><small>Vous êtes invités au</small><h3>Gala de Pharmacie</h3><div class="eg-gsep">✦ ⚕ ✦</div><p>Célestine <i>&amp;</i> Valentin</p><small>Tenue de soirée exigée · Champagne et danse</small></div></div><p class="eg-main">Notre gala de pharma, ensemble 🥂</p>`
     ],
-    tir3: () => {
-      const m = photosAlbum().find(p => p.src == ALIMG.message);
-      return [
-        'eg-pop-imp',
-        m
-          ? `<div class="eg-imp"><div class="eg-imph">${esc(m.titre)} · ${esc(m.date)}</div><img src="${m.src}" alt=""><i class="eg-agraf"></i></div><p class="eg-main">${esc(m.txt)} 💬</p>`
-          : `<div class="eg-env"><div class="eg-envr">♥</div><p>Le tout premier message</p><small>Ce souvenir s’ouvre avec l’album 📸</small></div>`
-      ];
-    }
+    tir3: () => [
+      'eg-pop-tcl',
+      `<div class="eg-tcl"><div class="eg-tclh"><b>TCL</b><span>Métro · Tram · Bus</span></div><div class="eg-tclc"><small>Titre de transport</small><h3>Aller simple</h3><p>Valable pour <b>une vie à deux</b></p><p class="eg-tclt">Départ : <b>Célestine</b> → Arrivée : <b>Valentin</b></p></div><div class="eg-tclb"><i></i><span>Composté le 3 juillet 2025 ♥</span></div></div><p class="eg-main">Un ticket de métro gardé précieusement… sans retour possible 🚇</p>`
+    ]
   };
   // la machine à café remplit la tasse, puis déborde
   function cafeTap(g) {
