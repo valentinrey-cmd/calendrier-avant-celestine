@@ -4,6 +4,23 @@
 
 ---
 
+## 01/12/2026 · Bureau de Pépin : le décor ne bouge plus, et chaque objet réagit (version 1796117777)
+- **Le décor ne glisse plus** quand quelqu'un parle ou entre : le mouvement de caméra des couches (`--cam`) et leur lente dérive (`cnDrift`) sont supprimés ; les objets restent posés.
+- **Chaque objet du bureau réagit au toucher** (`ACT` dans `js/cinematiques.js`) :
+  - **Machine à café** : la tasse est vide au départ ; chaque toucher fait couler du café et la remplit un peu ; à partir du 5e, ça déborde (le long de la tasse, sur la grille, puis par terre).
+  - **3 tiroirs du classeur** : ils s'ouvrent, avec un souvenir chacun : la carte postale du coucher de soleil (premier rendez-vous, qu'on peut retourner), l'invitation du gala de pharma, et le premier message (la vraie photo de l'album, une fois débloquée).
+  - **Machine à écrire** : les touches s'enfoncent et elle tape un mot doux sur la feuille (clac, ding), puis la feuille s'affiche en grand (5 mots, à tour de rôle).
+  - **Tableau en liège** (rapetissé et descendu pour être visible) : gros plan avec les photos de l'album déjà débloquées, punaisées et reliées par le fil rouge (« à découvrir » pour les autres).
+  - **2 tiroirs du bureau** : bazar de flic : menottes en peluche rose et badge en chocolat ; sifflet (qui fait pouet) et donut.
+  - **Sapin** : il tremble, ses boules clignotent, il perd des aiguilles qui restent sur le classeur.
+  - **Fenêtre** : les stores remontent sur Fourvière illuminée (basilique et tour métallique ajoutées dans la ville), puis redescendent.
+  - **Dossiers « CLASSÉ »** : une affaire s'ouvre (le pull volé, la dernière part de pizza, la couette volée, le cœur volé).
+  - **Plaque « Lt PÉPIN »** : elle tombe, Pépin râle, puis la redresse.
+  - **Plaque COMMISSARIAT** : elle penche, puis se redresse au toucher suivant.
+  - **Porte du placard** sous la machine à café : elle s'ouvre sur la réserve de capsules (deux tombent).
+- Le calendrier mural est décalé à côté de la fenêtre. Le néon et la guirlande du haut restent hors de l'écran, sans réaction.
+- Fichiers : `2026/js/cinematiques.js` (`SC.pole`, `tirC()`, `tirB()`, `capsule()`, `ACT`, `cafeTap()`, `tirSouv()`, `tirBaz()`, `bulle()`, `SOUVENIR`, `MOTS`, `AFF`, nouveaux bruitages), `2026/css/09-cinematiques.css`, `2026/css/10-arene-plan-bilan.css`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Décors des scènes redessinés : chaque objet posé à sa place (version 1796116444)
 - **Commissariat** (`pole`) redessiné : un vrai dessus de bureau en bois (veinures, rebord, tiroirs devant), et tout ce qui est dessus y est posé avec son ombre (machine à écrire, cadre, dossiers « CLASSÉ », mug, plaque « Lt PÉPIN ») : plus rien ne flotte. Le sapin est posé sur le classeur (pot rouge, étoile dessinée) au lieu de le traverser. Machine à café dessinée (boutons, bec, tasse) sur un petit meuble, avec la radio dessus, au lieu de l'emoji ☕. Le texte « COMMISSARIAT · LYON 8e » qui flottait sur le mur devient une plaque émaillée bleue avec le drapeau. Rebord de fenêtre, soubassement du mur, étiquettes des tiroirs.
 - **Pharmacie** : les triangles marron de la vitrine sont remplacés par deux étagères de vrais produits (boîtes, flacons, pots) ; la boîte de Valentinol est rangée parmi eux. La devanture descend jusqu'au trottoir sur un soubassement en bois (plaque « Reyrieux »).

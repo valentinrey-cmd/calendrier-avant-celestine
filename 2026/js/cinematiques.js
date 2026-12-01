@@ -45,6 +45,29 @@ const CINE = (() => {
       }
     return o;
   };
+  // zone touchable invisible d'un objet du décor
+  const hit = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity=".001"/>`;
+  // une capsule de café (bureau de Pépin, placard sous la machine)
+  const capsule = (x, y, k) =>
+    `<path d="M${x} ${y} h6 l-1.2 -5.4 h-3.6z" fill="${['#c9a227', '#7a3fa0', '#1d1d24', '#2f6fd0', '#c8283c', '#3a9a5a'][k % 6]}"/><rect x="${x - 0.4}" y="${y - 0.8}" width="6.8" height="1.2" fill="#d8d8de"/>`;
+  // un tiroir du classeur gris (bureau de Pépin) : la façade, et dedans (caché) ce qui dépasse quand il s'ouvre
+  const tirC = i => {
+    const y = 442 + i * 78,
+      dep = [
+        `<rect x="384" y="${y - 12}" width="40" height="13" fill="#f6efe2"/><rect x="386" y="${y - 10}" width="36" height="7" fill="#f2a65a"/><rect x="386" y="${y - 5}" width="36" height="2" fill="#c8507a"/><circle cx="404" cy="${y - 6}" r="2.2" fill="#ffe08a"/>`,
+        `<rect x="390" y="${y - 12}" width="38" height="13" fill="#1c2340"/><rect x="391.5" y="${y - 10.5}" width="35" height="12" fill="none" stroke="#d9b45f" stroke-width=".9"/><text x="409" y="${y - 3.5}" font-size="4.2" text-anchor="middle" fill="#d9b45f" font-family="Georgia">GALA</text>`,
+        `<rect x="382" y="${y - 13}" width="34" height="14" fill="#fbfaf6"/><path d="M386 ${y - 9} h24 M386 ${y - 6} h18" stroke="#b8c0cc" stroke-width="1"/>`
+      ][i];
+    return `<g class="cn-egg eg-tir" data-egg="tir${i + 1}" data-y="${y}"><g class="eg-tin" opacity="0"><path d="M366 ${y + 2} L456 ${y + 2} L450 ${y - 15} L372 ${y - 15}Z" fill="#4a535f"/><rect x="372" y="${y - 15}" width="78" height="5" fill="#2a3038"/><rect x="376" y="${y - 12}" width="10" height="10" fill="#d9bf80"/><rect x="438" y="${y - 12}" width="8" height="10" fill="#c9ad6a"/>${dep}<path d="M366 ${y + 2} L372 ${y - 15} M456 ${y + 2} L450 ${y - 15}" stroke="#97a1ae" stroke-width="2"/></g><g class="eg-tfr"><rect x="364" y="${y}" width="94" height="66" rx="2" fill="#7f8a98" stroke="#5a6472" stroke-width="3"/><rect x="364" y="${y + 63}" width="94" height="3" fill="#000" opacity=".12"/><rect x="398" y="${y + 28}" width="26" height="8" rx="3" fill="#c9d1dc"/><rect x="398" y="${y + 34}" width="26" height="2" rx="1" fill="#000" opacity=".2"/><rect x="403" y="${y + 14}" width="16" height="9" fill="#e8e2d2" stroke="#9aa4b2" stroke-width=".8"/><text x="411" y="${y + 20.6}" font-size="4.4" text-anchor="middle" fill="#5a5a5a" font-family="Georgia">${['A–F', 'G–O', 'P–Z'][i]}</text></g>${hit(362, y - 2, 98, 70)}</g>`;
+  };
+  // un tiroir du bureau de Pépin (devant) : façade, et dedans le bazar de flic
+  const tirB = ([x, id]) => {
+    const dedans =
+      id == 'tirG'
+        ? `<g transform="translate(${x + 50} 722)"><circle cx="0" cy="0" r="6.5" fill="none" stroke="#ff8fc0" stroke-width="3.4"/><circle cx="16" cy="0" r="6.5" fill="none" stroke="#ff8fc0" stroke-width="3.4"/><path d="M6 0 h4" stroke="#c9d1dc" stroke-width="1.6"/>${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(6.5 * Math.cos((a * Math.PI) / 180)).toFixed(1)}" cy="${(6.5 * Math.sin((a * Math.PI) / 180)).toFixed(1)}" r="1.6" fill="#ffb3d6"/>`).join('')}</g><g transform="translate(${x + 128} 722)"><circle r="8" fill="#d9b45f"/><circle r="6" fill="#7a4a24"/><path d="M0 -4 l1.2 2.6 2.8 .3 -2.1 1.9 .6 2.8 -2.5 -1.4 -2.5 1.4 .6 -2.8 -2.1 -1.9 2.8 -.3z" fill="#d9b45f"/></g>`
+        : `<g transform="translate(${x + 54} 722)"><rect x="-10" y="-4" width="16" height="8" rx="4" fill="#c9d1dc"/><circle cx="7" cy="0" r="5.5" fill="#e2e6ec"/><rect x="-14" y="-1.5" width="5" height="3" fill="#9aa4b2"/><path d="M-16 0 q-8 6 -14 0" stroke="#d8283c" stroke-width="1.4" fill="none"/></g><g transform="translate(${x + 128} 722)"><circle r="8.5" fill="#d9a066"/><circle r="7.2" fill="#ff8fc0"/><circle r="2.8" fill="#2e1c10"/>${[0, 1, 2, 3, 4].map(k => `<rect x="${(-5 + k * 2.6).toFixed(1)}" y="${(k % 2 ? -4 : 2).toFixed(1)}" width="1.4" height="1" fill="${['#fff', '#5cd6ff', '#ffd23f'][k % 3]}"/>`).join('')}</g>`;
+    return `<g class="cn-egg eg-btir" data-egg="${id}"><g class="eg-tin" opacity="0"><path d="M${x + 2} 733 L${x + 188} 733 L${x + 180} 712 L${x + 10} 712Z" fill="#2e1c10"/><rect x="${x + 10}" y="712" width="170" height="4" fill="#1e120a"/>${dedans}<path d="M${x + 2} 733 L${x + 10} 712 M${x + 188} 733 L${x + 180} 712" stroke="#7a5236" stroke-width="2.4"/></g><g class="eg-tfr"><rect x="${x}" y="730" width="190" height="74" rx="3" fill="#5a3a26" stroke="#4a2e1c" stroke-width="3"/><rect x="${x + 80}" y="760" width="30" height="7" rx="3" fill="#c9a66b"/><rect x="${x + 80}" y="765" width="30" height="2" rx="1" fill="#000" opacity=".25"/></g>${hit(x - 2, 708, 194, 100)}</g>`;
+  };
   // une rangée de produits de pharmacie posés sur une étagère (y = le dessus de l'étagère) : b = boîte, f = flacon, p = pot
   const pharmaRayon = (y, L) =>
     L.map(([x, k, c, c2]) =>
@@ -62,7 +85,7 @@ const CINE = (() => {
         [
           0,
           sv(
-            `<defs><linearGradient id="cnCw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3446"/><stop offset="1" stop-color="#3c4a5e"/></linearGradient><linearGradient id="cnCn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset="1" stop-color="#1d2a4a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#cnCw)"/><rect x="0" y="560" width="${W}" height="${H - 560}" fill="#2e3849"/><rect x="0" y="554" width="${W}" height="7" fill="#4a5668"/><rect x="0" y="561" width="${W}" height="3" fill="#202835" opacity=".6"/><rect x="250" y="150" width="190" height="230" fill="url(#cnCn)" stroke="#9aa6b8" stroke-width="8"/>${Array.from({ length: 7 }, (_, i) => `<rect x="${270 + i * 24}" y="${H * 0.72 - 420 + (i % 3) * 30}" width="18" height="${120 - (i % 3) * 30}" fill="#141c30"/>`).join('')}${Array.from({ length: 14 }, (_, i) => `<rect class="cn-win d${i % 3}" x="${274 + ((i * 13) % 160)}" y="${270 + ((i * 29) % 90)}" width="5" height="7" fill="#ffcf6a"/>`).join('')}<g class="cn-wsnow">${Array.from({ length: 18 }, () => `<circle cx="${rnd(256, 436).toFixed(0)}" cy="${rnd(160, 370).toFixed(0)}" r="2" fill="#fff"/>`).join('')}</g><g class="cn-siren"><rect x="254" y="154" width="182" height="222" fill="#3d7bff" opacity=".0"/></g>${Array.from({ length: 11 }, (_, i) => `<rect x="254" y="${158 + i * 20}" width="182" height="7" fill="#c9d1dc" opacity=".55"/>`).join('')}<rect x="242" y="380" width="206" height="8" rx="1" fill="#aab4c2"/><rect x="246" y="388" width="198" height="4" fill="#000" opacity=".22"/><rect x="20" y="150" width="200" height="150" rx="4" fill="#b88a5a" stroke="#6a4a2a" stroke-width="6"/>${[
+            `<defs><linearGradient id="cnCw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3446"/><stop offset="1" stop-color="#3c4a5e"/></linearGradient><linearGradient id="cnCn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset="1" stop-color="#1d2a4a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#cnCw)"/><rect x="0" y="560" width="${W}" height="${H - 560}" fill="#2e3849"/><rect x="0" y="554" width="${W}" height="7" fill="#4a5668"/><rect x="0" y="561" width="${W}" height="3" fill="#202835" opacity=".6"/><g class="cn-egg" data-egg="fenetre"><rect x="250" y="150" width="190" height="230" fill="url(#cnCn)" stroke="#9aa6b8" stroke-width="8"/><g class="eg-fourv"><ellipse class="eg-halo" cx="333" cy="262" rx="46" ry="20" fill="#ffd98a" opacity=".12"/><path d="M254 300 Q300 270 336 272 Q380 268 436 290 V376 H254Z" fill="#101830"/><g fill="#e8c878"><rect x="318" y="256" width="30" height="16"/><rect x="315" y="250" width="5" height="22"/><rect x="346" y="250" width="5" height="22"/><path d="M333 246 l4 10 h-8z"/><rect x="331" y="262" width="4" height="10" fill="#b8923a"/></g><path d="M396 276 v-36 M391 276 l5 -36 5 36" stroke="#8a94a6" stroke-width="1.2" fill="none"/><circle cx="396" cy="239" r="1.4" fill="#ff4f6b" class="cn-led"/></g>${Array.from({ length: 7 }, (_, i) => `<rect x="${270 + i * 24}" y="${H * 0.72 - 420 + (i % 3) * 30}" width="18" height="${120 - (i % 3) * 30}" fill="#141c30"/>`).join('')}${Array.from({ length: 14 }, (_, i) => `<rect class="cn-win d${i % 3}" x="${274 + ((i * 13) % 160)}" y="${270 + ((i * 29) % 90)}" width="5" height="7" fill="#ffcf6a"/>`).join('')}<g class="cn-wsnow">${Array.from({ length: 18 }, () => `<circle cx="${rnd(256, 436).toFixed(0)}" cy="${rnd(160, 370).toFixed(0)}" r="2" fill="#fff"/>`).join('')}</g><g class="cn-siren"><rect x="254" y="154" width="182" height="222" fill="#3d7bff" opacity=".0"/></g><g class="eg-stores">${Array.from({ length: 11 }, (_, i) => `<rect x="254" y="${158 + i * 20}" width="182" height="7" fill="#c9d1dc" opacity=".55"/>`).join('')}<rect x="254" y="154" width="182" height="5" fill="#aab4c2"/></g><path class="eg-cord" d="M432 158 V300" stroke="#c9d1dc" stroke-width="1"/><rect x="242" y="380" width="206" height="8" rx="1" fill="#aab4c2"/><rect x="246" y="388" width="198" height="4" fill="#000" opacity=".22"/>${hit(246, 146, 198, 246)}</g><g class="cn-egg" data-egg="liege" transform="translate(16 250) scale(.72) translate(-20 -150)"><rect x="20" y="150" width="200" height="150" rx="4" fill="#b88a5a" stroke="#6a4a2a" stroke-width="6"/>${[
               [36, 166, '#f4f1ea', -4],
               [96, 172, '#fff7d8', 3],
               [150, 164, '#eaf2ff', -2],
@@ -75,19 +98,19 @@ const CINE = (() => {
               )
               .join(
                 ''
-              )}<path d="M58 168 L118 174 L172 166 M74 228 L142 234 L118 174" stroke="#d8283c" stroke-width="1.6" fill="none"/>${guirl(10, 140, 230, 140, 9, 22)}<rect x="150" y="60" width="180" height="12" rx="6" fill="#e9f4ff" class="cn-neon"/><g transform="translate(-102 0)"><rect x="291" y="413" width="140" height="30" rx="3" fill="#000" opacity=".25"/><rect x="288" y="410" width="140" height="30" rx="3" fill="#1f3a7a" stroke="#e9eef6" stroke-width="2"/><rect x="294" y="416" width="5" height="18" fill="#2a4fb0"/><rect x="299" y="416" width="5" height="18" fill="#f4f6fa"/><rect x="304" y="416" width="5" height="18" fill="#d8283c"/><text x="366" y="423.5" text-anchor="middle" font-family="Georgia" font-size="8.6" font-weight="700" fill="#f4f6fa" letter-spacing="1">COMMISSARIAT</text><text x="366" y="434.5" text-anchor="middle" font-family="Georgia" font-size="8" fill="#c9d6f0" letter-spacing="1.5">LYON 8e</text><circle cx="292" cy="413.5" r="1.2" fill="#c9d1dc"/><circle cx="424" cy="413.5" r="1.2" fill="#c9d1dc"/><circle cx="292" cy="436.5" r="1.2" fill="#c9d1dc"/><circle cx="424" cy="436.5" r="1.2" fill="#c9d1dc"/></g>`
+              )}<path d="M58 168 L118 174 L172 166 M74 228 L142 234 L118 174" stroke="#d8283c" stroke-width="1.6" fill="none"/>${hit(16, 146, 208, 158)}</g>${guirl(10, 140, 230, 140, 9, 22)}<rect x="150" y="60" width="180" height="12" rx="6" fill="#e9f4ff" class="cn-neon"/><g class="cn-egg" data-egg="plaque" transform="translate(-102 0)"><g class="eg-plq"><rect x="291" y="413" width="140" height="30" rx="3" fill="#000" opacity=".25"/><rect x="288" y="410" width="140" height="30" rx="3" fill="#1f3a7a" stroke="#e9eef6" stroke-width="2"/><rect x="294" y="416" width="5" height="18" fill="#2a4fb0"/><rect x="299" y="416" width="5" height="18" fill="#f4f6fa"/><rect x="304" y="416" width="5" height="18" fill="#d8283c"/><text x="366" y="423.5" text-anchor="middle" font-family="Georgia" font-size="8.6" font-weight="700" fill="#f4f6fa" letter-spacing="1">COMMISSARIAT</text><text x="366" y="434.5" text-anchor="middle" font-family="Georgia" font-size="8" fill="#c9d6f0" letter-spacing="1.5">LYON 8e</text><circle cx="292" cy="413.5" r="1.2" fill="#c9d1dc"/><circle cx="424" cy="413.5" r="1.2" fill="#c9d1dc"/><circle cx="292" cy="436.5" r="1.2" fill="#c9d1dc"/><circle cx="424" cy="436.5" r="1.2" fill="#c9d1dc"/></g>${hit(284, 404, 150, 42)}</g>`
           )
         ],
         [
           0.45,
           sv(
-            `<defs><linearGradient id="cnCab" x1="0" x2="1"><stop offset="0" stop-color="#7f8a98"/><stop offset="1" stop-color="#66717f"/></linearGradient></defs><rect x="352" y="426" width="118" height="7" rx="1.5" fill="#9aa4b2"/><rect x="356" y="433" width="110" height="${H - 433}" fill="url(#cnCab)"/><rect x="356" y="433" width="110" height="5" fill="#000" opacity=".18"/>${[0, 1, 2].map(i => `<rect x="364" y="${442 + i * 78}" width="94" height="66" rx="2" fill="#7f8a98" stroke="#5a6472" stroke-width="3"/><rect x="364" y="${505 + i * 78}" width="94" height="3" fill="#000" opacity=".12"/><rect x="398" y="${470 + i * 78}" width="26" height="8" rx="3" fill="#c9d1dc"/><rect x="398" y="${476 + i * 78}" width="26" height="2" rx="1" fill="#000" opacity=".2"/><rect x="403" y="${456 + i * 78}" width="16" height="9" fill="#e8e2d2" stroke="#9aa4b2" stroke-width=".8"/>`).join('')}<ellipse cx="411" cy="427" rx="22" ry="2.2" fill="#000" opacity=".3"/><g transform="translate(371 290)"><path d="M40 0 L76 120 L4 120Z" fill="#23784a"/><path d="M40 0 L66 86 L14 86Z" fill="#2a8a52"/><path d="M40 0 L56 52 L24 52Z" fill="#34a35a"/><path d="M40 0 L76 120 L40 120Z" fill="#000" opacity=".12"/>${Array.from({ length: 9 }, (_, i) => `<circle class="cn-bulb b${i % 3}" cx="${(40 + Math.sin(i * 2.2) * (8 + i * 3.2)).toFixed(0)}" cy="${(24 + i * 11).toFixed(0)}" r="3.4" fill="${['#ff4f6b', '#ffd23f', '#5cd6ff'][i % 3]}"/>`).join('')}<path d="M40 -11 l3.2 6.6 7.2 1 -5.2 5 1.2 7.2 -6.4 -3.4 -6.4 3.4 1.2 -7.2 -5.2 -5 7.2 -1z" fill="#ffd23f" stroke="#d9a520" stroke-width=".8"/><rect x="34" y="120" width="12" height="6" fill="#5a3218"/><path d="M28 124 h24 l-3 13 h-18z" fill="#c8243b"/><rect x="27" y="123" width="26" height="4" rx="1" fill="#e0405a"/></g><rect x="24" y="560" width="78" height="${H - 560}" fill="#56606e"/><rect x="20" y="556" width="86" height="6" rx="1.5" fill="#6e7886"/><rect x="24" y="562" width="78" height="4" fill="#000" opacity=".2"/><rect x="31" y="574" width="64" height="${H - 574}" rx="2" fill="#5e6876" stroke="#4a5462" stroke-width="2"/><rect x="84" y="606" width="4" height="22" rx="2" fill="#c9d1dc"/><ellipse cx="63" cy="556" rx="30" ry="2" fill="#000" opacity=".3"/><rect x="36" y="474" width="54" height="82" rx="4" fill="#3a404c"/><rect x="34" y="470" width="58" height="6" rx="1.5" fill="#2a2f38"/><rect x="36" y="474" width="6" height="82" fill="#fff" opacity=".05"/><rect x="42" y="482" width="42" height="18" rx="2" fill="#23272f"/><circle cx="50" cy="491" r="3" fill="#d9b45f"/><circle cx="60" cy="491" r="3" fill="#d9b45f"/><circle cx="77" cy="491" r="1.8" fill="#7ae08a" class="cn-led"/><rect x="58" y="502" width="10" height="7" rx="1" fill="#9aa3b0"/><rect x="61" y="509" width="4" height="4" fill="#6a7380"/><rect x="44" y="544" width="38" height="8" rx="1.5" fill="#9aa3b0"/><rect x="44" y="550" width="38" height="2" fill="#000" opacity=".25"/><path d="M57 530 h12 v9 q0 5 -5 5 h-2 q-5 0 -5 -5z" fill="#f2f2f6"/><path d="M69 532 q4 0 4 3.5 q0 3.5 -4 3.5" stroke="#f2f2f6" stroke-width="1.6" fill="none"/><ellipse cx="63" cy="530.5" rx="6" ry="1.2" fill="#4a2810"/>`
+            `<defs><linearGradient id="cnCab" x1="0" x2="1"><stop offset="0" stop-color="#7f8a98"/><stop offset="1" stop-color="#66717f"/></linearGradient></defs><rect x="352" y="426" width="118" height="7" rx="1.5" fill="#9aa4b2"/><rect x="356" y="433" width="110" height="${H - 433}" fill="url(#cnCab)"/><rect x="356" y="433" width="110" height="5" fill="#000" opacity=".18"/>${[0, 1, 2].map(tirC).join('')}<ellipse cx="411" cy="427" rx="22" ry="2.2" fill="#000" opacity=".3"/><g class="cn-egg" data-egg="sapin"><g class="eg-sap"><g transform="translate(371 290)"><path d="M40 0 L76 120 L4 120Z" fill="#23784a"/><path d="M40 0 L66 86 L14 86Z" fill="#2a8a52"/><path d="M40 0 L56 52 L24 52Z" fill="#34a35a"/><path d="M40 0 L76 120 L40 120Z" fill="#000" opacity=".12"/>${Array.from({ length: 9 }, (_, i) => `<circle class="cn-bulb b${i % 3}" cx="${(40 + Math.sin(i * 2.2) * (8 + i * 3.2)).toFixed(0)}" cy="${(24 + i * 11).toFixed(0)}" r="3.4" fill="${['#ff4f6b', '#ffd23f', '#5cd6ff'][i % 3]}"/>`).join('')}<path d="M40 -11 l3.2 6.6 7.2 1 -5.2 5 1.2 7.2 -6.4 -3.4 -6.4 3.4 1.2 -7.2 -5.2 -5 7.2 -1z" fill="#ffd23f" stroke="#d9a520" stroke-width=".8"/><rect x="34" y="120" width="12" height="6" fill="#5a3218"/><path d="M28 124 h24 l-3 13 h-18z" fill="#c8243b"/><rect x="27" y="123" width="26" height="4" rx="1" fill="#e0405a"/></g></g><g class="eg-aig"></g>${hit(366, 274, 88, 156)}</g><rect x="24" y="560" width="78" height="${H - 560}" fill="#56606e"/><rect x="20" y="556" width="86" height="6" rx="1.5" fill="#6e7886"/><rect x="24" y="562" width="78" height="4" fill="#000" opacity=".2"/><g class="cn-egg" data-egg="placard"><rect x="31" y="574" width="64" height="${H - 574}" fill="#262b33"/>${[616, 652].map(y => `<rect x="33" y="${y}" width="60" height="3" fill="#6e7886"/>${Array.from({ length: 8 }, (_, k) => capsule(37 + k * 7, y, k + y)).join('')}`).join('')}<g class="eg-cap"></g><g class="eg-porte"><rect x="31" y="574" width="64" height="${H - 574}" rx="2" fill="#5e6876" stroke="#4a5462" stroke-width="2"/><rect x="84" y="606" width="4" height="22" rx="2" fill="#c9d1dc"/></g>${hit(28, 568, 70, 98)}</g><ellipse cx="63" cy="556" rx="30" ry="2" fill="#000" opacity=".3"/><g class="cn-egg" data-egg="cafe"><defs><clipPath id="egTasse"><path d="M57.8 530.8 h10.4 v8.4 q0 4.2 -4.2 4.2 h-2 q-4.2 0 -4.2 -4.2z"/></clipPath></defs><rect x="36" y="474" width="54" height="82" rx="4" fill="#3a404c"/><rect x="34" y="470" width="58" height="6" rx="1.5" fill="#2a2f38"/><rect x="36" y="474" width="6" height="82" fill="#fff" opacity=".05"/><rect x="42" y="482" width="42" height="18" rx="2" fill="#23272f"/><circle cx="50" cy="491" r="3" fill="#d9b45f"/><circle cx="60" cy="491" r="3" fill="#d9b45f"/><circle class="eg-led" cx="77" cy="491" r="1.8" fill="#7ae08a"/><rect x="58" y="502" width="10" height="7" rx="1" fill="#9aa3b0"/><rect x="61" y="509" width="4" height="4" fill="#6a7380"/><rect x="44" y="544" width="38" height="8" rx="1.5" fill="#9aa3b0"/><rect x="44" y="550" width="38" height="2" fill="#000" opacity=".25"/><path d="M57 530 h12 v9 q0 5 -5 5 h-2 q-5 0 -5 -5z" fill="#f2f2f6"/><path d="M69 532 q4 0 4 3.5 q0 3.5 -4 3.5" stroke="#f2f2f6" stroke-width="1.6" fill="none"/><ellipse cx="63" cy="530.8" rx="5.4" ry="1" fill="#c6c6ce"/><rect class="eg-niv" x="56" y="544" width="14" height="0" fill="#5a3214" clip-path="url(#egTasse)"/><rect class="eg-jet" x="62" y="513" width="2.2" height="0" fill="#5a3214"/><g class="eg-deb"></g>${hit(30, 464, 66, 94)}</g>`
           )
         ],
         [
           0.8,
           sv(
-            `<defs><linearGradient id="cnDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4a2e"/><stop offset="1" stop-color="#8a5d3b"/></linearGradient></defs><rect x="0" y="664" width="${W}" height="36" fill="url(#cnDk)"/>${[672, 681, 691].map((y, i) => `<path d="M0 ${y} Q${120 + i * 40} ${y - 2} 240 ${y} T480 ${y}" stroke="#5e3e24" stroke-width=".8" fill="none" opacity=".5"/>`).join('')}<rect x="0" y="664" width="${W}" height="3" fill="#000" opacity=".25"/><rect x="0" y="700" width="${W}" height="9" fill="#a8744a"/><rect x="0" y="709" width="${W}" height="${H - 709}" fill="#5a3a26"/><rect x="0" y="709" width="${W}" height="5" fill="#000" opacity=".25"/><rect x="28" y="730" width="190" height="74" rx="3" fill="none" stroke="#4a2e1c" stroke-width="3"/><rect x="262" y="730" width="190" height="74" rx="3" fill="none" stroke="#4a2e1c" stroke-width="3"/><rect x="108" y="760" width="30" height="7" rx="3" fill="#c9a66b"/><rect x="342" y="760" width="30" height="7" rx="3" fill="#c9a66b"/>${'' /* machine à écrire */}<ellipse cx="100" cy="693" rx="66" ry="4" fill="#000" opacity=".32"/><g transform="translate(40 602)"><rect x="0" y="40" width="120" height="50" rx="6" fill="#2a2d33"/><rect x="0" y="40" width="120" height="6" rx="3" fill="#3e424a"/><rect x="10" y="14" width="100" height="32" rx="4" fill="#3a3e46"/><rect x="2" y="18" width="10" height="10" rx="3" fill="#4a4e56"/><rect x="108" y="18" width="10" height="10" rx="3" fill="#4a4e56"/>${Array.from({ length: 12 }, (_, i) => `<circle cx="${16 + (i % 6) * 18}" cy="${58 + Math.floor(i / 6) * 14}" r="5" fill="#d8d8d8"/><circle cx="${16 + (i % 6) * 18}" cy="${59.2 + Math.floor(i / 6) * 14}" r="4.2" fill="#b8b8bc"/>`).join('')}<rect x="20" y="-30" width="80" height="48" fill="#f7f2e4"/><path d="M28 -18 h60 M28 -8 h52 M28 2 h56" stroke="#9a9a9a" stroke-width="2"/></g>${'' /* dossiers */}<ellipse cx="270" cy="693" rx="58" ry="3.5" fill="#000" opacity=".32"/><g transform="translate(214 640)">${[0, 1, 2, 3].map(i => `<rect x="${i * 3}" y="${40 - i * 12}" width="98" height="12" fill="${['#e9d29a', '#d9bf80', '#e9d29a', '#c9ad6a'][i]}" stroke="#a8874f"/><rect x="${i * 3 + 70}" y="${42 - i * 12}" width="16" height="3" fill="#d8283c" opacity=".7"/>`).join('')}<rect x="26" y="-6" width="56" height="16" fill="#d8283c" transform="rotate(-8 54 2)"/><text x="54" y="6" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" transform="rotate(-8 54 2)">CLASSÉ</text></g>${'' /* plaque de Pépin */}<ellipse cx="405" cy="691" rx="38" ry="3" fill="#000" opacity=".32"/><g transform="translate(370 624)"><rect x="0" y="50" width="70" height="16" rx="3" fill="#2a2a2a"/><rect x="0" y="50" width="70" height="4" rx="2" fill="#3e3e3e"/><rect x="6" y="30" width="58" height="22" fill="#e8e0c8"/><rect x="6" y="30" width="58" height="22" fill="none" stroke="#b9a77a" stroke-width="1.2"/><text x="35" y="46" text-anchor="middle" font-size="11" font-family="Georgia" fill="#3a2a1a">Lt PÉPIN</text></g>`
+            `<defs><linearGradient id="cnDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4a2e"/><stop offset="1" stop-color="#8a5d3b"/></linearGradient></defs><rect x="0" y="664" width="${W}" height="36" fill="url(#cnDk)"/>${[672, 681, 691].map((y, i) => `<path d="M0 ${y} Q${120 + i * 40} ${y - 2} 240 ${y} T480 ${y}" stroke="#5e3e24" stroke-width=".8" fill="none" opacity=".5"/>`).join('')}<rect x="0" y="664" width="${W}" height="3" fill="#000" opacity=".25"/><rect x="0" y="700" width="${W}" height="9" fill="#a8744a"/><rect x="0" y="709" width="${W}" height="${H - 709}" fill="#5a3a26"/><rect x="0" y="709" width="${W}" height="5" fill="#000" opacity=".25"/>${[[28, 'tirG'], [262, 'tirD']].map(tirB).join('')}${'' /* machine à écrire */}<ellipse cx="100" cy="693" rx="66" ry="4" fill="#000" opacity=".32"/><g class="cn-egg" data-egg="machine"><g transform="translate(40 602)"><rect x="0" y="40" width="120" height="50" rx="6" fill="#2a2d33"/><rect x="0" y="40" width="120" height="6" rx="3" fill="#3e424a"/><rect x="10" y="14" width="100" height="32" rx="4" fill="#3a3e46"/><rect x="2" y="18" width="10" height="10" rx="3" fill="#4a4e56"/><rect x="108" y="18" width="10" height="10" rx="3" fill="#4a4e56"/>${Array.from({ length: 12 }, (_, i) => `<g class="eg-k"><circle cx="${16 + (i % 6) * 18}" cy="${58 + Math.floor(i / 6) * 14}" r="5" fill="#d8d8d8"/><circle cx="${16 + (i % 6) * 18}" cy="${59.2 + Math.floor(i / 6) * 14}" r="4.2" fill="#b8b8bc"/></g>`).join('')}<g class="eg-pap"><rect x="20" y="-30" width="80" height="48" fill="#f7f2e4"/><path class="eg-lig" d="M28 -18 h60 M28 -8 h52 M28 2 h56" stroke="#9a9a9a" stroke-width="2"/><g class="eg-txt" font-family="'Courier New', monospace" font-size="6.2" font-weight="700" fill="#2a2a3a"></g></g></g>${hit(58, 566, 84, 50)}${hit(36, 614, 128, 82)}</g>${'' /* dossiers */}<ellipse cx="270" cy="693" rx="58" ry="3.5" fill="#000" opacity=".32"/><g class="cn-egg" data-egg="dossiers"><g transform="translate(214 640)">${[0, 1, 2].map(i => `<rect x="${i * 3}" y="${40 - i * 12}" width="98" height="12" fill="${['#e9d29a', '#d9bf80', '#e9d29a', '#c9ad6a'][i]}" stroke="#a8874f"/><rect x="${i * 3 + 70}" y="${42 - i * 12}" width="16" height="3" fill="#d8283c" opacity=".7"/>`).join('')}<g class="eg-dtop"><rect x="9" y="4" width="98" height="12" fill="#c9ad6a" stroke="#a8874f"/><rect x="79" y="6" width="16" height="3" fill="#d8283c" opacity=".7"/><rect x="26" y="-6" width="56" height="16" fill="#d8283c" transform="rotate(-8 54 2)"/><text x="54" y="6" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" transform="rotate(-8 54 2)">CLASSÉ</text></g></g>${hit(208, 628, 116, 68)}</g>${'' /* plaque de Pépin */}<ellipse cx="405" cy="691" rx="38" ry="3" fill="#000" opacity=".32"/><g class="cn-egg" data-egg="nom"><g transform="translate(370 624)"><rect x="0" y="50" width="70" height="16" rx="3" fill="#2a2a2a"/><rect x="0" y="50" width="70" height="4" rx="2" fill="#3e3e3e"/><g class="eg-sgn"><rect x="6" y="30" width="58" height="22" fill="#e8e0c8"/><rect x="6" y="30" width="58" height="22" fill="none" stroke="#b9a77a" stroke-width="1.2"/><text x="35" y="46" text-anchor="middle" font-size="11" font-family="Georgia" fill="#3a2a1a">Lt PÉPIN</text></g></g>${hit(366, 648, 78, 46)}</g>`
           )
         ]
       ]
@@ -676,7 +699,6 @@ const CINE = (() => {
     pigeon: 'le pigeon à bonnet'
   };
   const EGGNB = Object.keys(EGGN).length;
-  const hit = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity=".001"/>`;
   const omb = (cx, cy, rx, ry, o) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#000" opacity="${o || 0.28}"/>`;
   const mois = (y, m) => ({ deb: (new Date(y, m, 1).getDay() + 6) % 7, nb: new Date(y, m + 1, 0).getDate() });
   const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
@@ -708,7 +730,7 @@ const CINE = (() => {
     pole: [
       [
         0,
-        `<g class="cn-egg" data-egg="cal"><path d="M120 305 L95 318 M120 305 L145 318" stroke="#141b28" stroke-width="1" fill="none"/><rect x="87" y="321" width="72" height="96" fill="#000" opacity=".26"/><rect x="84" y="318" width="72" height="96" rx="1.5" fill="#e9e3d3"/><rect x="84" y="318" width="72" height="37" fill="#22314f"/><circle cx="145" cy="327" r="3.6" fill="#efe9d2"/><circle cx="96" cy="325" r=".7" fill="#fff"/><circle cx="104" cy="331" r=".6" fill="#fff"/><circle cx="133" cy="323" r=".6" fill="#fff"/><path d="${coeur(119, 333, 0.32)}" fill="#e2709a"/><path d="M84 355 V346 Q100 337 116 340 Q134 334 156 344 V355Z" fill="#141d33"/><rect x="113" y="333" width="11" height="7" fill="#d9ccb0"/><rect x="112" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="122.6" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="117.6" y="329.2" width="1.8" height="4" fill="#e8c86a"/>${[93, 101, 128, 141, 149].map((x, i) => `<rect x="${x}" y="${349 - (i % 2) * 3}" width="1.4" height="1.6" fill="#ffd98a"/>`).join('')}<rect x="84" y="355" width="72" height="8.5" fill="#a8303e"/><text x="120" y="361.3" font-size="5.2" text-anchor="middle" fill="#f6efe0" font-weight="800" letter-spacing=".6">JUILLET 2025</text>${calMural()}<path d="M156 405 L147 414 L156 414Z" fill="#c9c2b0"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${89 + i * 8.6} 315.5 v5" stroke="#aeb4bf" stroke-width="1.3" stroke-linecap="round"/>`).join('')}<circle cx="120" cy="305" r="2.2" fill="#8a94a6"/>${hit(80, 300, 82, 118)}</g>`
+        `<g class="cn-egg" data-egg="cal" transform="translate(90 -22)"><path d="M120 305 L95 318 M120 305 L145 318" stroke="#141b28" stroke-width="1" fill="none"/><rect x="87" y="321" width="72" height="96" fill="#000" opacity=".26"/><rect x="84" y="318" width="72" height="96" rx="1.5" fill="#e9e3d3"/><rect x="84" y="318" width="72" height="37" fill="#22314f"/><circle cx="145" cy="327" r="3.6" fill="#efe9d2"/><circle cx="96" cy="325" r=".7" fill="#fff"/><circle cx="104" cy="331" r=".6" fill="#fff"/><circle cx="133" cy="323" r=".6" fill="#fff"/><path d="${coeur(119, 333, 0.32)}" fill="#e2709a"/><path d="M84 355 V346 Q100 337 116 340 Q134 334 156 344 V355Z" fill="#141d33"/><rect x="113" y="333" width="11" height="7" fill="#d9ccb0"/><rect x="112" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="122.6" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="117.6" y="329.2" width="1.8" height="4" fill="#e8c86a"/>${[93, 101, 128, 141, 149].map((x, i) => `<rect x="${x}" y="${349 - (i % 2) * 3}" width="1.4" height="1.6" fill="#ffd98a"/>`).join('')}<rect x="84" y="355" width="72" height="8.5" fill="#a8303e"/><text x="120" y="361.3" font-size="5.2" text-anchor="middle" fill="#f6efe0" font-weight="800" letter-spacing=".6">JUILLET 2025</text>${calMural()}<path d="M156 405 L147 414 L156 414Z" fill="#c9c2b0"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${89 + i * 8.6} 315.5 v5" stroke="#aeb4bf" stroke-width="1.3" stroke-linecap="round"/>`).join('')}<circle cx="120" cy="305" r="2.2" fill="#8a94a6"/>${hit(80, 300, 82, 118)}</g>`
       ],
       [
         1,
@@ -816,6 +838,43 @@ const CINE = (() => {
         ailes: () => {
           for (let i = 0; i < 7; i++) nz(A, t + i * 0.085, 0.07, 900, 400, 1, 0.09);
         },
+        tiroir: () => {
+          nz(A, t, 0.3, 520, 240, 0.7, 0.13, 'lowpass');
+          tn(A, t + 0.26, 90, 0.12, 'sine', 0.12);
+        },
+        sapin: () => {
+          [1568, 2093, 2637, 2093].forEach((f, i) => tn(A, t + i * 0.07, f, 0.5, 'sine', 0.035));
+          nz(A, t, 0.5, 3200, 1500, 1, 0.05);
+        },
+        machine: () => {
+          nz(A, t, 1.6, 170, 260, 0.8, 0.14, 'lowpass');
+          for (let i = 0; i < 7; i++) tn(A, t + 0.3 + i * 0.17, 260 + Math.random() * 220, 0.08, 'sine', 0.04, 140);
+        },
+        clac: () => {
+          nz(A, t, 0.035, 3200, 1600, 1, 0.12, 'highpass');
+          tn(A, t, 170, 0.04, 'square', 0.025);
+        },
+        retour: () => nz(A, t, 0.32, 1200, 4200, 1.5, 0.06),
+        ding: () => {
+          tn(A, t, 2637, 0.9, 'triangle', 0.06);
+          tn(A, t, 3520, 0.6, 'sine', 0.03);
+        },
+        stores: () => {
+          for (let i = 0; i < 9; i++) nz(A, t + i * 0.05, 0.035, 2600, 1800, 2, 0.06);
+        },
+        clink: () => {
+          tn(A, t, 1800, 0.12, 'triangle', 0.05);
+          tn(A, t + 0.05, 2400, 0.1, 'triangle', 0.04);
+        },
+        clonk: () => {
+          tn(A, t, 220, 0.18, 'sine', 0.16, 120);
+          nz(A, t, 0.08, 900, 400, 1, 0.1);
+        },
+        porte: () => tn(A, t, 150, 0.45, 'sawtooth', 0.02, 200),
+        sifflet: () => {
+          tn(A, t, 700, 0.32, 'sine', 0.12, 1700);
+          tn(A, t + 0.32, 1700, 0.45, 'sine', 0.12, 420);
+        },
         grav: () => {
           for (let i = 0; i < 5; i++) nz(A, t + i * 0.16, 0.12, 5200, 3000, 3, 0.05, 'highpass');
         }
@@ -850,7 +909,7 @@ const CINE = (() => {
     an.onfinish = () => d.remove();
   };
   // fenêtre d'un secret : elle grandit depuis l'objet touché
-  function eggPop(cls, html, from, ouvert) {
+  function eggPop(cls, html, from, ouvert, apres) {
     const o = document.createElement('div');
     o.className = 'eg-pop ' + cls;
     o.innerHTML = `<div class="eg-card">${html}</div><button class="eg-x" aria-label="Fermer">✕</button>`;
@@ -864,6 +923,7 @@ const CINE = (() => {
       if (o.__f) return;
       o.__f = 1;
       o.classList.add('out');
+      if (apres) apres();
       try {
         card.animate([{ transform: 'none', opacity: 1 }, { transform: dep, opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
       } catch (_) {}
@@ -1146,6 +1206,388 @@ const CINE = (() => {
       );
     }, 900);
   }
+  /* ---------- 🖐️ Bureau de Pépin : chaque objet réagit quand on le touche ---------- */
+  const MOTS = [
+    ['Mamour,', 'je t’aime fort.', '— V. ♥'],
+    ['Tu es mon', 'plus beau', 'dossier. ♥'],
+    ['Toi + moi', '= pour toujours.', '♥'],
+    ['Merci d’être', 'toi. Je t’aime.', '— V.'],
+    ['Ce soir :', 'câlin obligé.', 'C’est la loi ♥']
+  ];
+  const AFF = [
+    ['Le pull volé', 'Le pull préféré de Valentin a encore disparu. Retrouvé sur la suspecte, qui dort avec.', 'elle le garde (il lui va mieux).'],
+    ['La dernière part de pizza', 'Disparue pendant la nuit. Traces de sauce tomate sur la suspecte.', 'pardonnée, cette fois.'],
+    ['La couette volée', 'Chaque nuit, la couette glisse mystérieusement d’un seul côté du lit.', 'affaire non résolue.'],
+    ['Le cœur volé', 'La victime, Valentin, déclare s’être fait voler son cœur le 3 juillet 2025.', 'la victime ne porte pas plainte. ♥']
+  ];
+  // ouvre / ferme un tiroir (la façade avance vers nous, l'intérieur apparaît au-dessus)
+  const tiroir = (g, ouvert, cx, cy, dy, s) => {
+    const F = g.querySelector('.eg-tfr'),
+      I = g.querySelector('.eg-tin'),
+      P = g.dataset.egg == 'tir2' && g.ownerSVGElement.querySelector('[data-egg="postit"]'),
+      a = g.__o || 0,
+      b = ouvert ? 1 : 0;
+    g.__o = b;
+    if (ouvert) {
+      g.parentNode.appendChild(g);
+      if (P) g.parentNode.appendChild(P);
+    }
+    bruit('tiroir');
+    tw(320, k => {
+      const v = a + (b - a) * (1 - (1 - k) * (1 - k)),
+        t = `translate(${cx} ${cy + dy * v}) scale(${(1 + s * v).toFixed(3)}) translate(${-cx} ${-cy})`;
+      F.setAttribute('transform', t);
+      if (P) P.setAttribute('transform', t);
+      I.setAttribute('opacity', v.toFixed(2));
+    });
+  };
+  // Pépin dit quelque chose (petite bulle au-dessus de lui, sinon un message)
+  const bulle = (c, txt) => {
+    const e = c.querySelector('.st-elf'),
+      r = e && e.getBoundingClientRect();
+    if (!r || !r.width || e.classList.contains('off-b')) return toast(txt);
+    const p = posIn(c, e),
+      d = document.createElement('div');
+    d.className = 'eg-bulle';
+    d.textContent = txt;
+    d.style.left = p.x + 'px';
+    d.style.top = p.y + 'px';
+    c.appendChild(d);
+    setTimeout(() => d.classList.add('va'), 1700);
+    setTimeout(() => d.remove(), 2300);
+  };
+  const photosAlbum = () => {
+    try {
+      return alC()
+        .chapitres.flatMap(ch => ch.photos || [])
+        .slice(0, alRev());
+    } catch (_) {
+      return [];
+    }
+  };
+  // les 3 souvenirs du classeur
+  const SOUVENIR = {
+    tir1: () => [
+      'eg-pop-carte',
+      `<div class="eg-carte"><div class="eg-cin"><div class="eg-cf"><svg viewBox="0 0 300 190"><defs><linearGradient id="egCs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a6a"/><stop offset=".45" stop-color="#c8507a"/><stop offset=".8" stop-color="#f2a65a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><linearGradient id="egCm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0607a"/><stop offset="1" stop-color="#4a2a5a"/></linearGradient><clipPath id="egCc"><rect width="300" height="128"/></clipPath></defs><rect width="300" height="128" fill="url(#egCs)"/><circle cx="168" cy="128" r="36" fill="#ffd27a" clip-path="url(#egCc)"/><circle cx="168" cy="128" r="48" fill="#ffd27a" opacity=".25" clip-path="url(#egCc)"/><rect y="128" width="300" height="62" fill="url(#egCm)"/>${[136, 146, 158, 172].map((y, i) => `<rect x="${150 - 26 + i * 4}" y="${y}" width="${36 - i * 6}" height="2.4" rx="1" fill="#ffd27a" opacity="${0.8 - i * 0.15}"/>`).join('')}<path d="M0 118 Q40 96 86 112 Q104 120 112 128 L0 128Z" fill="#2a1a3a"/><path d="M226 128 Q252 104 300 108 L300 128Z" fill="#2a1a3a"/><g fill="#1a0f24"><circle cx="58" cy="94" r="4.4"/><path d="M53 99 h10 l2 8 h-14z"/><circle cx="69" cy="95" r="4"/><path d="M64.5 99.5 h9 l2 7.5 h-13z"/></g><path d="M63.5 92.5 c-1.6 -1.6 -4 -.2 -2.6 1.6 l2.6 2.4 2.6 -2.4 c1.4 -1.8 -1 -3.2 -2.6 -1.6z" fill="#ff8fb4"/><path d="M210 50 q4 -4 8 0 q4 -4 8 0 M236 38 q3 -3 6 0 q3 -3 6 0" stroke="#3a2040" stroke-width="1.6" fill="none"/></svg></div><div class="eg-cb"><p class="eg-dos">Notre premier rendez-vous :<br>regarder le soleil se coucher,<br>tous les deux.<br><b>Le début de tout. ♥</b></p><div class="eg-timbre">♥<small>2025</small></div><div class="eg-adr">Célestine<br>Lyon</div></div></div></div><p class="eg-main">Notre premier rendez-vous 🌅</p><p class="eg-sous">Touche la carte pour la retourner</p>`,
+      card => (card.querySelector('.eg-carte').onclick = e => (e.stopPropagation(), card.querySelector('.eg-cin').classList.toggle('flip'), sfx('paper')))
+    ],
+    tir2: () => [
+      'eg-pop-gala',
+      `<div class="eg-gala"><div class="eg-gi"><small>Vous êtes invités au</small><h3>Gala de Pharmacie</h3><div class="eg-gsep">✦ ⚕ ✦</div><p>Célestine <i>&amp;</i> Valentin</p><small>Tenue de soirée exigée · Champagne et danse</small></div></div><p class="eg-main">Notre gala de pharma, ensemble 🥂</p>`
+    ],
+    tir3: () => {
+      const m = photosAlbum().find(p => p.src == ALIMG.message);
+      return [
+        'eg-pop-imp',
+        m
+          ? `<div class="eg-imp"><div class="eg-imph">${esc(m.titre)} · ${esc(m.date)}</div><img src="${m.src}" alt=""><i class="eg-agraf"></i></div><p class="eg-main">${esc(m.txt)} 💬</p>`
+          : `<div class="eg-env"><div class="eg-envr">♥</div><p>Le tout premier message</p><small>Ce souvenir s’ouvre avec l’album 📸</small></div>`
+      ];
+    }
+  };
+  // la machine à café remplit la tasse, puis déborde
+  function cafeTap(g) {
+    if (g.__b) return;
+    g.__b = 1;
+    const n = (g.__n = (g.__n || 0) + 1),
+      J = g.querySelector('.eg-jet'),
+      N = g.querySelector('.eg-niv'),
+      D = g.querySelector('.eg-deb'),
+      led = g.querySelector('.eg-led'),
+      L0 = Math.min(12.8, (n - 1) * 3.4),
+      L1 = Math.min(12.8, n * 3.4),
+      deb = n >= 5;
+    led.setAttribute('fill', '#ffb347');
+    bruit('machine');
+    const surf = () => 544 - parseFloat(N.getAttribute('height'));
+    tw(260, k => J.setAttribute('height', ((Math.min(surf(), 544) - 513) * k).toFixed(1)));
+    setTimeout(() => {
+      tw(1300, k => {
+        const L = L0 + (L1 - L0) * k;
+        N.setAttribute('y', (544 - L).toFixed(2));
+        N.setAttribute('height', L.toFixed(2));
+        J.setAttribute('height', (544 - L - 513).toFixed(1));
+      });
+      if (deb) {
+        // ça déborde : ça coule le long de la tasse, sur la grille, puis par terre
+        const g1 = sEl('path', { d: 'M57.6 531 v0', stroke: '#5a3214', 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+          g2 = sEl('path', { d: 'M68.4 531 v0', stroke: '#5a3214', 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+          fl = sEl('ellipse', { cx: 63, cy: 544.6, rx: 0, ry: 1.5, fill: '#5a3214', opacity: 0.92 }),
+          f2 = sEl('ellipse', { cx: 66, cy: 556.8, rx: 0, ry: 1.3, fill: '#5a3214', opacity: 0.9 }),
+          ec = sEl('path', { d: 'M74 552 v0', stroke: '#5a3214', 'stroke-width': 1.4, 'stroke-linecap': 'round' });
+        D.append(fl, f2, g1, g2, ec);
+        const r0 = Math.min(19, 8 + (n - 5) * 4),
+          r2 = Math.min(26, 6 + (n - 5) * 6);
+        tw(700, k => {
+          g1.setAttribute('d', `M57.6 531 v${(13 * k).toFixed(1)}`);
+          g2.setAttribute('d', `M68.4 531 v${(13 * k).toFixed(1)}`);
+        });
+        setTimeout(() => {
+          tw(900, k => fl.setAttribute('rx', (r0 * k).toFixed(1)));
+          tw(700, k => ec.setAttribute('d', `M74 552 v${(4 * k).toFixed(1)}`));
+          setTimeout(() => tw(900, k => f2.setAttribute('rx', (r2 * k).toFixed(1))), 500);
+        }, 600);
+        if (n == 5) setTimeout(() => toast('☕ Ça déborde ! Pépin va adorer…'), 900);
+      }
+      setTimeout(() => {
+        tw(220, k => {
+          const s = surf();
+          J.setAttribute('y', (513 + (s - 513) * k).toFixed(1));
+          J.setAttribute('height', ((s - 513) * (1 - k)).toFixed(1));
+        }, () => {
+          J.setAttribute('y', 513);
+          J.setAttribute('height', 0);
+          led.setAttribute('fill', '#7ae08a');
+          g.__b = 0;
+        });
+      }, 1350);
+    }, 270);
+  }
+  const ACT = {
+    // tiroirs du classeur : un souvenir dans chacun
+    tir1: (g, c) => tirSouv(g, c),
+    tir2: (g, c) => tirSouv(g, c),
+    tir3: (g, c) => tirSouv(g, c),
+    tirG: (g, c) => tirBaz(g, c),
+    tirD: (g, c) => tirBaz(g, c),
+    cafe: g => cafeTap(g),
+    // le sapin : il tremble, ses boules brillent, il perd des aiguilles
+    sapin: g => {
+      const T = g.querySelector('.eg-sap'),
+        A = g.querySelector('.eg-aig');
+      bruit('sapin');
+      g.classList.add('brille');
+      clearTimeout(g.__t);
+      g.__t = setTimeout(() => g.classList.remove('brille'), 1400);
+      tw(1000, k => T.setAttribute('transform', `rotate(${(3.5 * Math.sin(k * Math.PI * 6) * (1 - k)).toFixed(2)} 411 427)`));
+      for (let i = 0; i < 14; i++) {
+        const y0 = 292 + Math.random() * 116,
+          hw = ((y0 - 279) / 131) * 36,
+          x0 = 411 + (Math.random() * 2 - 1) * hw * 0.85,
+          a0 = Math.random() * 180,
+          xf = x0 + (Math.random() - 0.5) * 16,
+          d = sEl('path', { d: 'M-1.6 0 h3.2', stroke: ['#23784a', '#2a8a52', '#34a35a'][i % 3], 'stroke-width': 0.9, 'stroke-linecap': 'round' });
+        d.setAttribute('transform', `translate(${x0.toFixed(1)} ${y0.toFixed(1)}) rotate(${a0.toFixed(0)})`);
+        A.appendChild(d);
+        while (A.childNodes.length > 90) A.firstChild.remove();
+        const dur = 900 + Math.random() * 900;
+        setTimeout(
+          () =>
+            tw(dur, k => {
+              const y = y0 + (426.2 - y0) * k * k,
+                x = x0 + (xf - x0) * k + Math.sin(k * 9 + i) * 2.4 * (1 - k);
+              d.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a0 + k * 260).toFixed(0)})`);
+            }),
+          Math.random() * 250
+        );
+      }
+    },
+    // la machine à écrire tape un mot doux
+    machine: (g, c) => {
+      if (g.__b) return;
+      g.__b = 1;
+      const m = MOTS[(g.__i = g.__i || 0) % MOTS.length],
+        T = g.querySelector('.eg-txt'),
+        K = [...g.querySelectorAll('.eg-k')];
+      g.__i++;
+      g.querySelector('.eg-lig').setAttribute('opacity', 0);
+      T.textContent = '';
+      let t = 0;
+      m.forEach((l, li) => {
+        const e = sEl('text', { x: 26, y: -19 + li * 9 });
+        T.appendChild(e);
+        [...l].forEach((ch, ci) => {
+          t += 70;
+          setTimeout(() => {
+            e.textContent = l.slice(0, ci + 1);
+            if (ch != ' ') {
+              bruit('clac');
+              const k = K[(Math.random() * K.length) | 0];
+              k.setAttribute('transform', 'translate(0 1.6)');
+              setTimeout(() => k.removeAttribute('transform'), 80);
+            }
+          }, t);
+        });
+        t += 260;
+        setTimeout(() => bruit(li == m.length - 1 ? 'ding' : 'retour'), t);
+      });
+      setTimeout(() => {
+        g.__b = 0;
+        eggPop('eg-pop-feuille', `<div class="eg-feuille"><p>${m.map(esc).join('<br>')}</p></div><p class="eg-sous">tapé à la machine par… devine qui 😏</p>`, g);
+      }, t + 700);
+    },
+    // le tableau en liège en gros plan, avec vos photos de l'album
+    liege: g => {
+      sfx('swish');
+      const ph = photosAlbum(),
+        POS = [
+          [26, 16, -5],
+          [72, 20, 4],
+          [30, 49, 3],
+          [70, 52, -4],
+          [27, 82, -3],
+          [72, 82, 5]
+        ];
+      const pol = POS.map(([x, y, r], i) => {
+        const p = ph[i];
+        return `<div class="eg-pol" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${r}deg)"><i class="eg-pun"></i>${p ? `<img src="${p.src}" alt="" style="object-position:${p.pos || 'center'}"><span>${esc(p.titre)}</span>` : '<b>?</b><span>à découvrir</span>'}</div>`;
+      });
+      eggPop(
+        'eg-pop-liege',
+        `<div class="eg-liege"><svg viewBox="0 0 100 130" preserveAspectRatio="none"><polyline pathLength="1" points="${POS.map(([x, y]) => `${x},${((y - 6) * 1.3).toFixed(1)}`).join(' ')}"/></svg>${pol.join('')}</div><p class="eg-main">Le mur des preuves de Pépin… c’est vous deux 🕵️</p>`,
+        g
+      );
+    },
+    // la fenêtre : les stores remontent sur Fourvière illuminée
+    fenetre: g => {
+      if (g.__b) return;
+      g.__b = 1;
+      const St = g.querySelector('.eg-stores'),
+        Co = g.querySelector('.eg-cord'),
+        Ha = g.querySelector('.eg-halo'),
+        anim = (a, b) =>
+          tw(800, k => {
+            const v = a + (b - a) * (1 - Math.pow(1 - k, 3));
+            St.setAttribute('transform', `translate(0 154) scale(1 ${(1 - 0.9 * v).toFixed(3)}) translate(0 -154)`);
+            Co.setAttribute('d', `M432 ${(158 + 0 * v).toFixed(0)} V${(300 + 60 * v).toFixed(0)}`);
+            Ha.setAttribute('opacity', (0.12 + 0.4 * v).toFixed(2));
+          });
+      bruit('stores');
+      anim(0, 1);
+      setTimeout(() => {
+        bruit('stores');
+        anim(1, 0);
+        setTimeout(() => (g.__b = 0), 820);
+      }, 5200);
+    },
+    // la plaque bleue penche (un toucher), puis se redresse (le suivant)
+    plaque: g => {
+      const P = g.querySelector('.eg-plq'),
+        a = g.__a || 0,
+        b = a ? 0 : 9;
+      g.__a = b;
+      bruit('clink');
+      tw(1500, k => {
+        const v = b + (a - b) * Math.cos(k * Math.PI * 4) * Math.pow(1 - k, 2);
+        P.setAttribute('transform', `rotate(${v.toFixed(2)} 292 413.5)`);
+      });
+    },
+    // un dossier classé s'ouvre
+    dossiers: g => {
+      const T = g.querySelector('.eg-dtop'),
+        n = (g.__i = g.__i || 0) % AFF.length,
+        [ti, tx, ve] = AFF[n];
+      g.__i++;
+      sfx('paper');
+      tw(260, k => T.setAttribute('transform', `translate(0 ${(-8 * k).toFixed(1)}) rotate(${(-5 * k).toFixed(1)} 58 10)`));
+      eggPop(
+        'eg-pop-dos',
+        `<div class="eg-dos"><div class="eg-dtab">AFFAIRE N° ${n + 1}</div><div class="eg-dpap"><h3>${esc(ti)}</h3><p>${esc(tx)}</p><p class="eg-verd"><b>Verdict :</b> ${esc(ve)}</p><span class="eg-tampon">CLASSÉ</span></div></div>`,
+        g,
+        null,
+        () => tw(260, k => T.setAttribute('transform', `translate(0 ${(-8 * (1 - k)).toFixed(1)}) rotate(${(-5 * (1 - k)).toFixed(1)} 58 10)`))
+      );
+    },
+    // la plaque « Lt PÉPIN » tombe… et Pépin la remet
+    nom: (g, c) => {
+      if (g.__b) return;
+      g.__b = 1;
+      const P = g.querySelector('.eg-sgn');
+      tw(
+        280,
+        k => P.setAttribute('transform', `translate(35 52) scale(1 ${(1 - 0.86 * k * k).toFixed(3)}) translate(-35 -52)`),
+        () => {
+          bruit('clonk');
+          bulle(c, 'Hé ! Ma plaque ! 😤');
+          setTimeout(() => {
+            tw(
+              520,
+              k => {
+                const v = 0.14 + 0.86 * (1 - Math.cos(k * Math.PI * 2.5) * Math.pow(1 - k, 2));
+                P.setAttribute('transform', `translate(35 52) scale(1 ${Math.min(1.06, v).toFixed(3)}) translate(-35 -52)`);
+              },
+              () => {
+                P.removeAttribute('transform');
+                bulle(c, 'Voilà. Bien droite. 🧐');
+                g.__b = 0;
+              }
+            );
+          }, 1700);
+        }
+      );
+    },
+    // le placard sous la machine : la réserve de capsules (deux tombent)
+    placard: g => {
+      const Po = g.querySelector('.eg-porte'),
+        Ca = g.querySelector('.eg-cap'),
+        a = g.__o || 0,
+        b = a ? 0 : 1;
+      g.__o = b;
+      bruit('porte');
+      tw(450, k => {
+        const v = a + (b - a) * (1 - (1 - k) * (1 - k));
+        Po.setAttribute('transform', `translate(31 0) scale(${(1 - 0.84 * v).toFixed(3)} 1) translate(-31 0)`);
+      });
+      if (b && !g.__c) {
+        g.__c = 1;
+        [0, 1].forEach(i =>
+          setTimeout(() => {
+            const d = sEl('g', {});
+            d.innerHTML = capsule(0, 0, i * 3 + 1);
+            Ca.appendChild(d);
+            bruit('clink');
+            tw(
+              700,
+              k => d.setAttribute('transform', `translate(${(80 + i * 6 + k * 10).toFixed(1)} ${(616 + k * k * 70).toFixed(1)}) rotate(${(k * 300).toFixed(0)})`),
+              () => d.remove()
+            );
+          }, 450 + i * 260)
+        );
+      }
+    }
+  };
+  // tiroir du classeur : il s'ouvre, on voit le souvenir, il se referme quand on le range
+  function tirSouv(g, c) {
+    if (g.__o) return tiroir(g, false, 411, +g.dataset.y + 33, 6, 0.05);
+    tiroir(g, true, 411, +g.dataset.y + 33, 6, 0.05);
+    const [cl, html, ouvert] = SOUVENIR[g.dataset.egg]();
+    setTimeout(() => {
+      sfx('paper');
+      eggPop(cl, html, g, ouvert, () => tiroir(g, false, 411, +g.dataset.y + 33, 6, 0.05));
+    }, 380);
+  }
+  // tiroirs du bureau : le bazar de Pépin
+  function tirBaz(g, c) {
+    const x = g.dataset.egg == 'tirG' ? 28 : 262,
+      t = o => tiroir(g, o, x + 95, 767, 8, 0.04);
+    if (g.__o) return t(false);
+    t(true);
+    const G = g.dataset.egg == 'tirG';
+    setTimeout(() => {
+      if (!G) bruit('sifflet');
+      eggPop(
+        'eg-pop-baz',
+        G
+          ? `<div class="eg-baz"><div><svg viewBox="0 0 120 70"><g fill="none" stroke-width="12"><circle cx="38" cy="36" r="22" stroke="#ff8fc0"/><circle cx="82" cy="36" r="22" stroke="#ff8fc0"/></g>${Array.from({ length: 22 }, (_, i) => {
+              const a = (i / 11) * Math.PI * 2,
+                cx = i < 11 ? 38 : 82;
+              return `<circle cx="${(cx + 22 * Math.cos(a)).toFixed(1)}" cy="${(36 + 22 * Math.sin(a)).toFixed(1)}" r="7" fill="#ffb3d6"/>`;
+            }).join('')}<rect x="56" y="31" width="8" height="10" rx="2" fill="#c9d1dc"/></svg><p><b>Menottes en peluche rose</b><br>pour les arrestations câlines</p></div><div><svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="30" fill="#d9b45f"/><circle cx="60" cy="35" r="24" fill="#7a4a24"/><path d="M60 17 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#d9b45f"/><path d="M84 12 q8 6 4 16 q-6 -2 -10 2 q-2 -8 6 -18z" fill="#1a0f0a"/></svg><p><b>Badge en chocolat</b><br>déjà un peu mangé 🍫</p></div></div>`
+          : `<div class="eg-baz"><div><svg viewBox="0 0 120 70"><rect x="22" y="26" width="52" height="24" rx="12" fill="#c9d1dc"/><circle cx="74" cy="38" r="18" fill="#e2e6ec"/><circle cx="74" cy="38" r="7" fill="#9aa4b2"/><rect x="10" y="33" width="16" height="10" rx="2" fill="#9aa4b2"/><path d="M10 38 q-8 18 10 26" stroke="#d8283c" stroke-width="3" fill="none"/></svg><p><b>Sifflet de police</b><br>il fait… pouet.</p><button class="eg-pouet">📣 Siffler</button></div><div><svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="30" fill="#d9a066"/><circle cx="60" cy="35" r="25" fill="#ff8fc0"/><circle cx="60" cy="35" r="9" fill="#2e1c10"/>${Array.from({ length: 14 }, (_, i) => {
+              const a = i * 2.39,
+                r = 13 + (i % 3) * 4;
+              return `<rect x="${(60 + r * Math.cos(a)).toFixed(1)}" y="${(35 + r * Math.sin(a)).toFixed(1)}" width="5" height="2" rx="1" transform="rotate(${i * 47} ${(60 + r * Math.cos(a)).toFixed(1)} ${(35 + r * Math.sin(a)).toFixed(1)})" fill="${['#fff', '#5cd6ff', '#ffd23f'][i % 3]}"/>`;
+            }).join('')}</svg><p><b>Donut de secours</b><br>cliché, mais efficace 🍩</p></div></div>`,
+        g,
+        card => {
+          const b = card.querySelector('.eg-pouet');
+          if (b) b.onclick = e => (e.stopPropagation(), bruit('sifflet'));
+        },
+        () => t(false)
+      );
+    }, 380);
+  }
   function eggFound(id) {
     S.sEggs = S.sEggs || {};
     if (S.sEggs[id]) return;
@@ -1164,6 +1606,7 @@ const CINE = (() => {
     } catch (_) {}
   }
   function eggTap(id, g, c) {
+    if (ACT[id]) return ACT[id](g, c);
     if (id == 'mug') return mugTap(g, c);
     if (id == 'cadre') {
       sfx('swish');
@@ -1310,18 +1753,15 @@ const CINE = (() => {
     c.dataset.w = w;
     const el = { c: '.vb-cc', v: '.vb-cv', e: '.st-elf', b: '.st-boss' }[w];
     const E = el && c.querySelector(el);
-    let cam = 0;
     if (E && E.isConnected) {
       const a = E.getBoundingClientRect(),
         b = c.getBoundingClientRect();
       if (b.width) {
         const cx = (a.left + a.width / 2 - b.left) / b.width;
-        cam = Math.max(-1, Math.min(1, (0.5 - cx) * 2.2));
         c.style.setProperty('--sx', (cx * 100).toFixed(0) + '%');
         c.style.setProperty('--sy', (((a.top + a.height / 2 - b.top) / b.height) * 100).toFixed(0) + '%');
       }
     }
-    c.style.setProperty('--cam', cam.toFixed(2));
     c.classList.toggle('cn-focus', !!E);
     if (E) emote(c, E, t);
     if (/CRAC/.test(t)) sfx('crack');

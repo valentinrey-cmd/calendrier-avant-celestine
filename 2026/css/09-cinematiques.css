@@ -1,7 +1,6 @@
 /* ================= 🎬 CINÉ ================= */
 .vb-cut.cine {
   background: #000 !important;
-  --cam: 0;
   --sx: 50%;
   --sy: 50%;
   animation: cnIris 0.6s ease-out both;
@@ -45,25 +44,15 @@
   pointer-events: none;
 }
 .cn-l {
-  will-change: transform;
   position: absolute;
   inset: -4% -8%;
-  transform: translateX(calc(var(--cam) * var(--d) * 22px)) scale(calc(1 + var(--d) * 0.04));
-  transition: transform 1.4s cubic-bezier(0.3, 0.7, 0.3, 1);
-  animation: cnDrift 18s ease-in-out infinite alternate;
+  /* le décor ne bouge pas : les objets restent posés là où ils sont */
+  transform: scale(calc(1 + var(--d) * 0.04));
 }
 .cn-l svg {
   width: 100%;
   height: 100%;
   display: block;
-}
-@keyframes cnDrift {
-  from {
-    translate: calc(var(--d) * -6px) 0;
-  }
-  to {
-    translate: calc(var(--d) * 6px) calc(var(--d) * -4px);
-  }
 }
 .cn-pt {
   position: absolute;
@@ -1879,4 +1868,397 @@
   text-align: center;
   font: 600 1.15rem 'EgMain', cursive;
   color: #b8325f;
+}
+/* ===== bureau de Pépin : objets qui réagissent ===== */
+.cn-egg.brille .cn-bulb {
+  animation-duration: 0.22s !important;
+}
+.eg-bulle {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -110%);
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: #fffdf6;
+  color: #2a2030;
+  font: 700 14px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: egNp 0.3s ease-out backwards;
+  transition: opacity 0.5s;
+}
+.eg-bulle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fffdf6;
+}
+.eg-bulle.va {
+  opacity: 0;
+}
+/* carte postale qui se retourne */
+.eg-carte {
+  -webkit-perspective: 1200px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.eg-cin {
+  position: relative;
+  aspect-ratio: 300 / 210;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.25, 1);
+}
+.eg-cin.flip {
+  transform: rotateY(180deg);
+}
+.eg-cf,
+.eg-cb {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: #fbf7ee;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+.eg-cf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.eg-cb {
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(90deg, transparent 58%, #c9bfae 58%, #c9bfae calc(58% + 1px), transparent calc(58% + 1px));
+}
+.eg-dos {
+  width: 56%;
+  margin: 0;
+  text-align: left;
+  font: 600 1.15rem/1.15 'EgMain', cursive;
+  color: #2a3a6a;
+}
+.eg-timbre {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px dotted #c8507a;
+  background: #ffe1ea;
+  color: #c8507a;
+  font-size: 20px;
+}
+.eg-timbre small {
+  font: 700 9px system-ui;
+}
+.eg-adr {
+  position: absolute;
+  right: 14px;
+  bottom: 26px;
+  width: 34%;
+  text-align: left;
+  font: 600 1.15rem/1.4 'EgMain', cursive;
+  color: #2a3a6a;
+  background-image: linear-gradient(#c9bfae 1px, transparent 1px);
+  background-size: 100% 1.6rem;
+  background-position: 0 1.4rem;
+}
+/* invitation du gala */
+.eg-gala {
+  padding: 10px;
+  background: #121834;
+  border-radius: 6px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  animation: egBoite 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.eg-gi {
+  padding: 26px 16px;
+  border: 2px solid #d9b45f;
+  outline: 1px solid rgba(217, 180, 95, 0.5);
+  outline-offset: -7px;
+  color: #f1d08a;
+  font-family: Georgia, serif;
+}
+.eg-gi small {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.eg-gi h3 {
+  margin: 10px 0 6px;
+  font: italic 700 1.9rem/1.1 Georgia, serif;
+  color: #ffe3a0;
+}
+.eg-gsep {
+  margin: 8px 0;
+  letter-spacing: 0.4em;
+}
+.eg-gi p {
+  margin: 10px 0 14px;
+  font: 600 1.9rem 'EgMain', cursive;
+  color: #fff3d6;
+}
+.eg-gi i {
+  color: #ff8fb4;
+  font-style: normal;
+}
+/* premier message imprimé */
+.eg-imp {
+  position: relative;
+  padding: 14px 14px 18px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  transform: rotate(1.5deg);
+  animation: egPost 0.8s ease-out backwards;
+}
+.eg-imph {
+  margin-bottom: 10px;
+  font: 700 0.85rem 'Courier New', monospace;
+  color: #555;
+}
+.eg-imp img {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  background: #eee;
+}
+.eg-agraf {
+  position: absolute;
+  top: 6px;
+  left: 22px;
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(#e8ecf2, #9aa4b2);
+}
+.eg-env {
+  padding: 40px 20px;
+  background: #f4e9d8;
+  border-radius: 6px;
+  color: #6a3a3a;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+.eg-envr {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #b8283c;
+  color: #ffd1dc;
+  font: 28px/56px Georgia, serif;
+}
+.eg-env p {
+  margin: 0;
+  font: 600 1.6rem 'EgMain', cursive;
+}
+/* feuille tapée à la machine */
+.eg-feuille {
+  padding: 34px 26px;
+  background: #fbf7ea;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  transform: rotate(-1deg);
+  text-align: left;
+}
+.eg-feuille p {
+  margin: 0;
+  font: 700 1.25rem/1.6 'Courier New', monospace;
+  color: #22223a;
+}
+/* le tableau en liège */
+.eg-liege {
+  position: relative;
+  aspect-ratio: 100 / 130;
+  border: 12px solid #7a5230;
+  border-radius: 6px;
+  background: radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.08) 1px, transparent 2px) 0 0 / 9px 9px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.12) 1px, transparent 2px) 0 0 / 7px 7px, #c4935e;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.35);
+}
+.eg-liege svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.eg-liege polyline {
+  fill: none;
+  stroke: #d8283c;
+  stroke-width: 0.7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: egTrace 1.6s 0.6s ease-in-out forwards;
+}
+.eg-pol {
+  position: absolute;
+  z-index: 1;
+  width: 40%;
+  padding: 5px 5px 0;
+  background: #fbfaf6;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  animation: egPolIn 0.5s ease-out backwards;
+}
+.eg-pol:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.eg-pol:nth-child(4) {
+  animation-delay: 0.2s;
+}
+.eg-pol:nth-child(5) {
+  animation-delay: 0.3s;
+}
+.eg-pol:nth-child(6) {
+  animation-delay: 0.4s;
+}
+.eg-pol:nth-child(7) {
+  animation-delay: 0.5s;
+}
+@keyframes egPolIn {
+  from {
+    opacity: 0;
+    margin-top: -14px;
+  }
+}
+.eg-pol img,
+.eg-pol b {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.eg-pol b {
+  background: #3a3040;
+  color: #ffd1e1;
+  font: 700 2rem/1 Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eg-pol span {
+  display: block;
+  padding: 3px 2px 5px;
+  font: 600 0.95rem/1.05 'EgMain', cursive;
+  color: #2a3a6a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eg-pun {
+  position: absolute;
+  z-index: 3;
+  top: -5px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a8a, #b8182c);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
+}
+/* dossier classé */
+.eg-dos {
+  position: relative;
+  padding-top: 24px;
+  text-align: left;
+  animation: egBoite 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+.eg-dtab {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  padding: 5px 14px 8px;
+  border-radius: 8px 8px 0 0;
+  background: #d9bf80;
+  color: #5a3a1a;
+  font: 800 0.75rem system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+.eg-dpap {
+  position: relative;
+  padding: 22px 20px 26px;
+  background: #e9d29a;
+  border-radius: 0 8px 8px 8px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 0 0 10px #e9d29a, inset 0 0 0 1000px #fbf7ea;
+  color: #2a2a2a;
+  font: 400 0.95rem/1.45 'Courier New', monospace;
+}
+.eg-dpap h3 {
+  margin: 0 0 10px;
+  font: 800 1.15rem system-ui, sans-serif;
+  color: #2a3a6a;
+}
+.eg-verd {
+  margin-top: 12px;
+}
+.eg-tampon {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border: 3px solid #d8283c;
+  border-radius: 4px;
+  color: #d8283c;
+  font: 900 1.3rem system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+  transform: rotate(-12deg);
+  animation: egTampon 0.35s 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes egTampon {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(2.6);
+  }
+}
+/* bazar des tiroirs du bureau */
+.eg-baz {
+  display: grid;
+  gap: 12px;
+}
+.eg-baz > div {
+  padding: 14px;
+  border-radius: 12px;
+  background: #3a2418;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5);
+  animation: egBoite 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+.eg-baz > div + div {
+  animation-delay: 0.15s;
+}
+.eg-baz svg {
+  display: block;
+  width: 60%;
+  margin: 0 auto;
+}
+.eg-baz p {
+  margin: 8px 0 0;
+  color: #ffe9c8;
+  font: 400 0.95rem/1.3 system-ui, sans-serif;
+}
+.eg-pouet {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #3a2418;
+  font: 800 0.95rem system-ui, sans-serif;
+  cursor: pointer;
 }
