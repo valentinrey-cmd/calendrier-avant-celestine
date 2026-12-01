@@ -4,6 +4,10 @@
 
 ---
 
+## 01/12/2026 · Premier message : le 1er avril 2025 (version 1796151355)
+- Dans l'agenda du bureau de Pépin, le premier message n'est plus le 31 mars : il est le **1er avril 2025**, comme dans l'album. L'agenda a maintenant une page d'avril (le 1er entouré) entre mars (le 10) et juin (le 3).
+- Fichiers : `2026/js/cinematiques.js` (`AGENDA`), `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Date du couple : le 3 juin 2025 (et plus le 3 juillet) (version 1796151169)
 - Valentin et Célestine sont ensemble depuis le **3 juin 2025**. Partout où le 3 juillet apparaissait, c'est corrigé :
   - **Boss final** : la gravure « 03.06.2025 » (texte de la scène et carte du bracelet), le **code du cadenas** devient `03062025`, et le mot qui s'affiche à la fin « 03.06.2025 💖 ».

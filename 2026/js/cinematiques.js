@@ -752,7 +752,8 @@ const CINE = (() => {
   const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
   // vos dates, entourées dans l'agenda (mois de 0 à 11, année 2025)
   const AGENDA = [
-    [2, [[10, 'Anniversaire d’Emma et Antoine : la première fois qu’on se voit 👀'], [31, 'Ton premier message 💬']]],
+    [2, [[10, 'Anniversaire d’Emma et Antoine : la première fois qu’on se voit 👀']]],
+    [3, [[1, 'Ton premier message 💬']]],
     [5, [[3, 'Le jour où tout a vraiment commencé ❤️']]],
     [11, [[24, 'Le bracelet au cœur rose 🎁']]]
   ];
