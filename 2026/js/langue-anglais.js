@@ -3519,4 +3519,5 @@ window.TRADUCTIONS_EN = {
   'Brume de Fourvière': 'Fourvière mist',
   'Huile essentielle de sapin': 'Fir essential oil',
   'Granules « Bonne nuit »': '“Good night” granules',
+  'Lyon · France': 'Lyon · France',
 };

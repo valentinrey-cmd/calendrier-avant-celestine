@@ -4,6 +4,10 @@
 
 ---
 
+## 01/12/2026 · Boîte de Valentinol : texte du côté bien posé (version 1796120746)
+- Sur la boîte de Valentinol en grand, le texte du côté (« Valentin Labs ») suit maintenant la face de la boîte (même pente, plus petit, centré sous la bande rose), avec « Lyon · France » en dessous. Avant, il était tourné de travers et dépassait.
+- Fichiers : `2026/js/cinematiques.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Maison de Reyrieux redessinée, produits de la pharmacie tous différents (version 1796120116)
 - **Maison de Reyrieux** redessinée : murs en crépi avec pierres d'angle, toit en tuiles avec neige épaisse et petits glaçons, cheminée qui fume, œil-de-bœuf allumé sous le toit, volets bleus et rideaux à la fenêtre (le pigeon reste sur son rebord), porte en bois à panneaux avec une couronne de Noël, lampe à droite de la porte, encadrement du garage, arbre avec plus de branches enneigées (le hibou est toujours là), collines au loin avec un village allumé, halo de lune ; devant : chemin avec des traces de pas, paillasson, buissons enneigés et boîte aux lettres rouge.
 - **Pharmacie** : chacun des 26 produits de la vitrine a maintenant son propre nom (plus de répétition), et aucun ne reprend ce que dit la notice du Valentinol (câlins, partiels, pieds froids… retirés des étiquettes).
