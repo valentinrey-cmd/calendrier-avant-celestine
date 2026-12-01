@@ -4,6 +4,11 @@
 
 ---
 
+## 01/12/2026 · Maison de Reyrieux redessinée, produits de la pharmacie tous différents (version 1796120116)
+- **Maison de Reyrieux** redessinée : murs en crépi avec pierres d'angle, toit en tuiles avec neige épaisse et petits glaçons, cheminée qui fume, œil-de-bœuf allumé sous le toit, volets bleus et rideaux à la fenêtre (le pigeon reste sur son rebord), porte en bois à panneaux avec une couronne de Noël, lampe à droite de la porte, encadrement du garage, arbre avec plus de branches enneigées (le hibou est toujours là), collines au loin avec un village allumé, halo de lune ; devant : chemin avec des traces de pas, paillasson, buissons enneigés et boîte aux lettres rouge.
+- **Pharmacie** : chacun des 26 produits de la vitrine a maintenant son propre nom (plus de répétition), et aucun ne reprend ce que dit la notice du Valentinol (câlins, partiels, pieds froids… retirés des étiquettes).
+- Fichiers : `2026/js/cinematiques.js` (`SC.ecully`, `PROD`), `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Toutes les scènes : les objets du décor réagissent au toucher (version 1796119382)
 - **Salle d'audition** : buée sur le miroir sans tain et un cœur « C + V » qui se dessine au doigt ; la lampe se balance (la lumière bouge) ; la caméra zoome et affiche « REC ● » (descendue pour être visible) ; une photo de vous deux glisse du dossier ; le gobelet tremble au son d'un détecteur de mensonge (« Bip bip… mensonge détecté ! »).
 - **Fac** : il neige derrière la fenêtre touchée (fenêtres descendues pour être visibles) ; le panneau devient un tableau où s'écrit à la craie « Célestine + Valentin = ❤️ » ; chaque tube fait des bulles et change de couleur ; l'erlenmeyer (avec un liquide violet) fume et fait « pouf » avec un petit nuage en cœur.

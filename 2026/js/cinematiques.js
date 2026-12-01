@@ -209,16 +209,21 @@ const CINE = (() => {
         [
           0,
           sv(
-            `<defs><linearGradient id="cnEs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b18"/><stop offset="1" stop-color="#26335a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#cnEs)"/>${stars(30)}<circle cx="390" cy="150" r="26" fill="#f2f0e0" opacity=".85"/>`
+            `<defs><linearGradient id="cnEs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b18"/><stop offset="1" stop-color="#26335a"/></linearGradient><radialGradient id="egLune"><stop offset="0" stop-color="#f2f0e0" stop-opacity=".35"/><stop offset="1" stop-color="#f2f0e0" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#cnEs)"/>${stars(30)}<circle cx="390" cy="150" r="70" fill="url(#egLune)"/><circle cx="390" cy="150" r="26" fill="#f2f0e0" opacity=".9"/><circle cx="382" cy="144" r="5" fill="#d8d4c0" opacity=".5"/><path d="M0 560 Q90 500 190 530 Q300 480 480 520 V${H} H0Z" fill="#1c2644"/><path d="M0 560 Q90 500 190 530 Q300 480 480 520 L480 528 Q300 490 190 538 Q90 508 0 568Z" fill="#c9d4e8" opacity=".6"/>${[30, 70, 118, 160, 410, 440].map((x, i) => `<rect x="${x}" y="${530 + (i % 3) * 8}" width="3" height="3" fill="#ffd98a" class="cn-win d${i % 3}"/>`).join('')}`
           )
         ],
         [
           0.45,
           sv(
-            `<rect x="60" y="380" width="300" height="290" fill="#e9dcc2"/><path d="M40 390 L210 270 L380 390Z" fill="#8a3a2a"/><path d="M40 390 L210 270 L380 390 L370 396 L210 282 L50 396Z" fill="#fff"/><rect class="cn-win" x="96" y="430" width="56" height="60" fill="#ffcf6a"/><g class="cn-egg" data-egg="garage"><rect x="250" y="440" width="96" height="230" fill="#1e1a18"/><g transform="translate(298 0)"><ellipse cx="0" cy="641" rx="44" ry="3" fill="#000" opacity=".5"/><path d="M-38 638 v-20 q0 -6 6 -8 l12 -3 l8 -14 h26 l10 14 l10 3 q6 2 6 8 v20z" fill="#c8283c"/><path d="M-16 606 l6 -11 h22 l7 11z" fill="#9fc3dc"/><rect x="-2" y="595" width="2" height="12" fill="#c8283c"/><circle cx="-24" cy="638" r="7" fill="#1a1a1a"/><circle cx="22" cy="638" r="7" fill="#1a1a1a"/><circle cx="-24" cy="638" r="3" fill="#888"/><circle cx="22" cy="638" r="3" fill="#888"/><rect x="-4" y="586" width="8" height="52" fill="#ffd23f" opacity=".9"/><path d="M0 588 q-16 -14 -18 -2 q2 8 18 2z M0 588 q16 -14 18 -2 q-2 8 -18 2z" fill="#ffd23f" stroke="#d9a520" stroke-width="1"/><circle cx="0" cy="588" r="3.4" fill="#d9a520"/></g><g class="eg-gp"><rect x="250" y="440" width="96" height="230" fill="#7f8a98"/>${Array.from({ length: 8 }, (_, i) => `<rect x="250" y="${452 + i * 26}" width="96" height="3" fill="#6a7482"/>`).join('')}<rect x="288" y="${452 + 6 * 26 + 8}" width="20" height="4" rx="2" fill="#5a6472"/></g><rect x="246" y="436" width="104" height="6" fill="#d6c8ac"/>${hit(246, 432, 104, 214)}</g><g class="cn-egg" data-egg="porte"><ellipse class="eg-halo2" cx="190" cy="540" rx="60" ry="90" fill="#ffe08a" opacity="0"/><rect x="164" y="494" width="62" height="6" fill="#d6c8ac"/><rect x="170" y="500" width="50" height="170" fill="#5a2e1a"/><rect x="174" y="506" width="42" height="160" fill="none" stroke="#4a2414" stroke-width="2"/><rect x="184" y="516" width="22" height="16" rx="2" fill="#2a1408"/><rect class="eg-vit" x="184" y="516" width="22" height="16" rx="2" fill="#ffd98a" opacity="0"/><circle cx="210" cy="580" r="2.6" fill="#d9b45f"/><rect x="149" y="474" width="8" height="12" rx="2" fill="#3a3a3a"/><circle class="eg-ampoule" cx="153" cy="489" r="3.6" fill="#7a7a6a"/>${hit(144, 466, 86, 206)}</g>${guirl(60, 384, 360, 384, 10, 18)}<g class="cn-egg" data-egg="arbre"><path d="M400 670 L400 470 M380 500 L420 470 M400 520 L428 494" stroke="#3a2a20" stroke-width="6" stroke-linecap="round"/><g transform="translate(416 491)"><ellipse cx="0" cy="-8" rx="7.4" ry="9.4" fill="#6a5040"/><ellipse cx="0" cy="-5" rx="4.6" ry="5.6" fill="#a8906a"/><path d="M-6.4 -15 l-1.4 -5 l4 2.6z M6.4 -15 l1.4 -5 l-4 2.6z" fill="#6a5040"/><path class="eg-yf" d="M-5.4 -11.4 q2 1.4 4 0 M1.4 -11.4 q2 1.4 4 0" stroke="#2a1a10" stroke-width="1" fill="none"/><g class="eg-yo" opacity="0"><circle cx="-3.4" cy="-11.4" r="2.8" fill="#ffd23f"/><circle cx="3.4" cy="-11.4" r="2.8" fill="#ffd23f"/><circle cx="-3.4" cy="-11.4" r="1.3" fill="#111"/><circle cx="3.4" cy="-11.4" r="1.3" fill="#111"/></g><path d="M-1 -8.6 l1 1.8 1 -1.8z" fill="#e0a040"/><path d="M-3 0 v2 M3 0 v2" stroke="#e0a040" stroke-width="1.2"/></g>${hit(372, 456, 64, 214)}</g>`
+            `<defs><linearGradient id="egMur" x1="0" x2="1"><stop offset="0" stop-color="#f3e7cf"/><stop offset="1" stop-color="#dccbaa"/></linearGradient><linearGradient id="egToit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a4232"/><stop offset="1" stop-color="#7a2e22"/></linearGradient><clipPath id="egPig"><path d="M40 390 L210 270 L380 390Z"/></clipPath></defs><rect x="292" y="282" width="26" height="60" fill="#8a6a5a"/><rect x="288" y="278" width="34" height="8" fill="#6e5244"/><path d="M286 279 q19 -10 38 0 v3 h-38z" fill="#f4f8ff"/><g class="cn-smoke">${[0, 1, 2].map(i => `<circle cx="305" cy="268" r="${5 + i * 2}" fill="#c9d1dc" opacity=".35" style="animation-delay:${i * 1.1}s"/>`).join('')}</g><rect x="60" y="380" width="300" height="290" fill="url(#egMur)"/>${Array.from({ length: 8 }, (_, i) => `<rect x="${i % 2 ? 60 : 60}" y="${392 + i * 34}" width="${i % 2 ? 18 : 26}" height="30" fill="#e2d2b2" stroke="#cdb994" stroke-width="1"/><rect x="${i % 2 ? 342 : 334}" y="${392 + i * 34}" width="${i % 2 ? 18 : 26}" height="30" fill="#e2d2b2" stroke="#cdb994" stroke-width="1"/>`).join('')}<path d="M40 390 L210 270 L380 390Z" fill="url(#egToit)"/><g clip-path="url(#egPig)" stroke="#6a2618" stroke-width="1.2" opacity=".6">${Array.from({ length: 9 }, (_, i) => `<path d="M30 ${284 + i * 13} H390"/>`).join('')}${Array.from({ length: 30 }, (_, i) => `<path d="M${40 + (i % 15) * 24 + (Math.floor(i / 15) % 2) * 12} ${330 + Math.floor(i / 15) * 26} v13"/>`).join('')}</g><circle cx="210" cy="338" r="13" fill="#5a2a1e"/><circle cx="210" cy="338" r="10" fill="#ffcf6a" class="cn-win"/><path d="M200 338 h20 M210 328 v20" stroke="#5a2a1e" stroke-width="2"/><path d="M36 393 L210 266 L384 393 L376 398 L210 279 L44 398Z" fill="#fff"/><path d="M44 398 L210 279 L376 398" stroke="#dfe8f4" stroke-width="3" fill="none"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${70 + i * 25} 398 l2.4 ${6 + (i % 3) * 4} l2.4 -${6 + (i % 3) * 4}z" fill="#e8f2ff"/>`).join('')}<rect x="60" y="398" width="300" height="6" fill="#000" opacity=".12"/><rect x="82" y="426" width="14" height="62" rx="1" fill="#4a7a8a"/><rect x="152" y="426" width="14" height="62" rx="1" fill="#4a7a8a"/>${[0, 1, 2, 3].map(i => `<path d="M84 ${434 + i * 14} h10 M154 ${434 + i * 14} h10" stroke="#3a6272" stroke-width="1.4"/>`).join('')}<rect x="92" y="426" width="64" height="68" fill="#7a5a3a"/><rect class="cn-win" x="96" y="430" width="56" height="60" fill="#ffcf6a"/><path d="M96 430 q14 22 2 60 h-2z M152 430 q-14 22 -2 60 h2z" fill="#e88a8a" opacity=".55"/><path d="M124 430 v60 M96 460 h56" stroke="#7a5a3a" stroke-width="3"/><g class="cn-egg" data-egg="garage"><rect x="250" y="440" width="96" height="230" fill="#1e1a18"/><g transform="translate(298 0)"><ellipse cx="0" cy="641" rx="44" ry="3" fill="#000" opacity=".5"/><path d="M-38 638 v-20 q0 -6 6 -8 l12 -3 l8 -14 h26 l10 14 l10 3 q6 2 6 8 v20z" fill="#c8283c"/><path d="M-16 606 l6 -11 h22 l7 11z" fill="#9fc3dc"/><rect x="-2" y="595" width="2" height="12" fill="#c8283c"/><circle cx="-24" cy="638" r="7" fill="#1a1a1a"/><circle cx="22" cy="638" r="7" fill="#1a1a1a"/><circle cx="-24" cy="638" r="3" fill="#888"/><circle cx="22" cy="638" r="3" fill="#888"/><rect x="-4" y="586" width="8" height="52" fill="#ffd23f" opacity=".9"/><path d="M0 588 q-16 -14 -18 -2 q2 8 18 2z M0 588 q16 -14 18 -2 q-2 8 -18 2z" fill="#ffd23f" stroke="#d9a520" stroke-width="1"/><circle cx="0" cy="588" r="3.4" fill="#d9a520"/></g><g class="eg-gp"><rect x="250" y="440" width="96" height="230" fill="#8a95a3"/>${Array.from({ length: 8 }, (_, i) => `<rect x="250" y="${440 + i * 26}" width="96" height="26" fill="url(#cnGar)"/><rect x="250" y="${464 + i * 26}" width="96" height="2" fill="#6a7482"/>`).join('')}<rect x="288" y="${452 + 6 * 26 + 8}" width="20" height="4" rx="2" fill="#5a6472"/></g><defs><linearGradient id="cnGar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa5b3"/><stop offset="1" stop-color="#7f8a98"/></linearGradient></defs><rect x="244" y="434" width="108" height="8" fill="#d6c8ac"/><rect x="244" y="434" width="6" height="236" fill="#d6c8ac"/><rect x="346" y="434" width="6" height="236" fill="#d6c8ac"/>${hit(244, 430, 108, 216)}</g><g class="cn-egg" data-egg="porte"><ellipse class="eg-halo2" cx="205" cy="560" rx="62" ry="92" fill="#ffe08a" opacity="0"/><rect x="162" y="492" width="66" height="8" rx="1" fill="#d6c8ac"/><rect x="164" y="500" width="62" height="170" fill="#d6c8ac"/><rect x="170" y="500" width="50" height="170" fill="#6a321c"/><rect x="175" y="540" width="17" height="50" rx="2" fill="none" stroke="#4e2412" stroke-width="2"/><rect x="198" y="540" width="17" height="50" rx="2" fill="none" stroke="#4e2412" stroke-width="2"/><rect x="175" y="600" width="17" height="56" rx="2" fill="none" stroke="#4e2412" stroke-width="2"/><rect x="198" y="600" width="17" height="56" rx="2" fill="none" stroke="#4e2412" stroke-width="2"/><rect x="180" y="508" width="30" height="22" rx="10" fill="#2a1408"/><rect class="eg-vit" x="180" y="508" width="30" height="22" rx="10" fill="#ffd98a" opacity="0"/><circle cx="212" cy="596" r="2.8" fill="#d9b45f"/><g transform="translate(195 558)"><circle r="13" fill="none" stroke="#1f6b3a" stroke-width="7"/>${Array.from({ length: 10 }, (_, i) => `<circle cx="${(13 * Math.cos(i * 0.628)).toFixed(1)}" cy="${(13 * Math.sin(i * 0.628)).toFixed(1)}" r="1.8" fill="${['#d8283c', '#ffd23f'][i % 2]}"/>`).join('')}<path d="M-5 12 l5 -4 5 4 -2 8 -3 -5 -3 5z" fill="#d8283c"/></g><rect x="231" y="500" width="8" height="12" rx="2" fill="#3a3a3a"/><circle class="eg-ampoule" cx="235" cy="515" r="3.6" fill="#7a7a6a"/>${hit(160, 488, 82, 184)}</g>${guirl(60, 400, 360, 400, 10, 14)}<g class="cn-egg" data-egg="arbre"><path d="M400 670 L400 470 M380 500 L420 470 M400 520 L428 494 M400 560 L372 534 M386 488 L374 476 M412 478 L418 462" stroke="#3a2a20" stroke-width="6" stroke-linecap="round"/><path d="M400 670 L400 470" stroke="#2a1e16" stroke-width="2" opacity=".5"/><path d="M378 498 l42 -29 M398 518 l30 -25 M374 533 l26 26" stroke="#f4f8ff" stroke-width="2.4" stroke-linecap="round" opacity=".9" transform="translate(0 -3)"/><g transform="translate(416 491)"><ellipse cx="0" cy="-8" rx="7.4" ry="9.4" fill="#6a5040"/><ellipse cx="0" cy="-5" rx="4.6" ry="5.6" fill="#a8906a"/><path d="M-6.4 -15 l-1.4 -5 l4 2.6z M6.4 -15 l1.4 -5 l-4 2.6z" fill="#6a5040"/><path class="eg-yf" d="M-5.4 -11.4 q2 1.4 4 0 M1.4 -11.4 q2 1.4 4 0" stroke="#2a1a10" stroke-width="1" fill="none"/><g class="eg-yo" opacity="0"><circle cx="-3.4" cy="-11.4" r="2.8" fill="#ffd23f"/><circle cx="3.4" cy="-11.4" r="2.8" fill="#ffd23f"/><circle cx="-3.4" cy="-11.4" r="1.3" fill="#111"/><circle cx="3.4" cy="-11.4" r="1.3" fill="#111"/></g><path d="M-1 -8.6 l1 1.8 1 -1.8z" fill="#e0a040"/><path d="M-3 0 v2 M3 0 v2" stroke="#e0a040" stroke-width="1.2"/></g>${hit(366, 456, 70, 214)}</g>`
           )
         ],
-        [0.8, sv(`${ground(640, '#e8eef8', '#d2dcec')}`)]
+        [
+          0.8,
+          sv(
+            `${ground(640, '#e8eef8', '#d2dcec')}<path d="M168 668 L222 668 L250 ${H} L140 ${H}Z" fill="#c7d2e4" opacity=".7"/>${[[176, 690], [206, 712], [180, 744], [212, 780], [184, 820]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#aebbd2"/>`).join('')}<rect x="183" y="672" width="26" height="6" rx="2" fill="#7a3a2a"/>${[[60, 690, 1.1], [110, 700, 0.9], [330, 690, 1], [374, 702, 1.2]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="26" ry="18" fill="#2f5a3a"/><ellipse cx="-10" cy="-6" rx="14" ry="10" fill="#3a6a44"/><path d="M-24 -6 q12 -16 26 -12 q12 -6 22 8 q-10 -4 -22 0 q-14 -4 -26 4z" fill="#f4f8ff"/></g>`).join('')}<g transform="translate(250 666)"><rect x="-2" y="0" width="5" height="40" fill="#5a4030"/><rect x="-14" y="-14" width="28" height="18" rx="9" fill="#c8283c"/><path d="M-15 -8 q15 -14 30 0" fill="#f4f8ff"/><rect x="12" y="-12" width="2" height="10" fill="#ffd23f"/></g>`
+          )
+        ]
       ]
     },
     fac: {
@@ -1619,19 +1624,34 @@ const CINE = (() => {
     }
   };
   /* ---------- 🖐️ Autres scènes : objets qui réagissent ---------- */
+  // un nom différent pour chacun des 26 produits de la vitrine (rien qui répète la notice du Valentinol)
   const PROD = [
     'Sirop anti-lundi',
-    'Crème anti-partiels',
     'Pastilles de bonne humeur',
     'Spray anti-ronflements (pour Valentin)',
-    'Gélules de câlins',
     'Baume pour cœur fragile',
     'Vitamine C (comme Célestine)',
     'Comprimés de patience',
     'Gouttes pour yeux qui brillent',
-    'Pommade anti-pieds froids',
     'Tisane du dimanche soir',
-    'Patchs anti-stress'
+    'Patchs anti-stress',
+    'Crème « encore 5 minutes »',
+    'Sirop de motivation',
+    'Gélules de courage',
+    'Lotion anti-flemme',
+    'Comprimés anti-dispute',
+    'Poudre de paillettes',
+    'Shampoing « jour de chance »',
+    'Collyre anti-larmes de film',
+    'Gel anti-coup de froid',
+    'Vaporisateur de soleil',
+    'Ampoules d’énergie (marché de Noël)',
+    'Sirop au chocolat chaud',
+    'Pastilles anti-ronchon',
+    'Pommade pour genou cogné',
+    'Brume de Fourvière',
+    'Huile essentielle de sapin',
+    'Granules « Bonne nuit »'
   ];
   const CHAUS = ['🍬 Un sucre d’orge !', '💌 « Je t’aime, mamour »', '🎁 Un petit cadeau… pour plus tard !'];
   // une étiquette qui apparaît au-dessus d'un objet de la scène
@@ -1823,7 +1843,7 @@ const CINE = (() => {
         P.removeAttribute('transform');
         g.__b = 0;
       });
-      etiq(c, g, PROD[all.indexOf(g) % PROD.length]);
+      etiq(c, g, PROD[all.indexOf(g)] || PROD[0]);
     },
     // Reyrieux : on frappe, la lumière s'allume
     porte: g => {
