@@ -2298,7 +2298,6 @@ window.TRADUCTIONS_EN = {
   'Même pas à Valentin ?': 'Not even Valentin?',
   '🕵️ Carnet d’enquête': '🕵️ Investigation notebook',
   '🕵️ Suspects': '🕵️ Suspects',
-  'à découvrir': 'to be discovered',
   'Indice n°': 'Clue no. ',
   'Son nom commence par « Va… ».': 'His name starts with "Va…".',
   'Le chat': 'The cat',
@@ -3454,7 +3453,6 @@ window.TRADUCTIONS_EN = {
   'Tenue de soirée exigée · Champagne et danse': 'Evening dress required · Champagne and dancing',
   '☕ Ça déborde ! Pépin va adorer…': '☕ It’s overflowing! Pépin will love that…',
   'tapé à la machine par… devine qui 😏': 'typed by… guess who 😏',
-  'Le mur des preuves de Pépin… c’est vous deux 🕵️': 'Pépin’s evidence wall… it’s you two 🕵️',
   'Hé ! Ma plaque ! 😤': 'Hey! My nameplate! 😤',
   'Voilà. Bien droite. 🧐': 'There. Nice and straight. 🧐',
   'Menottes en peluche rose': 'Pink fluffy handcuffs',
@@ -3523,4 +3521,5 @@ window.TRADUCTIONS_EN = {
   "SALLE D'AUDITION N°2": 'INTERVIEW ROOM No. 2',
   'Qui ??': 'Who ??',
   'DÉC.': 'DEC.',
+  'Le mur des preuves de Pépin… l’enquête avance 🕵️': 'Pépin’s evidence wall… the case is moving forward 🕵️',
 };

@@ -1352,15 +1352,7 @@ const CINE = (() => {
     setTimeout(() => d.classList.add('va'), 1700);
     setTimeout(() => d.remove(), 2300);
   };
-  const photosAlbum = () => {
-    try {
-      return alC()
-        .chapitres.flatMap(ch => ch.photos || [])
-        .slice(0, alRev());
-    } catch (_) {
-      return [];
-    }
-  };
+
   // les 3 souvenirs du classeur
   const SOUVENIR = {
     tir1: () => [
@@ -1511,22 +1503,16 @@ const CINE = (() => {
     // le tableau en liège en gros plan, avec vos photos de l'album
     liege: g => {
       sfx('swish');
-      const ph = photosAlbum(),
-        POS = [
-          [26, 16, -5],
-          [72, 20, 4],
-          [30, 49, 3],
-          [70, 52, -4],
-          [27, 82, -3],
-          [72, 82, 5]
-        ];
-      const pol = POS.map(([x, y, r], i) => {
-        const p = ph[i];
-        return `<div class="eg-pol" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${r}deg)"><i class="eg-pun"></i>${p ? `<img src="${p.src}" alt="" style="object-position:${p.pos || 'center'}"><span>${esc(p.titre)}</span>` : '<b>?</b><span>à découvrir</span>'}</div>`;
-      });
+      const N = [
+        [14, 16, -5, 'plan'],
+        [88, 10, 4, 'bracelet'],
+        [160, 18, -3, 'suspect'],
+        [40, 104, 5, 'postit'],
+        [126, 106, -4, 'cal']
+      ];
       eggPop(
         'eg-pop-liege',
-        `<div class="eg-liege"><svg viewBox="0 0 100 130" preserveAspectRatio="none"><polyline pathLength="1" points="${POS.map(([x, y]) => `${x},${((y - 6) * 1.3).toFixed(1)}`).join(' ')}"/></svg>${pol.join('')}</div><p class="eg-main">Le mur des preuves de Pépin… c’est vous deux 🕵️</p>`,
+        `<div class="eg-liege"><svg viewBox="0 0 220 176">${N.map(([x, y, r, k], i) => `<g class="eg-nt" style="animation-delay:${i * 0.1}s" transform="rotate(${r} ${x + 22} ${y + 26})">${noteLiege(x, y, k)}</g>`).join('')}<polyline class="eg-fil" pathLength="1" points="${[0, 1, 2, 4, 3, 0].map(i => `${N[i][0] + 22},${N[i][1] + 2}`).join(' ')}"/></svg></div><p class="eg-main">Le mur des preuves de Pépin… l’enquête avance 🕵️</p>`,
         g
       );
     },
