@@ -37,7 +37,8 @@ function vidPlay(k) {
   } catch (_) {}
   const o = document.createElement('div');
   o.id = 'vidov';
-  o.innerHTML = `<div class="vid-in"><video src="${V.src}" poster="${V.poster || ''}" controls autoplay playsinline webkit-playsinline></video><p class="vid-t">🎬 ${esc(V.titre)}${V.date ? ` <small>· ${esc(V.date)}</small>` : ''}</p><button class="alt sm vid-dl">📥 Enregistrer</button> <button class="alt sm vid-x">✕ Fermer</button></div>`;
+  // la vidéo prend tout l'écran ; le titre s'efface après quelques secondes ; petite croix discrète en haut à droite
+  o.innerHTML = `<video src="${V.src}" poster="${V.poster || ''}" controls autoplay playsinline webkit-playsinline></video><p class="vid-t">🎬 ${esc(V.titre)}${V.date ? ` <small>· ${esc(V.date)}</small>` : ''}</p><button class="vid-x" aria-label="Fermer">✕</button>`;
   document.body.appendChild(o);
   const v = o.querySelector('video');
   try {
@@ -66,11 +67,6 @@ function vidPlay(k) {
   };
   v.onended = close;
   o.querySelector('.vid-x').onclick = close;
-  o.querySelector('.vid-dl').onclick = e => {
-    e.stopPropagation();
-    close(); // la fenêtre d'enregistrement passe sinon derrière la vidéo
-    galEnreg([{ url: V.src, nom: galNom(V.titre, V.src) }]);
-  };
   o.onclick = e => {
     if (e.target == o) close();
   };

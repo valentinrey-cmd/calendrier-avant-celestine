@@ -697,13 +697,20 @@ function alZoom(i) {
     document.body.appendChild(o);
   }
   const x = A[i];
-  o.innerHTML = `<button class="alz-x" aria-label="Fermer">✕</button><div class="alz-in">${x.src ? `<img src="${x.src}" alt="">` : `<div class="alz-v"><span>📷</span><small>Photo à venir</small></div>`}<p class="alz-t">${x.titre || ''}</p>${x.date ? `<p class="alz-c" style="color:#f2cf6e">${x.date}</p>` : ''}${x.txt ? `<p class="alz-c" style="font-size:1.15rem;margin-top:4px;color:#f4e6c8">${x.txt}</p>` : ''}<p class="alz-c">${x.ch} · ${i + 1} / ${A.length}</p>${x.src ? `<button class="alt sm alz-dl">📥 Enregistrer la photo</button>` : ''}</div>${i > 0 ? `<button class="alz-a l">‹</button>` : ''}${i < A.length - 1 ? `<button class="alz-a r">›</button>` : ''}`;
+  // la photo prend tout l'écran ; sa légende est posée dessus, en bas, et s'efface (un toucher la fait revenir)
+  o.innerHTML = `<div class="alz-in">${x.src ? `<img src="${x.src}" alt="">` : `<div class="alz-v"><span>📷</span><small>Photo à venir</small></div>`}<div class="alz-leg"><p class="alz-t">${x.titre || ''}</p>${x.date ? `<p class="alz-c" style="color:#f2cf6e">${x.date}</p>` : ''}${x.txt ? `<p class="alz-c" style="font-size:1.15rem;margin-top:4px;color:#f4e6c8">${x.txt}</p>` : ''}<p class="alz-c">${x.ch} · ${i + 1} / ${A.length}</p></div></div><button class="alz-x" aria-label="Fermer">✕</button>${i > 0 ? `<button class="alz-a l">‹</button>` : ''}${i < A.length - 1 ? `<button class="alz-a r">›</button>` : ''}`;
   {
     const im = o.querySelector('.alz-in img');
     if (im) {
       let n = 0;
       im.onclick = e => {
         e.stopPropagation();
+        const lg = o.querySelector('.alz-leg');
+        if (lg) {
+          lg.style.animation = 'none';
+          void lg.offsetWidth;
+          lg.style.animation = '';
+        }
         if (++n == 3) {
           const t = document.createElement('div');
           t.className = 'alz-stamp';
@@ -722,15 +729,8 @@ function alZoom(i) {
     setTimeout(() => o.remove(), 250);
   };
   o.querySelector('.alz-x').onclick = cl;
-  const dl = o.querySelector('.alz-dl');
-  if (dl)
-    dl.onclick = e => {
-      e.stopPropagation();
-      cl(); // la fenêtre d'enregistrement passe sinon derrière le zoom
-      galEnreg([{ url: x.src, nom: galNom(String(i + 1).padStart(2, '0') + '-' + (x.titre || ''), x.src) }]);
-    };
   o.onclick = e => {
-    if (e.target == o) cl();
+    if (e.target == o || e.target.classList.contains('alz-in')) cl(); // toucher à côté de la photo la ferme
   };
   const l = o.querySelector('.alz-a.l'),
     r = o.querySelector('.alz-a.r');

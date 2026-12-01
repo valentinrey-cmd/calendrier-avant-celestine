@@ -532,35 +532,61 @@ body.playing #ytm.big {
   opacity: 0.7;
   font-style: italic;
 }
+/* le lecteur vidéo de l'album : plein écran */
 #vidov {
   position: fixed;
   inset: 0;
   z-index: 10050;
-  background: #000e;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-}
-.vid-in {
-  width: min(96vw, 1000px);
-  text-align: center;
-}
-.vid-in video {
-  width: 100%;
-  max-height: 78vh;
-  border-radius: 12px;
   background: #000;
-  box-shadow: 0 10px 40px #000;
+}
+#vidov video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
 }
 .vid-t {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 14px;
+  right: 64px;
+  margin: 0;
   color: #fff;
   font-weight: 700;
-  margin: 10px 0 8px;
+  text-shadow: 0 1px 6px #000;
+  pointer-events: none;
+  animation: vidt 4s ease-in forwards;
+}
+@keyframes vidt {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 .vid-t small {
   opacity: 0.7;
   font-weight: 500;
+}
+.vid-x {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0007;
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0.75;
+  z-index: 2;
 }
 .bossr {
   text-align: left;
@@ -1343,7 +1369,10 @@ p.vc-b {
   pointer-events: none;
 }
 .alz-stamp {
-  margin: 10px auto 0;
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  translate: -50% 0;
   display: inline-block;
   transform: rotate(-6deg);
   border: 3px solid #3ddc84;

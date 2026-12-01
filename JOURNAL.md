@@ -4,6 +4,12 @@
 
 ---
 
+## 01/12/2026 · Album : vidéos et photos en plein écran (version 1796111171)
+- **Vidéos** : la vidéo prend tout l'écran (fond noir). Plus de barre « Enregistrer / Fermer » en dessous : juste une petite croix ronde, discrète, en haut à droite, et le titre en haut à gauche qui s'efface au bout de 3 s.
+- **Photos (zoom)** : la photo prend tout l'écran, sans cadre. Sa légende (titre, date, texte, chapitre) est posée en bas de la photo et s'efface au bout de 4 s ; toucher la photo la fait revenir. Petite croix discrète en haut à droite, flèches ‹ › plus discrètes, toucher à côté de la photo la ferme.
+- Les boutons « Enregistrer » du lecteur vidéo et du zoom sont retirés : on enregistre avec le bouton « 📥 Enregistrer dans la galerie » de l'album.
+- Fichiers : `2026/js/album.js`, `2026/js/album-videos.js`, `2026/css/05-album.css`, `2026/css/06-boss-playlist.css`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Sauvegardes : plus jamais effacées toutes seules (version 1796110862)
 - **Bug grave** : une ancienne règle (`staleSave()` dans `js/etat.js`) effaçait au lancement, à partir du 1er décembre, toute partie jugée « de test » : une partie où le mode admin avait été ouvert en novembre (marque `S.tst`), où un jour était simulé, où des cases avaient été ouvertes avant leur date, ou où la fin était déjà jouée. Le 1er décembre au matin, la partie de Valentin a été effacée.
 - La règle est supprimée, avec la marque `S.tst` posée par le mode admin. Une sauvegarde n'est plus effacée que si Célestine efface elle-même un emplacement (avec confirmation), par le bouton « Tout effacer » du mode admin, ou par la remise à zéro générale (`REMISE_A_ZERO`, seulement si Valentin la change).
