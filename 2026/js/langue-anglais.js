@@ -649,6 +649,7 @@ window.TRADUCTIONS_EN = {
   '✅ Téléchargement lancé': '✅ Download started',
   'Dans ta galerie, pour les garder pour toujours 💝': 'In your gallery, to keep them forever 💝',
   '✅ Enregistré dans Photos': '✅ Saved to Photos',
+  'Concentre-toi… 🤭': 'Focus… 🤭',
   'Les meilleures mémoires ne regardent jamais deux fois en vain.': 'The best memories never look twice in vain.',
   'Célestine met 40 minutes de plus à trouver le sommeil. 😴': 'Célestine takes 40 more minutes to fall asleep. 😴',
   "Les points gagnés au casino s'ajoutent à ton solde mais ne font pas monter ton niveau.":

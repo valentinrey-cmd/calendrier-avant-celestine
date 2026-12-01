@@ -338,10 +338,6 @@ body.fini h1 {
   color: #7dffa0;
   text-shadow: 0 0 8px #53e08a;
 }
-.vb-lkplate b s {
-  text-decoration: none;
-  opacity: 0.45;
-}
 .vb-lkplate em {
   font: 900 1.1rem system-ui;
   color: #5a3a08;

@@ -4,6 +4,11 @@
 
 ---
 
+## 01/12/2026 · Boss final, cadenas : zone comme avant, plus d'indice après une erreur (version 1796112432)
+- La zone pour valider un chiffre reprend sa taille d'avant (de 12,5° à 8°) ; la vitesse plus rapide est gardée.
+- Une erreur (ou « Trop lent ! ») ne montre plus le bon chiffre : plus de chiffre barré sur la plaque ni de chiffre surligné en doré sur le cadran. La réplique « Je t'ai mis un indice sur la plaque. » devient « Concentre-toi… 🤭 ». Le style du chiffre barré (`.vb-lkplate b s`) est retiré.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/css/07-boss-final.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Boss final : une manche de plus aux pizzas, cadenas un peu plus dur (version 1796112181)
 - **Boîtes de Pizza Mario (partie 3)** : 5 boîtes à trouver au lieu de 4 (4 manches, puis toujours le dernier mélange plus dur).
 - **Cadenas (partie 4)** : un tout petit peu plus difficile : le cadran tourne un peu plus vite (98°/s au départ au lieu de 92, +13°/s par chiffre au lieu de +12), et la zone pour valider se resserre un peu plus (de 12° à 7,5° au lieu de 12,5° à 8°).

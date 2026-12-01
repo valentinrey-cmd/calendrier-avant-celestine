@@ -2102,7 +2102,6 @@ function vBoss(test, sp, so) {
           let k = 0,
             rot = Math.random() * 360,
             tl = 0,
-            hint = {},
             stop = false,
             open = 0,
             flash = 0,
@@ -2113,13 +2112,13 @@ function vBoss(test, sp, so) {
             PL.innerHTML = [...CODE]
               .map(
                 (d, i) =>
-                  `${i == 2 || i == 4 ? '<em>.</em>' : ''}<b class="${i < k ? 'ok' : i == k ? 'cur' : ''}">${i < k ? d : hint[i] ? `<s>${d}</s>` : i == k ? '?' : '•'}</b>`
+                  `${i == 2 || i == 4 ? '<em>.</em>' : ''}<b class="${i < k ? 'ok' : i == k ? 'cur' : ''}">${i < k ? d : i == k ? '?' : '•'}</b>`
               )
               .join('');
           };
-          // réglage : le cadran tourne un peu plus vite et accélère à chaque chiffre, la zone se resserre (de 12° à 7,5°)
+          // réglage : le cadran tourne vite et accélère à chaque chiffre, la zone se resserre (de 12,5° à 8°) ; une erreur ne donne jamais le bon chiffre
           const spd = () => (98 + k * 13) * (k % 2 ? -1 : 1);
-          const tol = () => Math.max(7.5, 12 - k * 0.7);
+          const tol = () => Math.max(8, 12.5 - k * 0.65);
 
           plate();
           msg(`🔒 Chiffre 1/${need} · touche sous ▼`);
@@ -2181,11 +2180,9 @@ function vBoss(test, sp, so) {
               } else {
                 flash = 1;
                 flashOk = 0;
-                hint[k] = 1;
-                plate();
                 word(['Clac ! Mauvais chiffre', 'Non, pas celui-là !', 'Raté ! 🔒'][Math.floor(Math.random() * 3)], 'b');
                 say(
-                  ['Tu as oublié notre date ?! 😱', 'Hmm… réfléchis bien. 😏', 'Je t’ai mis un indice sur la plaque.'][
+                  ['Tu as oublié notre date ?! 😱', 'Hmm… réfléchis bien. 😏', 'Concentre-toi… 🤭'][
                     Math.floor(Math.random() * 3)
                   ]
                 );
@@ -2314,7 +2311,6 @@ function vBoss(test, sp, so) {
               x.beginPath();
               x.arc(cx, cy, RD * 0.86, 0, 7);
               x.stroke();
-              const hk = hint[k] && k < need ? +CODE[k] : -1;
               for (let t2 = 0; t2 < 50; t2++) {
                 const a = ((t2 * 7.2 + rot) * Math.PI) / 180,
                   r1 = RD * 0.8,
@@ -2332,16 +2328,10 @@ function vBoss(test, sp, so) {
                 x.save();
                 x.translate(cx + Math.sin(a) * rr, cy - Math.cos(a) * rr);
                 x.rotate(a);
-                if (n == hk) {
-                  x.fillStyle = '#ffd76a44';
-                  x.beginPath();
-                  x.arc(0, 0, RD * 0.15, 0, 7);
-                  x.fill();
-                }
                 x.font = `900 ${Math.round(RD * 0.2)}px system-ui`;
                 x.textAlign = 'center';
                 x.textBaseline = 'middle';
-                x.fillStyle = n == hk ? '#ffd76a' : '#f4f6fb';
+                x.fillStyle = '#f4f6fb';
                 x.fillText(String(n), 0, 1);
                 x.restore();
               }
@@ -2398,8 +2388,6 @@ function vBoss(test, sp, so) {
                 tl += dt;
                 if (tl > 12) {
                   tl = 0;
-                  hint[k] = 1;
-                  plate();
                   word('⏱️ Trop lent !', 'b');
                   say('Tic-tac… 😏');
                   if (ouch(12, null)) {
