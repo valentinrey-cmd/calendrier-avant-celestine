@@ -3382,7 +3382,6 @@ window.TRADUCTIONS_EN = {
   'Jeudi 21 h 12 · au resto · photo d’Emma. Célestine : « il accroche mon pull, je l’enlève ».':
     'Thursday 9:12 pm · at the restaurant · Emma’s photo. Célestine: “it keeps catching on my sweater, I’m taking it off”.',
   'Œil de détective': 'Detective’s eye',
-  'Trouve les 9 secrets cachés dans les décors des scènes.': 'Find the 9 secrets hidden in the scene backgrounds.',
   'Dans les scènes, certains objets du décor se touchent…': 'In the scenes, some background objects can be tapped…',
   'Pépin garde une photo de vous deux sur son bureau… 🥹': 'Pépin keeps a photo of you two on his desk… 🥹',
   'Un nouveau mot chaque jour 💌': 'A new note every day 💌',
@@ -3522,4 +3521,15 @@ window.TRADUCTIONS_EN = {
   'Qui ??': 'Who ??',
   'DÉC.': 'DEC.',
   'Le mur des preuves de Pépin… l’enquête avance 🕵️': 'Pépin’s evidence wall… the case is moving forward 🕵️',
+  'Trouve tous les secrets cachés dans les décors de toutes les scènes.': 'Find all the secrets hidden in the backgrounds of every scene.',
+  'Le témoin clé 🐈': 'The key witness 🐈',
+  'Pépin, avant d’être lieutenant… 👀': 'Pépin, before he was a lieutenant… 👀',
+  'Nom :': 'Name:',
+  'Âge :': 'Age:',
+  ' 22 ans (et déjà une moustache)': ' 22 (and already a moustache)',
+  'Motif :': 'Charge:',
+  ' a mangé le dernier croissant de la brigade': ' ate the squad’s last croissant',
+  'Signe particulier :': 'Distinguishing feature:',
+  ' coupe mulet réglementaire': ' regulation mullet',
+  'Statut : réhabilité, devenu lieutenant': 'Status: rehabilitated, became a lieutenant',
 };

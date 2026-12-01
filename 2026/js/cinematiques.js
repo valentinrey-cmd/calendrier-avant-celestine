@@ -200,7 +200,7 @@ const CINE = (() => {
               [392, 412]
             ]
               .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#8a929c"/>`)
-              .join('')}<g class="eg-buee" opacity="0"><rect x="76" y="236" width="308" height="168" fill="#cfd8e4" opacity=".2"/><ellipse cx="230" cy="322" rx="120" ry="70" fill="#e8eef6" opacity=".16"/></g><g class="eg-mcoeur" fill="none" stroke="#eef4fa" stroke-width="3" stroke-linecap="round" opacity="0"><path pathLength="1" d="M230 382 C186 352 166 328 176 304 C184 284 214 284 230 308 C246 284 276 284 284 304 C294 328 274 352 230 382Z"/><path pathLength="1" d="M216 312 q-12 -1 -12 10 q0 11 12 10"/><path pathLength="1" d="M224 323 h10 M229 318 v10"/><path pathLength="1" d="M239 312 l6 20 l6 -20"/></g>${hit(60, 220, 340, 200)}</g><g class="cn-egg" data-egg="camera" transform="translate(0 52)"><path d="M418 226 v10 h14" stroke="#2a2e36" stroke-width="3" fill="none"/><rect x="402" y="206" width="30" height="20" rx="3" fill="#2a2e36"/><rect x="402" y="206" width="30" height="4" rx="2" fill="#3c424c"/><rect x="395" y="211" width="9" height="10" rx="2" fill="#20242a"/><circle class="eg-lens" cx="397" cy="216" r="4.4" fill="#111" stroke="#4a5060" stroke-width="1.2"/><circle cx="396" cy="215" r="1.2" fill="#5a6a8a"/><circle cx="426" cy="212" r="3" fill="#ff2a3a" class="cn-led"/><g class="eg-rec" opacity="0"><rect x="372" y="184" width="46" height="15" rx="3" fill="#000" opacity=".6"/><text x="395" y="195" text-anchor="middle" font-size="9" font-weight="800" fill="#ff3a4a" font-family="system-ui">REC ●</text></g>${hit(388, 180, 52, 62)}</g><rect x="414" y="330" width="40" height="30" rx="2" fill="#2e333a"/>${Array.from({ length: 5 }, (_, i) => `<rect x="418" y="${334 + i * 5}" width="32" height="2" fill="#4a5058"/>`).join('')}<rect x="146" y="428" width="168" height="22" rx="3" fill="#8a929c"/><rect x="148" y="430" width="164" height="18" rx="2" fill="#b8c0ca"/><text x="230" y="442.6" text-anchor="middle" font-family="Georgia" font-size="9" font-weight="700" fill="#2a2e36" letter-spacing=".4">SALLE D'AUDITION N°2</text><circle cx="153" cy="439" r="1.2" fill="#5a616b"/><circle cx="307" cy="439" r="1.2" fill="#5a616b"/>`
+              .join('')}<g class="eg-buee" opacity="0"><rect x="76" y="236" width="308" height="168" fill="#cfd8e4" opacity=".2"/><ellipse cx="230" cy="322" rx="120" ry="70" fill="#e8eef6" opacity=".16"/></g><g class="eg-mcoeur" fill="none" stroke="#eef4fa" stroke-width="3" stroke-linecap="round" opacity="0"><path pathLength="1" d="M230 382 C186 352 166 328 176 304 C184 284 214 284 230 308 C246 284 276 284 284 304 C294 328 274 352 230 382Z"/><path pathLength="1" d="M216 312 q-12 -1 -12 10 q0 11 12 10"/><path pathLength="1" d="M224 323 h10 M229 318 v10"/><path pathLength="1" d="M239 312 l6 20 l6 -20"/></g>${hit(60, 220, 340, 200)}</g><g class="cn-egg" data-egg="camera" transform="translate(0 52)"><path d="M418 226 v10 h14" stroke="#2a2e36" stroke-width="3" fill="none"/><rect x="402" y="206" width="30" height="20" rx="3" fill="#2a2e36"/><rect x="402" y="206" width="30" height="4" rx="2" fill="#3c424c"/><rect x="395" y="211" width="9" height="10" rx="2" fill="#20242a"/><circle class="eg-lens" cx="397" cy="216" r="4.4" fill="#111" stroke="#4a5060" stroke-width="1.2"/><circle cx="396" cy="215" r="1.2" fill="#5a6a8a"/><circle cx="426" cy="212" r="3" fill="#ff2a3a" class="cn-led"/><g class="eg-rec" opacity="0"><rect x="372" y="184" width="46" height="15" rx="3" fill="#000" opacity=".6"/><text x="395" y="195" text-anchor="middle" font-size="9" font-weight="800" fill="#ff3a4a" font-family="system-ui">REC ●</text></g>${hit(388, 180, 52, 62)}</g><rect x="146" y="428" width="168" height="22" rx="3" fill="#8a929c"/><rect x="148" y="430" width="164" height="18" rx="2" fill="#b8c0ca"/><text x="230" y="442.6" text-anchor="middle" font-family="Georgia" font-size="9" font-weight="700" fill="#2a2e36" letter-spacing=".4">SALLE D'AUDITION N°2</text><circle cx="153" cy="439" r="1.2" fill="#5a616b"/><circle cx="307" cy="439" r="1.2" fill="#5a616b"/>`
           )
         ],
         [
@@ -741,7 +741,10 @@ const CINE = (() => {
     cv: '« C + V » à la fac',
     valentinol: 'le Valentinol',
     danse: 'la silhouette qui danse',
-    pigeon: 'le pigeon à bonnet'
+    pigeon: 'le pigeon à bonnet',
+    valmiroir: 'Valentin derrière le miroir',
+    chat: 'le chat de la grille d’aération',
+    fichage: 'la photo de fichage de Pépin'
   };
   const EGGNB = Object.keys(EGGN).length;
   const omb = (cx, cy, rx, ry, o) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#000" opacity="${o || 0.28}"/>`;
@@ -788,6 +791,13 @@ const CINE = (() => {
       [
         2,
         `<defs><linearGradient id="egWd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0915a"/><stop offset="1" stop-color="#6e4824"/></linearGradient><linearGradient id="egMg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ebebf1"/><stop offset="1" stop-color="#b3b6c4"/></linearGradient><filter id="egChaud"><feColorMatrix type="matrix" values=".96 .06 0 0 .02  .03 .9 .03 0 0  0 .05 .78 0 0  0 0 0 1 0"/></filter></defs><g class="cn-egg" data-egg="cadre" transform="translate(0 12)">${omb(190, 677, 21, 2.6, 0.34)}<path d="M199 676 L207 660" stroke="#3e2614" stroke-width="3" stroke-linecap="round"/><rect x="172" y="630" width="34" height="46" rx="1.5" fill="url(#egWd)" stroke="#4a2e14" stroke-width=".8"/><rect x="175" y="633" width="28" height="40" fill="#5e3c1c"/><rect x="176.2" y="634.2" width="25.6" height="37.6" fill="#efe5cf"/><image href="${SCENEMED.cadre}" x="177.4" y="635.4" width="23.2" height="30" preserveAspectRatio="xMidYMid slice" filter="url(#egChaud)"/><path d="M177.4 635.4 h11 l-11 16z" fill="#fff" opacity=".16"/>${hit(166, 624, 46, 58)}</g><g class="cn-egg" data-egg="mug" transform="translate(0 14)"><ellipse class="eg-mugo" cx="349" cy="677" rx="15" ry="2.5" fill="#000" opacity=".3"/><g class="eg-mug"><path d="M336 653 q-10 0 -10 8.5 q0 8.5 10 8.5" stroke="#d6d8e0" stroke-width="3.6" fill="none"/><path d="M336 648 h26 v23 q0 5 -5 5 h-16 q-5 0 -5 -5z" fill="url(#egMg)"/><ellipse cx="349" cy="648" rx="13" ry="2.6" fill="#f6f6fa"/><ellipse cx="349" cy="648.5" rx="10.8" ry="1.8" fill="#4a2810"/><path d="${coeur(349, 663.6, 0.34)}" fill="#d8283c"/><text x="349" y="671.4" font-size="4.6" font-weight="800" text-anchor="middle" fill="#2a3a6a" font-family="Georgia">N°1</text></g><g class="cn-smoke eg-vap">${[0, 1, 2].map(i => `<circle cx="349" cy="640" r="${4 + i * 2}" fill="#fff" opacity=".4" style="animation-delay:${i * 1.1}s"/>`).join('')}</g><g class="eg-cafe"></g>${hit(322, 630, 46, 50)}</g>`
+      ]
+    ],
+    // salle d'audition : Valentin derrière le miroir, un chat dans la grille, la photo de fichage de Pépin jeune
+    audit: [
+      [
+        0,
+        `<g class="cn-egg" data-egg="valmiroir"><path d="M352 378 c-3 -1 -5 -6 -3 -9 c1 -2 3 -1 3 1 l1 -8 c0 -2 3 -2 3 0 l0 7 l1 -9 c0 -2 3 -2 3 0 l0 9 l1 -8 c0 -2 3 -2 3 0 l0 9 l1 -6 c0 -2 3 -2 3 0 l-1 10 c-1 4 -4 6 -8 6z" fill="#cfd8e4" opacity=".07"/><g class="eg-vs" opacity="0"><circle cx="346" cy="318" r="13" fill="#202a38" stroke="#4a5a74" stroke-width="1.2"/><path d="M322 410 q0 -38 24 -40 q24 2 24 40z" fill="#202a38" stroke="#4a5a74" stroke-width="1.2"/><path d="M338 312 q8 -10 18 -2" stroke="#4a5a74" stroke-width="3" fill="none"/><g class="eg-vbras"><path d="M366 386 q12 -16 14 -38" stroke="#202a38" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="380" cy="346" r="5" fill="#202a38" stroke="#4a5a74" stroke-width="1"/></g></g>${hit(318, 340, 72, 72)}</g><g class="cn-egg" data-egg="chat"><rect x="404" y="330" width="40" height="30" rx="2" fill="#15181d"/><g class="eg-yeux"><circle cx="418" cy="345" r="1.6" fill="#c8f080"/><circle cx="428" cy="345" r="1.6" fill="#c8f080"/></g><g class="eg-chat2" transform="translate(424 360) scale(0)"><path d="M-14 0 q0 -22 14 -22 q14 0 14 22z" fill="#d8893a"/><path d="M-12 -16 l2 -12 l8 8z M12 -16 l-2 -12 l-8 8z" fill="#d8893a"/><path d="M-4 -20 h8 M-6 -16 h12" stroke="#b8692a" stroke-width="1.4"/><ellipse cx="-5" cy="-11" rx="2.4" ry="3" fill="#c8f080"/><ellipse cx="5" cy="-11" rx="2.4" ry="3" fill="#c8f080"/><ellipse cx="-5" cy="-11" rx=".9" ry="2.4" fill="#111"/><ellipse cx="5" cy="-11" rx=".9" ry="2.4" fill="#111"/><path d="M-1.4 -6 h2.8 l-1.4 1.6z" fill="#e8a0b0"/><path d="M-4 -5 h-10 M4 -5 h10" stroke="#fff" stroke-width=".6"/></g><g class="eg-gril"><rect x="404" y="330" width="40" height="30" rx="2" fill="#2e333a"/>${Array.from({ length: 5 }, (_, i) => `<rect x="408" y="${334 + i * 5}" width="32" height="2" fill="#4a5058"/>`).join('')}<circle cx="407" cy="333" r="1" fill="#6a717c"/><circle cx="441" cy="357" r="1" fill="#6a717c"/></g>${hit(400, 326, 48, 38)}</g><g class="cn-egg" data-egg="fichage"><g transform="rotate(4 422 400)"><rect x="406" y="380" width="34" height="44" fill="#000" opacity=".25" transform="translate(2 2)"/><rect x="404" y="378" width="34" height="44" fill="#e8e2d2"/><rect x="407" y="381" width="28" height="30" fill="#9aa2ac"/>${[0, 1, 2, 3].map(i => `<path d="M407 ${385 + i * 7} h28" stroke="#b8c0ca" stroke-width=".6"/>`).join('')}<path d="M414 404 q7 -6 14 0 v7 h-14z" fill="#4a3a2a"/><circle cx="421" cy="395" r="5" fill="#e8b896"/><path d="M415 394 q-1 -8 6 -8 q7 0 6 8 l1 8 q-2 -4 -3 -7 q-4 -2 -8 0 q-1 3 -3 7z" fill="#6a4020"/><path d="M418 398 q3 1.4 6 0" stroke="#4a2a10" stroke-width="1.4" fill="none"/><rect x="412" y="405" width="18" height="5" fill="#222"/><text x="421" y="418" text-anchor="middle" font-size="3.4" font-family="Courier New" font-weight="700" fill="#333">N° 0042</text><circle cx="421" cy="379" r="1.8" fill="#d8283c"/></g>${hit(398, 372, 48, 56)}</g>`
       ]
     ],
     // « C + V » gravé sur la paillasse de la fac
@@ -2145,6 +2155,42 @@ const CINE = (() => {
       }, 500);
     } else if (id == 'danse') danseTap(g, c);
     else if (id == 'pigeon') pigeonTap(g, c);
+    else if (id == 'valmiroir') {
+      if (g.__b) return;
+      g.__b = 1;
+      const V = g.querySelector('.eg-vs'),
+        B = g.querySelector('.eg-vbras');
+      bruit('buee');
+      tw(700, k => V.setAttribute('opacity', (0.9 * k).toFixed(2)));
+      setTimeout(() => {
+        tw(1500, k => B.setAttribute('transform', `rotate(${(14 * Math.sin(k * Math.PI * 6)).toFixed(1)} 366 386)`));
+        envol(c, g, '❤️', 'coeur');
+      }, 700);
+      setTimeout(() => tw(800, k => V.setAttribute('opacity', (0.9 * (1 - k)).toFixed(2)), () => (g.__b = 0)), 3200);
+    } else if (id == 'chat') {
+      if (g.__b) return;
+      g.__b = 1;
+      const G = g.querySelector('.eg-gril'),
+        Ch = g.querySelector('.eg-chat2');
+      bruit('grince');
+      tw(400, k => G.setAttribute('transform', `translate(404 0) scale(${(1 - 0.85 * k).toFixed(3)} 1) translate(-404 0)`));
+      setTimeout(() => {
+        bruit('miaou');
+        tw(300, k => Ch.setAttribute('transform', `translate(424 360) scale(${k.toFixed(2)})`));
+        etiq(c, g, 'Le témoin clé 🐈');
+      }, 420);
+      setTimeout(() => {
+        tw(300, k => Ch.setAttribute('transform', `translate(424 360) scale(${(1 - k).toFixed(2)})`));
+        setTimeout(() => tw(400, k => G.setAttribute('transform', `translate(404 0) scale(${(0.15 + 0.85 * k).toFixed(3)} 1) translate(-404 0)`), () => (g.__b = 0)), 300);
+      }, 2800);
+    } else if (id == 'fichage') {
+      sfx('swish');
+      eggPop(
+        'eg-pop-fich',
+        `<div class="eg-fich"><div class="eg-fphoto"><svg viewBox="0 0 120 130"><rect width="120" height="130" fill="#a8b0ba"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M0 ${12 + i * 18} h120" stroke="#c8d0da" stroke-width="1"/><text x="4" y="${10 + i * 18}" font-size="6" fill="#d8e0ea" font-family="Courier New">${190 - i * 10}</text>`).join('')}<path d="M24 130 q0 -34 36 -36 q36 2 36 36z" fill="#6a4a2a"/><path d="M48 94 l12 14 12 -14" fill="#f4f0e6"/><path d="M48 94 l12 14 -8 -16z M72 94 l-12 14 8 -16z" fill="#e8e0cc"/><rect x="52" y="78" width="16" height="16" fill="#e8b896"/><ellipse cx="60" cy="62" rx="20" ry="23" fill="#e8b896"/><path d="M38 64 q-6 -38 22 -38 q28 0 22 38 l4 26 q-6 -10 -8 -22 q-2 -14 -18 -16 q-16 2 -18 16 q-2 12 -8 22z" fill="#6a4020"/><circle cx="52" cy="60" r="2.4" fill="#2a1a10"/><circle cx="68" cy="60" r="2.4" fill="#2a1a10"/><path d="M47 54 h9 M64 54 h9" stroke="#4a2a10" stroke-width="2"/><path d="M48 72 q6 -5 12 -2 q6 -3 12 2 q-6 4 -12 1 q-6 3 -12 -1z" fill="#4a2a10"/><path d="M55 79 q5 2 10 0" stroke="#a86a5a" stroke-width="1.2" fill="none"/><rect x="30" y="104" width="60" height="18" fill="#1a1a1a"/><text x="60" y="112" text-anchor="middle" font-size="6.4" fill="#fff" font-family="Courier New" font-weight="700">POLICE · LYON</text><text x="60" y="119.5" text-anchor="middle" font-size="6.4" fill="#fff" font-family="Courier New" font-weight="700">1987 · N° 0042</text></svg></div><div class="eg-ffiche"><p><b>Nom :</b> PÉPIN</p><p><b>Âge :</b> 22 ans (et déjà une moustache)</p><p><b>Motif :</b> a mangé le dernier croissant de la brigade</p><p><b>Signe particulier :</b> coupe mulet réglementaire</p><p class="eg-fst">Statut : réhabilité, devenu lieutenant</p></div></div><p class="eg-main">Pépin, avant d’être lieutenant… 👀</p>`,
+        g
+      );
+    }
     eggFound(id);
   }
   // pose les secrets du décor dans ses couches, et les rend touchables

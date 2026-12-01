@@ -4,6 +4,15 @@
 
 ---
 
+## 01/12/2026 · 3 secrets dans la salle d'audition, succès « tous les secrets » (version 1796126729)
+- Trois nouveaux secrets dans la salle d'audition (`EGGS.audit`), qui comptent dans « Secret des scènes trouvé (n/12) » et dans le suivi :
+  - **Valentin derrière le miroir** : une trace de main dans le coin en bas à droite du miroir ; touchée, la silhouette de Valentin apparaît derrière la vitre, fait coucou, envoie un cœur, puis disparaît.
+  - **Le chat de la grille d'aération** : deux yeux brillent de temps en temps dans la grille ; touchée, la grille s'ouvre et un chat roux sort la tête en miaulant (« Le témoin clé 🐈 »).
+  - **La photo de fichage de Pépin** : une petite photo punaisée au mur ; en grand, Pépin à 22 ans (mulet, moustache) avec sa fiche (« a mangé le dernier croissant de la brigade », « réhabilité, devenu lieutenant »).
+- La grille d'aération du décor est déplacée dans le secret (un peu plus à gauche, pour être visible).
+- Succès « Œil de détective » : « Trouve tous les secrets cachés dans les décors de toutes les scènes » (il compte tous les secrets de `EGGN`, 12 maintenant).
+- Fichiers : `2026/js/cinematiques.js` (`EGGN`, `EGGS.audit`, `eggTap()`, `SC.audit`), `2026/css/09-cinematiques.css`, `2026/js/succes.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Gros plan du tableau en liège : plus de photos de l'album (version 1796126325)
 - Quand on touche le tableau en liège du bureau de Pépin, le gros plan ne montre plus les photos de l'album : il montre les mêmes notes d'enquête que dans le décor, en grand (plan de Lyon, croquis du bracelet, fiche « suspect ? », post-it « Qui ?? », page « 24 DÉC. »), reliées par le fil rouge qui se dessine. Légende : « Le mur des preuves de Pépin… l'enquête avance 🕵️ ».
 - Supprimés : la lecture des photos de l'album (`photosAlbum()`), les polaroïds (`.eg-pol`, `.eg-pun`) et leurs traductions.
