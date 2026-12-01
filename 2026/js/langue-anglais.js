@@ -3520,4 +3520,7 @@ window.TRADUCTIONS_EN = {
   'Huile essentielle de sapin': 'Fir essential oil',
   'Granules « Bonne nuit »': '“Good night” granules',
   'Lyon · France': 'Lyon · France',
+  "SALLE D'AUDITION N°2": 'INTERVIEW ROOM No. 2',
+  'Qui ??': 'Who ??',
+  'DÉC.': 'DEC.',
 };

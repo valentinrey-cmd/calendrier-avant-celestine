@@ -4,6 +4,11 @@
 
 ---
 
+## 01/12/2026 · Salle d'audition redessinée, nouvelles notes sur le liège de Pépin (version 1796126208)
+- **Salle d'audition** redessinée : mur avec panneaux et soubassement, miroir sans tain dans un cadre métallique vissé (reflets), caméra plus détaillée, grille d'aération, vraie plaque « SALLE D'AUDITION N°2 », sol carrelé en perspective, chaise du suspect derrière la table, lampe avec un cône de lumière dégradé, table en métal avec un dessus en perspective, une flaque de lumière et l'anneau pour les menottes, dossier avec tampon « URGENT », gobelet ombré. La photo du dossier est bien cachée dedans jusqu'au toucher. Tous les objets réagissent comme avant.
+- **Bureau de Pépin** : sur le tableau en liège du décor, les rectangles gris (fausses photos) sont remplacés par des notes d'enquête : un plan de Lyon avec une croix rouge, un croquis du bracelet au cœur rose, une fiche « suspect ? », un post-it « Qui ?? » et une page de calendrier « 24 DÉC. » (`noteLiege()`). Le gros plan du tableau (vos photos de l'album) ne change pas.
+- Fichiers : `2026/js/cinematiques.js` (`SC.audit`, `SC.pole`, `noteLiege()`), `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Boîte de Valentinol : texte du côté bien posé (version 1796120746)
 - Sur la boîte de Valentinol en grand, le texte du côté (« Valentin Labs ») suit maintenant la face de la boîte (même pente, plus petit, centré sous la bande rose), avec « Lyon · France » en dessous. Avant, il était tourné de travers et dépassait.
 - Fichiers : `2026/js/cinematiques.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
