@@ -83,15 +83,6 @@ function bossTest(d) {
   }, 350);
 }
 function admin() {
-  try {
-    if (!S.tst) {
-      const [y, m] = today();
-      if (y == YEAR && m < 12) {
-        S.tst = 1;
-        save();
-      }
-    }
-  } catch (_) {}
   popup(`<h2>Mode test</h2><p>Jour simulé : <select id="sim" style="font:inherit;padding:6px">${Array.from({ length: 26 }, (_, i) => `<option value="${i}" ${S.sim == i ? 'selected' : ''}>${i ? 'Jour ' + i : CONTENU.modeTest ? 'Tous les jours' : 'Date réelle'}</option>`).join('')}</select></p>
  <button onclick="S.sim=+$('#sim').value;save();go('cal')">Appliquer</button><button onclick="award(100,'test');admin()">+100 ⭐</button><button onclick="S.scr+=100;S.gem+=5;save();admin();hdr()">+100 🔩 +5 💎</button>
  <p><button class="${S.eggTroll ? '' : 'alt'}" onclick="eggTroll()">🥚 Tous les œufs (troll) : <b>${S.eggTroll ? 'ON' : 'OFF'}</b></button></p>

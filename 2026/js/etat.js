@@ -1,30 +1,4 @@
 /* ---------- État ---------- */
-/* Une sauvegarde impossible à la date réelle (jour simulé, cases futures, fin déjà jouée) vient de tests : on repart de zéro. */
-function staleSave(o) {
-  try {
-    const [y, m, d] = today(),
-      ru = y > YEAR ? 24 : y < YEAR || m < 12 ? 0 : Math.min(d, 24),
-      E = o.early || [];
-    if (y == YEAR && m < 12) {
-      if (staleRaw(o, ru, E)) o.tst = 1;
-      return false;
-    }
-    return !!o.tst || staleRaw(o, ru, E);
-  } catch (_) {
-    return false;
-  }
-}
-function staleRaw(o, ru, E) {
-  try {
-    return (
-      (o.sim || 0) > 0 ||
-      (o.opened || []).some(n => n > ru && !E.includes(n)) ||
-      (ru < 24 && !!(o.vbDone || o.secretDone || Object.values(o.puzWon || {}).some(Boolean)))
-    );
-  } catch (_) {
-    return false;
-  }
-}
 const SVSL = (() => {
     try {
       const n = +localStorage.getItem('avent_slot');
@@ -77,15 +51,16 @@ let view = 'cal',
   U = [],
   G = {};
 try {
-  let o = JSON.parse(localStorage.getItem(KEY) || '{}');
-  if (!CONTENU.modeTest && staleSave(o)) {
-    o = {};
-    localStorage.removeItem(KEY);
-    localStorage.removeItem('avent_img');
-  }
+  // la sauvegarde n'est JAMAIS effacée toute seule : seulement si Célestine l'efface elle-même (menu des emplacements)
+  // ou par la remise à zéro générale décidée par Valentin (REMISE_A_ZERO dans js/config.js)
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
   Object.assign(S, o);
   S.inv = Object.assign({ hint: 0, joker: 0, dbl: 0, early: 0, jeton: 0 }, o.inv || {});
 } catch (e) {}
+// demande au navigateur de ne jamais vider le stockage de l'appli, même s'il manque de place
+try {
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+} catch (_) {}
 let IMG = DEF_IMG;
 try {
   IMG = localStorage.getItem('avent_img') || DEF_IMG;

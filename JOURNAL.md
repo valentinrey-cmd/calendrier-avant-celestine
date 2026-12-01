@@ -4,6 +4,13 @@
 
 ---
 
+## 01/12/2026 · Sauvegardes : plus jamais effacées toutes seules (version 1796110862)
+- **Bug grave** : une ancienne règle (`staleSave()` dans `js/etat.js`) effaçait au lancement, à partir du 1er décembre, toute partie jugée « de test » : une partie où le mode admin avait été ouvert en novembre (marque `S.tst`), où un jour était simulé, où des cases avaient été ouvertes avant leur date, ou où la fin était déjà jouée. Le 1er décembre au matin, la partie de Valentin a été effacée.
+- La règle est supprimée, avec la marque `S.tst` posée par le mode admin. Une sauvegarde n'est plus effacée que si Célestine efface elle-même un emplacement (avec confirmation), par le bouton « Tout effacer » du mode admin, ou par la remise à zéro générale (`REMISE_A_ZERO`, seulement si Valentin la change).
+- En plus, l'appli demande au navigateur de ne jamais vider son stockage (`navigator.storage.persist()`).
+- Vérifié : une nouvelle partie ne se crée que dans un emplacement vide, et aucune mise à jour n'efface la sauvegarde.
+- Fichiers : `2026/js/etat.js`, `2026/js/admin.js`, `2026/index.html`, `2026/version.json`.
+
 ## 30/11/2026 · Jeu terminé : une musique de fond festive (version 1796056340)
 - Une fois le boss final battu (`S.vbDone`), la musique de fond du calendrier n'est plus le thème « noir » mais **« fete »** : la même mélodie, passée en majeur, plus vive (126 au lieu de 96), avec des clochettes deux octaves plus haut. Elle démarre dès la fermeture du générique.
 - `MUS.fond()` (`js/musique.js`) choisit le thème du calendrier ; `bgm()` ne relance plus la musique si le bon thème joue déjà ; l'interrupteur Musique du menu utilise aussi `MUS.fond()`.
