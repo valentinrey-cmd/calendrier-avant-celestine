@@ -645,7 +645,7 @@ const FLECHE = {
   'w': 12,
   'words': [
     { 'w': 'CELESTINE', 'r': 6, 'c': 3, 'd': 'A', 'q': "La plus belle, c'est toi" },
-    { 'w': 'JUILLET', 'r': 1, 'c': 11, 'd': 'D', 'q': 'Le mois de notre début' },
+    { 'w': 'JUIN', 'r': 1, 'c': 11, 'd': 'D', 'q': 'Le mois de notre début' },
     { 'w': 'MESSAGES', 'r': 5, 'c': 6, 'd': 'D', 'q': "Ils parlaient de fleur" },
     { 'w': 'SOLEIL', 'r': 12, 'c': 6, 'd': 'A', 'q': 'Il était siiii moche, pourtant il fait partie de notre histoire' },
     { 'w': 'ECOSSE', 'r': 1, 'c': 4, 'd': 'D', 'q': 'Là où je vais pécho Maud' },

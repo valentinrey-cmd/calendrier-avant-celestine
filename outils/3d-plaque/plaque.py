@@ -6,7 +6,7 @@ rng=np.random.default_rng(3)
 hm=Image.new('L',(W,H),255); d=ImageDraw.Draw(hm)
 d.rounded_rectangle((26,26,W-27,H-27),radius=70,outline=150,width=7)   # filet gravé
 f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf',122)
-t='03.07.2025'; bb=d.textbbox((0,0),t,font=f); tw,th=bb[2]-bb[0],bb[3]-bb[1]
+t='03.06.2025'; bb=d.textbbox((0,0),t,font=f); tw,th=bb[2]-bb[0],bb[3]-bb[1]
 d.text(((W-tw)/2-bb[0],(H-th)/2-bb[1]-6),t,font=f,fill=40)
 def coeur(cx,cy,s,fill):
     pts=[(cx+s*16*math.sin(a)**3/16, cy-s*(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a))/16) for a in np.linspace(0,2*math.pi,80)]

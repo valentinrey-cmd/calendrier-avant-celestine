@@ -17,9 +17,9 @@ const OBJ3D = {
       [0.04, 0.03, 0.9, 'Un seul cœur rose, taillé comme une pierre et tenu par de petites griffes.'],
       [-0.4, 0, -0.78, 'Un fermoir mousqueton, et deux petits anneaux pour régler la longueur.']
     ],
-    // après le boss final : le même bracelet avec la petite plaque gravée « ♥ 03.07.2025 ♥ » accrochée près du fermoir
+    // après le boss final : le même bracelet avec la petite plaque gravée « ♥ 03.06.2025 ♥ » accrochée près du fermoir
     // (plaque ajoutée à la main au modèle Meshy, voir CLAUDE.md) ; grav = centre de la plaque, grt = angle de caméra face au texte
-    fg: '3d/bracelet-grave.glb',
+    fg: '3d/bracelet-grave-3juin.glb',
     grav: [-0.976, -0.037, -0.452],
     grt: 245
   },

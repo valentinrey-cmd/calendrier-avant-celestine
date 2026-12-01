@@ -4,6 +4,15 @@
 
 ---
 
+## 01/12/2026 · Date du couple : le 3 juin 2025 (et plus le 3 juillet) (version 1796151169)
+- Valentin et Célestine sont ensemble depuis le **3 juin 2025**. Partout où le 3 juillet apparaissait, c'est corrigé :
+  - **Boss final** : la gravure « 03.06.2025 » (texte de la scène et carte du bracelet), le **code du cadenas** devient `03062025`, et le mot qui s'affiche à la fin « 03.06.2025 💖 ».
+  - **Bracelet 3D gravé** refait avec « ♥ 03.06.2025 ♥ » (`outils/3d-plaque/plaque.py`), sous un nouveau nom `2026/3d/bracelet-grave-3juin.glb` (pour que les appareils ne gardent pas l'ancien en mémoire) ; l'ancien `bracelet-grave.glb` est supprimé.
+  - **Mot fléché (jour 16)** : « Le mois de notre début » = **JUIN** (au lieu de JUILLET ; le reste de la grille ne change pas).
+  - **Bureau de Pépin** : le calendrier mural montre la page de **juin 2025** (le 3 entouré, 6 lignes de semaines), l'agenda s'ouvre sur juin pour « le jour où tout a vraiment commencé », le dossier « Le cœur volé » et le ticket TCL disent « 3 juin 2025 ».
+- L'album (« Nos 6 mois · 3 décembre 2025 ») était déjà juste.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/jours.js`, `2026/js/cinematiques.js`, `2026/js/vue-3d.js`, `2026/js/fichiers.js`, `2026/js/langue-anglais.js`, `2026/3d/bracelet-grave-3juin.glb` (nouveau), `2026/3d/bracelet-grave.glb` (supprimé), `outils/3d-plaque/plaque.py`, `outils/3d-plaque/LISEZMOI.md`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Vrais bruitages pour tous les objets des scènes (version 1796128483)
 - Les bruitages des objets des scènes (secrets et objets qui réagissent) ne sont plus des « bips » synthétisés à la volée : ce sont de vrais sons, un fichier par bruit dans `2026/media/sons-scenes/` (35 sons, 450 Ko, chargés à l'ouverture d'une scène).
   - Vrais enregistrements libres (CC0) : mug qui tinte et se casse sur le bureau (céramique), touches et « ding » de la machine à écrire, porte du placard, grincements (lampe, grille), coups à la porte (bois), métal (plaques, tiroirs), ailes du pigeon, gravure, buée, caméra, détecteur de mensonge, bulles, « pouf », produit qui sautille, goutte dans la flaque.

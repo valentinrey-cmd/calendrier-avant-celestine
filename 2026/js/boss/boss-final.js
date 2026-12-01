@@ -979,7 +979,7 @@ function vBoss(test, sp, so) {
         ['v', 'Tu as gagné. Les quatre.'],
         ['v', 'Je ne l’ai pas volé, ton bracelet : je l’ai fait graver. C’était ça, la boutique de Bellecour.'],
         ['v', 'Regarde à l’intérieur. 💖', { fx: 'engrave' }],
-        ['n', 'Gravé en lettres fines : « 03.07.2025 ». Le jour où tout a commencé.'],
+        ['n', 'Gravé en lettres fines : « 03.06.2025 ». Le jour où tout a commencé.'],
         ['v', 'Et maintenant… tu te souviens de la petite boîte que je t’ai donnée avec le calendrier ?'],
         ['v', 'Celle que tu ne devais SURTOUT PAS ouvrir avant que le calendrier te le dise… 🤫'],
         ['v', 'C’est le moment. Tu peux l’ouvrir. 🎁', { fx: 'boite' }],
@@ -1443,7 +1443,7 @@ function vBoss(test, sp, so) {
           CH.classList.remove('on');
           const g = document.createElement('div');
           g.className = 'vb-cengr';
-          g.innerHTML = BRSVG + '<b>03.07.2025</b><small>gravé à Bellecour</small>';
+          g.innerHTML = BRSVG + '<b>03.06.2025</b><small>gravé à Bellecour</small>';
           FX2.appendChild(g);
           // le vrai bracelet en 3D remplace le dessin dès qu'il est chargé (js/vue-3d.js)
           try {
@@ -2039,7 +2039,7 @@ function vBoss(test, sp, so) {
           });
         },
         null,
-        /* 4 — LE CADENAS DU 3 JUILLET (le code = la date où tout a commencé) */
+        /* 4 — LE CADENAS DU 3 JUIN (le code = la date où tout a commencé) */
         async () => {
           if (!alive) return;
           newL();
@@ -2047,7 +2047,7 @@ function vBoss(test, sp, so) {
           const r = R(),
             W = r.width,
             H = r.height,
-            CODE = '03072025',
+            CODE = '03062025',
             need = CODE.length,
             DPR = Math.min(2, window.devicePixelRatio || 1);
           const V = im(VIMG.v, 'vb-pzv vv'),
@@ -2160,7 +2160,7 @@ function vBoss(test, sp, so) {
                       BR.style.top = cy - RD * 2.35 + 'px';
                       BR.classList.add('on');
                       spark(cx, cy - RD * 1.8, 24);
-                      word('03.07.2025 💖', 'g');
+                      word('03.06.2025 💖', 'g');
                     }
                   };
                   up();

@@ -753,12 +753,12 @@ const CINE = (() => {
   // vos dates, entourées dans l'agenda (mois de 0 à 11, année 2025)
   const AGENDA = [
     [2, [[10, 'Anniversaire d’Emma et Antoine : la première fois qu’on se voit 👀'], [31, 'Ton premier message 💬']]],
-    [6, [[3, 'Le jour où tout a vraiment commencé ❤️']]],
+    [5, [[3, 'Le jour où tout a vraiment commencé ❤️']]],
     [11, [[24, 'Le bracelet au cœur rose 🎁']]]
   ];
-  // le calendrier accroché au mur du commissariat (page de juillet 2025, le 3 entouré)
+  // le calendrier accroché au mur du commissariat (page de juin 2025, le 3 entouré)
   const calMural = () => {
-    const { deb, nb } = mois(2025, 6);
+    const { deb, nb } = mois(2025, 5);
     let g = 'LMMJVSD'
       .split('')
       .map((l, i) => `<text x="${89.5 + i * 9.5}" y="369.5" font-size="3.4" text-anchor="middle" fill="#8a8578" font-weight="700">${l}</text>`)
@@ -766,7 +766,7 @@ const CINE = (() => {
     for (let d = 1; d <= nb; d++) {
       const i = deb + d - 1,
         x = 89.5 + (i % 7) * 9.5,
-        y = 377 + Math.floor(i / 7) * 7.2;
+        y = 377 + Math.floor(i / 7) * (deb + nb > 35 ? 6.2 : 7.2);
       g += `<text x="${x}" y="${y}" font-size="4" text-anchor="middle" fill="${i % 7 > 4 ? '#a8303e' : '#55524c'}">${d}</text>`;
       if (d == 3) g += `<path d="M${x - 4.5} ${y - 0.6} c-.4 -3.8 8.6 -4.4 9 -.8 c.4 3.4 -8 4.2 -9.2 .8 c-.2 -.9 .4 -1.6 1.2 -2" fill="none" stroke="#c8283c" stroke-width=".85"/>`;
     }
@@ -778,7 +778,7 @@ const CINE = (() => {
     pole: [
       [
         0,
-        `<g class="cn-egg" data-egg="cal" transform="translate(90 -22)"><path d="M120 305 L95 318 M120 305 L145 318" stroke="#141b28" stroke-width="1" fill="none"/><rect x="87" y="321" width="72" height="96" fill="#000" opacity=".26"/><rect x="84" y="318" width="72" height="96" rx="1.5" fill="#e9e3d3"/><rect x="84" y="318" width="72" height="37" fill="#22314f"/><circle cx="145" cy="327" r="3.6" fill="#efe9d2"/><circle cx="96" cy="325" r=".7" fill="#fff"/><circle cx="104" cy="331" r=".6" fill="#fff"/><circle cx="133" cy="323" r=".6" fill="#fff"/><path d="${coeur(119, 333, 0.32)}" fill="#e2709a"/><path d="M84 355 V346 Q100 337 116 340 Q134 334 156 344 V355Z" fill="#141d33"/><rect x="113" y="333" width="11" height="7" fill="#d9ccb0"/><rect x="112" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="122.6" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="117.6" y="329.2" width="1.8" height="4" fill="#e8c86a"/>${[93, 101, 128, 141, 149].map((x, i) => `<rect x="${x}" y="${349 - (i % 2) * 3}" width="1.4" height="1.6" fill="#ffd98a"/>`).join('')}<rect x="84" y="355" width="72" height="8.5" fill="#a8303e"/><text x="120" y="361.3" font-size="5.2" text-anchor="middle" fill="#f6efe0" font-weight="800" letter-spacing=".6">JUILLET 2025</text>${calMural()}<path d="M156 405 L147 414 L156 414Z" fill="#c9c2b0"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${89 + i * 8.6} 315.5 v5" stroke="#aeb4bf" stroke-width="1.3" stroke-linecap="round"/>`).join('')}<circle cx="120" cy="305" r="2.2" fill="#8a94a6"/>${hit(80, 300, 82, 118)}</g>`
+        `<g class="cn-egg" data-egg="cal" transform="translate(90 -22)"><path d="M120 305 L95 318 M120 305 L145 318" stroke="#141b28" stroke-width="1" fill="none"/><rect x="87" y="321" width="72" height="96" fill="#000" opacity=".26"/><rect x="84" y="318" width="72" height="96" rx="1.5" fill="#e9e3d3"/><rect x="84" y="318" width="72" height="37" fill="#22314f"/><circle cx="145" cy="327" r="3.6" fill="#efe9d2"/><circle cx="96" cy="325" r=".7" fill="#fff"/><circle cx="104" cy="331" r=".6" fill="#fff"/><circle cx="133" cy="323" r=".6" fill="#fff"/><path d="${coeur(119, 333, 0.32)}" fill="#e2709a"/><path d="M84 355 V346 Q100 337 116 340 Q134 334 156 344 V355Z" fill="#141d33"/><rect x="113" y="333" width="11" height="7" fill="#d9ccb0"/><rect x="112" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="122.6" y="330" width="2.4" height="4" fill="#d9ccb0"/><rect x="117.6" y="329.2" width="1.8" height="4" fill="#e8c86a"/>${[93, 101, 128, 141, 149].map((x, i) => `<rect x="${x}" y="${349 - (i % 2) * 3}" width="1.4" height="1.6" fill="#ffd98a"/>`).join('')}<rect x="84" y="355" width="72" height="8.5" fill="#a8303e"/><text x="120" y="361.3" font-size="5.2" text-anchor="middle" fill="#f6efe0" font-weight="800" letter-spacing=".6">JUIN 2025</text>${calMural()}<path d="M156 405 L147 414 L156 414Z" fill="#c9c2b0"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${89 + i * 8.6} 315.5 v5" stroke="#aeb4bf" stroke-width="1.3" stroke-linecap="round"/>`).join('')}<circle cx="120" cy="305" r="2.2" fill="#8a94a6"/>${hit(80, 300, 82, 118)}</g>`
       ],
       [
         1,
@@ -1241,7 +1241,7 @@ const CINE = (() => {
     ['Le pull volé', 'Le pull préféré de Valentin a encore disparu. Retrouvé sur la suspecte, qui dort avec.', 'elle le garde (il lui va mieux).'],
     ['La dernière part de pizza', 'Disparue pendant la nuit. Traces de sauce tomate sur la suspecte.', 'pardonnée, cette fois.'],
     ['La couette volée', 'Chaque nuit, la couette glisse mystérieusement d’un seul côté du lit.', 'affaire non résolue.'],
-    ['Le cœur volé', 'La victime, Valentin, déclare s’être fait voler son cœur le 3 juillet 2025.', 'la victime ne porte pas plainte. ♥']
+    ['Le cœur volé', 'La victime, Valentin, déclare s’être fait voler son cœur le 3 juin 2025.', 'la victime ne porte pas plainte. ♥']
   ];
   // ouvre / ferme un tiroir (la façade avance vers nous, l'intérieur apparaît au-dessus)
   const tiroir = (g, ouvert, cx, cy, dy, s) => {
@@ -1293,7 +1293,7 @@ const CINE = (() => {
     ],
     tir3: () => [
       'eg-pop-tcl',
-      `<div class="eg-tcl"><div class="eg-tclh"><b>TCL</b><span>Métro · Tram · Bus</span></div><div class="eg-tclc"><small>Titre de transport</small><h3>Aller simple</h3><p>Valable pour <b>une vie à deux</b></p><p class="eg-tclt">Départ : <b>Célestine</b> → Arrivée : <b>Valentin</b></p></div><div class="eg-tclb"><i></i><span>Composté le 3 juillet 2025 ♥</span></div></div><p class="eg-main">Un ticket de métro gardé précieusement… sans retour possible 🚇</p>`
+      `<div class="eg-tcl"><div class="eg-tclh"><b>TCL</b><span>Métro · Tram · Bus</span></div><div class="eg-tclc"><small>Titre de transport</small><h3>Aller simple</h3><p>Valable pour <b>une vie à deux</b></p><p class="eg-tclt">Départ : <b>Célestine</b> → Arrivée : <b>Valentin</b></p></div><div class="eg-tclb"><i></i><span>Composté le 3 juin 2025 ♥</span></div></div><p class="eg-main">Un ticket de métro gardé précieusement… sans retour possible 🚇</p>`
     ]
   };
   // la machine à café remplit la tasse, puis déborde
