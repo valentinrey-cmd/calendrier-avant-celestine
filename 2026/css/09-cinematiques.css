@@ -222,10 +222,6 @@
     transform: translateY(30px);
   }
 }
-.cn-hand {
-  transform-origin: 100px 150px;
-  animation: vbspin 8s linear infinite;
-}
 .cn-beams {
   animation: cnBeams 6s ease-in-out infinite alternate;
 }
@@ -2276,4 +2272,67 @@
   color: #3a2418;
   font: 800 0.95rem system-ui, sans-serif;
   cursor: pointer;
+}
+/* ===== autres scènes : objets qui réagissent ===== */
+.cn-arena .cn-egg {
+  pointer-events: none;
+}
+.eg-etq {
+  transform: translate(-50%, -120%);
+  max-width: 70vw;
+  white-space: normal;
+  text-align: center;
+}
+.eg-mcoeur path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.eg-mcoeur.trace path {
+  animation: egTrace 1.6s 0.6s ease-in-out forwards;
+}
+.eg-mcoeur.trace path:nth-child(n + 2) {
+  animation-delay: 2s;
+  animation-duration: 0.7s;
+}
+.eg-rec.clig {
+  animation: egClig 0.8s steps(1) infinite;
+}
+@keyframes egClig {
+  50% {
+    opacity: 0.2;
+  }
+}
+.cn-egg.fort .cn-fire {
+  animation-duration: 0.12s;
+}
+.eg-sap2.show .cn-bulb {
+  animation: egShow 0.6s ease-in-out infinite alternate;
+}
+.eg-sap2.show .eg-b1 {
+  animation-delay: -0.15s;
+}
+.eg-sap2.show .eg-b2 {
+  animation-delay: -0.3s;
+}
+.eg-sap2.show .eg-b3 {
+  animation-delay: -0.45s;
+}
+@keyframes egShow {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.eg-sap2.show .eg-eglow {
+  animation: egGlowE 0.6s ease-in-out infinite alternate;
+}
+@keyframes egGlowE {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.6;
+  }
 }

@@ -4,6 +4,16 @@
 
 ---
 
+## 01/12/2026 · Toutes les scènes : les objets du décor réagissent au toucher (version 1796119382)
+- **Salle d'audition** : buée sur le miroir sans tain et un cœur « C + V » qui se dessine au doigt ; la lampe se balance (la lumière bouge) ; la caméra zoome et affiche « REC ● » (descendue pour être visible) ; une photo de vous deux glisse du dossier ; le gobelet tremble au son d'un détecteur de mensonge (« Bip bip… mensonge détecté ! »).
+- **Fac** : il neige derrière la fenêtre touchée (fenêtres descendues pour être visibles) ; le panneau devient un tableau où s'écrit à la craie « Célestine + Valentin = ❤️ » ; chaque tube fait des bulles et change de couleur ; l'erlenmeyer (avec un liquide violet) fume et fait « pouf » avec un petit nuage en cœur.
+- **Pharmacie** : la croix verte (maintenant accrochée dans la vitrine, l'ancienne était hors de l'écran) affiche l'heure, la température puis des cœurs ; chaque produit sautille et montre une étiquette drôle (« Sirop anti-lundi », « Gélules de câlins »…).
+- **Reyrieux** : on frappe à la porte et la lumière s'allume ; le garage s'ouvre sur une voiture rouge avec un gros nœud ; un hibou ouvre les yeux dans l'arbre.
+- **Rue de nuit** : le lampadaire grésille, s'éteint et se rallume ; une flaque fait des ronds et reflète un cœur.
+- **Salon** : le feu crépite avec des étincelles ; chaque chaussette se balance et laisse dépasser sa surprise (sucre d'orge, mot doux, petit cadeau) ; jeu de lumières dans le sapin (étoile dessinée au lieu de l'emoji ⭐) ; l'horloge (descendue pour être visible) sonne minuit ; un traîneau passe derrière la fenêtre ; une bosse se promène sous le tapis et un chat sort la tête. Rien ne réagit pendant le boss final (`.cn-arena .cn-egg`).
+- Supprimé : l'aiguille qui tournait toute seule (`.cn-hand`).
+- Fichiers : `2026/js/cinematiques.js` (`SC.audit`, `SC.fac`, `SC.pharma`, `SC.ecully`, `SC.night`, `SC.salon`, `prodDessin()`, `ACT`, `etiq()`, `rejoue()`, `PROD`, `CHAUS`, nouveaux bruitages), `2026/css/09-cinematiques.css`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Bureau de Pépin : un ticket de métro dans le 3e tiroir (version 1796118426)
 - Le 3e tiroir du classeur ne montre plus la photo du premier message : il contient un **ticket de métro TCL** « Aller simple · valable pour une vie à deux · Départ : Célestine → Arrivée : Valentin · composté le 3 juillet 2025 ». Un bout du ticket dépasse quand le tiroir s'ouvre.
 - Supprimés : l'ancien souvenir (photo imprimée, enveloppe « s'ouvre avec l'album »), ses styles `.eg-imp…` / `.eg-env…` et leurs traductions.
