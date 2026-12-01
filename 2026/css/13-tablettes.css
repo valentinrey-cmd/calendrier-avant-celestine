@@ -283,7 +283,8 @@ html.tabl main .cal .day {
   aspect-ratio: auto;
   height: var(--calh, auto);
 }
-html.tabl #vbo > .vb-cut {
+html.tabl #vbo > .vb-cut,
+html.tabl #storyo > .vb-cut {
   width: min(100%, 480px, calc(var(--H) / var(--tk) * 0.56)) !important;
 }
 html.tabl .vb-cut.cine .cn-l {

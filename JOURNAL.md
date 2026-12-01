@@ -4,6 +4,10 @@
 
 ---
 
+## 01/12/2026 · iPad en paysage : les scènes de l'histoire aussi (version 1796159783)
+- Correction : le réglage « paysage » ne touchait que le cadre du boss final (`#vbo`), pas celui des scènes de l'histoire (`#storyo` : Pépin, œufs du brigadier, rapports…). Sur l'iPad couché, le haut de ces scènes était encore coupé. Maintenant, elles gardent aussi les proportions d'un téléphone : sapin, liège, calendrier mural et fenêtre sont visibles, même dans Safari avec sa barre d'onglets.
+- Fichiers : `2026/css/13-tablettes.css`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · iPad en paysage : tout est visible (version 1796152212)
 - Sur une tablette tenue en paysage (iPad couché), le **calendrier tient entièrement dans l'écran** : les 24 cases (6 × 4) sont calculées pour rentrer entre le haut et la barre d'onglets, plus rien n'est caché dessous.
 - Les **scènes** (Pépin, auditions, boss final…) gardent les proportions d'un téléphone : la colonne est un peu moins large et le décor n'est plus rogné sur les côtés, donc **le haut des scènes se voit** (sapin, liège, calendrier mural, fenêtre…).
