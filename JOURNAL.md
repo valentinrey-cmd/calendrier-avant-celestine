@@ -4,6 +4,14 @@
 
 ---
 
+## 02/12/2026 · Jour 2 « Colony Flow » : look et animations du vrai jeu (version 1796203427)
+- Comme dans le vrai Colony Flow : la boîte touchée **glisse jusqu'à son emplacement**, puis **les fourmis sortent de la boîte** en file. Elles montent jusqu'au dessin par le sentier, attrapent un bloc de leur couleur (petits éclats) et le rapportent dans la **fourmilière**. Une boîte vide referme son couvercle et s'envole, et la colonne des boîtes remonte d'un cran.
+- Nouveau décor : **terre de fourmilière**, emplacements creusés dans la terre, boîtes de fourmis avec couvercle et petite fourmi dessinée, cadre en bois, fourmilière en tas de terre, ombre sous les fourmis. Les emplacements ne se décalent plus quand une boîte part.
+- À la fin, **le dessin se reconstruit de bas en haut** avec un reflet et « ✨ Dessin terminé ! ✨ », puis la récompense habituelle. Le compteur suit maintenant les blocs encore visibles.
+- Les règles ne changent pas : 3 emplacements, chrono, mêmes dessins et mêmes boîtes.
+- Les styles du jeu sont regroupés dans `css/04-oeufs-casino-succes.css` (retirés de `css/03-labo.css`). Les boîtes du dessous ne sont plus retournées par la classe `bk` des cartes. Traductions anglaises mises à jour.
+- Fichiers : `2026/js/jeux/j02-colony-flow.js`, `2026/css/04-oeufs-casino-succes.css`, `2026/css/03-labo.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 01/12/2026 · Premier message le 1er mai, Noémie remise avec Jean-Baptiste (version 1796160957)
 - Le premier message de Valentin date du **1er mai 2025** (et non du 1er avril) : la photo « Mon premier message » de l'album et l'agenda du bureau de Pépin (la page d'avril devient une page de mai, avec le 1er entouré).
 - Fiche de Noémie : « 💔 Ex de Jean-Baptiste » devient « 💑 Remise avec Jean-Baptiste » (traduction anglaise mise à jour).

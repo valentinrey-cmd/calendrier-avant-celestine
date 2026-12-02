@@ -488,27 +488,51 @@ GAMES.colony = function (p, el, win, fail) {
     dirty = true,
     plan = pz.h.slice(),
     prel = 0;
+  const D0 = st.B.slice();
   G = { st };
-  el.innerHTML = `<div class="cfw"><p class="cfh">Blocs : <b id="cfn"></b></p><canvas id="cfc" class="cfc"></canvas><div class="cfs" id="cfs"></div><div class="cfq" id="cfq"></div></div>`;
-  const cv = $('#cfc'),
-    x = cv.getContext('2d'),
+  // 🐜 comme dans le vrai Colony Flow : la boîte touchée glisse dans un emplacement, ses fourmis en sortent en file,
+  // montent jusqu'au dessin par le sentier, prennent un bloc de leur couleur et le rapportent à la fourmilière
+  el.innerHTML = `<div class="cfw"><p class="cfh">🧱 <b id="cfn"></b> blocs</p><canvas id="cfc" class="cfc"></canvas><div class="cfs" id="cfs"></div><div class="cfq" id="cfq"></div><canvas id="cfa" class="cfa"></canvas></div>`;
+  const wr = el.querySelector('.cfw'),
+    cv = $('#cfc'),
+    av = $('#cfa'),
+    ax = av.getContext('2d'),
     dpr = Math.min(2.5, devicePixelRatio || 1),
     W = 300,
     H = 372,
     cs = 9.9,
     ox = (W - cs * N) / 2,
-    oy = 12;
+    oy = 14;
   cv.width = W * dpr;
   cv.height = H * dpr;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cx0 = cv.getContext('2d');
+  cx0.setTransform(dpr, 0, 0, dpr, 0, 0);
   const HX = W / 2,
-    HY = H - 30;
-  const off = document.createElement('canvas');
-  off.width = W * dpr;
-  off.height = H * dpr;
-  const ox2 = off.getContext('2d');
-  ox2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    HY = H - 26;
   const cellC = i => [ox + (i % N) * cs + cs / 2, oy + ((i / N) | 0) * cs + cs / 2];
+  // position d'un élément de la page dans le repère du dessin (le jeu peut être agrandi sur tablette : on reste en unités de mise en page)
+  const pos = e => {
+    let l = 0,
+      t = 0;
+    while (e && e !== wr) {
+      l += e.offsetLeft;
+      t += e.offsetTop;
+      e = e.offsetParent;
+    }
+    return [l, t];
+  };
+  const map = () => {
+    const [l, t] = pos(cv),
+      s = cv.offsetWidth / W || 1;
+    return { l, t, s };
+  };
+  const slotPt = v => {
+    const e = el.querySelector(`.cfs [data-v="${v}"]`),
+      m = map();
+    if (!e) return [HX, H + 40];
+    const [l, t] = pos(e);
+    return [(l + e.offsetWidth / 2 - m.l) / m.s, (t + 8 - m.t) / m.s];
+  };
   const tree = () => {
     const par = new Int32Array(N * N).fill(-2),
       q = [];
@@ -538,7 +562,8 @@ GAMES.colony = function (p, el, win, fail) {
     }
     return par;
   };
-  const route = (par, i) => {
+  // chemin d'une fourmi : sa boîte → l'entrée de la fourmilière → le sentier autour du cadre → le bloc
+  const route = (par, i, v) => {
     const cells = [];
     let k = i,
       g = 0;
@@ -552,11 +577,17 @@ GAMES.colony = function (p, el, win, fail) {
       br = (b / N) | 0,
       bc = b % N,
       [bx, by] = cellC(b),
-      Lx = ox - 5,
-      Rx = ox + N * cs + 5,
-      Ty = oy - 5,
-      By = oy + N * cs + 5,
-      pts = [[HX + (Math.random() - 0.5) * 12, HY]];
+      Lx = ox - 8,
+      Rx = ox + N * cs + 8,
+      Ty = oy - 8,
+      By = oy + N * cs + 8,
+      j = (Math.random() - 0.5) * 10,
+      [sx, sy] = slotPt(v),
+      pts = [
+        [sx + j * 0.6, sy],
+        [sx + j * 0.6, sy - 16],
+        [HX + j, HY - 4]
+      ];
     if (br == N - 1) pts.push([bx, By]);
     else if (bc == 0) pts.push([Lx, By], [Lx, by]);
     else if (bc == N - 1) pts.push([Rx, By], [Rx, by]);
@@ -568,6 +599,11 @@ GAMES.colony = function (p, el, win, fail) {
     return pts;
   };
   const canTake = () => E.opts(st).length > 0;
+  const bump = v => {
+    const e = el.querySelector(`.cfs [data-v="${v}"]`);
+    if (e) e.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07,.93)' }, { transform: 'scale(1)' }], { duration: 170 });
+  };
+  let rv = 0;
   const tick = () => {
     if (over || id != RUN) return;
     if (T < nextR) return;
@@ -578,8 +614,9 @@ GAMES.colony = function (p, el, win, fail) {
       if (out.length) {
         const par = tree();
         out.forEach(([o, i]) => {
-          const pts = route(par, i);
-          ants.push({ pts, k: 0, x: pts[0][0], y: pts[0][1], i, col: col(o.c), ph: 0, w: Math.random() * 6, a: -Math.PI / 2 });
+          const pts = route(par, i, o.v);
+          ants.push({ pts, k: 0, x: pts[0][0], y: pts[0][1], i, col: col(o.c), ph: 0, w: Math.random() * 6, a: -Math.PI / 2, pop: 0 });
+          bump(o.v);
         });
       }
       if (f & 2) drawUI();
@@ -603,9 +640,11 @@ GAMES.colony = function (p, el, win, fail) {
         SFX('win');
       } catch (_) {}
       if (!used3) EGG(2);
+      // le dessin terminé se dévoile en entier, comme une nouvelle image de la collection
+      rv = performance.now();
       setTimeout(() => {
         if (id == RUN) win();
-      }, 700);
+      }, 2100);
     }
   };
   const iv = setInterval(() => {
@@ -616,55 +655,103 @@ GAMES.colony = function (p, el, win, fail) {
     T += 40;
     tick();
   }, 40);
-  const bead = (cx, px, py, c, s) => {
-    cx.fillStyle = dk(c, 0.7);
+  // un bloc du dessin : un petit cube brillant
+  const cube = (cx, px, py, c, s) => {
+    cx.fillStyle = dk(c, 0.62);
     cx.beginPath();
-    cx.roundRect(px + 0.4, py + 0.4, s - 0.8, s - 0.8, 2.4);
+    cx.roundRect(px + 0.35, py + 0.35, s - 0.7, s - 0.7, 1.8);
     cx.fill();
     cx.fillStyle = c;
     cx.beginPath();
-    cx.roundRect(px + 0.4, py + 0.4, s - 0.8, s - 2, 2.4);
+    cx.roundRect(px + 0.35, py + 0.35, s - 0.7, s - 2.1, 1.8);
     cx.fill();
-    cx.fillStyle = '#ffffff4d';
+    cx.fillStyle = '#ffffff5c';
     cx.beginPath();
-    cx.roundRect(px + 1.6, py + 1.3, s - 4, s * 0.26, 1.5);
+    cx.roundRect(px + 1.5, py + 1.2, s - 3.8, s * 0.24, 1.2);
     cx.fill();
   };
+  let vis = D0.reduce((n, k) => n + (k ? 1 : 0), 0);
+  const ORDV = E.ORD.slice().sort((a, b) => ((b / N) | 0) - ((a / N) | 0) || (a % N) - (b % N));
   const board = () => {
-    const c = ox2;
+    const c = cx0;
     c.clearRect(0, 0, W, H);
-    c.fillStyle = '#fff6e6';
-    c.strokeStyle = '#e8c995';
-    c.lineWidth = 3;
+    const fx = ox - 7,
+      fy = oy - 7,
+      fw = cs * N + 14;
+    // le sentier de terre battue autour du cadre et jusqu'à la fourmilière
+    c.strokeStyle = '#b98352';
+    c.lineWidth = 14;
+    c.lineJoin = 'round';
     c.beginPath();
-    c.roundRect(ox - 7, oy - 7, cs * N + 14, cs * N + 14, 14);
-    c.fill();
+    c.roundRect(fx - 1, fy - 1, fw + 2, fw + 2, 16);
     c.stroke();
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(HX, fy + fw);
+    c.lineTo(HX, HY - 6);
+    c.stroke();
+    c.strokeStyle = '#a06c40';
+    c.lineWidth = 1;
+    c.setLineDash([2, 5]);
+    c.beginPath();
+    c.roundRect(fx - 1, fy - 1, fw + 2, fw + 2, 16);
+    c.stroke();
+    c.setLineDash([]);
+    // le cadre du dessin
+    c.fillStyle = '#5a3a22';
+    c.beginPath();
+    c.roundRect(fx - 2, fy - 1, fw + 4, fw + 5, 14);
+    c.fill();
+    c.fillStyle = '#fff4e2';
+    c.beginPath();
+    c.roundRect(fx, fy, fw, fw, 12);
+    c.fill();
+    c.fillStyle = '#efdcbd';
+    for (let i = 0; i < N * N; i++) if (D0[i]) c.fillRect(ox + (i % N) * cs + 0.6, oy + ((i / N) | 0) * cs + 0.6, cs - 1.2, cs - 1.2);
     for (let i = 0; i < N * N; i++) {
       const k = D[i];
-      if (k) bead(c, ox + (i % N) * cs, oy + ((i / N) | 0) * cs, col(k), cs);
+      if (k) cube(c, ox + (i % N) * cs, oy + ((i / N) | 0) * cs, col(k), cs);
     }
-    c.fillStyle = '#c98b4d';
+    // la fourmilière : un petit tas de terre et son entrée
+    const g = c.createRadialGradient(HX, HY - 6, 4, HX, HY, 44);
+    g.addColorStop(0, '#c99560');
+    g.addColorStop(1, '#8a5a32');
+    c.fillStyle = g;
     c.beginPath();
-    c.ellipse(HX, HY + 3, 40, 15, 0, 0, 7);
+    c.ellipse(HX, HY + 2, 44, 17, 0, Math.PI, 0);
+    c.ellipse(HX, HY + 2, 44, 7, 0, 0, Math.PI);
     c.fill();
-    c.fillStyle = '#e0a868';
+    c.fillStyle = '#d9a874';
+    for (const [dx, dy, r] of [
+      [-30, -2, 2.2],
+      [-19, -9, 1.6],
+      [24, -4, 2],
+      [33, 1, 1.5],
+      [-8, -13, 1.4],
+      [12, -12, 1.8]
+    ]) {
+      c.beginPath();
+      c.arc(HX + dx, HY + dy, r, 0, 7);
+      c.fill();
+    }
+    c.fillStyle = '#3a210f';
     c.beginPath();
-    c.ellipse(HX, HY, 34, 11, 0, 0, 7);
+    c.ellipse(HX, HY - 2, 15, 6.5, 0, 0, 7);
     c.fill();
-    c.fillStyle = '#7a4a24';
+    c.fillStyle = '#140904';
     c.beginPath();
-    c.ellipse(HX, HY, 20, 8, 0, 0, 7);
-    c.fill();
-    c.fillStyle = '#2a160a';
-    c.beginPath();
-    c.ellipse(HX, HY + 1, 14, 5.5, 0, 0, 7);
+    c.ellipse(HX, HY - 1, 10, 4, 0, 0, 7);
     c.fill();
     dirty = false;
   };
+  const x = ax;
   const ant = (a, t) => {
     const c = a.col,
       lg = Math.sin(t * 0.03 + a.w) * 1.7;
+    x.fillStyle = '#2a140833';
+    x.beginPath();
+    x.ellipse(a.x + 1, a.y + 3.5, 7.5, 3.2, 0, 0, 7);
+    x.fill();
     x.save();
     x.translate(a.x, a.y);
     x.rotate(a.a);
@@ -726,26 +813,58 @@ GAMES.colony = function (p, el, win, fail) {
       x.quadraticCurveTo(7.6, 1.2 * s + lg * 0.4, 8.4, 3.4 * s);
     }
     x.stroke();
-    if (a.ph == 1) bead(x, 5.2, -3.6, c, 7.2);
+    if (a.ph == 1) {
+      // le bloc porté au-dessus de la tête (petit saut quand elle l'attrape)
+      const k = Math.min(1, (t - a.pop) / 220),
+        s = 7.4 * (k < 1 ? 0.6 + 0.6 * Math.sin(k * Math.PI * 0.75) : 1);
+      cube(x, 5.6 - s / 2, -s / 2, c, s);
+    }
     x.restore();
   };
+  // miettes et éclats : quand un bloc est attrapé, quand il tombe dans la fourmilière
+  const PRT = [];
+  const eclats = (px, py, c, n, sp) => {
+    for (let k = 0; k < n; k++) {
+      const an = Math.random() * 7,
+        v = sp * (0.4 + Math.random() * 0.8);
+      PRT.push({ x: px, y: py, vx: Math.cos(an) * v, vy: Math.sin(an) * v - sp * 0.4, l: 1, c, r: 0.8 + Math.random() * 1.4 });
+    }
+  };
+  let AW = 0,
+    AH = 0;
   const loop = t => {
     if (id != RUN) return;
     if (dirty) board();
-    x.clearRect(0, 0, W, H);
-    x.drawImage(off, 0, 0, W, H);
+    const w = wr.offsetWidth,
+      h = wr.offsetHeight;
+    if (w != AW || h != AH) {
+      AW = w;
+      AH = h;
+      av.width = w * dpr;
+      av.height = h * dpr;
+    }
+    const m = map();
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.clearRect(0, 0, AW, AH);
+    x.translate(m.l, m.t);
+    x.scale(m.s, m.s);
     for (let k = ants.length - 1; k >= 0; k--) {
       const a = ants[k];
-      let sp = p.speed / 60;
+      let sp = (p.speed / 60) * (a.k < 2 && a.ph == 0 ? 1.5 : 1);
       while (sp > 0) {
         const tg = a.pts[a.ph == 0 ? a.k + 1 : a.k - 1];
-        if (!tg) {
+        if (!tg || (a.ph == 1 && a.k <= 2)) {
           if (a.ph == 0) {
             a.ph = 1;
+            a.pop = t;
             D[a.i] = 0;
+            vis--;
             dirty = true;
+            eclats(a.x, a.y, a.col, 5, 1.6);
             a.k = a.pts.length - 1;
           } else {
+            // arrivée à la fourmilière : le bloc tombe dans le trou
+            eclats(a.x, a.y + 2, '#c99560', 3, 0.9);
             ants.splice(k, 1);
             break;
           }
@@ -768,25 +887,125 @@ GAMES.colony = function (p, el, win, fail) {
       }
       if (ants[k] === a) ant(a, t);
     }
+    for (let k = PRT.length - 1; k >= 0; k--) {
+      const q = PRT[k];
+      q.x += q.vx;
+      q.y += q.vy;
+      q.vy += 0.12;
+      q.l -= 0.045;
+      if (q.l <= 0) {
+        PRT.splice(k, 1);
+        continue;
+      }
+      x.globalAlpha = q.l;
+      x.fillStyle = q.c;
+      x.fillRect(q.x - q.r, q.y - q.r, q.r * 2, q.r * 2);
+    }
+    x.globalAlpha = 1;
+    if (rv) {
+      // victoire : le dessin se reconstruit de bas en haut, puis un reflet passe dessus
+      const e = (performance.now() - rv) / 1100,
+        nb = Math.min(ORDV.length, Math.floor(e * ORDV.length));
+      let ch = 0;
+      for (let k = 0; k < nb; k++) {
+        const i = ORDV[k];
+        if (!D[i] && D0[i]) {
+          D[i] = D0[i];
+          ch = 1;
+        }
+      }
+      if (ch) dirty = true;
+      if (e > 1 && e < 1.9) {
+        const sx = ox - 40 + (e - 1) * (cs * N + 80) * 1.1;
+        x.save();
+        x.beginPath();
+        x.rect(ox, oy, cs * N, cs * N);
+        x.clip();
+        const g = x.createLinearGradient(sx - 30, 0, sx + 30, 0);
+        g.addColorStop(0, '#fff0');
+        g.addColorStop(0.5, '#ffffffaa');
+        g.addColorStop(1, '#fff0');
+        x.fillStyle = g;
+        x.fillRect(sx - 30, oy, 60, cs * N);
+        x.restore();
+      }
+      if (e > 0.9) {
+        const k = Math.min(1, (e - 0.9) * 3);
+        x.globalAlpha = k;
+        x.font = '900 17px system-ui';
+        x.textAlign = 'center';
+        x.lineWidth = 5;
+        x.strokeStyle = '#5a3a22';
+        x.fillStyle = '#ffe9a8';
+        const fin = window.I18N ? I18N.tr('✨ Dessin terminé ! ✨') : '✨ Dessin terminé ! ✨';
+        x.strokeText(fin, HX, oy + cs * N + 34);
+        x.fillText(fin, HX, oy + cs * N + 34);
+        x.globalAlpha = 1;
+      }
+    }
     const n = $('#cfn');
-    if (n) n.textContent = st.left;
+    if (n && !rv) n.textContent = vis;
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
   const GRY = '#a39587';
+  // une boîte de fourmis : couvercle, petite fourmi dessinée et le nombre de fourmis dedans
+  const FOURMI =
+    '<svg class="cfi" viewBox="0 0 24 14" aria-hidden="true"><g fill="currentColor"><ellipse cx="5" cy="7" rx="4.2" ry="3.4"/><ellipse cx="11.5" cy="7" rx="2.4" ry="1.9"/><circle cx="17.5" cy="7" r="2.8"/></g><g stroke="currentColor" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M10 6 7 1.5M10 8 7 12.5M12 6l1.5-4.5M12 8l1.5 4.5M13.5 6.5 17 2M13.5 7.5 17 12M19.5 5.5 23 3M19.5 8.5 23 11"/></g></svg>';
   const box = (c, num, cls, attr, extra) =>
-    `<button class="cfb ${cls}" ${attr || ''} style="--c:${c}${extra || ''}"><b>${num}</b></button>`;
+    `<button class="cfb ${cls}" ${attr || ''} style="--c:${c}${extra || ''}"><i class="cfl"></i>${num === '?' ? '' : FOURMI}<b>${num}</b></button>`;
+  const slotV = k => st.SL.find(o => o.v === k);
+  let SLP = {};
   function drawUI(only) {
+    const SL = st.SL,
+      cfs = $('#cfs'),
+      prev = SLP;
+    SLP = {};
     let h = '';
-    const SL = st.SL;
-    for (let k = 0; k < SL.length; k++) {
-      const o = SL[k],
-        nx = SL[k + 1],
-        pr = o.pr && nx && nx.pr == o.pr;
-      h += box(col(o.c), o.r > 0 ? o.r : '', 'sl' + (o.r <= 0 ? ' dn' : '') + (pr ? ' lkR' : ''), '', pr ? `;--c2:${col(nx.c)}` : '');
+    for (let k = 0; k < NS; k++) {
+      const o = slotV(k);
+      if (!o) {
+        h += `<span class="cfe" data-v="${k}"></span>`;
+        continue;
+      }
+      SLP[k] = o;
+      const nx = o.pr && slotV(k + 1),
+        pr = nx && nx.pr == o.pr,
+        lie = o.pr && !pr && !(k && slotV(k - 1) && slotV(k - 1).pr == o.pr);
+      h += box(
+        col(o.c),
+        o.r > 0 ? o.r : '',
+        'sl' + (o.r <= 0 ? ' dn' : '') + (pr ? ' lkR' : '') + (lie ? ' lkX' : ''),
+        `data-v="${k}"`,
+        pr ? `;--c2:${col(nx.c)}` : ''
+      );
     }
-    for (let k = SL.length; k < NS; k++) h += '<span class="cfe"></span>';
-    $('#cfs').innerHTML = h;
+    // une boîte vidée de toutes ses fourmis referme son couvercle et quitte son emplacement
+    const parties = [];
+    for (const k in prev)
+      if (!SLP[k] || SLP[k] !== prev[k]) {
+        const e = cfs.querySelector(`[data-v="${k}"]`);
+        if (e && e.classList.contains('cfb')) {
+          const [l, t] = pos(e);
+          parties.push([e.cloneNode(true), l, t]);
+        }
+      }
+    cfs.innerHTML = h;
+    parties.forEach(([g, l, t]) => {
+      g.classList.add('cfg');
+      g.removeAttribute('data-v');
+      g.style.left = l + 'px';
+      g.style.top = t + 'px';
+      wr.appendChild(g);
+      g.animate(
+        [
+          { transform: 'scale(1)', opacity: 1 },
+          { transform: 'scale(1.12) rotate(-4deg)', opacity: 1, offset: 0.35 },
+          { transform: 'scale(.2) translateY(-30px) rotate(8deg)', opacity: 0 }
+        ],
+        { duration: 420, easing: 'ease-in' }
+      ).onfinish = () => g.remove();
+    });
     if (only) return;
     h = '';
     for (let r = 0; r < p.rows; r++) {
@@ -804,7 +1023,7 @@ GAMES.colony = function (p, el, win, fail) {
         h += box(
           hid ? GRY : col(b.c),
           hid ? '?' : b.n,
-          (r == 0 ? 'fr' : 'bk') + (lk ? ' lkD' : ''),
+          (r == 0 ? 'fr' : 'bk') + (hid ? ' hid' : '') + (lk ? ' lkD' : ''),
           `data-q="${i}" data-r="${r}"`,
           lk ? `;--c2:${r + 1 >= p.show ? GRY : col(nb.c)}` : ''
         );
@@ -851,13 +1070,48 @@ GAMES.colony = function (p, el, win, fail) {
     if (plan && plan[0] === i) plan.shift();
     else if (!fromHint) plan = null;
     prel = st.rel;
+    // d'où partent les boîtes (pour les faire glisser jusqu'à leur emplacement)
+    const dep = [],
+      r0 = el.querySelector(`.cfb[data-q="${i}"][data-r="0"]`),
+      r1 = el.querySelector(`.cfb[data-q="${i}"][data-r="1"]`),
+      pas = r0 && r1 ? pos(r1)[1] - pos(r0)[1] : 53;
+    for (let r = 0; r < n; r++) {
+      const e = el.querySelector(`.cfb[data-q="${i}"][data-r="${r}"]`);
+      dep.push(e ? pos(e) : null);
+    }
+    const L = st.SL.length;
     E.take(st, i);
+    // chaque nouvelle boîte prend la première place libre (les places ne bougent plus)
+    const pris = new Set(st.SL.filter(o => o.v != null).map(o => o.v)),
+      libres = [...Array(NS).keys()].filter(v => !pris.has(v)),
+      cote = libres.find(v => libres.includes(v + 1)),
+      places = n == 2 && cote != null ? [cote, cote + 1] : libres;
+    st.SL.slice(L).forEach((o, k) => (o.v = places[k]));
     if (st.SL.length > 2) used3 = 1;
     stall = 0;
     try {
       SFX('tap');
     } catch (_) {}
     drawUI();
+    st.SL.slice(L).forEach((o, r) => {
+      const e = el.querySelector(`.cfs [data-v="${o.v}"]`),
+        d = dep[r];
+      if (!e || !d) return;
+      const [l, t] = pos(e);
+      e.animate(
+        [
+          { transform: `translate(${d[0] - l}px,${d[1] - t}px) scale(1)`, zIndex: 5 },
+          { transform: `translate(${(d[0] - l) * 0.45}px,${(d[1] - t) * 0.45 - 26}px) scale(1.12)`, zIndex: 5, offset: 0.55 },
+          { transform: 'translate(0,0) scale(1.08,.9)', zIndex: 5, offset: 0.85 },
+          { transform: 'none', zIndex: 5 }
+        ],
+        { duration: 380, easing: 'ease-out' }
+      );
+    });
+    // la colonne remonte d'un cran (ou de deux)
+    el.querySelectorAll(`#cfq [data-q="${i}"]`).forEach(e =>
+      e.animate([{ transform: `translateY(${pas * n}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.3,1.4,.6,1)' })
+    );
     return true;
   }
   drawUI();

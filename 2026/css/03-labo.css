@@ -1015,23 +1015,3 @@ label,
 .okb {
   margin: 6px -12px -14px;
 }
-.cfw {
-  background: repeating-linear-gradient(45deg, #ffd9a6 0 14px, #ffcf93 14px 28px);
-  border-radius: 16px;
-  padding: 8px 6px 10px;
-  margin: 0 -6px;
-  box-shadow: inset 0 0 0 3px #f3b36b;
-}
-.cfh {
-  text-align: center;
-  margin: 0 0 4px;
-  color: #7a4a24;
-  font-weight: 800;
-}
-.cfc {
-  display: block;
-  width: min(100%, 340px);
-  aspect-ratio: 300/372;
-  margin: 0 auto;
-  touch-action: manipulation;
-}

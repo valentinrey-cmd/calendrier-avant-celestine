@@ -1,66 +1,61 @@
+/* 🐜 Jour 2 · Colony Flow : la terre de la fourmilière, les emplacements creusés et les boîtes de fourmis */
+.cfw {
+  position: relative;
+  border-radius: 16px;
+  padding: 8px 6px 10px;
+  margin: 0 -6px;
+  background:
+    radial-gradient(#4a2c15 1.1px, transparent 1.6px) 0 0 / 19px 19px,
+    radial-gradient(#b07a4888 1px, transparent 1.5px) 9px 11px / 23px 23px,
+    linear-gradient(180deg, #86593a, #5f3b21);
+  box-shadow:
+    inset 0 0 0 3px #3e2614,
+    inset 0 10px 18px #0004;
+}
+.cfh {
+  text-align: center;
+  margin: 0 0 4px;
+  color: #ffe9c4;
+  font-weight: 800;
+  text-shadow: 0 2px 0 #0006;
+}
+.cfc {
+  display: block;
+  width: min(100%, 340px);
+  aspect-ratio: 300/372;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+.cfa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
 .cfs {
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin: 4px auto 8px;
-  padding: 8px;
-  border-radius: 14px;
-  background: #fff1dc;
+  margin: 2px auto 10px;
+  padding: 7px 8px;
+  border-radius: 16px;
+  background: #3e2614;
   box-shadow:
-    inset 0 -3px 0 #e8c995,
-    0 2px 0 #c98b4d55;
+    inset 0 4px 8px #0008,
+    0 2px 0 #b07a4855;
   width: max-content;
   max-width: 100%;
 }
 .cfe {
   width: 56px;
-  height: 52px;
-  border-radius: 12px;
-  border: 2px dashed #d9b07a;
-  background: #ffe9c9;
+  height: 46px;
+  border-radius: 11px;
+  background: radial-gradient(ellipse at 50% 40%, #1c0f06, #2e1a0b);
+  box-shadow: inset 0 3px 6px #000a;
+  border: 1.5px dashed #7a5333;
 }
-.cfq {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-}
-.cfb {
-  position: relative;
-  width: 56px;
-  height: 52px;
-  min-height: 0;
-  padding: 0;
-  border-radius: 12px;
-  border: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--c) 70%, #fff) 0 22%,
-    var(--c) 22% 78%,
-    color-mix(in srgb, var(--c) 70%, #000) 78%
-  );
-  box-shadow: 0 3px 0 #00000040;
-  touch-action: manipulation;
-}
-.cfb b {
-  font: 900 1.12rem system-ui;
-  color: #fff;
-  -webkit-text-stroke: 1px #0006;
-  text-shadow: 0 2px 0 #0005;
-}
-.cfb.bk {
-  transform: scale(0.88);
-  pointer-events: none;
-  filter: saturate(0.8) brightness(0.92);
-}
-.cfb.fr {
-  box-shadow:
-    0 0 0 3px #fff,
-    0 4px 0 #00000040;
-}
-.cfb.sl {
-  pointer-events: none;
-}
-
 .cfq {
   display: flex;
   flex-direction: column;
@@ -79,47 +74,84 @@
 .cfmore small {
   width: 56px;
   text-align: center;
-  color: #7a4a24;
+  color: #ffe9c4;
   font-weight: 800;
   font-size: 0.72rem;
 }
 .cfb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 56px;
   height: 46px;
+  min-height: 0;
+  padding: 6px 0 0;
+  border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c) 45%, #000);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 82%, #000) 0 26%,
+    color-mix(in srgb, var(--c) 70%, #fff) 26% 31%,
+    var(--c) 31% 78%,
+    color-mix(in srgb, var(--c) 68%, #000) 78%
+  );
+  box-shadow: 0 3px 0 #0006;
+  touch-action: manipulation;
+}
+.cfl {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 16px;
+  height: 4px;
+  margin-left: -8px;
+  border-radius: 3px;
+  background: #0005;
+  box-shadow: 0 1px 0 #fff4;
+}
+.cfi {
+  width: 17px;
+  height: 10px;
+  flex: none;
+  color: color-mix(in srgb, var(--c) 35%, #000);
+  filter: drop-shadow(0 0 0.6px #fff9);
+}
+.cfb b {
+  font: 900 1.08rem system-ui;
+  color: #fff;
+  -webkit-text-stroke: 1px #0006;
+  text-shadow: 0 2px 0 #0005;
+}
+.cfb.hid b {
+  color: #f3ece4;
+}
+.cfb.fr {
+  box-shadow:
+    0 0 0 3px #ffe9a8,
+    0 4px 0 #0007;
 }
 .cfb.bk {
+  /* « bk » sert aussi aux cartes retournées (01-base.css) : on annule leur retournement */
+  inset: auto;
   transform: none;
-  opacity: 0.78;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+  pointer-events: none;
+  opacity: 0.8;
 }
-.cft {
+.cfb.sl {
+  pointer-events: none;
+}
+.cfb.dn {
+  opacity: 0.55;
+}
+.cfg {
   position: absolute;
-  left: 50%;
-  top: -9px;
-  transform: translateX(-50%);
-  font-style: normal;
-  font: 900 0.62rem system-ui;
-  background: #fff;
-  color: #7a4a24;
-  border-radius: 8px;
-  padding: 1px 5px;
-  box-shadow: 0 1px 0 #0004;
-  white-space: nowrap;
-  z-index: 3;
-}
-.cfb.lkR::before {
-  content: "";
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  width: 14px;
-  height: 10px;
-  transform: translate(-2px, -50%);
-  background: repeating-linear-gradient(90deg, #8b8b95 0 4px, #d6d6de 4px 7px);
-  border-radius: 3px;
-  box-shadow: 0 0 0 2px #5b5b66;
-  z-index: 2;
-}
-.cfs .cfb.lkR::before {
-  width: 12px;
+  margin: 0;
+  z-index: 5;
+  pointer-events: none;
 }
 .cfb.lkD {
   z-index: 2;
@@ -151,8 +183,14 @@
   background: linear-gradient(90deg, var(--c) 50%, var(--c2) 50%);
   border: 2.5px solid #3b2a20;
   border-radius: 6px;
-  box-shadow: none;
   z-index: 3;
+}
+.cfb.lkX::after {
+  content: "🔗";
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  font-size: 0.8rem;
 }
 
 #top #eggb {
