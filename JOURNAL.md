@@ -4,6 +4,12 @@
 
 ---
 
+## 03/12/2026 · iPad / iPhone : la musique garde le son écran verrouillé (version 1796330486)
+- Sur la tablette de Célestine, une chanson lancée continuait d'avancer quand on verrouillait l'écran, mais sans son. Cause : le lecteur (`YTM`, `js/musiques-jeux.js`) branchait la musique sur le moteur audio de la page (`route()` → AudioContext) pour régler son volume, et iOS coupe ce moteur écran verrouillé.
+- Sur iPhone / iPad (`IOS`), la musique n'est plus branchée sur ce moteur : c'est une musique « normale » qui continue écran verrouillé. En plus, la session audio est mise en mode lecture (`navigator.audioSession.type = 'playback'`, quand l'appareil le permet).
+- Conséquences sur iOS seulement : le curseur de volume du lecteur est retiré (iOS ignore le volume d'une page : ce sont les boutons de l'appareil) ; pendant une vidéo de l'album, la musique se met en pause puis reprend (`duck()`, `duckP`) au lieu d'être baissée. Rien ne change sur Android et PC.
+- Fichiers : `2026/js/musiques-jeux.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 03/12/2026 · Partie en ligne entre les appareils reliés de Célestine seulement (version 1796282465)
 - La partie en ligne revient, mais **seulement entre les appareils reliés**. Sur la tablette : ⚙️ Paramètres → « 🔗 Afficher mon code » (6 lettres, valable 15 min). Sur le téléphone : « ⌨️ Entrer un code ». C'est à faire une seule fois par appareil.
 - **L'appareil qui affiche le code est la référence** : sa partie va sur l'appareil qui tape le code, dont la partie est remplacée (jamais l'inverse). Ensuite, ils restent synchronisés tout seuls (la partie la plus récente est reprise).

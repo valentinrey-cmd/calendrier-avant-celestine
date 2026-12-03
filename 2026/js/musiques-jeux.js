@@ -266,6 +266,14 @@ async function id3Cover(blob) {
 const YTM = (() => {
   const au = new Audio();
   au.preload = 'auto';
+  // iPhone / iPad : la musique n'est PAS branchée sur le moteur audio de la page (AudioContext), car iOS coupe ce moteur
+  // quand l'écran se verrouille (la chanson avançait sans son). Elle reste une musique « normale », qui continue écran
+  // verrouillé ; le volume se règle avec les boutons de l'appareil (iOS ignore le volume d'une page), et pendant une
+  // vidéo de l'album la musique se met en pause au lieu d'être baissée.
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
+  try {
+    if (IOS && navigator.audioSession) navigator.audioSession.type = 'playback';
+  } catch (_) {}
   let URLS = {},
     BL = {},
     COV = {},
@@ -310,7 +318,7 @@ const YTM = (() => {
     box.id = 'ytm';
     if (big) box.classList.add('big');
     box.innerHTML = `<div class="ytbig"><div class="ytcov"><span>🎵</span></div><div class="ytt"><b>${esc(sg.t)}</b><small>${esc(sg.a || '')}</small></div><input type="range" class="ytsk" min="0" max="1000" value="0" aria-label="Avancer dans la musique"><div class="yttm"><span class="ytcu">0:00</span><span class="ytdu">0:00</span></div>
-   <div class="ytbtn">${ctrl ? `<button class="ytc ytsh ${S.shuf !== false ? 'on' : ''}" data-a="s" aria-label="Ordre aléatoire">🔀</button>` : ''}<button class="ytc" data-a="${ctrl ? '-1' : '-10'}">${ctrl ? '⏮' : '↺10'}</button><button class="ytc ytpp" data-a="p">${au.paused ? '▶' : '⏸'}</button><button class="ytc" data-a="${ctrl ? '1' : '10'}">${ctrl ? '⏭' : '10↻'}</button>${ctrl ? `<button class="ytc ytrp ${mrep() ? 'on' : ''}" data-a="r" aria-label="Répéter">${mrep() == 2 ? '🔂' : '🔁'}</button>` : ''}</div>${ctrl ? `<div class="ytx"><button class="ytc ytfv" data-a="f" aria-label="Favori">${isFav(k) ? '❤️' : '🤍'}</button><button class="ytc ytzb" data-a="z" aria-label="Minuteur de sommeil">🌙<small class="ytzz">${slpTxt()}</small></button><button class="ytc" data-a="q" aria-label="File d’attente">📃</button><button class="ytc" data-a="l" aria-label="Bibliothèque">📚</button><label class="ytvl">🔊<input type="range" class="ytvo" min="0" max="100" value="${Math.round(S.mvol == null ? 85 : S.mvol)}" aria-label="Volume"></label></div><div class="ytq" hidden></div>` : ''}</div>
+   <div class="ytbtn">${ctrl ? `<button class="ytc ytsh ${S.shuf !== false ? 'on' : ''}" data-a="s" aria-label="Ordre aléatoire">🔀</button>` : ''}<button class="ytc" data-a="${ctrl ? '-1' : '-10'}">${ctrl ? '⏮' : '↺10'}</button><button class="ytc ytpp" data-a="p">${au.paused ? '▶' : '⏸'}</button><button class="ytc" data-a="${ctrl ? '1' : '10'}">${ctrl ? '⏭' : '10↻'}</button>${ctrl ? `<button class="ytc ytrp ${mrep() ? 'on' : ''}" data-a="r" aria-label="Répéter">${mrep() == 2 ? '🔂' : '🔁'}</button>` : ''}</div>${ctrl ? `<div class="ytx"><button class="ytc ytfv" data-a="f" aria-label="Favori">${isFav(k) ? '❤️' : '🤍'}</button><button class="ytc ytzb" data-a="z" aria-label="Minuteur de sommeil">🌙<small class="ytzz">${slpTxt()}</small></button><button class="ytc" data-a="q" aria-label="File d’attente">📃</button><button class="ytc" data-a="l" aria-label="Bibliothèque">📚</button><label class="ytvl">🔊${IOS ? '' : `<input type="range" class="ytvo" min="0" max="100" value="${Math.round(S.mvol == null ? 85 : S.mvol)}" aria-label="Volume">`}</label></div><div class="ytq" hidden></div>` : ''}</div>
    <div class="ytb"><button class="ytc" data-a="p">⏸</button><button class="ytl" title="Agrandir">🎵 ${esc(sg.t)} · ${esc(sg.a || '')}</button>${ctrl ? '<button class="ytc" data-a="-1">⏮</button><button class="ytc" data-a="1">⏭</button>' : ''}<button class="ytc" data-a="x">✕</button></div>`;
     document.body.appendChild(box);
     const tg = () => box.classList.toggle('big');
@@ -467,9 +475,10 @@ const YTM = (() => {
   };
   let G = null,
     BV = 1,
-    DK = 1;
+    DK = 1,
+    duckP = 0; // musique mise en pause par une vidéo de l'album (iOS)
   function route() {
-    if (G) return;
+    if (G || IOS) return;
     try {
       const C = window.__eggAC || (window.__eggAC = new (window.AudioContext || window.webkitAudioContext)());
       if (C.state === 'suspended') C.resume();
@@ -1021,6 +1030,19 @@ const YTM = (() => {
     duck(f) {
       DK = f;
       setV();
+      if (G || !IOS) return;
+      // iOS sans moteur audio : on ne peut pas baisser le son, alors on met en pause puis on reprend
+      if (f < 1 && mode && !au.paused) {
+        pz = 'video';
+        au.pause();
+        duckP = 1;
+      } else if (f >= 1 && duckP) {
+        duckP = 0;
+        if (mode && au.getAttribute('src')) {
+          const p = au.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      }
     },
     hold() {
       if (mode && !au.paused) {
