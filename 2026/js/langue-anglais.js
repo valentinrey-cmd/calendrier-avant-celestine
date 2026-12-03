@@ -956,8 +956,29 @@ window.TRADUCTIONS_EN = {
   'TESTEURS DU SITE': 'WEBSITE TESTERS',
   'Ta grille est juste : valide-la !': 'Your grid is correct: validate it!',
   'Ta mise': 'Your bet',
-  "Ta progression se retrouve toute seule sur ta tablette, ton téléphone et ton PC : il suffit d'avoir Internet. Sans Internet, tu peux toujours copier ton code ici, puis le coller sur l'autre appareil.":
-    "Your progress follows you on your tablet, phone and PC by itself: you just need the Internet. Without the Internet, you can still copy your code here, then paste it on the other device.",
+  '✅ Cet appareil est relié : ta partie te suit toute seule sur tes appareils reliés (il suffit d’avoir Internet).':
+    '✅ This device is linked: your game follows you on your linked devices by itself (you just need the Internet).',
+  'Relie ta tablette, ton téléphone et ton PC une seule fois : ensuite, ta partie te suit toute seule de l’un à l’autre.':
+    'Link your tablet, phone and PC once: then your game follows you from one to the other by itself.',
+  'Relier un autre appareil': 'Link another device',
+  'Afficher mon code': 'Show my code',
+  '⌨️ Entrer un code': '⌨️ Enter a code',
+  'Sans Internet, tu peux aussi copier ta progression ici et la coller sur l’autre appareil.':
+    'Without the Internet, you can also copy your progress here and paste it on the other device.',
+  '🔗 Relier un autre appareil': '🔗 Link another device',
+  'Sur ton autre appareil, ouvre': 'On your other device, open',
+  'et tape :': 'and type:',
+  'Valable 15 minutes. C’est la partie de cet appareil qui sera mise sur l’autre. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.':
+    'Valid for 15 minutes. The game on this device will be put on the other one. Then your game will follow you from one device to the other by itself.',
+  'Tape le code de 6 lettres affiché sur ton autre appareil (': 'Type the 6-letter code shown on your other device (',
+  '⚠️ C’est la partie de l’appareil qui affiche le code qui est gardée : celle de cet appareil sera remplacée.':
+    '⚠️ The game on the device showing the code is kept: the one on this device will be replaced.',
+  'Relier': 'Link',
+  '❌ Il faut Internet pour relier tes appareils': '❌ You need the Internet to link your devices',
+  'Le code fait 6 lettres': 'The code is 6 letters long',
+  '❌ Ce code ne marche pas (ou il a plus de 15 minutes)': '❌ This code does not work (or it is more than 15 minutes old)',
+  '✅ Cet appareil est déjà relié': '✅ This device is already linked',
+  '🔗 Appareil relié !': '🔗 Device linked!',
   '🔄 Partie reprise là où tu l’avais laissée sur ton autre appareil': '🔄 Game picked up where you left it on your other device',
   '🗑️ Cet emplacement a été effacé sur ton autre appareil': '🗑️ This save slot was erased on your other device',
   'Ta réponse…': 'Your answer…',

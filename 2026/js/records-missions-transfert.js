@@ -335,7 +335,59 @@ async function unpackCode(code) {
   return { kind: m[1], data: JSON.parse(js) };
 }
 function syncHTML() {
-  return `<h2>📲 Jouer sur un autre appareil</h2><div class="panel"><p class="muted" style="margin:0 0 8px">Ta progression se retrouve toute seule sur ta tablette, ton téléphone et ton PC : il suffit d'avoir Internet. Sans Internet, tu peux toujours copier ton code ici, puis le coller sur l'autre appareil.</p><div class="row"><button onclick="syncExport()">📤 Copier mon code</button><button class="alt" onclick="syncImport()">📥 Coller un code</button></div></div><h2>🎁 Fichier mystère</h2><div class="panel center"><p class="muted" style="margin:0 0 8px">${YTM.count() ? '✅ Fichier mystère ouvert… patience 😉' : "Si Valentin t'a envoyé un fichier mystère, ouvre-le ici."}</p>${mysBtn()}</div>`;
+  const relie = !!LIEN;
+  return `<h2>📲 Jouer sur un autre appareil</h2><div class="panel"><p class="muted" style="margin:0 0 8px">${
+    relie
+      ? '✅ Cet appareil est relié : ta partie te suit toute seule sur tes appareils reliés (il suffit d’avoir Internet).'
+      : 'Relie ta tablette, ton téléphone et ton PC une seule fois : ensuite, ta partie te suit toute seule de l’un à l’autre.'
+  }</p><div class="row"><button onclick="lienCode()">🔗 ${relie ? 'Relier un autre appareil' : 'Afficher mon code'}</button><button class="alt" onclick="lienEntre()">⌨️ Entrer un code</button></div><p class="muted" style="margin:12px 0 6px;font-size:.8rem">Sans Internet, tu peux aussi copier ta progression ici et la coller sur l’autre appareil.</p><div class="row"><button class="alt" onclick="syncExport()">📤 Copier mon code</button><button class="alt" onclick="syncImport()">📥 Coller un code</button></div></div><h2>🎁 Fichier mystère</h2><div class="panel center"><p class="muted" style="margin:0 0 8px">${YTM.count() ? '✅ Fichier mystère ouvert… patience 😉' : "Si Valentin t'a envoyé un fichier mystère, ouvre-le ici."}</p>${mysBtn()}</div>`;
+}
+/* relier les appareils de Célestine (une seule fois) : un code de 6 lettres, valable 15 minutes, donne le lien de la partie en ligne */
+const LIENU = SYNCU + '-lien/',
+  LIENA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+async function lienCode() {
+  const hasard = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => LIENA[v % LIENA.length]).join(''),
+    l = LIEN || hasard(16),
+    c = hasard(6);
+  try {
+    const r = await fetch(LIENU + c + '.json?x-http-method-override=PUT', { method: 'POST', body: JSON.stringify({ l, at: Date.now() }) });
+    if (!r.ok) throw 0;
+  } catch (_) {
+    return toast('❌ Il faut Internet pour relier tes appareils');
+  }
+  if (!LIEN) await nuaRelie(l, 0);
+  slog('🔗', 'Code pour relier un appareil affiché');
+  popup(
+    `<h2>🔗 Relier un autre appareil</h2><p>Sur ton autre appareil, ouvre <b>⚙️ Paramètres → ⌨️ Entrer un code</b> et tape :</p><p class="lienc">${c}</p><p class="muted" style="font-size:.8rem">Valable 15 minutes. C’est la partie de cet appareil qui sera mise sur l’autre. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.</p><button onclick="closePop();render()">OK</button>`
+  );
+}
+function lienEntre() {
+  popup(
+    `<h2>⌨️ Entrer un code</h2><p>Tape le code de 6 lettres affiché sur ton autre appareil (<b>⚙️ Paramètres → 🔗 Afficher mon code</b>).</p><input id="lienin" class="lieni" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><p class="muted" style="font-size:.8rem">⚠️ C’est la partie de l’appareil qui affiche le code qui est gardée : celle de cet appareil sera remplacée.</p><button onclick="lienDo()">Relier</button><button class="alt" onclick="closePop()">Annuler</button>`
+  );
+  setTimeout(() => {
+    const i = $('#lienin');
+    if (i) i.focus();
+  }, 200);
+}
+async function lienDo() {
+  const c = (($('#lienin') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (c.length != 6) return toast('Le code fait 6 lettres');
+  let r = null;
+  try {
+    const x = await fetch(LIENU + c + '.json', { cache: 'no-store' });
+    if (!x.ok) throw 0;
+    r = await x.json();
+  } catch (_) {
+    return toast('❌ Il faut Internet pour relier tes appareils');
+  }
+  if (!r || !r.l || Date.now() - (r.at || 0) > 15 * 60000) return toast('❌ Ce code ne marche pas (ou il a plus de 15 minutes)');
+  closePop();
+  if (r.l == LIEN) return toast('✅ Cet appareil est déjà relié');
+  toast('🔗 Appareil relié !');
+  slog('🔗', 'Nouvel appareil relié');
+  await nuaRelie(r.l, 1);
+  render();
 }
 async function syncExport() {
   const o = { ...S };

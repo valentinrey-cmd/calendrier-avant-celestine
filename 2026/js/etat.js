@@ -202,9 +202,12 @@ function syncLive(g) {
 function slog(ic, txt) {
   syncReq('log', 'POST', { at: Date.now(), ic, txt, sim: S.sim || 0 });
 }
-/* ---------- Partie en ligne : la même progression sur la tablette, le téléphone et le PC ---------- */
-// Chaque appareil envoie sa partie (compressée, comme le code de transfert) dès qu'elle change, dans <salon>-partie/s<emplacement>
-// (à côté du salon du suivi, pour que l'appli de suivi ne télécharge pas les parties)
+/* ---------- Partie en ligne : la même progression sur les appareils RELIÉS de Célestine ---------- */
+// Seuls les appareils reliés entre eux (une seule fois, avec un code de 6 lettres : lienCode() / lienEntre() dans
+// js/records-missions-transfert.js) partagent une partie. Le lien (identifiant au hasard) est gardé dans « avent_lien » sur
+// l'appareil. Un appareil non relié (ceux de Valentin quand il teste) ne reprend et n'envoie jamais rien.
+// Chaque appareil relié envoie sa partie (compressée, comme le code de transfert) dès qu'elle change, dans
+// <salon>-partie/<lien>/s<emplacement> (à côté du salon du suivi, pour que l'appli de suivi ne télécharge pas les parties)
 // ({ m: { at, raz, sc, del }, c: code }). À l'ouverture, au retour dans l'appli et toutes les minutes, il regarde
 // la partie en ligne : si elle est plus récente (faite sur un autre appareil), il la reprend et se recharge.
 // NUA : 0 = pas encore comparée (on ne date pas et on n'envoie rien : un appareil neuf n'écrase pas la vraie partie),
@@ -218,10 +221,14 @@ let NUA = 0,
     S._at = a;
     return j;
   })();
-const NUAP = SYNCU + '-partie/s' + SVSL,
+let LIEN = '';
+try {
+  LIEN = localStorage.getItem('avent_lien') || '';
+} catch (_) {}
+const nuaP = n => SYNCU + '-partie/' + LIEN + '/s' + n,
   nuaScore = o => (o ? Object.values(o.days || {}).filter(x => x && x.done).length * 1000 + (o.earned || 0) + (o.opened || []).length : 0);
 function nuaEnvoie() {
-  if (NUA != 1 || !S._at) return;
+  if (NUA != 1 || !S._at || !LIEN) return;
   clearTimeout(nuaT);
   nuaT = setTimeout(nuaPousse, 1500);
 }
@@ -229,19 +236,20 @@ async function nuaPousse() {
   clearTimeout(nuaT);
   nuaT = 0;
   try {
-    if (!/^https?:/.test(location.protocol) || NUA != 1) return;
+    if (!/^https?:/.test(location.protocol) || NUA != 1 || !LIEN) return;
     const o = { ...S };
     for (const k in o) if (typeof o[k] == 'string' && o[k].startsWith('data:') && o[k].length > 20000) delete o[k];
     const b = JSON.stringify({ m: { at: S._at, raz: REMISE_A_ZERO, sc: nuaScore(S) }, c: await packCode(o, 'AV1') });
-    fetch(NUAP + '.json?x-http-method-override=PUT', { method: 'POST', body: b, keepalive: b.length < 60000, mode: 'no-cors' }).catch(
+    fetch(nuaP(SVSL) + '.json?x-http-method-override=PUT', { method: 'POST', body: b, keepalive: b.length < 60000, mode: 'no-cors' }).catch(
       () => {}
     );
   } catch (_) {}
 }
 // emplacement effacé par Célestine : on l'efface aussi en ligne (sinon l'autre appareil le ferait revenir)
 function nuaEfface(n) {
+  if (!LIEN) return;
   try {
-    fetch(SYNCU + '-partie/s' + n + '.json?x-http-method-override=PUT', {
+    fetch(nuaP(n) + '.json?x-http-method-override=PUT', {
       method: 'POST',
       body: JSON.stringify({ m: { at: Date.now(), raz: REMISE_A_ZERO, del: 1 } }),
       keepalive: true,
@@ -249,15 +257,37 @@ function nuaEfface(n) {
     }).catch(() => {});
   } catch (_) {}
 }
+// cet appareil vient d'être relié. L'appareil qui affiche le code est la référence : celui qui tape le code (prend = 1)
+// remplace sa partie par la sienne, quelle qu'elle soit (ex. : code affiché sur la tablette, tapé sur le téléphone).
+let nuaPrend = 0;
+function nuaRelie(l, prend) {
+  LIEN = l;
+  nuaPrend = prend ? 1 : 0;
+  try {
+    localStorage.setItem('avent_lien', l);
+  } catch (_) {}
+  NUA = 0;
+  delete S._at;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+  } catch (_) {}
+  return nuaVerifie();
+}
+function nuaDelie() {
+  LIEN = '';
+  NUA = 0;
+  try {
+    localStorage.removeItem('avent_lien');
+  } catch (_) {}
+}
 let nuaEnCours = 0;
 async function nuaVerifie() {
-  return; // coupée le temps de séparer la partie de Célestine de celle de Valentin
-  if (nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol)) return;
+  if (!LIEN || nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol)) return;
   nuaEnCours = 1;
   try {
     let m;
     try {
-      const x = await fetch(NUAP + '/m.json', { cache: 'no-store' });
+      const x = await fetch(nuaP(SVSL) + '/m.json', { cache: 'no-store' });
       if (!x.ok) throw 0;
       m = await x.json();
     } catch (_) {
@@ -281,7 +311,7 @@ async function nuaVerifie() {
       return;
     }
     // première synchro de cet appareil : on garde la partie la plus avancée des deux
-    if (!la && !m.del && nuaScore(S) > (m.sc || 0)) {
+    if (!la && !m.del && !nuaPrend && nuaScore(S) > (m.sc || 0)) {
       NUA = 1;
       S._at = Date.now();
       save();
@@ -290,7 +320,7 @@ async function nuaVerifie() {
     }
     let o = null;
     if (!m.del) {
-      const x = await fetch(NUAP + '/c.json', { cache: 'no-store' }),
+      const x = await fetch(nuaP(SVSL) + '/c.json', { cache: 'no-store' }),
         c = await x.json(),
         r = await unpackCode(c);
       o = r.data;

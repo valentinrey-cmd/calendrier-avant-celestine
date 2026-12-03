@@ -1401,6 +1401,32 @@
     0 0 0 2px #ffe27a,
     0 3px 8px #0006;
 }
+.lienc {
+  width: max-content;
+  margin: 10px auto;
+  padding: 8px 6px 8px 18px;
+  border-radius: 14px;
+  background: #8b1e3f;
+  box-shadow: 0 3px 0 #0004;
+  font: 900 2rem ui-monospace, monospace;
+  letter-spacing: 0.35em;
+  text-align: center;
+  color: #fff;
+}
+.lieni {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ffffff44;
+  background: #0005;
+  color: inherit;
+  font: 900 1.6rem ui-monospace, monospace;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
 .synct {
   width: 100%;
   min-height: 90px;
