@@ -251,6 +251,7 @@ function nuaEfface(n) {
 }
 let nuaEnCours = 0;
 async function nuaVerifie() {
+  return; // coupée le temps de séparer la partie de Célestine de celle de Valentin
   if (nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol)) return;
   nuaEnCours = 1;
   try {

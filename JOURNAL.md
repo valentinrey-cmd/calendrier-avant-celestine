@@ -4,6 +4,10 @@
 
 ---
 
+## 03/12/2026 · Partie en ligne coupée en urgence (version 1796282183)
+- La synchro en ligne mettait la même partie sur **tous** les appareils qui ouvrent le vrai site, y compris ceux de Valentin quand il teste : Célestine aurait pu récupérer sa partie plus avancée. `nuaVerifie()` ne fait plus rien (donc plus rien n'est ni repris ni envoyé), le temps de la refaire avec des appareils reliés.
+- Fichiers : `2026/js/etat.js`, `2026/index.html`, `2026/version.json`.
+
 ## 03/12/2026 · La partie suit Célestine sur tous ses appareils (version 1796282080)
 - Fini les codes à copier : la progression est aussi **gardée en ligne** (Firebase, comme le suivi). Dès qu'elle joue, l'appareil envoie sa partie. Quand elle ouvre le jeu sur un autre appareil (ou y revient), il **reprend la partie la plus récente** et affiche « 🔄 Partie reprise là où tu l'avais laissée sur ton autre appareil ». Le suivi reçoit « Partie reprise depuis un autre appareil ».
 - Sécurités : un appareil neuf ou vide n'écrase jamais la vraie partie. Au tout premier passage, si ses deux appareils ont chacun une partie, c'est **la plus avancée** qui est gardée. Une partie d'avant la remise à zéro générale est ignorée. Effacer un emplacement l'efface aussi sur les autres appareils. Chaque emplacement (1, 2, 3) a sa propre partie en ligne, et la version de test reste séparée.
