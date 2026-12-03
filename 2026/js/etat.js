@@ -67,12 +67,19 @@ try {
 } catch (e) {}
 function save() {
   if (window.__noSave) return;
+  // heure de la dernière vraie modification (pas avant d'avoir comparé avec la partie en ligne : voir nuaVerifie())
+  const a = S._at;
+  S._at = 0;
+  const j = JSON.stringify(S);
+  S._at = NUA && j !== nuaDer ? Date.now() : a;
+  nuaDer = j;
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch (e) {}
   try {
     syncState();
   } catch (_) {}
+  nuaEnvoie();
 }
 /* ---------- Suivi en direct (Firebase) ---------- */
 const SYNCU = 'https://calendrier-celestine-default-rtdb.europe-west1.firebasedatabase.app/avent-c7v4k9q2/' + (CONTENU.syncRoom || 'c');
@@ -195,6 +202,146 @@ function syncLive(g) {
 function slog(ic, txt) {
   syncReq('log', 'POST', { at: Date.now(), ic, txt, sim: S.sim || 0 });
 }
+/* ---------- Partie en ligne : la même progression sur la tablette, le téléphone et le PC ---------- */
+// Chaque appareil envoie sa partie (compressée, comme le code de transfert) dès qu'elle change, dans <salon>-partie/s<emplacement>
+// (à côté du salon du suivi, pour que l'appli de suivi ne télécharge pas les parties)
+// ({ m: { at, raz, sc, del }, c: code }). À l'ouverture, au retour dans l'appli et toutes les minutes, il regarde
+// la partie en ligne : si elle est plus récente (faite sur un autre appareil), il la reprend et se recharge.
+// NUA : 0 = pas encore comparée (on ne date pas et on n'envoie rien : un appareil neuf n'écrase pas la vraie partie),
+// 1 = comparée, 2 = pas de connexion (on continue à dater, la partie partira au retour d'Internet).
+let NUA = 0,
+  nuaT = 0,
+  nuaDer = (() => {
+    const a = S._at;
+    S._at = 0;
+    const j = JSON.stringify(S);
+    S._at = a;
+    return j;
+  })();
+const NUAP = SYNCU + '-partie/s' + SVSL,
+  nuaScore = o => (o ? Object.values(o.days || {}).filter(x => x && x.done).length * 1000 + (o.earned || 0) + (o.opened || []).length : 0);
+function nuaEnvoie() {
+  if (NUA != 1 || !S._at) return;
+  clearTimeout(nuaT);
+  nuaT = setTimeout(nuaPousse, 1500);
+}
+async function nuaPousse() {
+  clearTimeout(nuaT);
+  nuaT = 0;
+  try {
+    if (!/^https?:/.test(location.protocol) || NUA != 1) return;
+    const o = { ...S };
+    for (const k in o) if (typeof o[k] == 'string' && o[k].startsWith('data:') && o[k].length > 20000) delete o[k];
+    const b = JSON.stringify({ m: { at: S._at, raz: REMISE_A_ZERO, sc: nuaScore(S) }, c: await packCode(o, 'AV1') });
+    fetch(NUAP + '.json?x-http-method-override=PUT', { method: 'POST', body: b, keepalive: b.length < 60000, mode: 'no-cors' }).catch(
+      () => {}
+    );
+  } catch (_) {}
+}
+// emplacement effacé par Célestine : on l'efface aussi en ligne (sinon l'autre appareil le ferait revenir)
+function nuaEfface(n) {
+  try {
+    fetch(SYNCU + '-partie/s' + n + '.json?x-http-method-override=PUT', {
+      method: 'POST',
+      body: JSON.stringify({ m: { at: Date.now(), raz: REMISE_A_ZERO, del: 1 } }),
+      keepalive: true,
+      mode: 'no-cors'
+    }).catch(() => {});
+  } catch (_) {}
+}
+let nuaEnCours = 0;
+async function nuaVerifie() {
+  if (nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol)) return;
+  nuaEnCours = 1;
+  try {
+    let m;
+    try {
+      const x = await fetch(NUAP + '/m.json', { cache: 'no-store' });
+      if (!x.ok) throw 0;
+      m = await x.json();
+    } catch (_) {
+      if (!NUA) NUA = 2;
+      return;
+    }
+    const la = S._at || 0;
+    // rien en ligne (ou une partie d'avant la remise à zéro) : c'est cet appareil qui fait foi
+    if (!m || m.raz !== REMISE_A_ZERO || (m.del && !la)) {
+      NUA = 1;
+      if (nuaScore(S)) {
+        if (!la) S._at = Date.now();
+        save();
+        nuaPousse();
+      }
+      return;
+    }
+    if (m.at <= la) {
+      NUA = 1;
+      if (m.at < la) nuaPousse();
+      return;
+    }
+    // première synchro de cet appareil : on garde la partie la plus avancée des deux
+    if (!la && !m.del && nuaScore(S) > (m.sc || 0)) {
+      NUA = 1;
+      S._at = Date.now();
+      save();
+      nuaPousse();
+      return;
+    }
+    let o = null;
+    if (!m.del) {
+      const x = await fetch(NUAP + '/c.json', { cache: 'no-store' }),
+        c = await x.json(),
+        r = await unpackCode(c);
+      o = r.data;
+      if (!o || !Array.isArray(o.opened)) throw 0;
+      for (const k in S) if (typeof S[k] == 'string' && S[k].startsWith('data:') && !(k in o)) o[k] = S[k];
+      o._at = m.at;
+    }
+    window.__noSave = 1;
+    try {
+      if (o) localStorage.setItem(KEY, JSON.stringify(o));
+      else localStorage.removeItem(KEY);
+      sessionStorage.setItem('nuaToast', o ? '1' : '2');
+    } catch (_) {}
+    location.reload();
+  } catch (_) {
+  } finally {
+    nuaEnCours = 0;
+  }
+}
+setTimeout(() => {
+  nuaVerifie();
+  try {
+    const t = sessionStorage.getItem('nuaToast');
+    if (t) {
+      sessionStorage.removeItem('nuaToast');
+      slog('🔄', t == '1' ? 'Partie reprise depuis un autre appareil' : 'Emplacement effacé sur un autre appareil');
+      // le message attend que l'écran titre soit fermé, pour qu'elle le voie
+      const dit = setInterval(() => {
+        if (document.getElementById('smo') || document.getElementById('inst')) return;
+        clearInterval(dit);
+        setTimeout(() => {
+          try {
+            toast(
+              t == '1'
+                ? '🔄 Partie reprise là où tu l’avais laissée sur ton autre appareil'
+                : '🗑️ Cet emplacement a été effacé sur ton autre appareil'
+            );
+          } catch (_) {}
+        }, 800);
+      }, 500);
+    }
+  } catch (_) {}
+}, 300);
+setInterval(() => {
+  if (!document.hidden) nuaVerifie();
+}, 60000);
+document.addEventListener('visibilitychange', () => {
+  // en quittant l'appli, la partie part tout de suite ; en revenant, on regarde si l'autre appareil a avancé
+  if (document.hidden) {
+    if (nuaT) nuaPousse();
+  } else nuaVerifie();
+});
 document.addEventListener('visibilitychange', () => syncLive());
 setInterval(() => {
   if (!document.hidden) syncLive();

@@ -216,6 +216,7 @@ function smOpen(force, at) {
                       try {
                         localStorage.removeItem(slotKey(n));
                       } catch (_) {}
+                      nuaEfface(n);
                       if (n == SVSL) {
                         window.__noSave = 1;
                         try {

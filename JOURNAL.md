@@ -4,6 +4,13 @@
 
 ---
 
+## 03/12/2026 · La partie suit Célestine sur tous ses appareils (version 1796282080)
+- Fini les codes à copier : la progression est aussi **gardée en ligne** (Firebase, comme le suivi). Dès qu'elle joue, l'appareil envoie sa partie. Quand elle ouvre le jeu sur un autre appareil (ou y revient), il **reprend la partie la plus récente** et affiche « 🔄 Partie reprise là où tu l'avais laissée sur ton autre appareil ». Le suivi reçoit « Partie reprise depuis un autre appareil ».
+- Sécurités : un appareil neuf ou vide n'écrase jamais la vraie partie. Au tout premier passage, si ses deux appareils ont chacun une partie, c'est **la plus avancée** qui est gardée. Une partie d'avant la remise à zéro générale est ignorée. Effacer un emplacement l'efface aussi sur les autres appareils. Chaque emplacement (1, 2, 3) a sa propre partie en ligne, et la version de test reste séparée.
+- Les parties sont rangées à côté du salon du suivi (`c-partie`), pour que l'appli de suivi ne les télécharge pas.
+- Paramètres → « Jouer sur un autre appareil » explique que c'est automatique. Le code à copier reste possible sans Internet.
+- Fichiers : `2026/js/etat.js` (`nuaVerifie()`, `nuaPousse()`, `nuaEfface()`, `save()`), `2026/js/menu-demarrer.js`, `2026/js/records-missions-transfert.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 02/12/2026 · Jour 2 « Colony Flow » : look et animations du vrai jeu (version 1796203427)
 - Comme dans le vrai Colony Flow : la boîte touchée **glisse jusqu'à son emplacement**, puis **les fourmis sortent de la boîte** en file. Elles montent jusqu'au dessin par le sentier, attrapent un bloc de leur couleur (petits éclats) et le rapportent dans la **fourmilière**. Une boîte vide referme son couvercle et s'envole, et la colonne des boîtes remonte d'un cran.
 - Nouveau décor : **terre de fourmilière**, emplacements creusés dans la terre, boîtes de fourmis avec couvercle et petite fourmi dessinée, cadre en bois, fourmilière en tas de terre, ombre sous les fourmis. Les emplacements ne se décalent plus quand une boîte part.

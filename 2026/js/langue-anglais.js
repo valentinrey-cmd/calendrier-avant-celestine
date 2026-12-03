@@ -956,8 +956,10 @@ window.TRADUCTIONS_EN = {
   'TESTEURS DU SITE': 'WEBSITE TESTERS',
   'Ta grille est juste : valide-la !': 'Your grid is correct: validate it!',
   'Ta mise': 'Your bet',
-  "Ta progression est enregistrée sur cet appareil. Pour la retrouver sur ta tablette ou ton téléphone, copie ton code ici, puis colle-le sur l'autre appareil.":
-    'Your progress is saved on this device. To get it on your tablet or phone, copy your code here, then paste it on the other device.',
+  "Ta progression se retrouve toute seule sur ta tablette, ton téléphone et ton PC : il suffit d'avoir Internet. Sans Internet, tu peux toujours copier ton code ici, puis le coller sur l'autre appareil.":
+    "Your progress follows you on your tablet, phone and PC by itself: you just need the Internet. Without the Internet, you can still copy your code here, then paste it on the other device.",
+  '🔄 Partie reprise là où tu l’avais laissée sur ton autre appareil': '🔄 Game picked up where you left it on your other device',
+  '🗑️ Cet emplacement a été effacé sur ton autre appareil': '🗑️ This save slot was erased on your other device',
   'Ta réponse…': 'Your answer…',
   'Ta tentative unique est terminée': 'Your single attempt is over',
   'Table rase': 'Clean slate',
@@ -1991,9 +1993,6 @@ window.TRADUCTIONS_EN = {
   "Réussis les défis plusieurs jours d'affilée.": 'Win the challenges several days in a row.',
   'Un défi raté éteint la flamme.': 'A failed challenge puts out the flame.',
   "Maintenant touche le bonbon avec lequel l'échanger.": 'Now tap the candy to swap it with.',
-  'Ta progression est enregistrée sur cet appareil.': 'Your progress is saved on this device.',
-  "Pour la retrouver sur ta tablette ou ton téléphone, copie ton code ici, puis colle-le sur l'autre appareil.":
-    'To get it on your tablet or phone, copy your code here, then paste it on the other device.',
   'Ton entrepôt est vide.': 'Your warehouse is empty.',
   'Lance une production !': 'Start a production!',
   'Touche au-dessus / en dessous de la tête (ou à gauche / à droite) pour tourner, ou glisse.':

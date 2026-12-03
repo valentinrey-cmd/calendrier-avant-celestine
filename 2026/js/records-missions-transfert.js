@@ -335,7 +335,7 @@ async function unpackCode(code) {
   return { kind: m[1], data: JSON.parse(js) };
 }
 function syncHTML() {
-  return `<h2>📲 Jouer sur un autre appareil</h2><div class="panel"><p class="muted" style="margin:0 0 8px">Ta progression est enregistrée sur cet appareil. Pour la retrouver sur ta tablette ou ton téléphone, copie ton code ici, puis colle-le sur l'autre appareil.</p><div class="row"><button onclick="syncExport()">📤 Copier mon code</button><button class="alt" onclick="syncImport()">📥 Coller un code</button></div></div><h2>🎁 Fichier mystère</h2><div class="panel center"><p class="muted" style="margin:0 0 8px">${YTM.count() ? '✅ Fichier mystère ouvert… patience 😉' : "Si Valentin t'a envoyé un fichier mystère, ouvre-le ici."}</p>${mysBtn()}</div>`;
+  return `<h2>📲 Jouer sur un autre appareil</h2><div class="panel"><p class="muted" style="margin:0 0 8px">Ta progression se retrouve toute seule sur ta tablette, ton téléphone et ton PC : il suffit d'avoir Internet. Sans Internet, tu peux toujours copier ton code ici, puis le coller sur l'autre appareil.</p><div class="row"><button onclick="syncExport()">📤 Copier mon code</button><button class="alt" onclick="syncImport()">📥 Coller un code</button></div></div><h2>🎁 Fichier mystère</h2><div class="panel center"><p class="muted" style="margin:0 0 8px">${YTM.count() ? '✅ Fichier mystère ouvert… patience 😉' : "Si Valentin t'a envoyé un fichier mystère, ouvre-le ici."}</p>${mysBtn()}</div>`;
 }
 async function syncExport() {
   const o = { ...S };
