@@ -4,12 +4,12 @@
 
 ---
 
-## 03/12/2026 · Partie en ligne entre les appareils reliés de Célestine seulement (version 1796282451)
+## 03/12/2026 · Partie en ligne entre les appareils reliés de Célestine seulement (version 1796282465)
 - La partie en ligne revient, mais **seulement entre les appareils reliés**. Sur la tablette : ⚙️ Paramètres → « 🔗 Afficher mon code » (6 lettres, valable 15 min). Sur le téléphone : « ⌨️ Entrer un code ». C'est à faire une seule fois par appareil.
 - **L'appareil qui affiche le code est la référence** : sa partie va sur l'appareil qui tape le code, dont la partie est remplacée (jamais l'inverse). Ensuite, ils restent synchronisés tout seuls (la partie la plus récente est reprise).
 - Un appareil non relié (ceux de Valentin quand il teste) n'envoie et ne reprend **jamais** rien : sa partie reste à part. Les parties envoyées pendant les quelques minutes de la première version (`c-partie/s1`) ne sont plus lues.
 - Le code à copier reste possible sans Internet. Traductions anglaises ajoutées.
-- Fichiers : `2026/js/etat.js` (`LIEN`, `nuaP()`, `nuaRelie()`, `nuaDelie()`), `2026/js/records-missions-transfert.js` (`syncHTML()`, `lienCode()`, `lienEntre()`, `lienDo()`), `2026/css/04-oeufs-casino-succes.css` (`.lienc`, `.lieni`), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+- Fichiers : `2026/js/etat.js` (`LIEN`, `nuaP()`, `nuaRelie()`), `2026/js/records-missions-transfert.js` (`syncHTML()`, `lienCode()`, `lienEntre()`, `lienDo()`), `2026/css/04-oeufs-casino-succes.css` (`.lienc`, `.lieni`), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
 
 ## 03/12/2026 · Partie en ligne coupée en urgence (version 1796282183)
 - La synchro en ligne mettait la même partie sur **tous** les appareils qui ouvrent le vrai site, y compris ceux de Valentin quand il teste : Célestine aurait pu récupérer sa partie plus avancée. `nuaVerifie()` ne fait plus rien (donc plus rien n'est ni repris ni envoyé), le temps de la refaire avec des appareils reliés.

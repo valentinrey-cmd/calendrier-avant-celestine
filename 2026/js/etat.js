@@ -273,13 +273,6 @@ function nuaRelie(l, prend) {
   } catch (_) {}
   return nuaVerifie();
 }
-function nuaDelie() {
-  LIEN = '';
-  NUA = 0;
-  try {
-    localStorage.removeItem('avent_lien');
-  } catch (_) {}
-}
 let nuaEnCours = 0;
 async function nuaVerifie() {
   if (!LIEN || nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol)) return;
