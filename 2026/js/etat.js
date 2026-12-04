@@ -257,23 +257,10 @@ function nuaEfface(n) {
     }).catch(() => {});
   } catch (_) {}
 }
-// cet appareil vient d'être relié : à la première comparaison, c'est la partie la plus avancée des deux appareils qui
-// est gardée (quel que soit celui qui a affiché le code), puis l'autre appareil la reprend tout seul.
-function nuaRelie(l) {
-  LIEN = l;
-  try {
-    localStorage.setItem('avent_lien', l);
-  } catch (_) {}
-  NUA = 0;
-  delete S._at;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(S));
-  } catch (_) {}
-  return nuaVerifie();
-}
 let nuaEnCours = 0;
 async function nuaVerifie() {
-  if (!LIEN || nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol)) return;
+  // jamais pendant un jeu : reprendre la partie recharge l'appli (le jeu serait coupé), ça attendra la fin du jeu
+  if (!LIEN || nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol) || document.body.classList.contains('playing')) return;
   nuaEnCours = 1;
   try {
     let m;
@@ -299,14 +286,6 @@ async function nuaVerifie() {
     if (m.at <= la) {
       NUA = 1;
       if (m.at < la) nuaPousse();
-      return;
-    }
-    // première synchro de cet appareil : on garde la partie la plus avancée des deux
-    if (!la && !m.del && nuaScore(S) > (m.sc || 0)) {
-      NUA = 1;
-      S._at = Date.now();
-      save();
-      nuaPousse();
       return;
     }
     let o = null;
@@ -337,7 +316,7 @@ setTimeout(() => {
     const t = sessionStorage.getItem('nuaToast');
     if (t) {
       sessionStorage.removeItem('nuaToast');
-      slog('🔄', t == '1' ? 'Partie reprise depuis un autre appareil' : 'Emplacement effacé sur un autre appareil');
+      if (t != '3') slog('🔄', t == '1' ? 'Partie reprise depuis un autre appareil' : 'Emplacement effacé sur un autre appareil');
       // le message attend que l'écran titre soit fermé, pour qu'elle le voie
       const dit = setInterval(() => {
         if (document.getElementById('smo') || document.getElementById('inst')) return;
@@ -345,9 +324,11 @@ setTimeout(() => {
         setTimeout(() => {
           try {
             toast(
-              t == '1'
-                ? '🔄 Partie reprise là où tu l’avais laissée sur ton autre appareil'
-                : '🗑️ Cet emplacement a été effacé sur ton autre appareil'
+              t == '3'
+                ? '🔗 Appareils reliés ! Ta partie te suit maintenant d’un appareil à l’autre'
+                : t == '1'
+                  ? '🔄 Partie reprise là où tu l’avais laissée sur ton autre appareil'
+                  : '🗑️ Cet emplacement a été effacé sur ton autre appareil'
             );
           } catch (_) {}
         }, 800);

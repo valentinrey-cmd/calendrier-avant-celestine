@@ -670,7 +670,7 @@ const RULES = {
   flappy: p =>
     `Fais voler Célestine entre les sucres d'orge en touchant l'écran. Passe-en ${p.goal} sans rien toucher : au moindre choc, c'est raté ! Attention, ça accélère, les passages rétrécissent et les sucres d'orge finissent par bouger…`,
   balls: p =>
-    `Verse les liquides d'une fiole à l'autre : à la fin, chaque fiole doit contenir un seul liquide. On ne peut verser que sur la même couleur ou dans une fiole vide, et les coups sont comptés ! ${p.time / 60} minutes.`,
+    `Verse les liquides d'une fiole à l'autre : à la fin, chaque fiole doit contenir un seul liquide. On ne peut verser que sur la même couleur ou dans une fiole vide, et les coups sont comptés ! Une erreur ? ↩️ Annuler. ${p.time / 60} minutes.`,
   hockey: p =>
     `Match d’air hockey contre Valentin : le premier à ${p.goal} buts gagne. Glisse le doigt pour bouger ta palette, et tape fort dans le palet !`,
   bubble: p =>

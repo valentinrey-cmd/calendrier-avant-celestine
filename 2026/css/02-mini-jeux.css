@@ -1387,6 +1387,23 @@ body {
 .tube i {
   transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+.hut-annule {
+  margin-left: 8px;
+  padding: 4px 10px;
+  vertical-align: middle;
+}
+.hut-annule:disabled {
+  opacity: 0.4;
+}
+.hut-vite {
+  outline: 2px solid var(--o);
+  outline-offset: 2px;
+}
+.hut-bloq {
+  margin: 4px 0 8px;
+  font-size: 0.85rem;
+  color: var(--o);
+}
 .tube.ltube {
   touch-action: none;
   width: 46px;

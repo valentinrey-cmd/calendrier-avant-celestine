@@ -320,6 +320,116 @@ async function packCode(obj, prefix) {
   if (!b) b = 'j' + btoa(unescape(encodeURIComponent(js)));
   return prefix + '.' + b;
 }
+// gzip sans DecompressionStream (anciens iPad / iPhone avant iOS 16.4)
+function gunzipJS(u) {
+  let p = 10,
+    bit = 0,
+    bc = 0;
+  const fl = u[3],
+    out = [];
+  if (fl & 4) p += 2 + (u[p] | (u[p + 1] << 8));
+  if (fl & 8) while (u[p++]);
+  if (fl & 16) while (u[p++]);
+  if (fl & 2) p += 2;
+  const rb = n => {
+      let v = 0;
+      for (let i = 0; i < n; i++) {
+        if (!bc) {
+          bit = u[p++];
+          bc = 8;
+        }
+        v |= (bit & 1) << i;
+        bit >>= 1;
+        bc--;
+      }
+      return v;
+    },
+    mk = ls => {
+      const cnt = new Uint16Array(16),
+        sym = new Uint16Array(ls.length),
+        off = new Uint16Array(16);
+      for (const l of ls) cnt[l]++;
+      cnt[0] = 0;
+      for (let i = 1; i < 16; i++) off[i] = off[i - 1] + cnt[i - 1];
+      ls.forEach((l, s) => {
+        if (l) sym[off[l]++] = s;
+      });
+      return { cnt, sym };
+    },
+    dec = h => {
+      let c = 0,
+        f = 0,
+        x = 0;
+      for (let l = 1; l < 16; l++) {
+        c |= rb(1);
+        const n = h.cnt[l];
+        if (c - n < f) return h.sym[x + (c - f)];
+        x += n;
+        f = (f + n) << 1;
+        c <<= 1;
+      }
+      throw new Error('gzip');
+    },
+    LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258],
+    LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0],
+    DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577],
+    DE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  let fin;
+  do {
+    fin = rb(1);
+    const t = rb(2);
+    if (t == 0) {
+      bc = 0;
+      const n = u[p] | (u[p + 1] << 8);
+      p += 4;
+      for (let i = 0; i < n; i++) out.push(u[p++]);
+      continue;
+    }
+    if (t == 3) throw new Error('gzip');
+    let L, D;
+    if (t == 1) {
+      const l = [];
+      for (let i = 0; i < 288; i++) l.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8);
+      L = mk(l);
+      D = mk(Array(30).fill(5));
+    } else {
+      const hl = rb(5) + 257,
+        hd = rb(5) + 1,
+        hc = rb(4) + 4,
+        O = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15],
+        cl = Array(19).fill(0),
+        ls = [];
+      for (let i = 0; i < hc; i++) cl[O[i]] = rb(3);
+      const C = mk(cl);
+      while (ls.length < hl + hd) {
+        const s = dec(C);
+        if (s < 16) ls.push(s);
+        else if (s == 16) for (let r = 3 + rb(2), v = ls[ls.length - 1]; r--; ) ls.push(v);
+        else for (let r = s == 17 ? 3 + rb(3) : 11 + rb(7); r--; ) ls.push(0);
+      }
+      L = mk(ls.slice(0, hl));
+      D = mk(ls.slice(hl));
+    }
+    for (;;) {
+      const s = dec(L);
+      if (s < 256) out.push(s);
+      else if (s == 256) break;
+      else {
+        const n = LB[s - 257] + rb(LE[s - 257]),
+          d = dec(D),
+          ds = DB[d] + rb(DE[d]);
+        for (let k = 0; k < n; k++) out.push(out[out.length - ds]);
+      }
+    }
+  } while (!fin);
+  return new Uint8Array(out);
+}
+// type d'appareil, pour les messages du suivi quand quelque chose ne marche pas
+function appareil() {
+  const u = navigator.userAgent,
+    v = (/OS (\d+[_.]\d+)/.exec(u) || /Android (\d+)/.exec(u) || [])[1] || '';
+  return (/iPad|Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : 'PC') + (v ? ' ' + v.replace('_', '.') : '');
+}
 async function unpackCode(code) {
   code = code.trim().replace(/\s+/g, '');
   const m = /^(AV1|VR1)\.([zj])(.+)$/.exec(code);
@@ -329,8 +439,10 @@ async function unpackCode(code) {
     const bin = atob(m[3]),
       u = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    const ds = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
-    js = await new Response(ds).text();
+    if (window.DecompressionStream) {
+      const ds = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+      js = await new Response(ds).text();
+    } else js = new TextDecoder().decode(gunzipJS(u));
   } else js = decodeURIComponent(escape(atob(m[3])));
   return { kind: m[1], data: JSON.parse(js) };
 }
@@ -355,7 +467,7 @@ function lienRappel() {
     if (LIEN) return;
     if (document.getElementById('storyo') || $('#pop').innerHTML || document.getElementById('smo')) return ++n < 40 && setTimeout(essai, 3000);
     popup(
-      `<h2>📲 Tu joues sur plusieurs appareils ?</h2><p>Pour que ta partie te suive de ta tablette à ton téléphone, relie-les <b>une seule fois</b> :</p><p class="muted" style="font-size:.85rem">1. Sur un appareil, touche <b>🔗 Afficher mon code</b>.<br>2. Sur l’autre, touche <b>⌨️ Entrer un code</b> et tape-le.<br>C’est la partie la plus avancée des deux qui est gardée.</p><div class="row"><button onclick="closePop();lienCode()">🔗 Afficher mon code</button><button class="alt" onclick="closePop();lienEntre()">⌨️ Entrer un code</button></div><p style="margin:10px 0 0"><button class="alt" onclick="try{localStorage.setItem('avent_lienno','1')}catch(_){};closePop()">Je joue sur un seul appareil</button> <button class="alt" onclick="closePop()">Plus tard</button></p>`
+      `<h2>📲 Tu joues sur plusieurs appareils ?</h2><p>Pour que ta partie te suive de ta tablette à ton téléphone, relie-les <b>une seule fois</b> :</p><p class="muted" style="font-size:.85rem">1. Sur un appareil, touche <b>🔗 Afficher mon code</b>.<br>2. Sur l’autre, touche <b>⌨️ Entrer un code</b> et tape-le.<br>L’appareil qui tape le code reprend la partie de l’autre.</p><div class="row"><button onclick="closePop();lienCode()">🔗 Afficher mon code</button><button class="alt" onclick="closePop();lienEntre()">⌨️ Entrer un code</button></div><p style="margin:10px 0 0"><button class="alt" onclick="try{localStorage.setItem('avent_lienno','1')}catch(_){};closePop()">Je joue sur un seul appareil</button> <button class="alt" onclick="closePop()">Plus tard</button></p>`
     );
     slog('🔗', 'Proposition de relier ses appareils affichée');
   };
@@ -364,49 +476,114 @@ function lienRappel() {
 /* relier les appareils de Célestine (une seule fois) : un code de 6 lettres, valable 15 minutes, donne le lien de la partie en ligne */
 const LIENU = SYNCU + '-lien/',
   LIENA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+// cet appareil ENVOIE sa partie : elle part en ligne avec le code (et l'emplacement), puis il est relié
 async function lienCode() {
   const hasard = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => LIENA[v % LIENA.length]).join(''),
     l = LIEN || hasard(16),
-    c = hasard(6);
+    c = hasard(6),
+    at = Date.now();
+  toast('⏳ Envoi de ta partie…');
   try {
-    const r = await fetch(LIENU + c + '.json?x-http-method-override=PUT', { method: 'POST', body: JSON.stringify({ l, at: Date.now() }) });
-    if (!r.ok) throw 0;
-  } catch (_) {
+    const o = { ...S, _at: at };
+    for (const k in o) if (typeof o[k] == 'string' && o[k].startsWith('data:') && o[k].length > 20000) delete o[k];
+    const g = await packCode(o, 'AV1'),
+      r = await fetch(LIENU + c + '.json?x-http-method-override=PUT', { method: 'POST', body: JSON.stringify({ l, at, s: SVSL, n: casesOk(S), g }) });
+    if (!r.ok) throw new Error('serveur ' + r.status);
+  } catch (e) {
+    slog('⚠️', `Relier : envoi du code impossible (${(e && e.message) || e}) · ${appareil()}`);
     return toast('❌ Il faut Internet pour relier tes appareils');
   }
-  if (!LIEN) await nuaRelie(l);
-  slog('🔗', 'Code pour relier un appareil affiché');
+  LIEN = l;
+  try {
+    localStorage.setItem('avent_lien', l);
+  } catch (_) {}
+  NUA = 1;
+  S._at = at;
+  save();
+  nuaPousse();
+  slog('🔗', `Code pour relier un appareil affiché (${casesOk(S)} cases réussies) · ${appareil()}`);
   popup(
-    `<h2>🔗 Relier un autre appareil</h2><p>Sur ton autre appareil, ouvre <b>⚙️ Paramètres → ⌨️ Entrer un code</b> et tape :</p><p class="lienc">${c}</p><p class="muted" style="font-size:.8rem">Valable 15 minutes. C’est la partie la plus avancée des deux appareils qui sera gardée. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.</p><button onclick="closePop();render()">OK</button>`
+    `<h2>🔗 Relier un autre appareil</h2><p>Sur ton autre appareil, ouvre <b>⚙️ Paramètres → ⌨️ Entrer un code</b> et tape :</p><p class="lienc">${c}</p><p class="muted" style="font-size:.8rem">Valable 15 minutes. Ta partie (${casesOk(S)} cases réussies) arrivera sur l’autre appareil. Ensuite, elle te suivra toute seule d’un appareil à l’autre.</p><button onclick="closePop();render()">OK</button>`
   );
 }
+const casesOk = o => Object.values((o && o.days) || {}).filter(x => x && x.done).length;
 function lienEntre() {
   popup(
-    `<h2>⌨️ Entrer un code</h2><p>Tape le code de 6 lettres affiché sur ton autre appareil (<b>⚙️ Paramètres → 🔗 Afficher mon code</b>).</p><input id="lienin" class="lieni" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><p class="muted" style="font-size:.8rem">⚠️ C’est la partie de l’appareil qui affiche le code qui est gardée : celle de cet appareil sera remplacée.</p><button onclick="lienDo()">Relier</button><button class="alt" onclick="closePop()">Annuler</button>`
+    `<h2>⌨️ Entrer un code</h2><p>Tape le code de 6 lettres affiché sur ton autre appareil (<b>⚙️ Paramètres → 🔗 Afficher mon code</b>).</p><input id="lienin" class="lieni" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><p class="muted" style="font-size:.8rem">Cet appareil reprend la partie de l’autre appareil.</p><button onclick="lienDo()">Relier</button><button class="alt" onclick="closePop()">Annuler</button>`
   );
   setTimeout(() => {
     const i = $('#lienin');
     if (i) i.focus();
   }, 200);
 }
-async function lienDo() {
-  const c = (($('#lienin') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (c.length != 6) return toast('Le code fait 6 lettres');
-  let r = null;
-  try {
-    const x = await fetch(LIENU + c + '.json', { cache: 'no-store' });
-    if (!x.ok) throw 0;
-    r = await x.json();
-  } catch (_) {
-    return toast('❌ Il faut Internet pour relier tes appareils');
+// cet appareil REÇOIT la partie de l'appareil qui a affiché le code (garde = 1 : il garde la sienne, plus avancée, qui part sur l'autre)
+let lienR = null;
+async function lienDo(garde) {
+  if (garde == null) {
+    const c = (($('#lienin') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length != 6) return toast('Le code fait 6 lettres');
+    let r = null;
+    try {
+      const x = await fetch(LIENU + c + '.json', { cache: 'no-store' });
+      if (!x.ok) throw new Error('serveur ' + x.status);
+      r = await x.json();
+    } catch (e) {
+      slog('⚠️', `Relier : lecture du code impossible (${(e && e.message) || e}) · ${appareil()}`);
+      return toast('❌ Il faut Internet pour relier tes appareils');
+    }
+    if (!r || !r.l || !r.g || Date.now() - (r.at || 0) > 15 * 60000) {
+      slog('⚠️', `Relier : code ${c} refusé (${!r ? 'inconnu' : 'trop vieux'}) · ${appareil()}`);
+      return toast('❌ Ce code ne marche pas (ou il a plus de 15 minutes) : affiches-en un nouveau sur l’autre appareil');
+    }
+    try {
+      r.o = (await unpackCode(r.g)).data;
+      if (!r.o || !Array.isArray(r.o.opened)) throw new Error('partie vide');
+    } catch (e) {
+      slog('⚠️', `Relier : partie reçue illisible (${(e && e.message) || e}) · ${appareil()}`);
+      return toast('❌ La partie n’a pas pu être lue : réessaie avec un nouveau code');
+    }
+    lienR = r;
+    // celle de cet appareil est plus avancée : on lui demande laquelle garder
+    if (casesOk(S) > casesOk(r.o))
+      return popup(
+        `<h2>🤔 Quelle partie garder ?</h2><p>Cet appareil a <b>${casesOk(S)} cases réussies</b>, l’autre <b>${casesOk(r.o)}</b>.</p><button onclick="lienDo(1)">Garder celle-ci (${casesOk(S)} cases)</button><button class="alt" onclick="lienDo(0)">Prendre celle de l’autre (${casesOk(r.o)} cases)</button>`
+      );
   }
-  if (!r || !r.l || Date.now() - (r.at || 0) > 15 * 60000) return toast('❌ Ce code ne marche pas (ou il a plus de 15 minutes)');
+  const r = lienR;
+  if (!r) return closePop();
   closePop();
-  if (r.l == LIEN) return toast('✅ Cet appareil est déjà relié');
-  toast('🔗 Appareil relié !');
-  slog('🔗', 'Nouvel appareil relié');
-  await nuaRelie(r.l);
-  render();
+  const o = garde ? { ...S, _at: Date.now() } : r.o;
+  if (!garde) {
+    for (const k in S) if (typeof S[k] == 'string' && S[k].startsWith('data:') && !(k in o)) o[k] = S[k];
+    o._at = r.at;
+  }
+  // la partie gardée va dans le même emplacement que sur l'autre appareil, puis l'appli redémarre dessus
+  window.__noSave = 1;
+  try {
+    const n = r.s >= 1 && r.s <= 3 ? r.s : SVSL;
+    localStorage.setItem(slotKey(n), JSON.stringify(o));
+    localStorage.setItem('avent_slot', n);
+    localStorage.setItem('avent_lien', r.l);
+    sessionStorage.setItem('nuaToast', '3');
+  } catch (_) {}
+  slog('🔗', `Nouvel appareil relié · ${appareil()} · ${garde ? 'garde sa partie' : 'reprend celle de l’autre'} (${casesOk(o)} cases réussies)`);
+  setTimeout(() => location.reload(), 400);
+}
+function syncCopie() {
+  const t = $('#syncout');
+  if (!t) return;
+  const fini = ok => toast(ok ? '✅ Code copié !' : 'Garde le doigt sur le code puis « Tout sélectionner » et « Copier »');
+  try {
+    navigator.clipboard.writeText(t.value).then(() => fini(1), () => {
+      t.select();
+      t.setSelectionRange(0, t.value.length);
+      fini(document.execCommand('copy'));
+    });
+  } catch (_) {
+    t.select();
+    t.setSelectionRange(0, t.value.length);
+    fini(document.execCommand('copy'));
+  }
 }
 async function syncExport() {
   const o = { ...S };
@@ -418,7 +595,7 @@ async function syncExport() {
     ok = true;
   } catch (_) {}
   popup(
-    `<h2>📤 Ton code de progression</h2><p>${ok ? '✅ Code copié ! Colle-le sur ton autre appareil, dans « 📥 Coller un code ».' : 'Copie ce code, puis colle-le sur ton autre appareil.'}</p><textarea class="synct" readonly onclick="this.select()">${code}</textarea><p class="muted" style="font-size:.8rem">Le code contient tout : cases, étoiles, œufs, succès, album… (sauf une photo de puzzle personnalisée).</p><button onclick="closePop()">OK</button>`
+    `<h2>📤 Ton code de progression</h2><p>${ok ? '✅ Code copié ! Colle-le sur ton autre appareil, dans « 📥 Coller un code ».' : 'Copie ce code, puis colle-le sur ton autre appareil.'}</p><textarea class="synct" id="syncout" readonly onclick="this.select()">${code}</textarea><button class="alt" onclick="syncCopie()">📋 Copier le code</button><p class="muted" style="font-size:.8rem">Le code contient tout : cases, étoiles, œufs, succès, album… (sauf une photo de puzzle personnalisée).</p><button onclick="closePop()">OK</button>`
   );
 }
 function syncImport() {
@@ -442,11 +619,15 @@ async function syncDo() {
     const o = r.data;
     if (!o || !Array.isArray(o.opened)) throw new Error('bad');
     for (const k in S) if (typeof S[k] == 'string' && S[k].startsWith('data:') && !(k in o)) o[k] = S[k];
+    // plus aucune sauvegarde avant le redémarrage (sinon l'ancienne partie écraserait celle qu'on vient de coller)
+    window.__noSave = 1;
     localStorage.setItem(KEY, JSON.stringify(o));
     closePop();
     toast('✅ Progression importée !');
+    slog('📥', `Code de progression collé (${casesOk(o)} cases réussies) · ${appareil()}`);
     setTimeout(() => location.reload(), 700);
   } catch (e) {
+    slog('⚠️', `Code de progression refusé (${v.length} caractères, ${(e && e.message) || e}) · ${appareil()}`);
     toast('❌ Ce code ne fonctionne pas, vérifie qu’il est complet');
   }
 }

@@ -3,6 +3,13 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796426536
+- **Jour 5 (La hutte de Panoramix) : le jeu ne se coupe plus.** Avant, dès qu'il n'y avait plus de solution possible (très souvent avec 7 couleurs et une seule fiole vide), la partie s'arrêtait toute seule au bout de quelques secondes et on revenait à l'écran des règles (essai perdu). Maintenant la partie continue : un message dit qu'elle est bloquée et un bouton **↩️ Annuler** (toujours là) défait le dernier versement et rend le coup. L'indice 💡 dit aussi d'annuler.
+- **Jeux jamais coupés par la synchro** : la reprise de la partie en ligne (qui recharge l'appli) attend la fin du jeu.
+- **Relier ses appareils, refait pour que ça marche** : l'appareil qui affiche le code envoie sa partie avec le code ; celui qui tape le code la reprend tout de suite (même emplacement). Si la sienne est plus avancée, on lui demande laquelle garder. Marche aussi sur les vieux iPad (décompression de secours). Chaque échec est envoyé au suivi avec le type d'appareil.
+- **Copier / coller un code** : bouton « 📋 Copier le code » (le copier automatique ne marche pas toujours sur iPad), et la partie collée ne peut plus être écrasée juste avant le redémarrage.
+- Fichiers : `2026/js/jeux/j05-la-hutte-de-panoramix.js`, `2026/js/jours.js`, `2026/css/02-mini-jeux.css`, `2026/js/etat.js`, `2026/js/records-missions-transfert.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`.
+
 
 ## 04/12/2026 · Partie en ligne : on propose de relier les appareils, et la partie la plus avancée est gardée (version 1796383576)
 - Constat : Célestine n'avait jamais relié sa tablette et son téléphone (aucun code de liaison ni aucune partie en ligne, deux parties séparées : le jour 3 fait sur chaque appareil). Le texte « ta partie te suit toute seule » laissait croire que c'était automatique. La liaison elle-même marche (testée entre un « iPad » et un « téléphone »).

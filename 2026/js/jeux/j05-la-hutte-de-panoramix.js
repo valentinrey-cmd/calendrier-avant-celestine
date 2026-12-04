@@ -84,7 +84,9 @@ GAMES.balls = function (p, el, win, fail) {
     mv = RSb ? RSb.mv : 0,
     busy = false,
     pot = 0,
-    TMb = null;
+    TMb = null,
+    bloq = '', // bloquée : la partie continue, il faut annuler des versements (bouton ↩️)
+    hist = []; // fioles avant chaque versement, pour « Annuler »
   G = {
     tubes: () => tubes,
     scr,
@@ -95,7 +97,10 @@ GAMES.balls = function (p, el, win, fail) {
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   TMb = timer(RSb && RSb.left > 3 ? RSb.left : p.time, () => fail('le temps est écoulé ⏱️'), id);
   const draw = () => {
-    el.innerHTML = `<p class="center">Coups : <b>${mv}</b> / ${lim}</p><div class="tubes">${tubes.map((t, i) => `<button class="tube ltube ${sel == i ? 'sel' : ''} ${full(t) ? 'fin' : ''}" data-i="${i}" aria-label="Fiole ${i + 1}" style="height:${K * U + 18}px"><span class="lq">${t.map((c, k) => `<b style="--c:${COL[c]}" class="${k == t.length - 1 ? 'top' : ''}"></b>`).join('')}</span></button>`).join('')}</div><p class="center muted">Touche une fiole puis une autre pour y verser le liquide du dessus. Fais glisser une fiole pour changer sa place.</p>`;
+    el.innerHTML = `<p class="center">Coups : <b>${mv}</b> / ${lim} <button class="sm alt hut-annule${bloq ? ' hut-vite' : ''}"${hist.length ? '' : ' disabled'}>↩️ Annuler</button></p>${
+      bloq ? `<p class="center hut-bloq">🧪 ${bloq} : touche <b>↩️ Annuler</b> pour revenir en arrière.</p>` : ''
+    }<div class="tubes">${tubes.map((t, i) => `<button class="tube ltube ${sel == i ? 'sel' : ''} ${full(t) ? 'fin' : ''}" data-i="${i}" aria-label="Fiole ${i + 1}" style="height:${K * U + 18}px"><span class="lq">${t.map((c, k) => `<b style="--c:${COL[c]}" class="${k == t.length - 1 ? 'top' : ''}"></b>`).join('')}</span></button>`).join('')}</div><p class="center muted">Touche une fiole puis une autre pour y verser le liquide du dessus. Fais glisser une fiole pour changer sa place.</p>`;
+    el.querySelector('.hut-annule').onclick = annule;
     el.querySelectorAll('.tube').forEach(b => {
       b.onclick = () => {
         if (b.__dr) return;
@@ -166,11 +171,25 @@ GAMES.balls = function (p, el, win, fail) {
         .join();
     return seq == R.join() || seq == R.slice().reverse().join();
   };
+  // annuler le dernier versement (le coup est rendu) : remplace l'ancienne fin de partie quand elle était bloquée
+  const annule = () => {
+    if (id != RUN || busy || !hist.length) return;
+    tubes = hist.pop();
+    mv = Math.max(0, mv - 1);
+    sel = -1;
+    bloq = '';
+    try {
+      SFX('tap');
+    } catch (_) {}
+    draw();
+  };
   const finish = (a, b, k) => {
+    hist.push(tubes.map(t => [...t]));
     for (let j = 0; j < k; j++) tubes[b].push(tubes[a].pop());
     mv++;
     sel = -1;
     busy = false;
+    bloq = '';
     draw();
     if (solved()) {
       busy = true;
@@ -194,21 +213,15 @@ GAMES.balls = function (p, el, win, fail) {
           any = true;
           break;
         }
-    if (!any) {
-      busy = true;
-      setTimeout(() => {
-        if (id == RUN) fail('tu es bloquée : plus aucun versement possible 🧪');
-      }, 500);
-      return;
-    }
     const sv = tubes.map(q => [...q]),
-      L3 = solve();
+      L3 = any ? solve() : -1;
     tubes = sv;
-    if (L3 < 0 && !solve.cut) {
-      busy = true;
-      setTimeout(() => {
-        if (id == RUN) fail('tu es bloquée : plus aucune solution possible 🧪');
-      }, 500);
+    if (!any || (L3 < 0 && !solve.cut)) {
+      bloq = any ? 'Plus aucune solution possible' : 'Plus aucun versement possible';
+      try {
+        SFX('bad');
+      } catch (_) {}
+      draw();
     }
   };
   const tap = i => {
@@ -318,7 +331,7 @@ GAMES.balls = function (p, el, win, fail) {
     const sv = tubes.map(q => [...q]);
     const L2 = solve();
     tubes = sv;
-    if (L2 <= 0) return 'Plus de solution possible ici : il faudrait recommencer';
+    if (L2 <= 0) return 'Plus de solution possible ici : touche ↩️ Annuler pour revenir en arrière';
     const [a, b] = solve.last[0];
     sel = -1;
     draw();
