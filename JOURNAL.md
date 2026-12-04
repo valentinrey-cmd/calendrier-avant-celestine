@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796427309
+- **Jour 5 (La hutte de Panoramix) : plus de bouton « ↩️ Annuler »**, à la demande de Valentin. La partie n'est perdue que quand il n'y a **vraiment plus aucun versement possible** (ou plus de coups / plus de temps), et plus dès qu'on entre dans une impasse : si on peut encore verser, même si ça ne mène à rien, on continue jusqu'au vrai blocage.
+- Fichiers : `2026/js/jeux/j05-la-hutte-de-panoramix.js`, `2026/js/jours.js`, `2026/css/02-mini-jeux.css`, `2026/js/langue-anglais.js`.
+
 ## 5 décembre 2026 · version 1796426536
 - **Jour 5 (La hutte de Panoramix) : le jeu ne se coupe plus.** Avant, dès qu'il n'y avait plus de solution possible (très souvent avec 7 couleurs et une seule fiole vide), la partie s'arrêtait toute seule au bout de quelques secondes et on revenait à l'écran des règles (essai perdu). Maintenant la partie continue : un message dit qu'elle est bloquée et un bouton **↩️ Annuler** (toujours là) défait le dernier versement et rend le coup. L'indice 💡 dit aussi d'annuler.
 - **Jeux jamais coupés par la synchro** : la reprise de la partie en ligne (qui recharge l'appli) attend la fin du jeu.
