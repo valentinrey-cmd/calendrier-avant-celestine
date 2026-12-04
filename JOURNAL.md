@@ -4,6 +4,13 @@
 
 ---
 
+## 04/12/2026 · Partie en ligne : on propose de relier les appareils, et la partie la plus avancée est gardée (version 1796383576)
+- Constat : Célestine n'avait jamais relié sa tablette et son téléphone (aucun code de liaison ni aucune partie en ligne, deux parties séparées : le jour 3 fait sur chaque appareil). Le texte « ta partie te suit toute seule » laissait croire que c'était automatique. La liaison elle-même marche (testée entre un « iPad » et un « téléphone »).
+- **Rappel au lancement** : sur un appareil pas encore relié, après « partie lancée », une fenêtre « 📲 Tu joues sur plusieurs appareils ? » explique les 2 étapes, avec les boutons « 🔗 Afficher mon code » / « ⌨️ Entrer un code », « Plus tard » (redemande au prochain lancement) et « Je joue sur un seul appareil » (ne redemande plus, `avent_lienno`). Elle attend qu'aucune scène ni fenêtre ne soit ouverte (`lienRappel()` dans `js/records-missions-transfert.js`, appelée par `js/menu-demarrer.js`). Le suivi reçoit « Proposition de relier ses appareils affichée ».
+- **À la liaison, la partie la plus avancée des deux est gardée**, quel que soit l'appareil qui affiche le code (avant : celle de l'appareil qui affichait le code écrasait l'autre ; `nuaPrend` supprimé). L'autre appareil la reprend tout seul.
+- Traductions anglaises ajoutées.
+- Fichiers : `2026/js/etat.js`, `2026/js/records-missions-transfert.js`, `2026/js/menu-demarrer.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 03/12/2026 · iPad / iPhone : la musique garde le son écran verrouillé (version 1796330486)
 - Sur la tablette de Célestine, une chanson lancée continuait d'avancer quand on verrouillait l'écran, mais sans son. Cause : le lecteur (`YTM`, `js/musiques-jeux.js`) branchait la musique sur le moteur audio de la page (`route()` → AudioContext) pour régler son volume, et iOS coupe ce moteur écran verrouillé.
 - Sur iPhone / iPad (`IOS`), la musique n'est plus branchée sur ce moteur : c'est une musique « normale » qui continue écran verrouillé. En plus, la session audio est mise en mode lecture (`navigator.audioSession.type = 'playback'`, quand l'appareil le permet).

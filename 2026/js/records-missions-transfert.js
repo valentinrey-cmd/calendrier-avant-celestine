@@ -342,6 +342,25 @@ function syncHTML() {
       : 'Relie ta tablette, ton téléphone et ton PC une seule fois : ensuite, ta partie te suit toute seule de l’un à l’autre.'
   }</p><div class="row"><button onclick="lienCode()">🔗 ${relie ? 'Relier un autre appareil' : 'Afficher mon code'}</button><button class="alt" onclick="lienEntre()">⌨️ Entrer un code</button></div><p class="muted" style="margin:12px 0 6px;font-size:.8rem">Sans Internet, tu peux aussi copier ta progression ici et la coller sur l’autre appareil.</p><div class="row"><button class="alt" onclick="syncExport()">📤 Copier mon code</button><button class="alt" onclick="syncImport()">📥 Coller un code</button></div></div><h2>🎁 Fichier mystère</h2><div class="panel center"><p class="muted" style="margin:0 0 8px">${YTM.count() ? '✅ Fichier mystère ouvert… patience 😉' : "Si Valentin t'a envoyé un fichier mystère, ouvre-le ici."}</p>${mysBtn()}</div>`;
 }
+// au lancement d'une partie, sur un appareil pas encore relié : on propose de relier ses appareils (jusqu'à ce qu'il
+// soit relié, ou qu'elle réponde « un seul appareil », retenu dans avent_lienno)
+function lienRappel() {
+  try {
+    if (LIEN || localStorage.getItem('avent_lienno')) return;
+  } catch (_) {
+    return;
+  }
+  let n = 0;
+  const essai = () => {
+    if (LIEN) return;
+    if (document.getElementById('storyo') || $('#pop').innerHTML || document.getElementById('smo')) return ++n < 40 && setTimeout(essai, 3000);
+    popup(
+      `<h2>📲 Tu joues sur plusieurs appareils ?</h2><p>Pour que ta partie te suive de ta tablette à ton téléphone, relie-les <b>une seule fois</b> :</p><p class="muted" style="font-size:.85rem">1. Sur un appareil, touche <b>🔗 Afficher mon code</b>.<br>2. Sur l’autre, touche <b>⌨️ Entrer un code</b> et tape-le.<br>C’est la partie la plus avancée des deux qui est gardée.</p><div class="row"><button onclick="closePop();lienCode()">🔗 Afficher mon code</button><button class="alt" onclick="closePop();lienEntre()">⌨️ Entrer un code</button></div><p style="margin:10px 0 0"><button class="alt" onclick="try{localStorage.setItem('avent_lienno','1')}catch(_){};closePop()">Je joue sur un seul appareil</button> <button class="alt" onclick="closePop()">Plus tard</button></p>`
+    );
+    slog('🔗', 'Proposition de relier ses appareils affichée');
+  };
+  setTimeout(essai, 4000);
+}
 /* relier les appareils de Célestine (une seule fois) : un code de 6 lettres, valable 15 minutes, donne le lien de la partie en ligne */
 const LIENU = SYNCU + '-lien/',
   LIENA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -355,10 +374,10 @@ async function lienCode() {
   } catch (_) {
     return toast('❌ Il faut Internet pour relier tes appareils');
   }
-  if (!LIEN) await nuaRelie(l, 0);
+  if (!LIEN) await nuaRelie(l);
   slog('🔗', 'Code pour relier un appareil affiché');
   popup(
-    `<h2>🔗 Relier un autre appareil</h2><p>Sur ton autre appareil, ouvre <b>⚙️ Paramètres → ⌨️ Entrer un code</b> et tape :</p><p class="lienc">${c}</p><p class="muted" style="font-size:.8rem">Valable 15 minutes. C’est la partie de cet appareil qui sera mise sur l’autre. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.</p><button onclick="closePop();render()">OK</button>`
+    `<h2>🔗 Relier un autre appareil</h2><p>Sur ton autre appareil, ouvre <b>⚙️ Paramètres → ⌨️ Entrer un code</b> et tape :</p><p class="lienc">${c}</p><p class="muted" style="font-size:.8rem">Valable 15 minutes. C’est la partie la plus avancée des deux appareils qui sera gardée. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.</p><button onclick="closePop();render()">OK</button>`
   );
 }
 function lienEntre() {
@@ -386,7 +405,7 @@ async function lienDo() {
   if (r.l == LIEN) return toast('✅ Cet appareil est déjà relié');
   toast('🔗 Appareil relié !');
   slog('🔗', 'Nouvel appareil relié');
-  await nuaRelie(r.l, 1);
+  await nuaRelie(r.l);
   render();
 }
 async function syncExport() {

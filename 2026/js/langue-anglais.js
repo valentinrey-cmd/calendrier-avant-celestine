@@ -968,7 +968,7 @@ window.TRADUCTIONS_EN = {
   '🔗 Relier un autre appareil': '🔗 Link another device',
   'Sur ton autre appareil, ouvre': 'On your other device, open',
   'et tape :': 'and type:',
-  'Valable 15 minutes. C’est la partie de cet appareil qui sera mise sur l’autre. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.':
+  'Valable 15 minutes. C’est la partie la plus avancée des deux appareils qui sera gardée. Ensuite, ta partie te suivra toute seule d’un appareil à l’autre.':
     'Valid for 15 minutes. The game on this device will be put on the other one. Then your game will follow you from one device to the other by itself.',
   'Tape le code de 6 lettres affiché sur ton autre appareil (': 'Type the 6-letter code shown on your other device (',
   '⚠️ C’est la partie de l’appareil qui affiche le code qui est gardée : celle de cet appareil sera remplacée.':
@@ -3553,4 +3553,12 @@ window.TRADUCTIONS_EN = {
   'Signe particulier :': 'Distinguishing feature:',
   ' coupe mulet réglementaire': ' regulation mullet',
   'Statut : réhabilité, devenu lieutenant': 'Status: rehabilitated, became a lieutenant',
+  '📲 Tu joues sur plusieurs appareils ?': '📲 Playing on several devices?',
+  'Pour que ta partie te suive de ta tablette à ton téléphone, relie-les': 'So your game follows you from your tablet to your phone, link them',
+  'une seule fois': 'just once',
+  '1. Sur un appareil, touche': '1. On one device, tap',
+  '2. Sur l’autre, touche': '2. On the other one, tap',
+  'et tape-le.': 'and type it in.',
+  'C’est la partie la plus avancée des deux qui est gardée.': 'The most advanced of the two games is kept.',
+  'Je joue sur un seul appareil': 'I only play on one device',
 };

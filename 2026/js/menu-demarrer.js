@@ -881,6 +881,9 @@ function smOpen(force, at) {
     } catch (_) {}
     log('partie lancée' + (diff ? ' (' + diff + ')' : ''));
     try {
+      lienRappel();
+    } catch (_) {}
+    try {
       MUS.stop();
     } catch (_) {}
     o.classList.add('out');

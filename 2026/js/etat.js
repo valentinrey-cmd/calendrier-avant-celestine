@@ -257,12 +257,10 @@ function nuaEfface(n) {
     }).catch(() => {});
   } catch (_) {}
 }
-// cet appareil vient d'être relié. L'appareil qui affiche le code est la référence : celui qui tape le code (prend = 1)
-// remplace sa partie par la sienne, quelle qu'elle soit (ex. : code affiché sur la tablette, tapé sur le téléphone).
-let nuaPrend = 0;
-function nuaRelie(l, prend) {
+// cet appareil vient d'être relié : à la première comparaison, c'est la partie la plus avancée des deux appareils qui
+// est gardée (quel que soit celui qui a affiché le code), puis l'autre appareil la reprend tout seul.
+function nuaRelie(l) {
   LIEN = l;
-  nuaPrend = prend ? 1 : 0;
   try {
     localStorage.setItem('avent_lien', l);
   } catch (_) {}
@@ -304,7 +302,7 @@ async function nuaVerifie() {
       return;
     }
     // première synchro de cet appareil : on garde la partie la plus avancée des deux
-    if (!la && !m.del && !nuaPrend && nuaScore(S) > (m.sc || 0)) {
+    if (!la && !m.del && nuaScore(S) > (m.sc || 0)) {
       NUA = 1;
       S._at = Date.now();
       save();
