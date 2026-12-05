@@ -40,7 +40,7 @@ function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
 const SKIN = '#f2c3a2', SKINL = '#d99b78';
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 // ---------- personnage (même style que les autres vidéos de l'album) ----------
-// o : X,Y (pieds), rot, s, vieux (cheveux blancs), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+// o : X,Y (pieds), rot, s, vieux ('long' = longs cheveux blancs sur les épaules ; la tête doit être une photo aux cheveux blanchis), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), dos (vu de dos : 1, ou 'long' pour de longs cheveux ; mettre face: null, couleur hairDos), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
 function person(o) {
   x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
   x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
@@ -65,7 +65,6 @@ function person(o) {
   if (o.hair) { x.fillStyle = o.hair; x.beginPath(); x.moveTo(-50, -325); x.quadraticCurveTo(-58, -410, 0, -418); x.quadraticCurveTo(58, -410, 52, -325); x.lineTo(40, -262); x.lineTo(-42, -262); x.closePath(); x.fill(); }
   const imF = o.face && IMG[o.face], hT = -292 - (imF ? 92 * imF.height / imF.width : 110) + 8; // haut de la tête
   if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-30, hT + 20); x.quadraticCurveTo(-110, -200, -90, -40); x.lineTo(90, -40); x.quadraticCurveTo(110, -200, 30, hT + 20); x.fill(); }
-  if (o.vieux) { x.fillStyle = '#ececec'; x.beginPath(); x.ellipse(0, (hT - 292) / 2 + 6, 58, (-292 - hT) / 2 + 14, 0, 0, 7); x.fill(); } // cheveux blancs
   x.fillStyle = SKIN; x.fillRect(-12, -298, 24, 22);
   if (o.topSkin) { x.fillStyle = SKIN; rr(-62, -285, 124, 140, 14); x.fill(); if (o.bikini) { x.fillStyle = o.bikini; rr(-50, -262, 44, 30, 10); x.fill(); rr(6, -262, 44, 30, 10); x.fill(); } }
   else { x.fillStyle = o.top; rr(-66, -285, 132, 145, 14); x.fill(); }
@@ -85,19 +84,47 @@ function person(o) {
     x.fillStyle = SKIN; x.strokeStyle = SKINL; x.lineWidth = 2; x.beginPath(); x.arc(0, 116, 16, 0, 7); x.fill(); x.stroke();
     if (o.poles) { x.strokeStyle = '#3a3f4a'; x.lineWidth = 6; x.beginPath(); x.moveTo(0, 110); x.lineTo(0, 300); x.stroke(); x.fillStyle = '#3a3f4a'; x.fillRect(-12, 280, 24, 4); }
     if (o.bouquet && side == 1) { for (const [a2, b2, c2] of [[-14, 126, '#fff'], [12, 124, '#f2a7b5'], [0, 112, '#fff'], [-6, 136, '#f7d6e0'], [10, 138, '#fff']]) { x.fillStyle = c2; circ(a2, b2, 11); } x.fillStyle = '#5f9a4a'; x.fillRect(-4, 140, 8, 34); }
+    if (o.poele && side == 1) { x.fillStyle = '#3a2a1e'; rr(-5, 112, 10, 90, 4); x.fill(); x.fillStyle = '#2a2a2e'; circ(0, 226, 30); x.fillStyle = '#4a4a52'; circ(0, 226, 22); } // la poêle, bien tenue par le manche
     if (o.phone && side == 1) { x.fillStyle = '#1d1d24'; rr(-14, 120, 28, 48, 5); x.fill(); x.fillStyle = '#6fd0ff'; rr(-10, 124, 20, 38, 3); x.fill(); }
     x.restore();
   };
   arm(-1, o.armL ?? 0.25); arm(1, o.armR ?? 0.25);
+  if (o.vieux == 'long') { // ses longs cheveux blancs, du haut du crâne jusque sur les épaules (la photo a déjà les cheveux blanchis)
+    const g = x.createLinearGradient(0, hT, 0, -205); g.addColorStop(0, '#e2e2e6'); g.addColorStop(1, '#cfd0d6'); x.fillStyle = g;
+    x.beginPath(); x.moveTo(0, hT - 4);
+    for (const sd of [1, -1]) { x.quadraticCurveTo(sd * 66, hT + 2, sd * 64, -300); x.quadraticCurveTo(sd * 70, -250, sd * 60, -212); x.quadraticCurveTo(sd * 54, -200, sd * 46, -214); x.quadraticCurveTo(sd * 40, -202, sd * 32, -222); x.lineTo(sd * 28, -300); x.lineTo(0, -300); if (sd == 1) x.lineTo(0, hT - 4); }
+    x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(150,150,165,.35)'; x.lineWidth = 1.6;
+    for (const sd of [-1, 1]) for (const k of [0.2, 0.45, 0.7, 0.9]) { x.beginPath(); x.moveTo(sd * 20 * k, hT + 4); x.quadraticCurveTo(sd * (48 + 14 * k), hT + 30, sd * (32 + 28 * k), -218 - 8 * k); x.stroke(); }
+  }
   const im = o.face && IMG[o.face]; const hw = 92, hh = im ? hw * im.height / im.width : 110;
-  if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
+  if (o.dos) { // vu de dos : l'arrière de la tête (cheveux), longs cheveux sur le dos si dos == 'long'
+    x.fillStyle = SKIN; x.beginPath(); x.ellipse(-44, -336, 8, 13, 0, 0, 7); x.ellipse(44, -336, 8, 13, 0, 0, 7); x.fill(); // les oreilles
+    if (o.dos == 'long') { x.fillStyle = o.hairDos || '#3a2a1e'; x.beginPath(); x.ellipse(0, -340, 45, 53, 0, 0, 7); x.fill(); }
+    else { // cheveux courts : la nuque reste visible sous des cheveux bien coupés
+      x.fillStyle = SKIN; x.beginPath(); x.ellipse(0, -340, 41, 52, 0, 0, 7); x.fill();
+      x.fillStyle = o.hairDos || '#3a2a1e'; x.beginPath(); x.moveTo(-43, -356); x.quadraticCurveTo(-36, -346, -24, -344); x.quadraticCurveTo(0, -330, 24, -344); x.quadraticCurveTo(36, -346, 43, -356); x.lineTo(43, -400); x.lineTo(-43, -400); x.closePath(); x.fill();
+    }
+    if (o.dos == 'long') { x.beginPath(); x.moveTo(-44, -350); x.quadraticCurveTo(-50, -270, -40, -226); x.quadraticCurveTo(0, -214, 40, -226); x.quadraticCurveTo(50, -270, 44, -350); x.fill(); }
+    x.strokeStyle = 'rgba(0,0,0,.15)'; x.lineWidth = 2; for (const k of [-24, -8, 8, 24]) { x.beginPath(); x.moveTo(k * 0.6, -380); x.quadraticCurveTo(k * 1.1, -340, k, o.dos == 'long' ? -232 : -342); x.stroke(); }
+    if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-36, -380); x.quadraticCurveTo(0, -396, 36, -380); x.quadraticCurveTo(70, -250, 64, -120); x.quadraticCurveTo(0, -104, -64, -120); x.quadraticCurveTo(-70, -250, -36, -380); x.fill(); x.fillStyle = '#fff'; for (let k = -2; k <= 2; k++) circ(k * 12, -384, 5); } // le voile qui tombe dans son dos (et le peigne de fleurs)
+  } else if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
   else { // les copains : un visage dessiné (cheveux, yeux, sourire)
     x.fillStyle = SKIN; circ(0, -340, 46);
     x.fillStyle = o.hair || '#3a2a1e'; x.beginPath(); x.ellipse(0, -368, 48, 26, 0, Math.PI, 0); x.fill();
     x.fillStyle = '#2a1e18'; circ(-16, -342, 5); circ(16, -342, 5);
     x.strokeStyle = '#a0503c'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.arc(0, -330, 16, 0.25, Math.PI - 0.25); x.stroke(); x.lineCap = 'butt';
   }
-  if (o.bonnet) { x.fillStyle = o.bonnet; x.beginPath(); x.ellipse(0, hT + 30, 50, 36, 0, Math.PI, 0); x.fill(); x.fillStyle = 'rgba(255,255,255,.85)'; rr(-52, hT + 22, 104, 14, 6); x.fill(); x.fillStyle = '#fff'; circ(0, hT - 8, 12); }
+  if (o.bonnet) { // bonnet en laine enfoncé sur la tête : il couvre les cheveux jusqu'au front (revers côtelé + pompon)
+    const hh2 = imF ? 92 * imF.height / imF.width : 110, bas = hT + hh2 * 0.27, haut = hT - 6;
+    x.fillStyle = o.bonnet; x.beginPath(); x.moveTo(-51, bas - 8); x.bezierCurveTo(-56, haut - 18, 56, haut - 18, 51, bas - 8); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.10)'; x.beginPath(); x.moveTo(20, bas - 8); x.bezierCurveTo(46, haut + 6, 56, haut + 10, 51, bas - 8); x.closePath(); x.fill(); // ombre sur le côté
+    x.strokeStyle = 'rgba(0,0,0,.10)'; x.lineWidth = 2; for (const k of [-30, -10, 10, 30]) { x.beginPath(); x.moveTo(k * 0.35, haut - 6); x.quadraticCurveTo(k * 1.1, haut + 20, k * 1.3, bas - 10); x.stroke(); } // les mailles
+    x.fillStyle = o.bonnet2 || o.bonnet; rr(-55, bas - 26, 110, 28, 12); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.12)'; for (let k = -50; k <= 50; k += 7) x.fillRect(k, bas - 24, 2.5, 24); // les côtes du revers
+    x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(-52, bas - 1, 104, 3); // son ombre sur le front
+    x.fillStyle = o.pompon || '#fff'; for (let k = 0; k < 9; k++) { const a = k * 0.7; circ(Math.cos(a) * 8, haut - 18 + Math.sin(a) * 7, 8); } circ(0, haut - 18, 11);
+  }
   if (o.helmet) { x.fillStyle = o.helmet; x.beginPath(); x.ellipse(0, -372, 56, 40, 0, Math.PI, 0); x.fill(); x.fillRect(-58, -374, 116, 10); }
   if (o.mask) {
     x.fillStyle = 'rgba(140,220,255,.35)'; x.strokeStyle = '#ff5a3c'; x.lineWidth = 8; rr(-40, -362, 80, 38, 14); x.fill(); x.stroke();
@@ -401,25 +428,47 @@ function quai(u) {
   x.fillStyle = '#3a8a9a'; x.fillRect(0, 420, W, 80); x.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 8; i++) x.fillRect(i * 130 + Math.sin(u * 2 + i) * 20, 446 + (i % 2) * 24, 50, 3);
   x.fillStyle = '#d8cbb0'; x.fillRect(0, 500, W, 140); x.fillStyle = '#c4b698'; x.fillRect(0, 500, W, 10);
 }
+function cartePostale(X, Y, w, h, ouvert) { // la carte postale pliée en deux : ouvert de 0 (fermée) à 1 (grande ouverte)
+  x.fillStyle = '#fffaf0'; x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 1; x.fillRect(X - w / 2, Y - h / 2, w / 2, h); x.strokeRect(X - w / 2, Y - h / 2, w / 2, h);
+  const k = Math.cos(ouvert * Math.PI); // le volet droit tourne autour du pli
+  x.fillStyle = k > 0 ? '#e0a44a' : '#fffaf0'; x.fillRect(X, Y - h / 2, -k * w / 2, h); x.strokeRect(X, Y - h / 2, -k * w / 2, h);
+  if (k > 0) { x.fillStyle = '#e0283f'; x.font = `800 ${h * 0.16}px Inter`; x.textAlign = 'center'; x.fillText('🍒', X - k * w / 4, Y + h * 0.06); }
+}
 function bCerise(u, D) {
   quai(u);
-  const ouvre = smooth(2.6, 3.4, u);
-  person({ ...C_M, X: 380, Y: 640, s: 0.58, armL: 0.3, armR: u > 2.0 ? 1.6 : 0.3 });
-  person({ ...V_M, X: 580, Y: 640, s: 0.62, armL: u < 2.4 ? 1.5 : 0.3, armR: 0.3 });
-  if (u < 2.6) { x.save(); x.translate(lerp(520, 450, smooth(1.4, 2.2, u)), 420); x.rotate(-0.1); x.fillStyle = '#fff'; x.fillRect(-34, -22, 68, 44); x.strokeStyle = '#d6332f'; x.lineWidth = 3; x.beginPath(); x.moveTo(-34, -22); x.lineTo(0, 4); x.lineTo(34, -22); x.stroke(); x.restore(); } // l'enveloppe
-  if (ouvre > 0) { // le billet d'avion, en gros plan
-    x.fillStyle = `rgba(0,0,0,${0.35 * ouvre})`; x.fillRect(0, 0, W, H);
-    x.save(); x.translate(480, 300); x.scale(lerp(0.3, 1, ouvre), lerp(0.3, 1, ouvre)); x.rotate(-0.05);
-    x.fillStyle = '#fffaf0'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 20; x.beginPath(); x.roundRect(-230, -90, 460, 180, 14); x.fill(); x.shadowBlur = 0;
-    x.fillStyle = '#e0283f'; x.fillRect(-230, -90, 460, 36); x.fillStyle = '#fff'; x.font = '800 18px Inter'; x.textAlign = 'left'; x.fillText('✈️  CARTE D’EMBARQUEMENT', -210, -65);
-    x.fillStyle = '#2a2a33'; x.font = '600 14px Inter'; x.fillText('DE', -200, -24); x.fillText('À', 20, -24);
-    x.font = '800 34px Inter'; x.fillText('VENISE', -200, 14); x.fillStyle = '#e0283f'; x.fillText('TENERIFE', 20, 14);
-    x.fillStyle = '#2a2a33'; x.font = '600 14px Inter'; x.fillText('PASSAGERS : CÉLESTINE ❤ VALENTIN', -200, 56);
-    x.setLineDash([5, 5]); x.strokeStyle = '#bbb'; x.beginPath(); x.moveTo(160, -50); x.lineTo(160, 86); x.stroke(); x.setLineDash([]);
+  // il met la main dans sa poche, sort une carte postale pliée, l'ouvre… puis on la voit en gros plan, dans ses mains
+  const VX = 580, VY = 640, sv = 0.62;
+  const a = u < 0.6 ? 0.3 : u < 1.2 ? 0.12 + Math.sin(u * 14) * 0.04 : u < 1.9 ? lerp(0.12, 1.35, ease((u - 1.2) / 0.7)) : 1.35; // poche → devant lui
+  person({ ...C_M, X: 380, Y: 640, s: 0.58, armL: 0.3, armR: u > 2.0 ? 1.3 : 0.3 });
+  person({ ...V_M, X: VX, Y: VY, s: sv, armL: a, armR: u > 1.9 ? 1.2 : 0.3 });
+  const hx = VX - sv * (58 + 116 * Math.sin(a)), hy = VY - sv * (272 - 116 * Math.cos(a));
+  if (u > 1.0) cartePostale(hx - 16, hy - 26, 64, 46, smooth(2.0, 2.6, u)); // la carte dans sa main
+  const gp = smooth(2.8, 3.3, u); // le gros plan arrive en fondu
+  if (gp > 0) {
+    x.save(); x.globalAlpha = gp;
+    x.fillStyle = vgrad([[0, '#2a3a50'], [1, '#141c28']]); x.fillRect(0, 0, W, H);
+    x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 300, 360, '#ffd8a0', 0.25); x.restore();
+    const cx = 480, cy = 300 + Math.sin(u * 1.5) * 3, w = 600, h = 360;
+    x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 30; x.fillStyle = '#fffaf0'; x.fillRect(cx - w / 2, cy - h / 2, w, h); x.shadowBlur = 0;
+    // à gauche : Tenerife (le Teide, la mer, le soleil)
+    x.save(); x.beginPath(); x.rect(cx - w / 2 + 16, cy - h / 2 + 16, w / 2 - 32, h - 32); x.clip();
+    x.fillStyle = vgrad([[0, '#ffb07a'], [1, '#ffe2b0']], cy - h / 2, cy + 40); x.fillRect(cx - w / 2, cy - h / 2, w / 2, h);
+    x.fillStyle = '#ffe07a'; circ(cx - 90, cy - 40, 30);
+    x.fillStyle = '#7a5a4a'; x.beginPath(); x.moveTo(cx - w / 2, cy + 50); x.lineTo(cx - 190, cy - 70); x.lineTo(cx - 160, cy - 78); x.lineTo(cx - 60, cy + 50); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(cx - 190, cy - 70); x.lineTo(cx - 160, cy - 78); x.lineTo(cx - 150, cy - 56); x.lineTo(cx - 200, cy - 52); x.fill();
+    x.fillStyle = '#2f8ac0'; x.fillRect(cx - w / 2, cy + 50, w / 2, 130); x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 5; i++) x.fillRect(cx - 270 + i * 50, cy + 80 + (i % 2) * 20, 30, 3);
+    x.restore();
+    x.fillStyle = '#fff'; x.font = 'italic 700 30px "Crimson Text"'; x.textAlign = 'center'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 6; x.fillText('Bons baisers de Tenerife', cx - w / 4, cy + 140); x.shadowBlur = 0;
+    // le pli, puis à droite : son petit mot et le timbre
+    x.strokeStyle = 'rgba(0,0,0,.15)'; x.beginPath(); x.moveTo(cx, cy - h / 2); x.lineTo(cx, cy + h / 2); x.stroke();
+    x.fillStyle = '#e0283f'; x.fillRect(cx + w / 2 - 80, cy - h / 2 + 20, 56, 66); x.fillStyle = '#fff'; x.font = '32px sans-serif'; x.fillText('✈️', cx + w / 2 - 52, cy - h / 2 + 66);
+    x.fillStyle = '#3a2a3a'; x.textAlign = 'left'; x.font = 'italic 600 26px "Crimson Text"';
+    ['Ma Célestine,', 'une petite cerise 🍒 :', 'deux billets', 'Venise → Tenerife', '♥ Valentin'].forEach((l, i) => { if (u > 3.2 + i * 0.35) x.fillText(l, cx + 24, cy - h / 2 + 120 + i * 40); });
+    // ses mains qui tiennent la carte
+    for (const sd of [-1, 1]) { x.fillStyle = '#3a9a5a'; x.beginPath(); x.roundRect(cx + sd * (w / 2 - 10) - 40, cy + h / 2 + 10, 80, 200, 26); x.fill(); x.fillStyle = SKIN; x.beginPath(); x.ellipse(cx + sd * (w / 2 - 10), cy + h / 2 + 10, 38, 30, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(cx + sd * (w / 2 - 22), cy + h / 2 - 22, 12, 24, sd * 0.3, 0, 7); x.fill(); }
     x.restore();
   }
-  B(u, 0.4, 2.4, 'Et une petite cerise sur le gâteau… 🍒', 580, 320);
-  if (u > 3.6) B(u, 3.6, D - 0.2, 'TENERIFE ?!! On y retourne !! 😍', 380, 480);
+  B(u, 0.3, 2.4, 'Et une petite cerise sur le gâteau… 🍒', VX, 320);
+  if (u > 4.4) B(u, 4.4, D - 0.2, 'TENERIFE ?!! On y retourne !! 😍', 480, 600);
 }
 function bTenerife(u, D) {
   sParapente(u, D);

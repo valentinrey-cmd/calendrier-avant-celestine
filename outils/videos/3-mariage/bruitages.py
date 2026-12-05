@@ -1,7 +1,7 @@
 """Les bruitages de la vidéo, synthétisés.
 
 Lit plan.json (écrit par render.py : les étapes et leurs heures) et écrit bruitages.wav.
-Usage : python3 bruitages.py (après render.py)
+Usage : python3 bruitages.py
 """
 import json, wave
 import numpy as np
@@ -278,45 +278,61 @@ def etape(nom, d):
     if nom == 'sIntro':
         pose(s, scintille(1.4, 0.06), 2.0)
     elif nom == 'bPrepa':
-        pose(s, froissement(), 0.4)
-        pose(s, froissement(), 3.0)
-    elif nom == 'bEglise':
-        s += cloches(d, 0.18) + foule(d, 0.05)
-    elif nom == 'bAllee':
-        s += foule(d, 0.03)
-        pose(s, ooh(), 1.2)
-    elif nom == 'bVoeux':
-        pose(s, ding(), 2.2)
+        pose(s, froissement(), 1.1)
+        pose(s, froissement(), 2.4)
+    elif nom == 'bCourse':
+        s += ville(d, 0.14) + pas_course(d, 5.0) * 0.6
+        pose(s, klaxon(), 1.2)
         pose(s, ding(), 3.0)
-    elif nom == 'bDeclare':
-        pose(s, scintille(1.2, 0.05), 0.6)
+    elif nom == 'bArrivee':
+        s += cloches(d, 0.12) + foule(d, 0.04)
+        pose(s, pas_course(1.4, 5.0) * 0.5, 0.2)
+        pose(s, whoosh(0.6, 0.2), 1.5)
+    elif nom == 'bAllee':
+        s += foule(d, 0.02)
+        pose(s, ooh(), 1.2)
+        pose(s, rires(1.4, 0.1), 6.7)
+        pose(s, declic(), 10.2)
+    elif nom == 'bAlliances':
+        pose(s, scintille(1.2, 0.05), 2.8)
+        pose(s, ding(), 4.4)
+        pose(s, scintille(1.2, 0.05), 5.2)
+        pose(s, ding(), 6.8)
+    elif nom == 'bOui':
+        pose(s, ooh(), 1.4)
+        pose(s, scintille(1.2, 0.05), 3.0)
     elif nom == 'bBaiser':
-        pose(s, applaudissements(3.6, 0.22), 1.8)
-        pose(s, scintille(1.5, 0.05), 1.8)
+        pose(s, applaudissements(3.6, 0.22), 2.6)
+        pose(s, scintille(1.5, 0.05), 2.6)
     elif nom == 'bSortie':
-        s += cloches(d, 0.12) + applaudissements(d, 0.15)
-    elif nom == 'bPhotos':
-        for k in (1.6, 3.2, 4.6):
-            pose(s, flash(), k)
+        s += cloches(d, 0.1) + applaudissements(d, 0.12)
+        pose(s, rires(1.6, 0.15), 3.3)
+    elif nom == 'bGateau':
+        pose(s, pof(0.3), 2.95)
+        pose(s, rires(1.2, 0.1), 3.1)
+        pose(s, pof(0.7), 5.0)
+        pose(s, rires(2.4, 0.18), 5.2)
     elif nom == 'bBuffet':
         s += foule(d, 0.06)
-        pose(s, ding(), 1.0)
-    elif nom == 'bDanse':
-        s += foule(d, 0.02)
-    elif nom == 'bGateau':
-        pose(s, applaudissements(2.0, 0.18), 3.0)
+        pose(s, ding(), 0.95)
+        pose(s, ding(), 1.05)
+        pose(s, applaudissements(1.6, 0.12), 1.0)
+        pose(s, rires(1.6, 0.12), 2.8)
+        pose(s, pof(0.2), 4.1)
+        pose(s, rires(2.0, 0.16), 5.8)
+    elif nom == 'bChenille':
+        s += foule(d, 0.05)
+        pose(s, whoosh(0.5, 0.18), 0.2)
+        pose(s, rires(1.6, 0.12), 3.7)
     elif nom == 'bBouquet':
-        pose(s, whoosh(0.9, 0.2), 1.4)
-        pose(s, applaudissements(2.6, 0.2), 3.0)
-    elif nom == 'bFete':
-        s += foule(d, 0.08)
+        pose(s, whoosh(0.9, 0.2), 1.2)
+        pose(s, ooh(), 2.4)
+        pose(s, rires(2.4, 0.2), 3.3)
     elif nom == 'bFin':
         for i in range(6):
             pose(s, crac(0.25), i * 0.9 + 0.1)
             pose(s, paillettes(1.0) * 0.5, i * 0.9 + 0.2)
     return s
-
-
 for nom, t0, t1 in PLAN:
     d = t1 - t0
     s = etape(nom, d)

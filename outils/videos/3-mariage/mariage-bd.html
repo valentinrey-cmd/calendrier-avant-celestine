@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="960" height="640"></canvas>
 <script>
-// Vidéo de l'album « Notre mariage » (juillet 2034).
+// Vidéo de l'album « Notre mariage » (juillet 2034), version comédie.
 // Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé, vos visages en photo sur des personnages entiers, des bulles.
 const W = 960, H = 640;
 const main = document.getElementById('c'), M = main.getContext('2d');
@@ -40,7 +40,7 @@ function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
 const SKIN = '#f2c3a2', SKINL = '#d99b78';
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 // ---------- personnage (même style que les autres vidéos de l'album) ----------
-// o : X,Y (pieds), rot, s, vieux (cheveux blancs), skis (couleur) + pizza (écart des spatules), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+// o : X,Y (pieds), rot, s, vieux ('long' = longs cheveux blancs sur les épaules ; la tête doit être une photo aux cheveux blanchis), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), dos (vu de dos : 1, ou 'long' pour de longs cheveux ; mettre face: null, couleur hairDos), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
 function person(o) {
   x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
   x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
@@ -49,10 +49,15 @@ function person(o) {
     if (o.shorts) { x.fillStyle = SKIN; rr(-16, 0, 32, 140, 8); x.fill(); x.fillStyle = o.shorts; rr(-18, -4, 36, 50, 6); x.fill(); }
     else { x.fillStyle = o.bot || '#26365e'; rr(-16, 0, 32, 142, 6); x.fill(); }
     x.fillStyle = o.feet || (o.shorts ? SKIN : '#2f3238'); x.beginPath(); x.ellipse(side * 6, 144, 24, 12, 0, 0, 7); x.fill();
-    if (o.skis) { x.save(); x.translate(side * 6, 154); x.rotate(-a + (o.pizza || 0) * side); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
+    if (o.skis && !o.pizza) { x.save(); x.translate(side * 6, 154); x.rotate(-a); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
     x.restore();
   };
   leg(-1, o.legL || 0); leg(1, o.legR || 0);
+  if (o.skis && o.pizza) { // le chasse-neige (« la pizza ») vu de face : les spatules se rejoignent en pointe devant, les talons écartés
+    x.strokeStyle = o.skis; x.lineCap = 'round';
+    for (const side of [-1, 1]) { x.lineWidth = 12; x.beginPath(); x.moveTo(side * 112, -32); x.lineTo(side * 8, 36); x.stroke(); x.lineWidth = 8; x.beginPath(); x.moveTo(side * 8, 36); x.lineTo(side * 1, 26); x.stroke(); }
+    x.lineCap = 'butt';
+  }
   if (o.robe) { // robe longue (de mariée ou de soirée), par-dessus les jambes
     x.fillStyle = o.robe; x.beginPath(); x.moveTo(-58, -175); x.lineTo(58, -175); x.quadraticCurveTo(72, -70, 118, 8); x.quadraticCurveTo(0, 22, -118, 8); x.quadraticCurveTo(-72, -70, -58, -175); x.fill();
     x.strokeStyle = 'rgba(0,0,0,.07)'; x.lineWidth = 3; for (const k of [-60, -20, 20, 60]) { x.beginPath(); x.moveTo(k * 0.3, -160); x.quadraticCurveTo(k * 0.8, -60, k * 1.4, 10); x.stroke(); }
@@ -60,7 +65,6 @@ function person(o) {
   if (o.hair) { x.fillStyle = o.hair; x.beginPath(); x.moveTo(-50, -325); x.quadraticCurveTo(-58, -410, 0, -418); x.quadraticCurveTo(58, -410, 52, -325); x.lineTo(40, -262); x.lineTo(-42, -262); x.closePath(); x.fill(); }
   const imF = o.face && IMG[o.face], hT = -292 - (imF ? 92 * imF.height / imF.width : 110) + 8; // haut de la tête
   if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-30, hT + 20); x.quadraticCurveTo(-110, -200, -90, -40); x.lineTo(90, -40); x.quadraticCurveTo(110, -200, 30, hT + 20); x.fill(); }
-  if (o.vieux) { x.fillStyle = '#ececec'; x.beginPath(); x.ellipse(0, (hT - 292) / 2 + 6, 58, (-292 - hT) / 2 + 14, 0, 0, 7); x.fill(); } // cheveux blancs
   x.fillStyle = SKIN; x.fillRect(-12, -298, 24, 22);
   if (o.topSkin) { x.fillStyle = SKIN; rr(-62, -285, 124, 140, 14); x.fill(); if (o.bikini) { x.fillStyle = o.bikini; rr(-50, -262, 44, 30, 10); x.fill(); rr(6, -262, 44, 30, 10); x.fill(); } }
   else { x.fillStyle = o.top; rr(-66, -285, 132, 145, 14); x.fill(); }
@@ -80,19 +84,47 @@ function person(o) {
     x.fillStyle = SKIN; x.strokeStyle = SKINL; x.lineWidth = 2; x.beginPath(); x.arc(0, 116, 16, 0, 7); x.fill(); x.stroke();
     if (o.poles) { x.strokeStyle = '#3a3f4a'; x.lineWidth = 6; x.beginPath(); x.moveTo(0, 110); x.lineTo(0, 300); x.stroke(); x.fillStyle = '#3a3f4a'; x.fillRect(-12, 280, 24, 4); }
     if (o.bouquet && side == 1) { for (const [a2, b2, c2] of [[-14, 126, '#fff'], [12, 124, '#f2a7b5'], [0, 112, '#fff'], [-6, 136, '#f7d6e0'], [10, 138, '#fff']]) { x.fillStyle = c2; circ(a2, b2, 11); } x.fillStyle = '#5f9a4a'; x.fillRect(-4, 140, 8, 34); }
+    if (o.poele && side == 1) { x.fillStyle = '#3a2a1e'; rr(-5, 112, 10, 90, 4); x.fill(); x.fillStyle = '#2a2a2e'; circ(0, 226, 30); x.fillStyle = '#4a4a52'; circ(0, 226, 22); } // la poêle, bien tenue par le manche
     if (o.phone && side == 1) { x.fillStyle = '#1d1d24'; rr(-14, 120, 28, 48, 5); x.fill(); x.fillStyle = '#6fd0ff'; rr(-10, 124, 20, 38, 3); x.fill(); }
     x.restore();
   };
   arm(-1, o.armL ?? 0.25); arm(1, o.armR ?? 0.25);
+  if (o.vieux == 'long') { // ses longs cheveux blancs, du haut du crâne jusque sur les épaules (la photo a déjà les cheveux blanchis)
+    const g = x.createLinearGradient(0, hT, 0, -205); g.addColorStop(0, '#e2e2e6'); g.addColorStop(1, '#cfd0d6'); x.fillStyle = g;
+    x.beginPath(); x.moveTo(0, hT - 4);
+    for (const sd of [1, -1]) { x.quadraticCurveTo(sd * 66, hT + 2, sd * 64, -300); x.quadraticCurveTo(sd * 70, -250, sd * 60, -212); x.quadraticCurveTo(sd * 54, -200, sd * 46, -214); x.quadraticCurveTo(sd * 40, -202, sd * 32, -222); x.lineTo(sd * 28, -300); x.lineTo(0, -300); if (sd == 1) x.lineTo(0, hT - 4); }
+    x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(150,150,165,.35)'; x.lineWidth = 1.6;
+    for (const sd of [-1, 1]) for (const k of [0.2, 0.45, 0.7, 0.9]) { x.beginPath(); x.moveTo(sd * 20 * k, hT + 4); x.quadraticCurveTo(sd * (48 + 14 * k), hT + 30, sd * (32 + 28 * k), -218 - 8 * k); x.stroke(); }
+  }
   const im = o.face && IMG[o.face]; const hw = 92, hh = im ? hw * im.height / im.width : 110;
-  if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
+  if (o.dos) { // vu de dos : l'arrière de la tête (cheveux), longs cheveux sur le dos si dos == 'long'
+    x.fillStyle = SKIN; x.beginPath(); x.ellipse(-44, -336, 8, 13, 0, 0, 7); x.ellipse(44, -336, 8, 13, 0, 0, 7); x.fill(); // les oreilles
+    if (o.dos == 'long') { x.fillStyle = o.hairDos || '#3a2a1e'; x.beginPath(); x.ellipse(0, -340, 45, 53, 0, 0, 7); x.fill(); }
+    else { // cheveux courts : la nuque reste visible sous des cheveux bien coupés
+      x.fillStyle = SKIN; x.beginPath(); x.ellipse(0, -340, 41, 52, 0, 0, 7); x.fill();
+      x.fillStyle = o.hairDos || '#3a2a1e'; x.beginPath(); x.moveTo(-43, -356); x.quadraticCurveTo(-36, -346, -24, -344); x.quadraticCurveTo(0, -330, 24, -344); x.quadraticCurveTo(36, -346, 43, -356); x.lineTo(43, -400); x.lineTo(-43, -400); x.closePath(); x.fill();
+    }
+    if (o.dos == 'long') { x.beginPath(); x.moveTo(-44, -350); x.quadraticCurveTo(-50, -270, -40, -226); x.quadraticCurveTo(0, -214, 40, -226); x.quadraticCurveTo(50, -270, 44, -350); x.fill(); }
+    x.strokeStyle = 'rgba(0,0,0,.15)'; x.lineWidth = 2; for (const k of [-24, -8, 8, 24]) { x.beginPath(); x.moveTo(k * 0.6, -380); x.quadraticCurveTo(k * 1.1, -340, k, o.dos == 'long' ? -232 : -342); x.stroke(); }
+    if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-36, -380); x.quadraticCurveTo(0, -396, 36, -380); x.quadraticCurveTo(70, -250, 64, -120); x.quadraticCurveTo(0, -104, -64, -120); x.quadraticCurveTo(-70, -250, -36, -380); x.fill(); x.fillStyle = '#fff'; for (let k = -2; k <= 2; k++) circ(k * 12, -384, 5); } // le voile qui tombe dans son dos (et le peigne de fleurs)
+  } else if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
   else { // les copains : un visage dessiné (cheveux, yeux, sourire)
     x.fillStyle = SKIN; circ(0, -340, 46);
     x.fillStyle = o.hair || '#3a2a1e'; x.beginPath(); x.ellipse(0, -368, 48, 26, 0, Math.PI, 0); x.fill();
     x.fillStyle = '#2a1e18'; circ(-16, -342, 5); circ(16, -342, 5);
     x.strokeStyle = '#a0503c'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.arc(0, -330, 16, 0.25, Math.PI - 0.25); x.stroke(); x.lineCap = 'butt';
   }
-  if (o.bonnet) { x.fillStyle = o.bonnet; x.beginPath(); x.ellipse(0, hT + 30, 50, 36, 0, Math.PI, 0); x.fill(); x.fillStyle = 'rgba(255,255,255,.85)'; rr(-52, hT + 22, 104, 14, 6); x.fill(); x.fillStyle = '#fff'; circ(0, hT - 8, 12); }
+  if (o.bonnet) { // bonnet en laine enfoncé sur la tête : il couvre les cheveux jusqu'au front (revers côtelé + pompon)
+    const hh2 = imF ? 92 * imF.height / imF.width : 110, bas = hT + hh2 * 0.27, haut = hT - 6;
+    x.fillStyle = o.bonnet; x.beginPath(); x.moveTo(-51, bas - 8); x.bezierCurveTo(-56, haut - 18, 56, haut - 18, 51, bas - 8); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.10)'; x.beginPath(); x.moveTo(20, bas - 8); x.bezierCurveTo(46, haut + 6, 56, haut + 10, 51, bas - 8); x.closePath(); x.fill(); // ombre sur le côté
+    x.strokeStyle = 'rgba(0,0,0,.10)'; x.lineWidth = 2; for (const k of [-30, -10, 10, 30]) { x.beginPath(); x.moveTo(k * 0.35, haut - 6); x.quadraticCurveTo(k * 1.1, haut + 20, k * 1.3, bas - 10); x.stroke(); } // les mailles
+    x.fillStyle = o.bonnet2 || o.bonnet; rr(-55, bas - 26, 110, 28, 12); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.12)'; for (let k = -50; k <= 50; k += 7) x.fillRect(k, bas - 24, 2.5, 24); // les côtes du revers
+    x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(-52, bas - 1, 104, 3); // son ombre sur le front
+    x.fillStyle = o.pompon || '#fff'; for (let k = 0; k < 9; k++) { const a = k * 0.7; circ(Math.cos(a) * 8, haut - 18 + Math.sin(a) * 7, 8); } circ(0, haut - 18, 11);
+  }
   if (o.helmet) { x.fillStyle = o.helmet; x.beginPath(); x.ellipse(0, -372, 56, 40, 0, Math.PI, 0); x.fill(); x.fillRect(-58, -374, 116, 10); }
   if (o.mask) {
     x.fillStyle = 'rgba(140,220,255,.35)'; x.strokeStyle = '#ff5a3c'; x.lineWidth = 8; rr(-40, -362, 80, 38, 14); x.fill(); x.stroke();
@@ -123,16 +155,20 @@ const walk = (u, sp = 6) => Math.sin(u * sp) * 0.28;
 const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
 
 // =====================================================================
-//  LES DÉCORS DU MARIAGE (u = temps dans la scène, D = durée)
+//  NOTRE MARIAGE (juillet 2034) : version comédie
 // =====================================================================
 const MARIEE = { ...C, top: '#ffffff', robe: '#ffffff', voile: 1 };
 const MARIE = { ...V, top: '#1d1d24', bot: '#1d1d24', costume: '#d98aa8' };
-const PRETRE = { face: null, hair: '#bdbdbd', top: '#f4f0e6', robe: '#f4f0e6', costume: '#c9a03a' }; // l'étole dorée
-const INVITES = [
-  { face: null, hair: '#3a2a1e', top: '#5a7ad6', bot: '#2a2a33' }, { face: null, hair: '#8a5a2a', top: '#e8a0b8', robe: '#e8a0b8' },
-  { face: null, hair: '#1a1410', top: '#3a8a6a', bot: '#2a2a33' }, { face: null, hair: '#c9a060', top: '#f2c35a', robe: '#f2c35a' },
-  { face: null, hair: '#2a1e18', top: '#7a4a9a', bot: '#2a2a33' }, { face: null, hair: '#bdbdbd', top: '#9aa0a8', bot: '#3a3f4a' },
-];
+const PRETRE = { face: null, hair: '#bdbdbd', top: '#f4f0e6', robe: '#f4f0e6', costume: '#c9a03a' };
+// les copains, avec leurs vraies têtes
+const AMIS = {
+  noemie: { face: 'noemie', top: '#e8a0b8', robe: '#e8a0b8' }, emma: { face: 'emma', top: '#7ab0e0', robe: '#7ab0e0' }, nora: { face: 'nora', top: '#f2c35a', robe: '#f2c35a' },
+  eya: { face: 'eya', top: '#9a7ad0', robe: '#9a7ad0' }, erika: { face: 'erika', top: '#5ab07a', robe: '#5ab07a' }, edgar: { face: 'edgar', top: '#3a5a8a', bot: '#2a2a33', costume: '#f2c35a' },
+};
+window.ready = Promise.all([window.ready, load('album', '../../../2026/media/album/f_mariage.jpg'),
+  load('edgar', 'edgar-detoure.webp'), ...['noemie', 'emma', 'nora', 'eya', 'erika'].map(n => load(n, '../../../2026/media/persos/detoures/' + n + '.webp'))]);
+function P(o) { if (o.Y > 470 && !o.rot) { x.fillStyle = 'rgba(30,15,10,.16)'; x.beginPath(); x.ellipse(o.X, o.Y + 4, 70 * (o.s || 1), 12 * (o.s || 1), 0, 0, 7); x.fill(); } person(o); }
+const ami = (n, o) => P({ ...AMIS[n], s: 0.46, ...o });
 function petales(u, n = 40, seed = 5, cols = ['#f7c6d4', '#ffffff', '#f2a7b5']) {
   const R = rand(seed);
   for (let i = 0; i < n; i++) { const X = (R() * W + Math.sin(u * 1.2 + i) * 30) % W, Y = (R() * H + u * 50 * (0.6 + R())) % H; x.save(); x.translate(X, Y); x.rotate(u * 2 + i); x.fillStyle = cols[i % cols.length]; x.beginPath(); x.ellipse(0, 0, 6, 3.5, 0, 0, 7); x.fill(); x.restore(); }
@@ -142,236 +178,318 @@ function coeurs(X, Y, k, n = 8) {
   for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - n / 2) * 0.35, r = k * 220; x.font = `${22 + (i % 3) * 8}px sans-serif`; x.textAlign = 'center'; x.fillText(['❤️', '💕', '💖'][i % 3], X + Math.cos(a) * r, Y + Math.sin(a) * r); }
   x.restore();
 }
-function guirlande(y, u, n = 24) {
-  x.strokeStyle = 'rgba(40,30,20,.5)'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= n; i++) { const X = i * W / n, Y = y + Math.sin(i * Math.PI / 4) * 18; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke();
+function bouquetFleurs(X, Y, s = 1) { x.save(); x.translate(X, Y); x.scale(s, s); x.fillStyle = '#5f9a4a'; x.fillRect(-4, 0, 8, 30); for (const [a, b, c] of [[-14, -4, '#fff'], [12, -6, '#f2a7b5'], [0, -16, '#fff'], [-6, 8, '#f7d6e0'], [10, 6, '#fff']]) { x.fillStyle = c; circ(a, b, 11); } x.restore(); }
+function guirlande(y, u, n = 24, amp = 18) {
+  x.strokeStyle = 'rgba(40,30,20,.5)'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= n; i++) { const X = i * W / n, Y = y + Math.sin(i * Math.PI / 4) * amp; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke();
   x.save(); x.globalCompositeOperation = 'lighter';
-  for (let i = 0; i <= n; i++) { const X = i * W / n, Y = y + Math.sin(i * Math.PI / 4) * 18 + 6; glow(X, Y, 18, '#ffd88a', 0.6 + 0.3 * Math.sin(u * 3 + i)); x.fillStyle = '#fff4c8'; circ(X, Y, 3.5); }
+  for (let i = 0; i <= n; i++) { const X = i * W / n, Y = y + Math.sin(i * Math.PI / 4) * amp + 6; glow(X, Y, 18, '#ffd88a', 0.55 + 0.3 * Math.sin(u * 3 + i)); x.fillStyle = '#fff4c8'; circ(X, Y, 3.5); }
   x.restore();
-}
-function eglise(X, Y, s, u) {
-  x.save(); x.translate(X, Y); x.scale(s, s);
-  x.fillStyle = '#e9dfc8'; x.fillRect(-200, -260, 400, 260); x.fillRect(-60, -470, 120, 220);
-  x.fillStyle = '#8a6a5a'; x.beginPath(); x.moveTo(-230, -255); x.lineTo(0, -380); x.lineTo(230, -255); x.fill(); x.beginPath(); x.moveTo(-72, -465); x.lineTo(0, -600); x.lineTo(72, -465); x.fill();
-  x.fillStyle = '#c9a03a'; x.fillRect(-3, -660, 6, 64); x.fillRect(-20, -640, 40, 6); // la croix
-  x.fillStyle = '#5a7ab0'; x.beginPath(); x.arc(0, -400, 30, 0, 7); x.fill(); x.strokeStyle = '#c9a03a'; x.lineWidth = 4; for (let i = 0; i < 8; i++) { x.beginPath(); x.moveTo(0, -400); x.lineTo(Math.cos(i * Math.PI / 4) * 30, -400 + Math.sin(i * Math.PI / 4) * 30); x.stroke(); } // la rosace
-  x.fillStyle = '#5a3a22'; x.beginPath(); x.moveTo(-55, 0); x.lineTo(-55, -120); x.arc(0, -120, 55, Math.PI, 0); x.lineTo(55, 0); x.fill(); // la porte
-  for (const fx of [-150, 110]) { x.fillStyle = '#7a9ad0'; x.beginPath(); x.moveTo(fx, -60); x.lineTo(fx, -170); x.arc(fx + 20, -170, 20, Math.PI, 0); x.lineTo(fx + 40, -60); x.fill(); }
-  // la cloche qui sonne
-  x.save(); x.translate(0, -470 + 60); x.rotate(Math.sin(u * 5) * 0.4); x.fillStyle = '#c9a03a'; x.beginPath(); x.moveTo(-18, 0); x.quadraticCurveTo(-20, -34, 0, -36); x.quadraticCurveTo(20, -34, 18, 0); x.fill(); x.restore();
-  x.restore();
-}
-function interieurEglise(u) {
-  x.fillStyle = vgrad([[0, '#d8c8a8'], [1, '#b8a888']]); x.fillRect(0, 0, W, H);
-  // les vitraux colorés et la lumière qui tombe
-  const VIT = ['#e04a5a', '#4a7ae0', '#f2c35a', '#5ab07a', '#a05ad0'];
-  for (let i = 0; i < 4; i++) { const X = 90 + i * (i < 2 ? 140 : 140) + (i >= 2 ? 360 : 0); x.fillStyle = '#5a4a3a'; x.beginPath(); x.moveTo(X - 34, 300); x.lineTo(X - 34, 120); x.arc(X, 120, 34, Math.PI, 0); x.lineTo(X + 34, 300); x.fill(); for (let k = 0; k < 6; k++) { x.fillStyle = VIT[(i + k) % 5]; x.fillRect(X - 28 + (k % 2) * 28, 110 + Math.floor(k / 2) * 62, 26, 58); } }
-  x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { x.fillStyle = 'rgba(255,230,180,.08)'; const X = 90 + i * 140 + (i >= 2 ? 360 : 0); x.beginPath(); x.moveTo(X - 30, 150); x.lineTo(X + 30, 150); x.lineTo(X + 160, 640); x.lineTo(X + 40, 640); x.fill(); } x.restore();
-  // l'autel au fond, avec les cierges
-  x.fillStyle = '#f4efe2'; x.fillRect(400, 300, 160, 70); x.fillStyle = '#c9a03a'; x.fillRect(476, 220, 8, 70); x.fillRect(460, 240, 40, 6);
-  for (const X of [420, 540]) { x.fillStyle = '#fff'; x.fillRect(X - 4, 270, 8, 30); x.save(); x.globalCompositeOperation = 'lighter'; glow(X, 266, 18 + Math.sin(u * 9 + X) * 2, '#ffcf70', 0.8); x.restore(); }
-  // l'allée et son tapis rouge, les bancs
-  x.fillStyle = '#a89878'; x.fillRect(0, 370, W, 270);
-  x.fillStyle = '#b03a3a'; x.beginPath(); x.moveTo(440, 370); x.lineTo(520, 370); x.lineTo(640, 640); x.lineTo(320, 640); x.fill();
-  for (let r = 0; r < 4; r++) { const y = 400 + r * 56, k = (y - 370) / 270; x.fillStyle = '#6b4a2a'; x.fillRect(40 - k * 60, y, 370 - k * 70, 26); x.fillRect(550 + k * 90, y, 370 - k * 70, 26);
-    x.fillStyle = '#fff'; circ(420 - k * 110, y + 4, 9); circ(540 + k * 110, y + 4, 9); } // nœuds blancs au bout des bancs
-}
-function salle(u, nuit = true) {
-  x.fillStyle = nuit ? vgrad([[0, '#1c1430'], [1, '#3a2440']]) : vgrad([[0, '#f6efe2'], [1, '#e8dcc6']]); x.fillRect(0, 0, W, H);
-  guirlande(80, u); guirlande(150, u + 1);
-  x.fillStyle = nuit ? '#4a3040' : '#cdb89a'; x.fillRect(0, 470, W, 170);
 }
 
+// ---------- l'église, dehors : pierre, clocher, rosace, marches, arche de fleurs ----------
+function egliseDehors(u, cloche = 1) {
+  x.fillStyle = vgrad([[0, '#6fb0e8'], [1, '#e2f2fa']], 0, 420); x.fillRect(0, 0, W, H);
+  glow(820, 90, 220, '#fff6d0', 0.6); nuages(60, u, 6, 'rgba(255,255,255,.85)', 7, 4);
+  arbre(70, 480, 1.6, '#5a9448'); arbre(900, 480, 1.7, '#66a456');
+  const pierre = '#e6dcc6', ombre = '#cfc3a8';
+  x.fillStyle = pierre; x.fillRect(260, 230, 440, 250); x.fillStyle = ombre; for (let r = 0; r < 10; r++) for (let c = 0; c < 11; c++) x.fillRect(262 + c * 40 + (r % 2) * 20, 232 + r * 25, 38, 1.5);
+  x.fillStyle = '#7a6a64'; x.beginPath(); x.moveTo(240, 236); x.lineTo(480, 120); x.lineTo(720, 236); x.fill();
+  x.fillStyle = pierre; x.fillRect(420, 40, 120, 200); x.fillStyle = '#7a6a64'; x.beginPath(); x.moveTo(410, 44); x.lineTo(480, -60); x.lineTo(550, 44); x.fill(); // le clocher
+  x.fillStyle = '#3a3230'; x.beginPath(); x.moveTo(456, 150); x.lineTo(456, 104); x.arc(480, 104, 24, Math.PI, 0); x.lineTo(504, 150); x.fill();
+  x.save(); x.translate(480, 116); x.rotate(Math.sin(u * 5) * 0.5 * cloche); x.fillStyle = '#c9a03a'; x.beginPath(); x.moveTo(-16, 0); x.quadraticCurveTo(-18, -30, 0, -32); x.quadraticCurveTo(18, -30, 16, 0); x.fill(); x.restore();
+  x.fillStyle = '#3a5aa0'; circ(480, 290, 38); const VC = ['#e04a5a', '#f2c35a', '#5ab07a', '#9a6ad0']; for (let i = 0; i < 8; i++) { x.fillStyle = VC[i % 4]; x.beginPath(); x.moveTo(480, 290); x.arc(480, 290, 34, i * Math.PI / 4, (i + 1) * Math.PI / 4); x.fill(); } x.strokeStyle = '#c9a03a'; x.lineWidth = 4; x.beginPath(); x.arc(480, 290, 38, 0, 7); x.stroke();
+  x.fillStyle = '#5a3a22'; x.beginPath(); x.moveTo(430, 480); x.lineTo(430, 380); x.arc(480, 380, 50, Math.PI, 0); x.lineTo(530, 480); x.fill(); x.fillStyle = '#4a2e18'; x.fillRect(478, 340, 4, 140);
+  for (const fx of [300, 610]) { x.fillStyle = '#4a6aa8'; x.beginPath(); x.moveTo(fx, 440); x.lineTo(fx, 330); x.arc(fx + 25, 330, 25, Math.PI, 0); x.lineTo(fx + 50, 440); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(fx + 6, 330, 8, 100); }
+  x.strokeStyle = '#7a9a5a'; x.lineWidth = 8; x.beginPath(); x.arc(480, 400, 80, Math.PI, 0); x.stroke(); // l'arche de fleurs
+  const R = rand(4); for (let i = 0; i < 26; i++) { const a = Math.PI + (i / 25) * Math.PI; x.fillStyle = ['#fff', '#f2a7b5', '#f7d6e0'][i % 3]; circ(480 + Math.cos(a) * 80 + (R() - 0.5) * 8, 400 + Math.sin(a) * 80 + (R() - 0.5) * 8, 9); }
+  x.fillStyle = '#d8ccb4'; x.fillRect(380, 480, 200, 12); x.fillRect(360, 492, 240, 12); // les marches
+  x.fillStyle = '#d9cfb8'; x.fillRect(0, 504, W, 136); x.fillStyle = '#cfc4ac'; x.beginPath(); x.moveTo(400, 504); x.lineTo(560, 504); x.lineTo(660, 640); x.lineTo(300, 640); x.fill();
+}
+// ---------- l'église, dedans : colonnes, arcs, vitraux, rayons de lumière, tapis rouge ----------
+function egliseDedans(u) {
+  x.fillStyle = vgrad([[0, '#c8b898'], [1, '#a89878']]); x.fillRect(0, 0, W, H);
+  for (let k = 3; k >= 0; k--) { // la nef : arcs et colonnes qui fuient vers l'autel
+    const s = 0.5 + k * 0.17, w = 760 * s, top = 360 - 300 * s;
+    x.strokeStyle = `rgba(120,100,80,${0.25 + k * 0.1})`; x.lineWidth = 6 * s; x.beginPath(); x.moveTo(480 - w / 2, 360); x.lineTo(480 - w / 2, top + w * 0.25); x.quadraticCurveTo(480 - w / 2, top, 480, top - w * 0.05); x.quadraticCurveTo(480 + w / 2, top, 480 + w / 2, top + w * 0.25); x.lineTo(480 + w / 2, 360); x.stroke();
+    x.fillStyle = `rgb(${200 - k * 12},${186 - k * 12},${160 - k * 12})`; x.fillRect(480 - w / 2 - 14 * s, top + w * 0.2, 28 * s, 360 - top - w * 0.2); x.fillRect(480 + w / 2 - 14 * s, top + w * 0.2, 28 * s, 360 - top - w * 0.2);
+  }
+  const VIT = ['#e04a5a', '#4a7ae0', '#f2c35a', '#5ab07a', '#a05ad0'];
+  for (const X of [400, 480, 560]) { x.fillStyle = '#4a3a30'; x.beginPath(); x.moveTo(X - 24, 250); x.lineTo(X - 24, 150); x.arc(X, 150, 24, Math.PI, 0); x.lineTo(X + 24, 250); x.fill(); for (let k = 0; k < 6; k++) { x.fillStyle = VIT[(X / 80 + k) % 5]; x.fillRect(X - 19 + (k % 2) * 19, 140 + Math.floor(k / 2) * 36, 18, 34); } }
+  x.save(); x.globalCompositeOperation = 'lighter'; for (const X of [400, 480, 560]) { x.fillStyle = 'rgba(255,230,180,.07)'; x.beginPath(); x.moveTo(X - 20, 170); x.lineTo(X + 20, 170); x.lineTo(X + 180 + Math.sin(u) * 10, 640); x.lineTo(X + 40, 640); x.fill(); } x.restore();
+  x.fillStyle = '#f4efe2'; x.fillRect(410, 300, 140, 64); x.fillStyle = '#c9a03a'; x.fillRect(410, 300, 140, 6); x.fillRect(476, 236, 8, 64); x.fillRect(462, 252, 36, 6); // l'autel
+  for (const X of [425, 535]) { x.fillStyle = '#fff'; x.fillRect(X - 4, 270, 8, 30); x.save(); x.globalCompositeOperation = 'lighter'; glow(X, 266, 18 + Math.sin(u * 9 + X) * 2, '#ffcf70', 0.8); x.restore(); }
+  x.fillStyle = '#a08a6a'; x.fillRect(0, 360, W, 280); x.fillStyle = 'rgba(0,0,0,.05)'; for (let i = 0; i < 9; i++) x.fillRect(0, 380 + i * 30, W, 2);
+  x.fillStyle = '#a8323a'; x.beginPath(); x.moveTo(450, 364); x.lineTo(510, 364); x.lineTo(650, 640); x.lineTo(310, 640); x.fill();
+  x.fillStyle = '#c9a03a'; x.beginPath(); x.moveTo(450, 364); x.lineTo(452, 364); x.lineTo(314, 640); x.lineTo(310, 640); x.fill(); x.beginPath(); x.moveTo(508, 364); x.lineTo(510, 364); x.lineTo(650, 640); x.lineTo(646, 640); x.fill();
+}
+const RANG = r => 400 + r * 58; // haut du dossier de chaque rangée
+function banc(r) {
+  const y = RANG(r), k = (y - 364) / 276; x.fillStyle = '#6b4a2a'; x.fillRect(30 - k * 60, y, 380 - k * 90, 24); x.fillRect(560 + k * 70, y, 380 - k * 90, 24); x.fillStyle = '#5a3a20'; x.fillRect(30 - k * 60, y + 24, 380 - k * 90, 8); x.fillRect(560 + k * 70, y + 24, 380 - k * 90, 8);
+  x.fillStyle = '#fff'; circ(412 - k * 120, y + 4, 10); circ(556 + k * 120, y + 4, 10); x.fillStyle = '#f2a7b5'; circ(412 - k * 120, y + 4, 4); circ(556 + k * 120, y + 4, 4);
+}
+function assis(o, r) { // un invité assis : on ne voit que le haut du corps au-dessus du dossier de sa rangée
+  const y = RANG(r), s = 0.34 + r * 0.05; x.save(); x.beginPath(); x.rect(0, 0, W, y + 2); x.clip(); person({ ...o, s, Y: y + 6 + 150 * s }); x.restore();
+}
+// ---------- la réception : jardin de nuit, grange éclairée, guirlandes ----------
+function reception(u, piste) {
+  x.fillStyle = vgrad([[0, '#141838'], [1, '#3a2a50']]); x.fillRect(0, 0, W, H);
+  const R = rand(5); for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,255,255,${0.3 + R() * 0.5})`; circ(R() * W, R() * 200, R() * 1.4); }
+  x.fillStyle = '#1e2a24'; for (let i = 0; i < 12; i++) circ(i * 90, 300, 70);
+  x.fillStyle = '#8a7a64'; x.fillRect(240, 200, 480, 240); x.fillStyle = '#5a4a3a'; x.beginPath(); x.moveTo(220, 206); x.lineTo(480, 120); x.lineTo(740, 206); x.fill();
+  x.fillStyle = '#ffd27a'; x.fillRect(400, 300, 160, 140); x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 370, 200, '#ffb547', 0.4); x.restore();
+  guirlande(110, u, 20, 26); guirlande(170, u + 1, 24, 18);
+  x.fillStyle = piste ? '#3a2a30' : '#2f4a30'; x.fillRect(0, 440, W, 200);
+  if (piste) { // parquet de bal, et des taches de lumière qui glissent doucement
+    x.fillStyle = '#4a3428'; x.fillRect(0, 440, W, 200); x.fillStyle = 'rgba(0,0,0,.12)'; for (let j = 0; j < 8; j++) x.fillRect(0, 440 + j * 25, W, 2);
+    x.save(); x.globalCompositeOperation = 'lighter'; [['#ff7ac0', 0], ['#7ac8ff', 2.1], ['#ffd86a', 4.2]].forEach(([c, p]) => { x.save(); x.translate(480 + Math.sin(u * 0.7 + p) * 340, 560 + Math.cos(u * 0.5 + p) * 40); x.scale(1, 0.3); glow(0, 0, 150, c, 0.3); x.restore(); }); x.restore(); }
+}
+
+// ---------- les étapes ----------
 function sIntro(u, D) {
   x.fillStyle = vgrad([[0, '#fbeff2'], [1, '#f2d8e0']]); x.fillRect(0, 0, W, H);
   petales(u, 50, 3);
-  // les deux alliances qui s'emboîtent
   const k = ease(u / 2.2);
-  x.lineWidth = 12; for (const [dx, col] of [[-1, '#d6a83c'], [1, '#e8c25a']]) { x.strokeStyle = col; x.beginPath(); x.ellipse(480 + dx * lerp(120, 26, k), 330, 52, 52, 0, 0, 7); x.stroke(); }
-  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 300, 60, '#ffffff', 0.6 * smooth(2.0, 2.4, u) * (1 - smooth(2.6, 3.4, u))); x.restore();
+  x.lineWidth = 12; for (const [dx, col] of [[-1, '#d6a83c'], [1, '#e8c25a']]) { x.strokeStyle = col; x.beginPath(); x.ellipse(480 + dx * lerp(120, 26, k), 340, 52, 52, 0, 0, 7); x.stroke(); }
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 310, 60, '#ffffff', 0.6 * smooth(2.0, 2.4, u) * (1 - smooth(2.6, 3.4, u))); x.restore();
   x.save(); x.globalAlpha = smooth(0.4, 1.4, u); x.textAlign = 'center'; x.fillStyle = '#8a3a5a'; x.font = 'italic 600 70px "Crimson Text"'; x.fillText('Le grand oui', W / 2, 150);
   x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('CÉLESTINE & VALENTIN · JUILLET 2034', W / 2, 186); x.restore();
 }
-function sEglise(u, D) {
-  x.fillStyle = vgrad([[0, '#7ab4ea'], [1, '#e6f2fa']], 0, 420); x.fillRect(0, 0, W, H);
-  glow(800, 110, 200, '#fff6d0', 0.7);
-  arbre(90, 470, 1.4, '#5f9a4a'); arbre(880, 470, 1.5, '#6aa858');
-  eglise(480, 470, 0.72, u);
-  x.fillStyle = '#d9cfb8'; x.fillRect(0, 470, W, 170); x.fillStyle = '#cfc4ac'; x.beginPath(); x.moveTo(440, 470); x.lineTo(520, 470); x.lineTo(600, 640); x.lineTo(360, 640); x.fill();
-}
-
-// =====================================================================
-//  LES ÉTAPES
-// =====================================================================
 function bPrepa(u, D) {
-  // l'écran coupé en deux : elle met sa robe, il noue sa cravate
+  // écran coupé : elle, sereine, coiffée par Emma… lui, ligoté par sa propre cravate
   x.fillStyle = vgrad([[0, '#fbeff2'], [1, '#f2d8e0']]); x.fillRect(0, 0, W / 2, H);
   x.fillStyle = vgrad([[0, '#e8eef6'], [1, '#cfdbe8']]); x.fillRect(W / 2, 0, W / 2, H);
-  for (const X of [240, 720]) { x.fillStyle = '#c9a03a'; x.beginPath(); x.ellipse(X + 110, 280, 62, 92, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(220,235,250,.9)'; x.beginPath(); x.ellipse(X + 110, 280, 52, 82, 0, 0, 7); x.fill(); } // miroirs
-  person({ ...MARIEE, X: 220, Y: 640, s: 0.6, armL: 0.3 + Math.sin(u * 3) * 0.2, armR: 2.4 });
-  person({ ...MARIE, X: 690, Y: 640, s: 0.64, armL: 2.6 + Math.sin(u * 8) * 0.15, armR: 2.6 - Math.sin(u * 8) * 0.15 });
+  for (const X of [60, 540]) { x.fillStyle = '#c9a03a'; x.beginPath(); x.ellipse(X + 70, 230, 66, 96, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(220,235,250,.9)'; x.beginPath(); x.ellipse(X + 70, 230, 56, 86, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.ellipse(X + 50, 200, 10, 40, 0.3, 0, 7); x.fill(); }
+  x.fillStyle = '#e8d8c8'; x.fillRect(0, 520, W / 2, 120); x.fillStyle = '#c8d4e0'; x.fillRect(W / 2, 520, W / 2, 120);
+  P({ ...MARIEE, X: 260, Y: 640, s: 0.6, armL: 0.3, armR: 0.4 });
+  ami('emma', { X: 390, Y: 640, s: 0.5, armL: 2.4 + Math.sin(u * 6) * 0.2, armR: 0.3 });
+  const ajuste = u > 1.0 && u < 3.4; // il ajuste sa cravate devant le miroir, un peu stressé
+  P({ ...MARIE, X: 720, Y: 640, s: 0.64, armL: ajuste ? 2.3 + Math.sin(u * 8) * 0.12 : 0.3, armR: ajuste ? 2.3 - Math.sin(u * 8) * 0.12 : 0.3, rot: u > 3.6 ? Math.sin(u * 3) * 0.03 : 0 });
   x.fillStyle = '#fff'; x.fillRect(W / 2 - 3, 0, 6, H);
-  B(u, 0.5, 2.8, 'Je suis prête… 🥹', 220, 320);
-  B(u, 2.8, D - 0.2, 'Cette cravate !!! 😰', 690, 300);
+  B(u, 0.4, 2.6, 'Je suis prête 🥹', 260, 320);
+  B(u, 3.6, D - 0.2, 'Je suis prêt… je crois 😅', 720, 300);
 }
-function bEglise(u, D) {
-  sEglise(u, D);
-  INVITES.slice(0, 4).forEach((o, i) => person({ ...o, X: [110, 200, 760, 850][i], Y: 640, s: 0.46, armL: 0.3, armR: 0.3 + (i % 2) * 0.3 }));
-  person({ ...MARIE, X: 480, Y: 610, s: 0.5, armL: 0.3, armR: 0.3, rot: Math.sin(u * 4) * 0.015 });
-  B(u, 0.6, 2.8, 'Les cloches sonnent… 🔔', 480, 340);
-  B(u, 3.0, D - 0.2, 'Elle arrive !! 😍', 200, 380);
+function bCourse(u, D) {
+  // il est en retard : il traverse Lyon en courant, Fourvière au loin
+  x.fillStyle = vgrad([[0, '#7ab4ea'], [1, '#e6f2fa']], 0, 420); x.fillRect(0, 0, W, H);
+  x.fillStyle = '#8aa870'; x.beginPath(); x.moveTo(0, 300); x.quadraticCurveTo(300, 170, 640, 260); x.lineTo(W, 300); x.lineTo(W, 440); x.lineTo(0, 440); x.fill();
+  x.fillStyle = '#f2ece0'; x.fillRect(300, 150, 120, 60); x.fillRect(304, 120, 16, 40); x.fillRect(400, 120, 16, 40); x.fillRect(340, 130, 40, 30); x.fillStyle = '#c9a03a'; x.fillRect(356, 104, 8, 26); // Fourvière
+  const dx = (u * 420) % 230;
+  for (let i = -1; i < 6; i++) { const X = i * 230 - dx; x.fillStyle = ['#e8d8b8', '#f2e2c4', '#e2d0ae'][((i % 3) + 3) % 3]; x.fillRect(X, 220, 220, 260); x.fillStyle = '#7a8aa0'; x.fillRect(X - 4, 210, 228, 14); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { x.fillStyle = '#5a6a80'; x.fillRect(X + 16 + c * 52, 240 + r * 56, 30, 40); } }
+  x.fillStyle = '#9a9690'; x.fillRect(0, 480, W, 160); x.fillStyle = '#b8b2a8'; x.fillRect(0, 470, W, 14); for (let i = 0; i < 14; i++) { x.fillStyle = '#fff'; x.fillRect(i * 90 - (u * 600) % 90, 560, 50, 6); }
+  x.fillStyle = '#2a2a33'; x.beginPath(); x.roundRect(760, 40, 170, 60, 10); x.fill(); x.fillStyle = '#ff4a4a'; x.font = '700 40px "Courier New", monospace'; x.textAlign = 'center'; x.fillText('14:' + String(56 + Math.min(3, Math.floor(u / 1.5))).padStart(2, '0'), 845, 84); // l'horloge
+  const st = Math.sin(u * 16);
+  P({ ...MARIE, X: 420, Y: 630 - Math.abs(st) * 14, s: 0.6, rot: 0.12, legL: st * 0.9, legR: -st * 0.9, armL: 1.2 - st, armR: 1.2 + st });
+  B(u, 0.4, 2.6, 'JE SUIS EN RETAAARD !! 🏃‍♂️💨', 420, 290);
+  bigWord('14 H 59 !', 680, 220, (u - 3.0) / 1.6, '#ff5a5a');
+}
+function bArrivee(u, D) {
+  egliseDehors(u);
+  ami('nora', { X: 150, Y: 640, armL: 0.3, armR: u > 1 ? 2.4 : 0.3 }); ami('edgar', { X: 250, Y: 640, armL: 0.3, armR: 0.3 }); ami('erika', { X: 720, Y: 640, armL: 0.3, armR: 0.3 }); ami('eya', { X: 820, Y: 640, armL: 0.3, armR: 0.3 });
+  const k = smooth(0.2, 1.6, u), la = u > 1.6, souffle = la ? Math.sin(u * 10) * 0.05 : 0;
+  P({ ...MARIE, X: lerp(-80, 480, k), Y: 640, s: 0.6, rot: (la ? 0.16 : 0) + souffle, armL: la ? 1.0 : 1.2, armR: la ? 1.0 : 1.4 });
+  if (la) { x.fillStyle = '#9ad8ff'; for (let i = 0; i < 3; i++) { x.beginPath(); x.ellipse(520 + i * 12, 420 + ((u * 60 + i * 20) % 50), 4, 7, 0, 0, 7); x.fill(); } } // la sueur
+  B(u, 0.8, 2.6, 'T’es en retard !!! 😤', 150, 380);
+  B(u, 2.8, D - 0.2, 'Je… suis… là ! 😮‍💨', 480, 300);
 }
 function bAllee(u, D) {
-  interieurEglise(u);
-  person({ ...MARIE, X: 500, Y: 375, s: 0.3, armL: 0.2, armR: 0.2 });
-  person({ ...PRETRE, X: 450, Y: 365, s: 0.28, armL: 0.6, armR: 0.6 });
-  // elle remonte l'allée (avec son papa)
-  const k = smooth(0.3, D - 0.6, u), Y = lerp(720, 470, k), s = lerp(0.62, 0.4, k), st = walk(u, 4) * 0.5;
-  person({ face: null, hair: '#9a9a9a', top: '#2a2a33', bot: '#2a2a33', costume: '#3a5a8a', X: 420 - k * 20, Y, s, armL: 0.2, armR: 0.5, legL: st, legR: -st });
-  person({ ...MARIEE, X: 520 - k * 20, Y, s: s * 0.95, armL: 0.6, armR: 0.6, bouquet: 1 });
+  // une longue marche (sur « Ordinary » depuis le début) : tout le monde se retourne, il pleure… et elle aussi
+  egliseDedans(u);
+  person({ ...PRETRE, X: 450, Y: 368, s: 0.3, armL: 0.6, armR: 0.6 });
+  person({ ...MARIE, X: 512, Y: 375, s: 0.3, armL: u > 4 ? 1.9 : 0.2, armR: 0.2 }); // il s'essuie les yeux
+  const film = u > 9.5;
+  const INV = [['noemie', 150, 0], ['emma', 290, 0], ['eya', 680, 0], ['erika', 820, 0], ['nora', 200, 1], ['edgar', 770, 1]];
+  for (let r = 0; r < 4; r++) { INV.filter(g => g[2] == r).forEach(([n, X]) => assis({ ...AMIS[n], X, phone: n == 'edgar' && film, armL: n == 'nora' && u > 7 && u < 11 ? 1.9 : 0.4, armR: n == 'edgar' && film ? 2.2 : 0.4 }, r)); banc(r); }
+  const k = smooth(0.6, D - 1.2, u), Y = lerp(740, 470, k) + Math.abs(Math.sin(u * 2.4)) * -4, s = lerp(0.68, 0.4, k), X = 500 - k * 20;
+  P({ ...MARIEE, face: null, dos: 'long', hairDos: '#6a4230', X, Y, s, armL: 0.35, armR: 0.35, rot: Math.sin(u * 2.4) * 0.015 }); // vue de dos : elle avance vers l'autel
   petales(u, 25, 9);
-  B(u, 1.0, 3.2, 'Elle est magnifique… 😍', 500, 260);
-  B(u, 3.5, D - 0.3, 'Ne pleure pas, ne pleure pas… 🥲', 400, 300);
+  x.fillStyle = '#9ad8ff'; // ses larmes de joie, là-bas à l'autel
+  if (u > 3.0) for (let i = 0; i < 2; i++) circ(505 + i * 14, 275 + ((u * 40 + i * 13) % 30), 3);
+  B(u, 2.0, 5.0, 'Elle est magnifique… 😭', 512, 210);
+  B(u, 6.5, 9.5, 'Il pleure déjà 😂', 180, 360);
+  B(u, 10.0, 13.0, 'Je filme tout ! 📱', 780, 370);
+  B(u, 14.5, 18.0, 'Arrête, tu vas me faire pleurer… 🥹', X, Y - s * 470);
+  B(u, 18.6, D - 0.3, 'Trop tard 😭😭', X, Y - s * 470);
 }
-function bVoeux(u, D) {
-  interieurEglise(u);
-  x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(0, 0, W, H);
-  person({ ...PRETRE, X: 480, Y: 560, s: 0.52, armL: 0.6, armR: u > 3 ? 2.2 : 0.6 });
-  person({ ...MARIEE, X: 330, Y: 640, s: 0.62, bouquet: 0, armL: 0.3, armR: u > 1.8 && u < 3.6 ? 1.3 : 0.4 });
-  person({ ...MARIE, X: 630, Y: 640, s: 0.66, armL: u > 1.8 && u < 3.6 ? 1.3 : 0.4, armR: 0.3 });
-  if (u > 2.2 && u < 3.8) { x.strokeStyle = '#e8c25a'; x.lineWidth = 5; x.beginPath(); x.ellipse(480, 470, 12, 12, 0, 0, 7); x.stroke(); x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 470, 40, '#ffe8a0', 0.7); x.restore(); }
-  B(u, 0.4, 2.0, 'Les alliances… 💍', 480, 300);
-  B(u, 3.8, 5.0, 'Oui ! ❤️', 330, 330);
-  B(u, 5.1, D - 0.2, 'Oui !! ❤️', 630, 320);
+function main3(X, Y, dir, s, manche, poignet) { // une main en gros plan, doigts tendus vers dir (1 = droite), dos de la main vers nous
+  x.save(); x.translate(X, Y); x.scale(dir * s, s);
+  x.fillStyle = manche; x.beginPath(); x.roundRect(-330, -70, 230, 140, 30); x.fill(); x.fillStyle = poignet; x.fillRect(-120, -64, 26, 128);
+  x.fillStyle = SKIN; x.strokeStyle = SKINL; x.lineWidth = 3;
+  x.beginPath(); x.roundRect(-100, -58, 120, 116, 40); x.fill(); x.stroke();
+  for (const [dy, l] of [[-44, 92], [-15, 104], [14, 98], [42, 80]]) { x.beginPath(); x.roundRect(0, dy - 13, l, 26, 13); x.fill(); x.stroke(); } // index… auriculaire (l'annulaire : dy = 14)
+  x.beginPath(); x.ellipse(-30, -70, 46, 17, -0.5, 0, 7); x.fill(); x.stroke(); // le pouce
+  x.restore();
 }
-function bDeclare(u, D) {
-  interieurEglise(u);
-  x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(0, 0, W, H);
-  person({ ...PRETRE, X: 480, Y: 560, s: 0.52, armL: 2.4, armR: 2.4 });
-  person({ ...MARIEE, X: 330, Y: 640, s: 0.62, armL: 0.3, armR: 0.5 });
-  person({ ...MARIE, X: 630, Y: 640, s: 0.66, armL: 0.5, armR: 0.3 });
-  B(u, 0.4, D - 0.3, 'Je vous déclare mari et femme ! 🙏', 480, 300);
-  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 260, 300, '#fff2c0', 0.25 * smooth(1, 2, u)); x.restore();
+function alliance(X, Y, s, eclat) {
+  x.strokeStyle = '#d6a83c'; x.lineWidth = 7 * s; x.beginPath(); x.ellipse(X, Y, 9 * s, 17 * s, 0, 0, 7); x.stroke();
+  x.strokeStyle = '#ffe9a0'; x.lineWidth = 2.5 * s; x.beginPath(); x.ellipse(X - 2 * s, Y, 8 * s, 15 * s, 0, -1.2, 0.6); x.stroke();
+  if (eclat > 0) { x.save(); x.globalCompositeOperation = 'lighter'; glow(X, Y - 10 * s, 40 * s, '#fff2b0', eclat); x.restore(); }
+}
+function bAlliances(u, D) {
+  // gros plan sur les mains : le prêtre passe l'alliance au doigt de la mariée, puis à celui du marié (elle glisse et reste à sa place)
+  x.fillStyle = vgrad([[0, '#c8b89a'], [1, '#8a7a62']]); x.fillRect(0, 0, W, H);
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 200, 380, '#ffe2a8', 0.35); for (const [X, c] of [[160, '#e04a5a'], [800, '#4a7ae0'], [480, '#f2c35a']]) glow(X, 120, 160, c, 0.12); x.restore();
+  const S = 0.95, MY = 330, MV = 440;
+  main3(330, MY, 1, S, '#ffffff', '#f4ecec'); // sa main à elle (manche de dentelle)
+  main3(650, MV, -1, S, '#1d1d24', '#ffffff'); // sa main à lui (costume, poignet de chemise)
+  const fC = [330 + 20 * S, MY + 14 * S, 330 + 92 * S], fV = [650 - 20 * S, MV + 14 * S, 650 - 92 * S]; // l'annulaire : base, hauteur, bout
+  const pose = (t0, [xb, y, xt], dir) => { // l'alliance arrive d'en haut au bout du doigt, puis glisse jusqu'à la base
+    const a = clamp((u - t0) / 1.0, 0, 1), b = clamp((u - t0 - 1.0) / 0.8, 0, 1);
+    return [a < 1 ? lerp(xt + dir * 60, xt + dir * 6, ease(a)) : lerp(xt + dir * 6, xb + dir * 8, ease(b)), a < 1 ? lerp(y - 220, y, ease(a)) : y, b];
+  };
+  const [ax, ay, ab] = pose(1.0, fC, 1), [bx, by, bb] = pose(4.6, fV, -1);
+  const pretre = (X, Y, vis) => { // la main du prêtre (manche blanche brodée d'or) qui tient l'alliance
+    if (vis <= 0) return; x.save(); x.globalAlpha = Math.min(1, vis);
+    x.fillStyle = '#f4f0e6'; x.beginPath(); x.roundRect(X - 40, Y - 330, 80, 300, 30); x.fill(); x.fillStyle = '#c9a03a'; x.fillRect(X - 40, Y - 60, 80, 8);
+    x.fillStyle = SKIN; x.beginPath(); x.roundRect(X - 30, Y - 52, 60, 46, 18); x.fill(); x.beginPath(); x.roundRect(X - 12, Y - 12, 22, 34, 10); x.fill(); x.restore();
+  };
+  pretre(ax, ay - 14, u < 1 ? 0 : u < 3.0 ? 1 : 1 - (u - 3.0) / 0.5);
+  pretre(bx, by - 14, u < 4.6 ? 0 : u < 6.6 ? 1 : 1 - (u - 6.6) / 0.5);
+  alliance(ax, ay, S, ab >= 1 ? 0.22 + 0.08 * Math.sin(u * 5) : 0.12);
+  alliance(bx, by, S, bb >= 1 ? 0.22 + 0.08 * Math.sin(u * 5) : 0.12);
+  if (ab >= 1) coeurs(ax, ay - 40, (u - 2.8) / 1.6, 5);
+  if (bb >= 1) coeurs(bx, by - 40, (u - 6.4) / 1.6, 5);
+  B(u, 0.2, 1.8, 'Les alliances 💍', 480, 110);
+  B(u, 3.0, 4.6, 'Elle me va parfaitement 🥹', 300, 160);
+  B(u, 6.6, D - 0.2, 'Pour toujours ❤️', 660, 250);
+}
+function bOui(u, D) {
+  egliseDedans(u); x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(0, 0, W, H);
+  P({ ...PRETRE, X: 480, Y: 560, s: 0.52, armL: u > 3.0 ? 2.4 : 0.6, armR: u > 3.0 ? 2.4 : 0.6 });
+  P({ ...MARIEE, X: 320, Y: 640, s: 0.62, armL: 0.3, armR: 1.3 });
+  P({ ...MARIE, X: 640, Y: 640, s: 0.66, armL: 1.3, armR: 0.3 });
+  B(u, 0.3, 1.4, 'OUI ! ❤️', 320, 330);
+  B(u, 1.4, 2.8, 'OUI, OUI, OUI !!! 😍', 640, 310);
+  B(u, 3.0, D - 0.2, 'Je vous déclare mari et femme ! 🙏', 480, 290);
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 260, 300, '#fff2c0', 0.25 * smooth(3, 4, u)); x.restore();
 }
 function bBaiser(u, D) {
-  interieurEglise(u);
-  x.fillStyle = 'rgba(40,10,30,.35)'; x.fillRect(0, 0, W, H);
-  const k = ease((u - 0.4) / 1.4);
-  person({ ...MARIEE, X: lerp(360, 448, k), Y: 650, s: 0.72, rot: 0.08 * k, armL: 0.3, armR: lerp(0.4, 1.4, k) });
-  person({ ...MARIE, X: lerp(600, 518, k), Y: 650, s: 0.76, rot: -0.08 * k, armL: lerp(0.4, 1.4, k), armR: 0.3 });
-  coeurs(480, 280, (u - 1.8) / 2.2, 10);
-  bigWord('VIVE LES MARIÉS !', 480, 150, (u - 2.2) / 2.4, '#ffb0c8');
+  egliseDedans(u); x.fillStyle = 'rgba(40,10,30,.35)'; x.fillRect(0, 0, W, H);
+  const k = ease((u - 0.8) / 1.8);
+  P({ ...MARIEE, X: lerp(360, 448, k), Y: 650, s: 0.72, rot: 0.08 * k, armL: 0.3, armR: lerp(0.4, 1.4, k) });
+  P({ ...MARIE, X: lerp(600, 518, k), Y: 650, s: 0.76, rot: -0.08 * k, armL: lerp(0.4, 1.4, k), armR: 0.3 });
+  coeurs(480, 280, (u - 2.6) / 2.2, 10);
+  bigWord('VIVE LES MARIÉS !', 480, 150, (u - 2.7) / 2.4, '#ffb0c8');
   petales(u, 40, 13);
 }
 function bSortie(u, D) {
-  sEglise(u, D);
-  INVITES.forEach((o, i) => person({ ...o, X: [80, 170, 260, 700, 790, 880][i], Y: 650, s: 0.46, armL: 2.4 + Math.sin(u * 6 + i) * 0.3, armR: 0.4 }));
+  egliseDehors(u);
   const k = smooth(0.3, D - 1, u);
-  person({ ...MARIEE, X: 440, Y: lerp(560, 650, k), s: lerp(0.45, 0.56, k), armL: 0.3, armR: 2.5, bouquet: 1 });
-  person({ ...MARIE, X: 530, Y: lerp(560, 650, k), s: lerp(0.48, 0.6, k), armL: 2.5, armR: 0.3 });
-  petales(u, 90, 17, ['#ffffff', '#f7c6d4', '#fff4c8']);
-  B(u, 1.6, 3.6, 'Vive les mariés !!! 🎉', 170, 400);
-  B(u, 3.8, D - 0.2, 'Mon mari ❤️', 440, 330);
-}
-function bPhotos(u, D) {
-  x.fillStyle = vgrad([[0, '#8fc4ea'], [1, '#eaf5d8']]); x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 6; i++) arbre(i * 180 + 40, 470, 1.2, i % 2 ? '#5f9a4a' : '#6aa858');
-  x.fillStyle = '#8ab86a'; x.fillRect(0, 470, W, 170);
-  INVITES.forEach((o, i) => person({ ...o, X: [130, 220, 310, 650, 740, 830][i], Y: 610, s: 0.42, armL: 0.3, armR: 2.6 }));
-  person({ ...MARIEE, X: 440, Y: 640, s: 0.52, armL: 0.3, armR: 0.6, bouquet: 1 });
-  person({ ...MARIE, X: 530, Y: 640, s: 0.56, armL: 0.6, armR: 0.3 });
-  const f = [1.6, 3.2, 4.6].some(t => u > t && u < t + 0.25);
-  if (f) { x.fillStyle = 'rgba(255,255,255,.85)'; x.fillRect(0, 0, W, H); }
-  B(u, 0.3, 1.6, 'Tout le monde sourit ! 📸', 480, 330);
-  B(u, 3.4, D - 0.2, 'Encore une ! 😁', 220, 380);
-}
-function bBuffet(u, D) {
-  salle(u, false);
-  // la grande table du buffet : pyramide de coupes, petits fours, plateaux
-  x.fillStyle = '#ffffff'; x.fillRect(80, 400, 800, 22); x.fillStyle = '#f4ecdc'; x.fillRect(80, 422, 800, 90);
-  for (let r = 0; r < 4; r++) for (let i = 0; i <= r; i++) { const X = 700 - r * 22 + i * 44, Y = 330 + r * 22; x.fillStyle = 'rgba(255,240,180,.85)'; x.beginPath(); x.moveTo(X - 16, Y - 22); x.lineTo(X + 16, Y - 22); x.lineTo(X, Y - 4); x.fill(); x.fillStyle = '#ddd'; x.fillRect(X - 1, Y - 4, 2, 6); }
-  for (let i = 0; i < 10; i++) { x.fillStyle = ['#f2a7b5', '#a0d8b0', '#f2c35a', '#c8a0e0'][i % 4]; circ(140 + i * 46, 392, 9); }
-  x.fillStyle = '#c9c9c9'; x.beginPath(); x.ellipse(300, 396, 70, 10, 0, 0, 7); x.fill();
-  INVITES.slice(0, 3).forEach((o, i) => person({ ...o, X: 140 + i * 90, Y: 650, s: 0.44, armL: 0.3, armR: 1.4 }));
-  person({ ...MARIEE, X: 560, Y: 660, s: 0.5, armL: 0.3, armR: 1.5 });
-  person({ ...MARIE, X: 660, Y: 660, s: 0.54, armL: 1.5 + Math.sin(u * 8) * 0.25, armR: 0.3 });
-  B(u, 0.5, 2.6, 'Le buffet !!! 🥂', 560, 380);
-  B(u, 2.8, D - 0.2, 'Je goûte tout 😋', 660, 370);
-  if (u > 1 && u < 1.4) { x.save(); x.globalCompositeOperation = 'lighter'; glow(700, 300, 120, '#fff6d0', 0.5); x.restore(); }
-}
-function bDanse(u, D) {
-  salle(u, true);
-  x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 3; i++) { const a = u * 0.8 + i * 2; x.fillStyle = ['rgba(255,150,200,.1)', 'rgba(150,180,255,.1)', 'rgba(255,230,150,.1)'][i]; x.beginPath(); x.moveTo(480, 0); x.lineTo(480 + Math.cos(a) * 500 - 80, 640); x.lineTo(480 + Math.cos(a) * 500 + 80, 640); x.fill(); } glow(480, 560, 260, '#ffb0d0', 0.25); x.restore();
-  // la première danse : ils tournent doucement
-  const a = u * 1.2, r = 18;
-  person({ ...MARIEE, X: 420 + Math.cos(a) * r, Y: 650 + Math.sin(a) * 8, s: 0.6, armL: 1.2, armR: 2.0, rot: 0.04 });
-  person({ ...MARIE, X: 540 - Math.cos(a) * r, Y: 650 - Math.sin(a) * 8, s: 0.64, armL: 2.0, armR: 1.2, rot: -0.04 });
-  coeurs(500, 300, ((u * 0.5) % 1), 6);
-  B(u, 1.2, 3.4, 'Notre première danse… 🥰', 420, 330);
+  [['noemie', 80], ['emma', 170], ['nora', 260], ['eya', 700], ['erika', 790]].forEach(([n, X], i) => ami(n, { X, Y: 650, armL: 2.4 + Math.sin(u * 6 + i) * 0.3, armR: 0.4 }));
+  P({ ...MARIEE, X: 440, Y: lerp(560, 650, k), s: lerp(0.45, 0.56, k), armL: 0.3, armR: 2.5, bouquet: 1 });
+  P({ ...MARIE, X: 530, Y: lerp(560, 650, k), s: lerp(0.48, 0.6, k), armL: 2.5, armR: 0.3 });
+  ami('edgar', { X: 880, Y: 650, armL: 0.3, armR: 2.0 + Math.sin(u * 8) * 0.6 }); // Edgar vise un peu trop bien avec le riz
+  if (u > 2.6) { const R = rand(Math.floor(u * 8)); x.fillStyle = '#fff'; for (let i = 0; i < 20; i++) circ(lerp(860, 540, R()), 410 + R() * 40, 2.5); }
+  petales(u, 70, 17, ['#ffffff', '#f7c6d4', '#fff4c8']);
+  B(u, 1.0, 2.6, 'Vive les mariés !!! 🎉', 170, 400);
+  B(u, 3.2, D - 0.2, 'Edgar, pas dans la bouche ! 😂', 530, 330);
 }
 function bGateau(u, D) {
-  salle(u, false);
-  // la pièce montée (choux) sur sa table
-  x.fillStyle = '#fff'; x.fillRect(330, 470, 300, 16); x.fillStyle = '#f4ecdc'; x.fillRect(340, 486, 280, 80);
-  for (let r = 0; r < 8; r++) for (let i = 0; i < 8 - r; i++) { x.fillStyle = (r + i) % 2 ? '#e0a64a' : '#d6943a'; circ(480 - (8 - r) * 11 + i * 22 + 11, 456 - r * 19, 11); }
-  x.strokeStyle = 'rgba(255,240,200,.8)'; x.lineWidth = 1.5; for (let i = 0; i < 12; i++) { x.beginPath(); x.moveTo(400 + i * 14, 460); x.quadraticCurveTo(480, 280 + i * 4, 560 - i * 14, 460); x.stroke(); } // fils de caramel
-  x.fillStyle = '#fff'; circ(480, 300, 8); x.font = '28px sans-serif'; x.textAlign = 'center'; x.fillText('💑', 480, 296);
-  person({ ...MARIEE, X: 290, Y: 650, s: 0.56, armL: 0.3, armR: 1.4 });
-  person({ ...MARIE, X: 680, Y: 650, s: 0.6, armL: 1.4, armR: 0.3 });
-  B(u, 0.5, 2.6, 'La pièce montée !! 🎂', 290, 360);
-  bigWord('ENSEMBLE !', 480, 200, (u - 3.0) / 1.6, '#ffd23c');
+  reception(u, false);
+  // la pièce montée sur sa table, à gauche
+  const TX = 230; x.fillStyle = '#fff'; x.fillRect(TX - 140, 470, 280, 16); x.fillStyle = '#f4ecdc'; x.fillRect(TX - 130, 486, 260, 80);
+  for (let r = 0; r < 8; r++) for (let i = 0; i < 8 - r; i++) { x.fillStyle = (r + i) % 2 ? '#e0a64a' : '#d6943a'; circ(TX - (8 - r) * 11 + i * 22 + 11, 456 - r * 19, 11); }
+  x.strokeStyle = 'rgba(255,240,200,.7)'; x.lineWidth = 1.5; for (let i = 0; i < 10; i++) { x.beginPath(); x.moveTo(TX - 70 + i * 14, 460); x.quadraticCurveTo(TX, 300 + i * 4, TX + 70 - i * 14, 460); x.stroke(); }
+  const CX = 540, VX = 690, Y = 650, sc = 0.58, sv = 0.62;
+  const main = (X, s, side, a) => [X + s * side * (58 + 116 * Math.sin(a)), Y - s * (272 - 116 * Math.cos(a))];
+  // 1) il trempe son doigt dans la crème et le pose sur son nez (2,2 → 3,2)
+  const aV = u < 2.2 ? 0.3 : u < 2.9 ? lerp(0.3, 1.75, ease((u - 2.2) / 0.7)) : u < 3.6 ? 1.75 : lerp(1.75, 0.6, clamp((u - 3.6) / 0.5, 0, 1));
+  // 2) elle tient une part de gâteau sur une assiette… et la lui écrase sur la figure (4,6 → 5,0)
+  const aC = u < 4.6 ? 0.35 : u < 5.0 ? lerp(0.35, 1.95, ease((u - 4.6) / 0.4)) : lerp(1.95, 1.2, clamp((u - 5.3) / 0.6, 0, 1));
+  const splat = u > 5.0;
+  P({ ...MARIEE, X: CX, Y, s: sc, armL: 0.3, armR: aC, rot: u > 4.5 && u < 5.1 ? -0.06 : 0 });
+  P({ ...MARIE, X: VX, Y, s: sv, armL: aV, armR: 0.3, rot: splat ? -0.08 + Math.sin((u - 5) * 20) * 0.04 * Math.max(0, 1 - (u - 5)) : 0 });
+  // la crème au bout de son doigt, puis sur son nez
+  const [hx, hy] = main(VX, sv, -1, aV);
+  if (u > 2.2 && u < 2.95) { x.fillStyle = '#fff8e8'; circ(hx - 12, hy - 2, 6); }
+  if (u >= 2.95) { x.fillStyle = '#fff8e8'; circ(CX - 10, Y - sc * 320, 7); circ(CX - 5, Y - sc * 324, 4); }
+  // l'assiette et la part (dans sa main tant qu'elle ne l'a pas lancée)
+  const [mx, my] = main(CX, sc, 1, aC);
+  if (!splat) { x.fillStyle = '#fff'; x.beginPath(); x.ellipse(mx + 10, my - 6, 24, 6, 0, 0, 7); x.fill(); x.fillStyle = '#f4e2c4'; x.beginPath(); x.moveTo(mx - 6, my - 10); x.lineTo(mx + 28, my - 10); x.lineTo(mx + 10, my - 34); x.closePath(); x.fill(); x.fillStyle = '#fff8e8'; x.fillRect(mx - 2, my - 22, 24, 5); x.fillStyle = '#e0283f'; circ(mx + 10, my - 36, 4); }
+  else { // ploc : la crème sur toute sa figure, qui coule doucement ; l'assiette retombe
+    const fy = Y - sv * 350, k = clamp((u - 5.0) / 0.15, 0, 1); x.fillStyle = '#fff8e8';
+    circ(VX - 4, fy, 30 * k); circ(VX - 24, fy + 8, 14 * k); circ(VX + 18, fy - 12, 13 * k); circ(VX + 8, fy + 18, 12 * k);
+    for (const d of [-16, 2, 16]) { const l = clamp((u - 5.2) * 30, 0, 26 + (d & 7)); x.fillRect(VX + d - 3, fy + 18, 6, l); circ(VX + d, fy + 18 + l, 4); } // les coulures
+    x.fillStyle = '#e0283f'; circ(VX - 10, fy - 8, 5 * k);
+    if (u < 5.6) { const R = rand(3); x.fillStyle = '#f4e2c4'; for (let i = 0; i < 12; i++) { const a = R() * 6.28, r = (u - 5) * 260 * R(); circ(VX - 10 + Math.cos(a) * r, fy + Math.sin(a) * r, 3 + R() * 3); } }
+    const t = u - 5.0; x.save(); x.translate(VX - 40 - t * 40, Math.min(Y - 10, fy + 30 + t * t * 900)); x.rotate(t * 5); x.fillStyle = '#fff'; x.beginPath(); x.ellipse(0, 0, 24, 6, 0, 0, 7); x.fill(); x.restore();
+  }
+  B(u, 0.3, 2.1, 'On coupe ensemble ? 🥰', CX, 320);
+  B(u, 2.9, 4.4, 'Hop, un peu de crème ! 😇', VX, 300);
+  if (splat) bigWord('VENGEANCE !', 480, 160, (u - 5.1) / 1.4, '#ffb0c8');
+}
+function flute(X, Y, vide) { // une coupe de champagne (vide : 0 = pleine, 1 = vide)
+  x.fillStyle = 'rgba(230,240,255,.55)'; x.beginPath(); x.moveTo(X - 7, Y - 34); x.lineTo(X + 7, Y - 34); x.lineTo(X + 4, Y - 6); x.lineTo(X - 4, Y - 6); x.fill();
+  if (vide < 1) { const h = 24 * (1 - vide); x.fillStyle = '#f6d36a'; x.beginPath(); x.moveTo(X - 4 - 3 * (1 - vide), Y - 8 - h); x.lineTo(X + 4 + 3 * (1 - vide), Y - 8 - h); x.lineTo(X + 4, Y - 6); x.lineTo(X - 4, Y - 6); x.fill(); }
+  x.strokeStyle = 'rgba(230,240,255,.9)'; x.lineWidth = 2; x.beginPath(); x.moveTo(X, Y - 6); x.lineTo(X, Y + 8); x.moveTo(X - 7, Y + 8); x.lineTo(X + 7, Y + 8); x.stroke();
+}
+function bBuffet(u, D) {
+  // tout le monde trinque, boit… et finit pompette : l'image tangue de plus en plus
+  const ivre = smooth(3.6, D, u);
+  x.save(); x.translate(480, 360); x.rotate(Math.sin(u * 2.2) * 0.05 * ivre); x.scale(1 + 0.03 * ivre * Math.sin(u * 3), 1); x.translate(-480, -360);
+  reception(u, false);
+  x.fillStyle = '#fff'; x.fillRect(120, 470, 720, 18); x.fillStyle = '#f2e8e0'; x.fillRect(130, 488, 700, 70); // la table du buffet
+  for (let r = 0; r < 5; r++) for (let i = 0; i <= r; i++) flute(480 - r * 9 + i * 18, 470 - (4 - r) * 30, 0); // la pyramide de coupes
+  for (let i = 0; i < 6; i++) { x.fillStyle = ['#e0a64a', '#f7c6d4', '#a8d8a0'][i % 3]; for (let j = 0; j < 5; j++) circ(170 + i * 24 + (j % 2) * 10, 462 - Math.floor(j / 2) * 9, 6); circ(640 + i * 24, 462, 6); } // les petits fours
+  const G = [['noemie', 80], ['emma', 180], [MARIEE, 290], [MARIE, 390], ['nora', 500], ['edgar', 600], [PRETRE, 700], ['eya', 800], ['erika', 890]];
+  G.forEach(([n, X], i) => {
+    const o = typeof n == 'string' ? AMIS[n] : n, s = 0.42, w = Math.sin(u * 3 + i * 1.3) * 0.12 * ivre;
+    const a = u > 0.8 && u < 2.2 ? 2.3 : u > 2.4 && Math.sin(u * 2 + i) > 0.3 ? 2.0 : 1.3; // la coupe levée pour trinquer, puis pour boire
+    P({ ...o, X, Y: 640, s, rot: w, armL: 0.4, armR: a });
+    flute(X + s * (58 + 116 * Math.sin(a)), 640 - s * (272 - 116 * Math.cos(a)) - 4, clamp((u - 2.4) / 3, 0, 0.9));
+    if (ivre > 0.3) { x.fillStyle = 'rgba(255,70,90,.35)'; const fy = 640 - s * 330; circ(X - 18 * s, fy, 9 * s); circ(X + 18 * s, fy, 9 * s); } // les joues rouges
+  });
+  if (u > 0.9 && u < 1.6) { x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 400, 140, '#fff2b0', 0.6 * (1 - (u - 0.9) / 0.7)); x.restore(); }
+  x.restore();
+  bigWord('TCHIN ! 🥂', 480, 170, (u - 0.9) / 1.4, '#ffd86a');
+  B(u, 2.6, 4.2, 'Encore une coupe ! 🍾', 500, 330);
+  B(u, 4.0, 5.6, 'Hips ! 🥴', 700, 350);
+  B(u, 5.6, D - 0.1, 'Et si on faisait… LA CHENILLE ?! 🥴', 390, 320);
+}
+function bChenille(u, D) {
+  reception(u, true);
+  const file = [MARIE, MARIEE, AMIS.noemie, AMIS.edgar, AMIS.emma, PRETRE, AMIS.nora, AMIS.eya, AMIS.erika];
+  file.forEach((o, i) => { const t = u * 0.9 - i * 0.35, X = ((t * 220) % 1300 + 1300) % 1300 - 170, Y = 600 + Math.sin(t * 2.2) * 22, h = Math.sin(u * 9 + i); P({ ...o, X, Y, s: o === MARIE || o === MARIEE ? 0.48 : 0.42, armL: 1.4, armR: 1.4, legL: h * 0.4, legR: -h * 0.4, rot: Math.sin(u * 6 + i) * 0.06 }); });
+  bigWord('LA CHENILLE !', 480, 200, (u - 0.3) / 2.0, '#9affb0');
+  B(u, 3.6, D - 0.2, 'Même le curé s’y met 😂', 480, 330);
 }
 function bBouquet(u, D) {
-  salle(u, true);
-  // elle lance le bouquet par-dessus son épaule… les invitées sautent
-  person({ ...MARIEE, X: 220, Y: 650, s: 0.6, armL: 0.3, armR: u < 1.4 ? lerp(0.5, 2.8, u / 1.4) : 2.8, bouquet: u < 1.4 ? 1 : 0 });
-  const k = clamp((u - 1.4) / 1.6, 0, 1);
-  INVITES.slice(1, 5).forEach((o, i) => { const saut = k > 0.6 ? Math.abs(Math.sin(u * 7 + i)) * 40 : 0; person({ ...o, X: 560 + i * 100, Y: 650 - saut, s: 0.48, armL: 2.6, armR: 2.6 }); });
-  if (u > 1.4) { const bx = lerp(260, 760, k), by = 400 - Math.sin(k * Math.PI) * 280 + (k >= 1 ? 30 : 0); x.save(); x.translate(bx, by); x.rotate(u * 6); for (const [a2, b2, c2] of [[-10, 0, '#fff'], [10, 0, '#f2a7b5'], [0, -10, '#fff'], [0, 10, '#f7d6e0']]) { x.fillStyle = c2; circ(a2, b2, 12); } x.restore(); }
-  bigWord('ATTRAPÉ !', 640, 200, (u - 3.2) / 1.6, '#ffb0c8');
-}
-function bFete(u, D) {
-  salle(u, true);
-  // la boule à facettes
-  x.strokeStyle = '#888'; x.lineWidth = 2; x.beginPath(); x.moveTo(480, 0); x.lineTo(480, 60); x.stroke();
-  x.fillStyle = '#d8d8e0'; circ(480, 90, 32); x.save(); x.globalCompositeOperation = 'lighter'; const R = rand(Math.floor(u * 6)); for (let i = 0; i < 30; i++) glow(R() * W, R() * 470, 14, ['#ff8ac8', '#8ac8ff', '#fff08a'][i % 3], 0.7); x.restore();
-  INVITES.forEach((o, i) => person({ ...o, X: 80 + i * 160, Y: 600, s: 0.4, armL: 1.5 + Math.sin(u * 7 + i) * 1.0, armR: 1.5 - Math.sin(u * 7 + i) * 1.0, rot: Math.sin(u * 5 + i) * 0.06 }));
-  person({ ...MARIEE, X: 400, Y: 660, s: 0.56, armL: 2.5 + Math.sin(u * 8) * 0.4, armR: 2.5 - Math.sin(u * 8) * 0.4, rot: Math.sin(u * 6) * 0.05 });
-  person({ ...MARIE, X: 560, Y: 660 - Math.abs(Math.sin(u * 8)) * 20, s: 0.6, armL: 2.8, armR: 0.4 + Math.abs(Math.sin(u * 8)) * 2, legL: Math.sin(u * 8) * 0.4, legR: -Math.sin(u * 8) * 0.4, rot: Math.sin(u * 4) * 0.1 });
-  B(u, 0.6, 2.6, 'Valentin sur la piste 🕺', 560, 330);
-  B(u, 3.0, D - 0.2, 'Jusqu’au bout de la nuit ! 🎶', 400, 350);
+  reception(u, true);
+  P({ ...MARIEE, X: 200, Y: 650, s: 0.6, armL: 0.3, armR: u < 1.2 ? lerp(0.5, 2.8, u / 1.2) : 2.8, bouquet: u < 1.2 ? 1 : 0 });
+  const k = clamp((u - 1.2) / 2.0, 0, 1);
+  ['noemie', 'emma', 'nora', 'eya'].forEach((n, i) => { const saut = k > 0.4 && k < 1 ? Math.abs(Math.sin(u * 7 + i)) * 50 : 0; ami(n, { X: 440 + i * 100, Y: 650 - saut, armL: 2.6, armR: 2.6 }); });
+  P({ ...PRETRE, X: 880, Y: 650, s: 0.46, armL: k >= 1 ? 1.8 : 0.4, armR: k >= 1 ? 1.8 : 0.4 });
+  if (u > 1.2) { const bx = lerp(240, 880, k), by = 420 - Math.sin(k * Math.PI) * 330 + (k >= 1 ? 70 : 0); x.save(); x.translate(bx, by); x.rotate(k < 1 ? u * 6 : 0); bouquetFleurs(0, 0, 1.2); x.restore(); }
+  B(u, 0.2, 1.2, 'Attention… 🌸', 200, 330);
+  if (k >= 1) bigWord('LE CURÉ ?!', 600, 180, (u - 3.2) / 1.4, '#ffb0c8');
+  B(u, 4.0, D - 0.2, 'Euh… merci ? 😳', 880, 360);
 }
 function bFin(u, D) {
   x.fillStyle = vgrad([[0, '#0c1030'], [1, '#2a1a3a']]); x.fillRect(0, 0, W, H);
-  // le feu d'artifice
   x.save(); x.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 6; i++) { const t0 = i * 0.9, k = (u - t0) / 1.6; if (k < 0 || k > 1) continue; const R = rand(i * 7 + 1), X = 150 + R() * 660, Y = 90 + R() * 200, col = ['#ff8ac8', '#ffd86a', '#8ac8ff', '#a8ff9a'][i % 4];
-    for (let j = 0; j < 36; j++) { const a = j / 36 * Math.PI * 2, r = ease(k) * 110; x.fillStyle = col; x.globalAlpha = 1 - k; circ(X + Math.cos(a) * r, Y + Math.sin(a) * r + k * k * 30, 3); } }
+  for (let i = 0; i < 7; i++) { const t0 = i * 0.8, k = (u - t0) / 1.6; if (k < 0 || k > 1) continue; const R = rand(i * 7 + 1), X = 150 + R() * 660, Y = 90 + R() * 200, col = ['#ff8ac8', '#ffd86a', '#8ac8ff', '#a8ff9a'][i % 4];
+    for (let j = 0; j < 40; j++) { const a = j / 40 * Math.PI * 2, r = ease(k) * 120; x.fillStyle = col; x.globalAlpha = 1 - k; circ(X + Math.cos(a) * r, Y + Math.sin(a) * r + k * k * 30, 3); } }
   x.restore(); x.globalAlpha = 1;
-  x.fillStyle = '#140c20'; x.fillRect(0, 560, W, 80);
-  // la vraie photo du mariage de l'album, en polaroïd
   const im = IMG.album; if (im) { const k = smooth(0.3, 1.3, u), w = 300, h = 220; x.save(); x.translate(480, lerp(700, 330, k)); x.rotate(-0.04); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 24; x.fillRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 62); x.shadowBlur = 0; const sc = Math.max(w / im.width, h / im.height); x.save(); x.beginPath(); x.rect(-w / 2, -h / 2, w, h); x.clip(); x.drawImage(im, -im.width * sc / 2, -im.height * sc / 2, im.width * sc, im.height * sc); x.restore(); x.fillStyle = '#3a2a3a'; x.font = 'italic 600 24px "Crimson Text"'; x.textAlign = 'center'; x.fillText('Juillet 2034', 0, h / 2 + 36); x.restore(); }
   x.save(); x.globalAlpha = smooth(1.6, 2.6, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
   x.font = 'italic 600 46px "Crimson Text"'; x.fillText('Mari et femme, pour toujours ❤', W / 2, 610); x.restore();
 }
 
 // ---------- le montage ----------
-window.ready = Promise.all([window.ready, load('album', '../../../2026/media/album/f_mariage.jpg')]);
 const SC_BD = [ // [fonction, durée, titre en haut]
-  [sIntro, 5.0, null],
-  [bPrepa, 6.4, 'Les préparatifs 👗🤵'],
-  [bEglise, 6.4, 'Devant l’église ⛪'],
-  [bAllee, 7.2, 'L’entrée de la mariée 💐'],
-  [bVoeux, 7.0, 'Les vœux 💍'],
-  [bDeclare, 5.6, null],
-  [bBaiser, 6.0, 'Le baiser 💋'],
-  [bSortie, 6.6, 'La sortie de l’église 🎉'],
-  [bPhotos, 6.0, 'Les photos 📸'],
-  [bBuffet, 6.6, 'Le vin d’honneur 🥂'],
-  [bDanse, 7.0, 'La première danse 💃'],
-  [bGateau, 6.0, 'La pièce montée 🎂'],
-  [bBouquet, 6.0, 'Le lancer du bouquet 💐'],
-  [bFete, 6.4, 'La fête 🪩'],
-  [bFin, 7.4, null],
+  [sIntro, 4.8, null],
+  [bPrepa, 6.8, 'Les préparatifs 👗🤵'],
+  [bCourse, 6.0, 'Valentin est en retard… 😱'],
+  [bArrivee, 5.6, 'Devant l’église ⛪'],
+  [bAllee, 22.0, 'L’entrée de la mariée 💐'],
+  [bAlliances, 9.0, 'Les alliances 💍'],
+  [bOui, 8.0, 'Les vœux ❤️'],
+  [bBaiser, 6.4, 'Le baiser 💋'],
+  [bSortie, 7.0, 'La sortie de l’église 🎉'],
+  [bGateau, 7.6, 'La pièce montée 🎂'],
+  [bBuffet, 7.6, 'Le buffet 🥂'],
+  [bChenille, 7.6, 'La soirée 🪩'],
+  [bBouquet, 6.4, 'Le lancer du bouquet 💐'],
+  [bFin, 7.0, null],
 ];
 
 const XF = 0.9;

@@ -187,6 +187,14 @@ const CONTENU = {
   videos: [
     // 🎬 VIDÉOS DE L'ALBUM (débloquées en battant les boss, dans l'ordre) · ch = chapitre, apres = titre de la photo d'avant (vide = début du chapitre)
     {
+      titre: 'Notre escapade à Paris',
+      date: '12 et 13 août 2025',
+      src: 'videos/7-paris-voyage.mp4',
+      poster: 'videos/7-paris-voyage.jpg',
+      ch: 'Nos voyages',
+      apres: ''
+    },
+    {
       titre: 'Notre voyage à Tenerife',
       date: '29 août 2026',
       src: 'videos/4-tenerife-voyage.mp4',
@@ -195,42 +203,34 @@ const CONTENU = {
       apres: 'Tenerife'
     },
     {
-      titre: 'Notre escapade à Paris',
-      date: '12 et 13 août 2025',
-      src: 'videos/7-paris-voyage.mp4',
-      poster: 'videos/7-paris-voyage.jpg',
-      ch: 'Nos voyages',
-      apres: 'Tenerife'
-    },
-    {
       titre: 'Leçon de ski sur la piste rouge',
       date: 'Hiver 2028',
-      src: 'videos/2-ski-piste-rouge.mp4',
-      poster: 'videos/2-ski-piste-rouge.jpg',
+      src: 'videos/2-ski-vue-de-dos.mp4',
+      poster: 'videos/2-ski-vue-de-dos.jpg',
       ch: 'Nos grandes étapes',
       apres: ''
     },
     {
       titre: 'Notre mariage',
       date: 'Juillet 2034',
-      src: 'videos/3-mariage.mp4',
-      poster: 'videos/3-mariage.jpg',
+      src: 'videos/3-mariage-comedie.mp4',
+      poster: 'videos/3-mariage-comedie.jpg',
       ch: 'Le grand oui',
       apres: 'Notre mariage'
     },
     {
       titre: 'Notre tour du monde',
       date: '2035 · nos 30 ans',
-      src: 'videos/5-tour-du-monde-2035.mp4',
-      poster: 'videos/5-tour-du-monde-2035.jpg',
+      src: 'videos/5-tour-du-monde-carte-postale.mp4',
+      poster: 'videos/5-tour-du-monde-carte-postale.jpg',
       ch: 'Le grand oui',
       apres: 'Notre lune de miel à La Réunion'
     },
     {
       titre: 'Papy fait le show',
       date: '2072',
-      src: 'videos/6-papy-show.mp4',
-      poster: 'videos/6-papy-show.jpg',
+      src: 'videos/6-papy-cheveux-blancs.mp4',
+      poster: 'videos/6-papy-cheveux-blancs.jpg',
       ch: 'Le temps passe',
       apres: 'Papi et mamie'
     }

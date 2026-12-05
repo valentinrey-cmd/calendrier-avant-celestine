@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="960" height="640"></canvas>
 <script>
-// Vidéo de l'album « Papy fait le show » (2072).
+// Vidéo de l'album « Papy fait le show » (un dimanche de 2072).
 // Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé, vos visages en photo sur des personnages entiers, des bulles.
 const W = 960, H = 640;
 const main = document.getElementById('c'), M = main.getContext('2d');
@@ -40,7 +40,7 @@ function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
 const SKIN = '#f2c3a2', SKINL = '#d99b78';
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 // ---------- personnage (même style que les autres vidéos de l'album) ----------
-// o : X,Y (pieds), rot, s, vieux (cheveux blancs), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+// o : X,Y (pieds), rot, s, vieux ('long' = longs cheveux blancs sur les épaules ; la tête doit être une photo aux cheveux blanchis), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
 function person(o) {
   x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
   x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
@@ -65,7 +65,6 @@ function person(o) {
   if (o.hair) { x.fillStyle = o.hair; x.beginPath(); x.moveTo(-50, -325); x.quadraticCurveTo(-58, -410, 0, -418); x.quadraticCurveTo(58, -410, 52, -325); x.lineTo(40, -262); x.lineTo(-42, -262); x.closePath(); x.fill(); }
   const imF = o.face && IMG[o.face], hT = -292 - (imF ? 92 * imF.height / imF.width : 110) + 8; // haut de la tête
   if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-30, hT + 20); x.quadraticCurveTo(-110, -200, -90, -40); x.lineTo(90, -40); x.quadraticCurveTo(110, -200, 30, hT + 20); x.fill(); }
-  if (o.vieux) { x.fillStyle = '#ececec'; x.beginPath(); x.ellipse(0, (hT - 292) / 2 + 6, 58, (-292 - hT) / 2 + 14, 0, 0, 7); x.fill(); } // cheveux blancs
   x.fillStyle = SKIN; x.fillRect(-12, -298, 24, 22);
   if (o.topSkin) { x.fillStyle = SKIN; rr(-62, -285, 124, 140, 14); x.fill(); if (o.bikini) { x.fillStyle = o.bikini; rr(-50, -262, 44, 30, 10); x.fill(); rr(6, -262, 44, 30, 10); x.fill(); } }
   else { x.fillStyle = o.top; rr(-66, -285, 132, 145, 14); x.fill(); }
@@ -90,6 +89,14 @@ function person(o) {
     x.restore();
   };
   arm(-1, o.armL ?? 0.25); arm(1, o.armR ?? 0.25);
+  if (o.vieux == 'long') { // ses longs cheveux blancs, du haut du crâne jusque sur les épaules (la photo a déjà les cheveux blanchis)
+    const g = x.createLinearGradient(0, hT, 0, -205); g.addColorStop(0, '#e2e2e6'); g.addColorStop(1, '#cfd0d6'); x.fillStyle = g;
+    x.beginPath(); x.moveTo(0, hT - 4);
+    for (const sd of [1, -1]) { x.quadraticCurveTo(sd * 66, hT + 2, sd * 64, -300); x.quadraticCurveTo(sd * 70, -250, sd * 60, -212); x.quadraticCurveTo(sd * 54, -200, sd * 46, -214); x.quadraticCurveTo(sd * 40, -202, sd * 32, -222); x.lineTo(sd * 28, -300); x.lineTo(0, -300); if (sd == 1) x.lineTo(0, hT - 4); }
+    x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(150,150,165,.35)'; x.lineWidth = 1.6;
+    for (const sd of [-1, 1]) for (const k of [0.2, 0.45, 0.7, 0.9]) { x.beginPath(); x.moveTo(sd * 20 * k, hT + 4); x.quadraticCurveTo(sd * (48 + 14 * k), hT + 30, sd * (32 + 28 * k), -218 - 8 * k); x.stroke(); }
+  }
   const im = o.face && IMG[o.face]; const hw = 92, hh = im ? hw * im.height / im.width : 110;
   if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
   else { // les copains : un visage dessiné (cheveux, yeux, sourire)
@@ -131,8 +138,8 @@ const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
 // =====================================================================
 //  LA MAISON DE PAPY ET MAMIE (décors communs aux vidéos de 2072)
 // =====================================================================
-const PAPY = { ...V, vieux: 1, top: '#8a5a3a', bot: '#3a3f4a' };
-const MAMIE = { ...C, hair: null, vieux: 1, top: '#9a7ad0', robe: '#9a7ad0' };
+const PAPY = { ...V, face: 'pv', top: '#8a5a3a', bot: '#3a3f4a' };
+const MAMIE = { ...C, face: 'pm', hair: null, vieux: 'long', top: '#9a7ad0', robe: '#9a7ad0' };
 const PETITS = [
   { face: null, hair: '#6a3a1a', top: '#e94b8a', robe: '#e94b8a' }, { face: null, hair: '#2a1e18', top: '#3a8ae0', bot: '#2a2a33' },
   { face: null, hair: '#c9a060', top: '#5ab07a', robe: '#5ab07a' }, { face: null, hair: '#4a2a18', top: '#f2c35a', bot: '#3a3f5a' },
@@ -205,7 +212,7 @@ function polaroidsFin(u, titre, sous) {
   x.save(); x.globalAlpha = smooth(1.8, 2.8, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
   x.font = 'italic 600 46px "Crimson Text"'; x.fillText(titre, W / 2, 100); if (sous) { x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText(sous, W / 2, 138); } x.restore();
 }
-window.ready = Promise.all([window.ready, load('p1', '../../../2026/media/album/f_papi.jpg'), load('p2', '../../../2026/media/album/f_vieux.jpg')]);
+window.ready = Promise.all([window.ready, load('p1', '../../../2026/media/album/f_papi.jpg'), load('p2', '../../../2026/media/album/f_vieux.jpg'), load('pv', 'tete-papy.webp'), load('pm', 'tete-mamie.webp')]);
 // =====================================================================
 //  PAPY FAIT LE SHOW (un dimanche de 2072)
 // =====================================================================

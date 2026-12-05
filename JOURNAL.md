@@ -3,6 +3,25 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 6 décembre 2026 · version 1796511860
+- **« Notre mariage » refait en comédie (1 min 40)** :
+  - Valentin en retard traverse Lyon en courant (« T'es en retard !!! ») ;
+  - la longue entrée de Célestine, vue de dos : il pleure, Edgar filme, elle pleure aussi ;
+  - les invités bien assis derrière les bancs, et les alliances en gros plan, passées au doigt par le prêtre ;
+  - la crème sur le nez puis la part de gâteau en pleine figure (« VENGEANCE ! ») ;
+  - un buffet où tout le monde finit pompette, puis la chenille d'un coup, et le curé qui attrape le bouquet.
+  - Têtes d'Edgar, Emma et Noémie détourées. Nouveau décor : vraie église (clocher, rosace, vitraux, tapis rouge) et soirée de nuit avec guirlandes.
+  - **4 musiques qui s'enchaînent sur le rythme** : « Mission: Impossible », Alex Warren « Ordinary » depuis le début pour l'entrée (le refrain tombe sur le baiser), « Marry You » (sortie, gâteau, buffet), « La Chenille », puis le dernier refrain d'« Ordinary » pour la fin.
+- **Leçon de ski** :
+  - la descente de la piste rouge est vue de dos (pente penchée, vallée tout en bas, elle en pizza, lui en virages) ;
+  - une vraie bosse-tremplin, avec un salto et une vrille avant de se planter dans la neige ;
+  - les bonnets sont enfoncés sur vos têtes.
+- **Tour du monde** : la surprise est une carte postale que Valentin sort de sa poche et ouvre, puis un gros plan sur la carte avec son petit mot (plus de billet qui vole). Les vols sur la carte du monde restent.
+- **Papy fait le show** : vos vrais cheveux deviennent blancs sur vos photos (Papy courts, Mamie longs sur les épaules), sans contour par-dessus.
+- **Album** : « Notre escapade à Paris » (août 2025) passe avant « Notre voyage à Tenerife » (août 2026), dans l'ordre des dates. C'est donc Paris que débloque le 1er boss battu. Toujours 6 vidéos, une par boss.
+- Les anciennes vidéos (ski, mariage, tour du monde, papy) sont supprimées. Les nouvelles ont de nouveaux noms, pour ne pas rester en cache.
+- Fichiers : `2026/videos/` (2-ski-vue-de-dos, 3-mariage-comedie, 5-tour-du-monde-carte-postale, 6-papy-cheveux-blancs ; anciennes supprimées), `2026/js/contenu.js`, `2026/index.html`, `2026/version.json`, `outils/videos/2-ski/`, `3-mariage/` (`mixe.sh`, `edgar-detoure.webp` nouveaux), `5-tour-du-monde/`, `6-papy/` (`tete-papy.webp`, `tete-mamie.webp` nouveaux), `CLAUDE.md`.
+
 ## 5 décembre 2026 · version 1796504096
 - **« Papy fait le show » refait en mieux** : vrai salon (papier peint, lambris, parquet, bibliothèque, lampe, cheminée, photos de famille), ombres au sol, plus d'action (la crêpe collée au plafond, BOUH derrière le rideau, DJ Papy et la boule à facettes, l'évacuation de Papy, Mamie B-girl en toupie), la poêle bien tenue dans la main de Papy, et pas de chien.
 - **Bande-son qui suit l'histoire** : « Happy » au début, l'aiguille sur le vinyle lance « Stayin' Alive », coupée net par un scratch au CRAC du grand écart, « Jump Around » qui tombe pile sur la toupie de Mamie, puis « We Are the Champions » pour la médaille et la fin.
