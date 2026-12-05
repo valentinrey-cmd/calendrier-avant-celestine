@@ -40,7 +40,7 @@ function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
 const SKIN = '#f2c3a2', SKINL = '#d99b78';
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 // ---------- personnage (même style que les autres vidéos de l'album) ----------
-// o : X,Y (pieds), rot, s, vieux (cheveux blancs), skis (couleur) + pizza (écart des spatules), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+// o : X,Y (pieds), rot, s, vieux (cheveux blancs), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
 function person(o) {
   x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
   x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
@@ -49,10 +49,15 @@ function person(o) {
     if (o.shorts) { x.fillStyle = SKIN; rr(-16, 0, 32, 140, 8); x.fill(); x.fillStyle = o.shorts; rr(-18, -4, 36, 50, 6); x.fill(); }
     else { x.fillStyle = o.bot || '#26365e'; rr(-16, 0, 32, 142, 6); x.fill(); }
     x.fillStyle = o.feet || (o.shorts ? SKIN : '#2f3238'); x.beginPath(); x.ellipse(side * 6, 144, 24, 12, 0, 0, 7); x.fill();
-    if (o.skis) { x.save(); x.translate(side * 6, 154); x.rotate(-a + (o.pizza || 0) * side); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
+    if (o.skis && !o.pizza) { x.save(); x.translate(side * 6, 154); x.rotate(-a); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
     x.restore();
   };
   leg(-1, o.legL || 0); leg(1, o.legR || 0);
+  if (o.skis && o.pizza) { // le chasse-neige (« la pizza ») vu de face : les spatules se rejoignent en pointe devant, les talons écartés
+    x.strokeStyle = o.skis; x.lineCap = 'round';
+    for (const side of [-1, 1]) { x.lineWidth = 12; x.beginPath(); x.moveTo(side * 112, -32); x.lineTo(side * 8, 36); x.stroke(); x.lineWidth = 8; x.beginPath(); x.moveTo(side * 8, 36); x.lineTo(side * 1, 26); x.stroke(); }
+    x.lineCap = 'butt';
+  }
   if (o.robe) { // robe longue (de mariée ou de soirée), par-dessus les jambes
     x.fillStyle = o.robe; x.beginPath(); x.moveTo(-58, -175); x.lineTo(58, -175); x.quadraticCurveTo(72, -70, 118, 8); x.quadraticCurveTo(0, 22, -118, 8); x.quadraticCurveTo(-72, -70, -58, -175); x.fill();
     x.strokeStyle = 'rgba(0,0,0,.07)'; x.lineWidth = 3; for (const k of [-60, -20, 20, 60]) { x.beginPath(); x.moveTo(k * 0.3, -160); x.quadraticCurveTo(k * 0.8, -60, k * 1.4, 10); x.stroke(); }
@@ -80,6 +85,7 @@ function person(o) {
     x.fillStyle = SKIN; x.strokeStyle = SKINL; x.lineWidth = 2; x.beginPath(); x.arc(0, 116, 16, 0, 7); x.fill(); x.stroke();
     if (o.poles) { x.strokeStyle = '#3a3f4a'; x.lineWidth = 6; x.beginPath(); x.moveTo(0, 110); x.lineTo(0, 300); x.stroke(); x.fillStyle = '#3a3f4a'; x.fillRect(-12, 280, 24, 4); }
     if (o.bouquet && side == 1) { for (const [a2, b2, c2] of [[-14, 126, '#fff'], [12, 124, '#f2a7b5'], [0, 112, '#fff'], [-6, 136, '#f7d6e0'], [10, 138, '#fff']]) { x.fillStyle = c2; circ(a2, b2, 11); } x.fillStyle = '#5f9a4a'; x.fillRect(-4, 140, 8, 34); }
+    if (o.poele && side == 1) { x.fillStyle = '#3a2a1e'; rr(-5, 112, 10, 90, 4); x.fill(); x.fillStyle = '#2a2a2e'; circ(0, 226, 30); x.fillStyle = '#4a4a52'; circ(0, 226, 22); } // la poêle, bien tenue par le manche
     if (o.phone && side == 1) { x.fillStyle = '#1d1d24'; rr(-14, 120, 28, 48, 5); x.fill(); x.fillStyle = '#6fd0ff'; rr(-10, 124, 20, 38, 3); x.fill(); }
     x.restore();
   };
@@ -123,7 +129,7 @@ const walk = (u, sp = 6) => Math.sin(u * sp) * 0.28;
 const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
 
 // =====================================================================
-//  PAPY FAIT LE SHOW (2072) : Papy et Mamie avec leurs petits-enfants
+//  LA MAISON DE PAPY ET MAMIE (décors communs aux vidéos de 2072)
 // =====================================================================
 const PAPY = { ...V, vieux: 1, top: '#8a5a3a', bot: '#3a3f4a' };
 const MAMIE = { ...C, hair: null, vieux: 1, top: '#9a7ad0', robe: '#9a7ad0' };
@@ -131,155 +137,233 @@ const PETITS = [
   { face: null, hair: '#6a3a1a', top: '#e94b8a', robe: '#e94b8a' }, { face: null, hair: '#2a1e18', top: '#3a8ae0', bot: '#2a2a33' },
   { face: null, hair: '#c9a060', top: '#5ab07a', robe: '#5ab07a' }, { face: null, hair: '#4a2a18', top: '#f2c35a', bot: '#3a3f5a' },
 ];
-const petit = (i, o) => person({ ...PETITS[i], s: 0.34, ...o });
-function salon(u, nuit) {
-  x.fillStyle = vgrad([[0, '#fde6cf'], [1, '#f6d4b4']]); x.fillRect(0, 0, W, H);
-  // fenêtre, rideaux, cadre photo, lampe
-  x.fillStyle = nuit ? '#2a2a5a' : '#a8d4f2'; x.fillRect(80, 90, 200, 170); x.fillStyle = '#fff'; x.fillRect(176, 90, 8, 170); x.fillRect(80, 170, 200, 8);
-  x.fillStyle = '#e0707a'; x.fillRect(56, 80, 36, 200); x.fillRect(268, 80, 36, 200);
-  x.fillStyle = '#a06a3a'; x.fillRect(620, 110, 110, 90); x.fillStyle = '#fff'; x.fillRect(632, 122, 86, 66); x.font = '40px sans-serif'; x.textAlign = 'center'; x.fillText('👨‍👩‍👧‍👦', 675, 170);
-  x.fillStyle = '#b07a4a'; x.fillRect(0, 480, W, 160); x.fillStyle = 'rgba(0,0,0,.06)'; for (let i = 0; i < 8; i++) x.fillRect(i * 130, 480, 4, 160);
-  x.fillStyle = '#c94a5a'; x.beginPath(); x.ellipse(480, 590, 320, 40, 0, 0, 7); x.fill(); // tapis
+// un personnage avec son ombre au sol (Célestine n'aime pas les chiens : pas de chien dans ces vidéos)
+function P(o) { if (o.Y > 470 && !o.rot) { x.fillStyle = 'rgba(40,20,10,.18)'; x.beginPath(); x.ellipse(o.X, o.Y + 4, 70 * (o.s || 1), 12 * (o.s || 1), 0, 0, 7); x.fill(); } person(o); }
+const petit = (i, o) => P({ ...PETITS[i], s: 0.34, ...o });
+function papierPeint(nuit) {
+  x.fillStyle = nuit ? vgrad([[0, '#6a4a5a'], [1, '#4a3040']]) : vgrad([[0, '#fbe6d0'], [1, '#f2d2b2']]); x.fillRect(0, 0, W, 470);
+  x.fillStyle = nuit ? 'rgba(255,255,255,.03)' : 'rgba(180,120,80,.08)'; for (let i = 0; i < 24; i++) x.fillRect(i * 40 + 10, 30, 14, 330);
+  for (let i = 0; i < 24; i++) for (let j = 0; j < 8; j++) { x.fillStyle = nuit ? 'rgba(255,220,200,.06)' : 'rgba(200,110,90,.12)'; circ(i * 40 + 17, 50 + j * 40, 3); }
+  x.fillStyle = nuit ? '#5a3a48' : '#e8c8a8'; x.fillRect(0, 360, W, 110); x.fillStyle = nuit ? 'rgba(0,0,0,.12)' : 'rgba(120,70,40,.12)'; for (let i = 0; i < 9; i++) x.strokeRect(i * 110 + 20, 375, 90, 80); // les lambris
+  x.fillStyle = nuit ? '#3a2430' : '#fff4e6'; x.fillRect(0, 0, W, 26); x.fillRect(0, 352, W, 10); // moulures
 }
-function canape(X, Y) { x.fillStyle = '#7a4a6a'; x.beginPath(); x.roundRect(X - 170, Y - 150, 340, 90, 30); x.fill(); x.fillStyle = '#8a5a7a'; x.beginPath(); x.roundRect(X - 190, Y - 80, 380, 80, 24); x.fill(); x.fillRect(X - 180, Y, 20, 20); x.fillRect(X + 160, Y, 20, 20); }
-function platine(X, Y, u, on) {
-  x.fillStyle = '#6a3a1e'; x.fillRect(X - 70, Y - 70, 140, 70); x.fillStyle = '#3a2a1e'; x.fillRect(X - 74, Y - 78, 148, 10);
-  x.fillStyle = '#1d1d22'; x.beginPath(); x.ellipse(X, Y - 82, 54, 14, 0, 0, 7); x.fill(); x.fillStyle = '#e04a5a'; x.beginPath(); x.ellipse(X, Y - 82, 14, 4, 0, 0, 7); x.fill();
-  if (on) for (let i = 0; i < 6; i++) { const k = ((u * 0.6 + i / 6) % 1); x.globalAlpha = 1 - k; x.font = '26px sans-serif'; x.textAlign = 'center'; x.fillText(['🎵', '🎶'][i % 2], X + Math.sin(k * 6 + i) * 40, Y - 100 - k * 220); x.globalAlpha = 1; }
+function parquet(nuit) {
+  x.fillStyle = nuit ? '#5a3a24' : '#b8824e'; x.fillRect(0, 470, W, 170);
+  x.fillStyle = nuit ? '#4a2e1a' : '#a8743f'; x.fillRect(0, 462, W, 12); // plinthe
+  x.strokeStyle = 'rgba(60,30,10,.18)'; x.lineWidth = 2; for (let r = 0; r < 6; r++) { const y = 480 + r * 28; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); for (let i = 0; i < 9; i++) { const X = ((i * 140 + r * 70) % 1120) - 40; x.beginPath(); x.moveTo(X, y); x.lineTo(X, y + 28); x.stroke(); } }
 }
-
-function sIntro(u, D) {
-  x.fillStyle = vgrad([[0, '#3a2a1e'], [1, '#1d140e']]); x.fillRect(0, 0, W, H);
-  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 320, 380, '#ffb070', 0.25); x.restore();
-  // un vieux vinyle qui tourne
-  x.save(); x.translate(480, 380); x.rotate(u * 3); x.fillStyle = '#111'; circ(0, 0, 150); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1; for (let r = 60; r < 150; r += 8) { x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); } x.fillStyle = '#e0b04a'; circ(0, 0, 50); x.fillStyle = '#3a2a1e'; x.font = '700 14px Inter'; x.textAlign = 'center'; x.fillText('PAPY', 0, -6); x.fillText('& MAMIE', 0, 14); x.fillStyle = '#111'; circ(0, 0, 5); x.restore();
-  x.save(); x.globalAlpha = smooth(0.3, 1.3, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 16;
-  x.font = 'italic 600 66px "Crimson Text"'; x.fillText('Papy fait le show', W / 2, 120);
-  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('UN DIMANCHE DE 2072', W / 2, 158); x.restore();
+function fenetre(X, Y, w, h, nuit, neige, u) {
+  x.fillStyle = nuit ? vgrad([[0, '#141838'], [1, '#2a3060']], Y, Y + h) : vgrad([[0, '#8ac4f0'], [1, '#d8eefa']], Y, Y + h); x.fillRect(X, Y, w, h);
+  if (nuit) { const R = rand(3); x.fillStyle = '#fff'; for (let i = 0; i < 12; i++) circ(X + R() * w, Y + R() * h * 0.6, R() + 0.5); x.fillStyle = '#f4f0d0'; circ(X + w * 0.75, Y + 30, 14); }
+  else { x.fillStyle = '#6aa858'; circ(X + w * 0.3, Y + h - 20, 40); circ(X + w * 0.6, Y + h - 10, 50); x.fillStyle = '#7ab868'; x.fillRect(X, Y + h - 20, w, 20); }
+  if (neige) { x.fillStyle = '#fff'; x.fillRect(X, Y + h - 16, w, 16); const R = rand(9); for (let i = 0; i < 18; i++) circ(X + (R() * w + Math.sin(u + i) * 6) % w, Y + (R() * h + u * 30) % h, 2); }
+  x.fillStyle = '#fff'; x.fillRect(X - 8, Y - 8, w + 16, 8); x.fillRect(X - 8, Y + h, w + 16, 12); x.fillRect(X - 8, Y, 8, h); x.fillRect(X + w, Y, 8, h); x.fillRect(X + w / 2 - 4, Y, 8, h); x.fillRect(X, Y + h / 2 - 4, w, 8);
+  x.fillStyle = '#c95a6a'; x.beginPath(); x.moveTo(X - 30, Y - 14); x.quadraticCurveTo(X + 10, Y + h * 0.5, X - 20, Y + h + 30); x.lineTo(X - 44, Y + h + 30); x.lineTo(X - 44, Y - 14); x.fill();
+  x.beginPath(); x.moveTo(X + w + 30, Y - 14); x.quadraticCurveTo(X + w - 10, Y + h * 0.5, X + w + 20, Y + h + 30); x.lineTo(X + w + 44, Y + h + 30); x.lineTo(X + w + 44, Y - 14); x.fill();
+  x.fillStyle = '#8a5a3a'; x.fillRect(X - 50, Y - 20, w + 100, 6);
 }
-function bArrivee(u, D) {
-  // la maison : la porte s'ouvre, les petits-enfants arrivent en courant
-  x.fillStyle = vgrad([[0, '#8fc4ea'], [1, '#e6f4fa']], 0, 420); x.fillRect(0, 0, W, H);
-  arbre(110, 470, 1.4, '#5f9a4a'); arbre(870, 470, 1.3, '#6aa858');
-  x.fillStyle = '#f2e6cc'; x.fillRect(260, 220, 440, 250); x.fillStyle = '#c06a4a'; x.beginPath(); x.moveTo(230, 225); x.lineTo(480, 90); x.lineTo(730, 225); x.fill();
-  x.fillStyle = '#a8d4f2'; x.fillRect(300, 270, 90, 70); x.fillRect(570, 270, 90, 70);
-  x.fillStyle = '#6b4a2a'; x.fillRect(430, 340, 100, 130); x.fillStyle = '#3a2a1e'; x.fillRect(430, 340, 100 * (1 - smooth(0.2, 0.8, u)), 130);
-  x.fillStyle = '#8ab86a'; x.fillRect(0, 470, W, 170);
-  person({ ...MAMIE, X: 480, Y: 560, s: 0.44, armL: 2.4, armR: 2.4 });
-  for (let i = 0; i < 4; i++) { const k = smooth(0.4 + i * 0.25, 3.2 + i * 0.25, u), X = lerp(-60 - i * 70, 300 + i * 110, k), st = Math.sin(u * 12 + i) * 0.5; petit(i, { X, Y: 640, legL: k < 1 ? st : 0, legR: k < 1 ? -st : 0, armL: k < 1 ? 0.8 + st : 2.6, armR: k < 1 ? 0.8 - st : 2.6 }); }
-  B(u, 0.6, 2.6, 'Les petits sont là !! 🥰', 480, 330);
-  B(u, 3.4, D - 0.2, 'MAMIIIIE !!! 🏃', 300, 470);
+function cadres(nuit) { // les photos de famille au mur
+  [[640, 90, 80, 64, '#e8a0b8'], [740, 70, 60, 80, '#a0c8e8'], [820, 100, 70, 56, '#f2c35a']].forEach(([X, Y, w, h, c]) => {
+    x.fillStyle = '#7a4a2a'; x.fillRect(X - 6, Y - 6, w + 12, h + 12); x.fillStyle = nuit ? '#c8b8a8' : '#fff'; x.fillRect(X, Y, w, h); x.fillStyle = c; x.fillRect(X + 6, Y + 6, w - 12, h - 12);
+    x.fillStyle = '#f2c3a2'; circ(X + w * 0.35, Y + h * 0.5, 8); circ(X + w * 0.65, Y + h * 0.5, 8); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(X + w * 0.2, Y + h * 0.65, w * 0.6, h * 0.25);
+  });
 }
-function bGouter(u, D) {
-  salon(u);
-  x.fillStyle = '#8a5a34'; x.fillRect(250, 470, 460, 18); x.fillRect(270, 488, 16, 90); x.fillRect(674, 488, 16, 90);
-  x.fillStyle = '#f2e6cc'; x.beginPath(); x.ellipse(480, 462, 70, 14, 0, 0, 7); x.fill(); x.fillStyle = '#7a3a1e'; x.fillRect(420, 420, 120, 40); x.fillStyle = '#f7d6e0'; x.fillRect(420, 416, 120, 8); x.font = '22px sans-serif'; x.textAlign = 'center'; x.fillText('🍓🍓🍓', 480, 418);
-  person({ ...MAMIE, X: 170, Y: 640, s: 0.56, armL: 0.3, armR: 1.4 });
-  person({ ...PAPY, X: 800, Y: 640, s: 0.6, armL: 1.4, armR: 0.3 });
-  for (let i = 0; i < 4; i++) petit(i, { X: 330 + i * 100, Y: 600, armL: 1.4 + Math.sin(u * 6 + i) * 0.4, armR: 0.3 });
-  B(u, 0.5, 2.6, 'Qui veut du gâteau de Mamie ? 🍰', 170, 330);
-  B(u, 2.8, 4.6, 'MOIII !!! 🙋', 430, 440);
-  B(u, 4.7, D - 0.2, 'Et Papy aussi 😋', 800, 320);
+function biblio(X) {
+  x.fillStyle = '#7a4a2a'; x.fillRect(X, 160, 130, 300); x.fillStyle = '#5a3418'; for (let r = 0; r < 4; r++) x.fillRect(X + 6, 166 + r * 74, 118, 64);
+  const R = rand(X); const cols = ['#c94a5a', '#3a6ad0', '#e8c25a', '#5ab07a', '#9a6ad0', '#e88a4a'];
+  for (let r = 0; r < 4; r++) { let bx = X + 10; while (bx < X + 116) { const w = 8 + R() * 10, h = 40 + R() * 20; x.fillStyle = cols[Math.floor(R() * 6)]; x.fillRect(bx, 228 + r * 74 - h, w, h); bx += w + 2; } }
 }
-function bCache(u, D) {
-  salon(u);
-  // Papy caché derrière le rideau… ses pieds dépassent
-  x.fillStyle = '#e0707a'; x.beginPath(); x.moveTo(720, 60); x.lineTo(860, 60); x.quadraticCurveTo(870 + Math.sin(u * 2) * 6, 300, 880, 560); x.lineTo(700, 560); x.quadraticCurveTo(710, 300, 720, 60); x.fill();
-  x.fillStyle = 'rgba(0,0,0,.1)'; for (let i = 0; i < 5; i++) x.fillRect(730 + i * 30, 70, 4, 480);
-  x.fillStyle = '#2f3238'; x.beginPath(); x.ellipse(760, 570, 26, 12, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(820, 570, 26, 12, 0, 0, 7); x.fill();
-  for (let i = 0; i < 4; i++) petit(i, { X: 200 + i * 110, Y: 640, armL: 0.3, armR: i == 1 && u > 2.4 ? 2.0 : 0.3 });
-  B(u, 0.4, 2.2, 'Où est Papy ? 🙈', 310, 450);
-  B(u, 2.6, 4.6, 'Papy, on voit tes pieds 😂', 310, 450);
-  if (u > 4.8) B(u, 4.8, D - 0.2, 'Mince… 😅', 790, 300);
+function lampe(X, Y, allumee) {
+  x.fillStyle = '#3a2a1e'; x.fillRect(X - 3, Y - 200, 6, 200); x.fillRect(X - 26, Y - 6, 52, 6);
+  x.fillStyle = '#f2d8a8'; x.beginPath(); x.moveTo(X - 36, Y - 200); x.lineTo(X + 36, Y - 200); x.lineTo(X + 24, Y - 250); x.lineTo(X - 24, Y - 250); x.fill();
+  if (allumee) { x.save(); x.globalCompositeOperation = 'lighter'; glow(X, Y - 205, 140, '#ffcf80', 0.35); x.restore(); }
 }
-function bDisque(u, D) {
-  salon(u, false);
-  platine(720, 520, u, u > 1.6);
-  person({ ...PAPY, X: 600, Y: 640, s: 0.6, armL: 0.3, armR: u < 1.6 ? 1.6 : 2.7 });
-  person({ ...MAMIE, X: 260, Y: 640, s: 0.56, armL: 0.3, armR: 0.3 });
-  for (let i = 0; i < 4; i++) petit(i, { X: 360 + i * 60 - (i > 1 ? 280 : 0), Y: 640, armL: 0.3, armR: 0.3 });
-  B(u, 0.4, 2.4, 'Place à la vraie musique ! 🎶', 600, 320);
-  B(u, 2.6, D - 0.2, 'Oh non… il va danser 🙈', 260, 340);
+function plante(X, Y) { x.fillStyle = '#c86a3a'; x.beginPath(); x.moveTo(X - 24, Y - 50); x.lineTo(X + 24, Y - 50); x.lineTo(X + 18, Y); x.lineTo(X - 18, Y); x.fill(); x.fillStyle = '#4a8a4a'; for (let i = 0; i < 7; i++) { x.save(); x.translate(X, Y - 50); x.rotate(-1.2 + i * 0.4); x.beginPath(); x.ellipse(0, -40, 10, 40, 0, 0, 7); x.fill(); x.restore(); } }
+function cheminee(X, u, feu = true) {
+  x.fillStyle = '#e8dcc8'; x.fillRect(X - 130, 250, 260, 220); x.fillStyle = '#d8ccb8'; x.fillRect(X - 150, 240, 300, 22);
+  x.fillStyle = '#2a1a14'; x.beginPath(); x.moveTo(X - 80, 470); x.lineTo(X - 80, 340); x.quadraticCurveTo(X, 300, X + 80, 340); x.lineTo(X + 80, 470); x.fill();
+  if (feu) { x.fillStyle = '#6a3a1a'; x.fillRect(X - 50, 452, 100, 12); for (let i = 0; i < 5; i++) { const h = 50 + Math.sin(u * 9 + i * 2) * 14; x.fillStyle = i % 2 ? '#ffb030' : '#ff6a1a'; x.beginPath(); x.moveTo(X - 44 + i * 22, 456); x.quadraticCurveTo(X - 40 + i * 22, 456 - h, X - 30 + i * 22 + Math.sin(u * 7 + i) * 4, 456 - h * 1.1); x.quadraticCurveTo(X - 24 + i * 22, 456 - h * 0.5, X - 22 + i * 22, 456); x.fill(); }
+    x.save(); x.globalCompositeOperation = 'lighter'; glow(X, 420, 160, '#ff9a3a', 0.3 + Math.sin(u * 11) * 0.04); x.restore(); }
 }
-function bDisco(u, D) {
-  salon(u, true); x.fillStyle = 'rgba(30,10,50,.5)'; x.fillRect(0, 0, W, H);
-  x.save(); x.globalCompositeOperation = 'lighter'; const R = rand(Math.floor(u * 5)); for (let i = 0; i < 18; i++) glow(R() * W, R() * 470, 40, ['#ff8ac8', '#8ac8ff', '#fff08a'][i % 3], 0.35); x.restore();
-  platine(820, 520, u, 1);
-  // la pose disco : un doigt vers le ciel, la hanche qui balance
-  const b = Math.sin(u * 7);
-  person({ ...PAPY, X: 480 + b * 20, Y: 640, s: 0.64, armL: b > 0 ? 2.9 : 0.6, armR: b > 0 ? 0.6 : 2.9, rot: b * 0.08, legL: b * 0.3, legR: -b * 0.1 });
-  for (let i = 0; i < 4; i++) petit(i, { X: 120 + i * 80 + (i > 1 ? 470 : 0), Y: 640, armL: b > 0 ? 2.9 : 0.6, armR: b > 0 ? 0.6 : 2.9, rot: b * 0.08 });
-  bigWord('DISCO PAPY !', 480, 180, (u - 0.4) / 1.8, '#ffd23c');
-  B(u, 2.6, D - 0.2, 'Papy, t’es trop fort ! 🤩', 200, 450);
-}
-function bDos(u, D) {
-  salon(u, true);
-  platine(820, 520, u, 1);
-  // il tente le grand écart… CRAC
-  const k = smooth(0.3, 1.4, u), bloque = u > 1.4;
-  person({ ...PAPY, X: 480, Y: lerp(640, 690, k), s: 0.62, legL: lerp(0, -1.2, k), legR: lerp(0, 1.2, k), armL: bloque ? 1.6 + Math.sin(u * 20) * 0.05 : 2.6, armR: bloque ? 1.6 : 2.6, rot: bloque ? 0.05 : 0 });
-  person({ ...MAMIE, X: 200, Y: 640, s: 0.56, armL: bloque ? 1.8 : 0.3, armR: bloque ? 1.8 : 0.3, rot: bloque ? Math.sin(u * 14) * 0.04 : 0 });
-  bigWord('CRAC !', 560, 220, (u - 1.4) / 1.4, '#ff8a3c');
-  B(u, 2.6, 4.4, 'Aïe… mon dos ! 😵', 480, 330);
-  B(u, 4.5, D - 0.2, 'Hahaha, mon chéri 😂', 200, 340);
-}
-function bMamie(u, D) {
-  salon(u, true);
-  platine(820, 520, u, 1);
-  canape(760, 560);
-  person({ ...PAPY, X: 760, Y: 600, s: 0.5, legL: -1.4, legR: -1.4, armL: 0.6, armR: 0.6 });
-  const b = Math.sin(u * 6);
-  person({ ...MAMIE, X: 380, Y: 640, s: 0.6, armL: 2.4 + b * 0.4, armR: 2.4 - b * 0.4, rot: b * 0.06 });
-  for (let i = 0; i < 4; i++) petit(i, { X: 120 + i * 90 + (i > 1 ? 280 : 0), Y: 640 - Math.abs(Math.sin(u * 7 + i)) * 20, armL: 2.5, armR: 2.5 });
-  B(u, 0.4, 2.4, 'À mon tour ! 💃', 380, 330);
-  B(u, 2.6, D - 0.2, 'Mamie, la reine de la piste 👑', 230, 450);
-}
-function bMedaille(u, D) {
-  salon(u, false);
-  canape(480, 600);
-  person({ ...PAPY, X: 420, Y: 640, s: 0.56, legL: -1.4, legR: -1.4, armL: 0.6, armR: u > 2.4 ? 2.4 : 0.6 });
-  person({ ...MAMIE, X: 560, Y: 640, s: 0.54, legL: -1.4, legR: -1.4, armL: 0.6, armR: 0.6 });
-  if (u > 1.2) { x.fillStyle = '#e0283f'; x.beginPath(); x.moveTo(406, 470); x.lineTo(420, 500); x.lineTo(434, 470); x.fill(); x.fillStyle = '#e8c25a'; circ(420, 512, 16); x.fillStyle = '#b08a2a'; x.font = '700 14px Inter'; x.textAlign = 'center'; x.fillText('1', 420, 517); }
-  for (let i = 0; i < 4; i++) petit(i, { X: 120 + i * 90 + (i > 1 ? 480 : 0), Y: 640, armL: 0.3, armR: 2.4 });
-  B(u, 0.4, 2.2, 'Pour toi, Papy ! 🏅', 210, 450);
-  B(u, 2.6, D - 0.2, 'Le champion du monde 😎', 420, 300);
-}
-function bPhoto(u, D) {
-  salon(u, false);
-  person({ ...PAPY, X: 400, Y: 620, s: 0.56, armL: 0.6, armR: 2.6 });
-  person({ ...MAMIE, X: 540, Y: 620, s: 0.54, armL: 0.6, armR: 0.6 });
-  for (let i = 0; i < 4; i++) petit(i, { X: 250 + i * 150, Y: 650, armL: 2.6, armR: 0.3 });
-  const f = u > 2.4 && u < 2.7; if (f) { x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(0, 0, W, H); }
-  B(u, 0.4, 2.2, 'Tout le monde dit… CHEEESE ! 📸', 400, 300);
-  coeurs(480, 300, (u - 2.7) / 2.2, 8);
+function canape(X, Y, col = '#7a4a6a') { x.fillStyle = col; x.beginPath(); x.roundRect(X - 170, Y - 150, 340, 90, 30); x.fill(); x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.roundRect(X - 160, Y - 144, 320, 30, 20); x.fill(); x.fillStyle = col; x.beginPath(); x.roundRect(X - 190, Y - 80, 380, 80, 24); x.fill(); x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(X - 1, Y - 80, 2, 70); x.fillStyle = '#3a2a1e'; x.fillRect(X - 180, Y, 18, 16); x.fillRect(X + 162, Y, 18, 16); }
+function tapis() { x.fillStyle = '#b8404e'; x.beginPath(); x.ellipse(480, 590, 330, 44, 0, 0, 7); x.fill(); x.strokeStyle = '#f2c35a'; x.lineWidth = 4; x.beginPath(); x.ellipse(480, 590, 300, 34, 0, 0, 7); x.stroke(); }
+function salon(u, o = {}) {
+  papierPeint(o.nuit); fenetre(110, 100, 200, 170, o.nuit || o.soir, o.neige, u); cadres(o.nuit); biblio(880);
+  parquet(o.nuit); tapis(); lampe(820, 470, o.nuit || o.soir); plante(40, 470);
+  if (o.nuit) { x.fillStyle = 'rgba(20,10,40,.25)'; x.fillRect(0, 0, W, H); }
+  const g = x.createRadialGradient(480, 330, 260, 480, 330, 640); g.addColorStop(0, 'rgba(40,20,10,0)'); g.addColorStop(1, 'rgba(40,20,10,.35)'); x.fillStyle = g; x.fillRect(0, 0, W, H); // vignette douce
 }
 function coeurs(X, Y, k, n = 8) {
   if (k <= 0 || k >= 1) return; x.save(); x.globalAlpha = 1 - k;
   for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - n / 2) * 0.35, r = k * 220; x.font = `${22 + (i % 3) * 8}px sans-serif`; x.textAlign = 'center'; x.fillText(['❤️', '💕', '💖'][i % 3], X + Math.cos(a) * r, Y + Math.sin(a) * r); }
   x.restore();
 }
-function bFin(u, D) {
+function polaroidsFin(u, titre, sous) {
   x.fillStyle = vgrad([[0, '#3a2a1e'], [1, '#1d140e']]); x.fillRect(0, 0, W, H);
   x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 300, 360, '#ffb070', 0.2); x.restore();
-  for (const [k2, X, r, d] of [['p1', 300, -0.08, 0.2], ['p2', 660, 0.07, 0.7]]) { const im = IMG[k2]; if (!im) continue; const k = smooth(d, d + 1, u), w = 300, h = 220; x.save(); x.translate(X, lerp(720, 320, k)); x.rotate(r); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 24; x.fillRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 56); x.shadowBlur = 0; const sc = Math.max(w / im.width, h / im.height); x.save(); x.beginPath(); x.rect(-w / 2, -h / 2, w, h); x.clip(); x.drawImage(im, -im.width * sc / 2, -im.height * sc / 2, im.width * sc, im.height * sc); x.restore(); x.restore(); }
+  for (const [k2, X, r, d] of [['p1', 300, -0.08, 0.2], ['p2', 660, 0.07, 0.7]]) { const im = IMG[k2]; if (!im) continue; const k = smooth(d, d + 1, u), w = 300, h = 220; x.save(); x.translate(X, lerp(720, 340, k)); x.rotate(r); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 24; x.fillRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 56); x.shadowBlur = 0; const sc = Math.max(w / im.width, h / im.height); x.save(); x.beginPath(); x.rect(-w / 2, -h / 2, w, h); x.clip(); x.drawImage(im, -im.width * sc / 2, -im.height * sc / 2, im.width * sc, im.height * sc); x.restore(); x.restore(); }
   x.save(); x.globalAlpha = smooth(1.8, 2.8, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
-  x.font = 'italic 600 46px "Crimson Text"'; x.fillText('Papy et Mamie, toujours aussi fous ❤', W / 2, 110); x.restore();
+  x.font = 'italic 600 46px "Crimson Text"'; x.fillText(titre, W / 2, 100); if (sous) { x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText(sous, W / 2, 138); } x.restore();
 }
+window.ready = Promise.all([window.ready, load('p1', '../../../2026/media/album/f_papi.jpg'), load('p2', '../../../2026/media/album/f_vieux.jpg')]);
+// =====================================================================
+//  PAPY FAIT LE SHOW (un dimanche de 2072)
+// =====================================================================
+function platine(X, Y, u, on) {
+  x.fillStyle = '#6a3a1e'; x.beginPath(); x.roundRect(X - 80, Y - 90, 160, 90, 6); x.fill(); x.fillStyle = '#5a2e14'; for (let i = 0; i < 3; i++) x.fillRect(X - 70 + i * 50, Y - 76, 40, 64);
+  x.fillStyle = '#3a2a1e'; x.fillRect(X - 84, Y - 98, 168, 10);
+  x.save(); x.translate(X - 10, Y - 104); x.scale(1, 0.28); x.rotate(u * 4); x.fillStyle = '#111'; circ(0, 0, 54); x.fillStyle = '#e04a5a'; circ(0, 0, 14); x.restore();
+  x.strokeStyle = '#c9c9c9'; x.lineWidth = 3; x.beginPath(); x.moveTo(X + 60, Y - 110); x.lineTo(X + 20, on ? Y - 104 : Y - 120); x.stroke();
+  if (on) for (let i = 0; i < 6; i++) { const k = ((u * 0.6 + i / 6) % 1); x.globalAlpha = 1 - k; x.font = '26px sans-serif'; x.textAlign = 'center'; x.fillText(['🎵', '🎶'][i % 2], X + Math.sin(k * 6 + i) * 40, Y - 120 - k * 220); x.globalAlpha = 1; }
+}
+function boule(u, k) { // la boule à facettes qui descend du plafond
+  const y = lerp(-80, 110, k); x.strokeStyle = '#888'; x.lineWidth = 2; x.beginPath(); x.moveTo(480, 0); x.lineTo(480, y - 34); x.stroke();
+  x.fillStyle = '#c8c8d0'; circ(480, y, 34); x.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) if ((i + j + Math.floor(u * 6)) % 3 == 0) x.fillRect(458 + i * 8, y - 16 + j * 8, 6, 6);
+  if (k > 0.9) { x.save(); x.globalCompositeOperation = 'lighter'; const R = rand(Math.floor(u * 6)); for (let i = 0; i < 26; i++) glow(R() * W, R() * 470, 22, ['#ff8ac8', '#8ac8ff', '#fff08a', '#9affb0'][i % 4], 0.6); x.restore(); }
+}
+function disco(u) { x.fillStyle = 'rgba(20,8,40,.55)'; x.fillRect(0, 0, W, H); x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 3; i++) { const a = u * 0.9 + i * 2.1; x.fillStyle = ['rgba(255,120,200,.12)', 'rgba(120,180,255,.12)', 'rgba(255,230,120,.12)'][i]; x.beginPath(); x.moveTo(480, 110); x.lineTo(480 + Math.cos(a) * 520 - 90, 640); x.lineTo(480 + Math.cos(a) * 520 + 90, 640); x.fill(); } x.restore(); }
+
+function sIntro(u, D) {
+  x.fillStyle = vgrad([[0, '#3a2a1e'], [1, '#1d140e']]); x.fillRect(0, 0, W, H);
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(480, 340, 380, '#ffb070', 0.25); x.restore();
+  x.save(); x.translate(480, 390); x.rotate(u * 3); x.fillStyle = '#111'; circ(0, 0, 160); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1; for (let r = 60; r < 160; r += 7) { x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); } x.fillStyle = '#e0b04a'; circ(0, 0, 54); x.fillStyle = '#3a2a1e'; x.font = '700 14px Inter'; x.textAlign = 'center'; x.fillText('PAPY', 0, -6); x.fillText('& MAMIE', 0, 14); x.fillStyle = '#111'; circ(0, 0, 5); x.restore();
+  x.save(); x.globalAlpha = smooth(0.3, 1.3, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 16;
+  x.font = 'italic 600 66px "Crimson Text"'; x.fillText('Papy fait le show', W / 2, 120);
+  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('UN DIMANCHE DE 2072', W / 2, 158); x.restore();
+}
+function maisonDehors(u) {
+  x.fillStyle = vgrad([[0, '#7ab8ea'], [1, '#e2f2fa']], 0, 420); x.fillRect(0, 0, W, H);
+  nuages(50, u, 8, 'rgba(255,255,255,.85)', 21, 5);
+  arbre(90, 470, 1.5, '#5f9a4a'); arbre(890, 470, 1.4, '#6aa858');
+  x.fillStyle = '#f2e6cc'; x.fillRect(250, 210, 460, 260); x.fillStyle = '#b8604a'; x.beginPath(); x.moveTo(220, 215); x.lineTo(480, 80); x.lineTo(740, 215); x.fill();
+  x.fillStyle = '#8a4a3a'; x.fillRect(600, 110, 40, 70);
+  for (const fx of [290, 590]) { x.fillStyle = '#a8d4f2'; x.fillRect(fx, 260, 90, 76); x.fillStyle = '#fff'; x.fillRect(fx + 43, 260, 4, 76); x.fillRect(fx, 296, 90, 4); x.fillStyle = '#3a6a8a'; x.fillRect(fx - 14, 256, 12, 84); x.fillRect(fx + 92, 256, 12, 84); }
+  x.fillStyle = '#e04a6a'; for (let i = 0; i < 10; i++) circ(290 + i * 10, 344, 5); x.fillStyle = '#f2c35a'; for (let i = 0; i < 10; i++) circ(590 + i * 10, 344, 5);
+  x.fillStyle = '#6b4a2a'; x.fillRect(430, 340, 100, 130); x.fillStyle = '#3a2a1e'; x.fillRect(430, 340, 100 * (1 - smooth(0.2, 0.8, u)), 130); x.fillStyle = '#e8c25a'; circ(516, 410, 4);
+  x.fillStyle = '#8ab86a'; x.fillRect(0, 470, W, 170); x.fillStyle = '#d9c9a8'; x.beginPath(); x.moveTo(440, 470); x.lineTo(520, 470); x.lineTo(600, 640); x.lineTo(360, 640); x.fill();
+  for (let i = 0; i < 14; i++) { x.fillStyle = ['#e04a6a', '#f2c35a', '#fff', '#9a6ad0'][i % 4]; circ(20 + i * 24, 488 + (i % 2) * 6, 6); circ(620 + i * 24, 488 + (i % 2) * 6, 6); }
+}
+function bArrivee(u, D) {
+  maisonDehors(u);
+  P({ ...MAMIE, X: 480, Y: 560, s: 0.44, armL: 2.4, armR: 2.4 });
+  for (let i = 0; i < 4; i++) { const k = smooth(0.4 + i * 0.25, 3.2 + i * 0.25, u), X = lerp(-60 - i * 70, 220 + i * 150, k), st = Math.sin(u * 12 + i) * 0.5; petit(i, { X, Y: 630, legL: k < 1 ? st : 0, legR: k < 1 ? -st : 0, armL: k < 1 ? 0.8 + st : 2.6, armR: k < 1 ? 0.8 - st : 2.6 }); }
+  B(u, 0.6, 2.6, 'Les petits sont là !! 🥰', 480, 330);
+  B(u, 3.4, D - 0.2, 'MAMIIIIE !!! 🏃', 370, 470);
+}
+function bCrepes(u, D) {
+  salon(u); cheminee(480, u, false);
+  const k = clamp((u - 1.2) / 1.6, 0, 1), colle = u > 2.8;
+  const aR = u < 1.2 ? 1.35 + Math.sin(u * 10) * 0.08 : u < 1.5 ? lerp(1.35, 2.3, (u - 1.2) / 0.3) : 2.3, sP = 0.6, PX0 = 620, PY0 = 640;
+  const px = PX0 + sP * (58 + 226 * Math.sin(aR)), py = PY0 + sP * (-272 + 226 * Math.cos(aR)); // la poêle, au bout de son bras
+  P({ ...MAMIE, X: 170, Y: 640, s: 0.56, armL: 0.3, armR: colle ? 2.6 : 0.6 });
+  for (let i = 0; i < 4; i++) petit(i, { X: 280 + i * 70, Y: 640, armL: colle ? 2.6 : 0.3, armR: colle ? 2.6 : 0.3 });
+  P({ ...PAPY, X: PX0, Y: PY0, s: sP, armL: 0.3, armR: aR, poele: 1 });
+  const cx = u < 1.2 ? px : colle ? 760 : lerp(px, 760, k), cy = u < 1.2 ? py - 6 : colle ? 30 : lerp(py - 6, 20, ease(k));
+  x.save(); x.translate(cx, cy); x.rotate(colle || u < 1.2 ? 0 : u * 9); x.fillStyle = '#f2c86a'; x.beginPath(); x.ellipse(0, 0, 22, colle ? 8 : 6, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(180,110,40,.45)'; circ(-6, -1, 3); circ(8, 1, 2.5); x.restore();
+  if (colle) { x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(736, 22, 48, 3); }
+  B(u, 0.3, 1.6, 'Regardez bien… 😎', 620, 320);
+  if (colle) bigWord('SPLATCH !', 520, 170, (u - 2.8) / 1.4, '#ffd23c');
+  B(u, 4.2, D - 0.2, 'La crêpe est au plafond 😂', 380, 450);
+}
+function bCache(u, D) {
+  salon(u);
+  canape(480, 560, '#6a7a9a');
+  const sort = u > 4.0;
+  x.fillStyle = '#c95a6a'; x.beginPath(); x.moveTo(760, 60); x.lineTo(900, 60); x.quadraticCurveTo(910 + Math.sin(u * 3) * 8, 300, 920, 560); x.lineTo(740, 560); x.quadraticCurveTo(750, 300, 760, 60); x.fill();
+  x.fillStyle = 'rgba(0,0,0,.1)'; for (let i = 0; i < 5; i++) x.fillRect(770 + i * 30, 70, 4, 480);
+  if (!sort) { x.fillStyle = '#2f3238'; x.beginPath(); x.ellipse(800, 566, 26, 12, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(860, 566, 26, 12, 0, 0, 7); x.fill(); }
+  else P({ ...PAPY, X: 740, Y: 640, s: 0.62, armL: 2.6, armR: 2.6 });
+  for (let i = 0; i < 4; i++) petit(i, { X: 140 + i * 110, Y: 640 - (sort ? Math.abs(Math.sin(u * 9 + i)) * 30 : 0), armL: sort ? 2.6 : 0.3, armR: i == 1 && u > 2.2 ? 2.0 : sort ? 2.6 : 0.3 });
+  B(u, 0.3, 2.0, 'Où est Papy ? 🙈', 300, 450);
+  B(u, 2.2, 3.8, 'Papy, on voit tes pieds 😂', 300, 450);
+  if (sort) bigWord('BOUH !', 700, 200, (u - 4.0) / 1.4, '#ff8a3c');
+}
+function bVinyles(u, D) {
+  salon(u, { soir: 1 });
+  platine(700, 560, u, u > 2.0);
+  const k = smooth(2.2, 4.5, u);
+  if (k > 0) { x.fillStyle = `rgba(20,8,40,${0.4 * k})`; x.fillRect(0, 0, W, H); }
+  boule(u, k);
+  P({ ...PAPY, X: 520, Y: 640, s: 0.6, armL: 0.3, armR: u < 2.0 ? 1.6 : 2.8 });
+  P({ ...MAMIE, X: 200, Y: 640, s: 0.56, armL: 0.3, armR: k > 0.5 ? 1.8 : 0.3 });
+  for (let i = 0; i < 2; i++) petit(i, { X: 300 + i * 70, Y: 640, armL: 0.3, armR: 0.3 });
+  B(u, 0.4, 2.2, 'DJ Papy est dans la place 🎧', 520, 300);
+  B(u, 4.4, D - 0.2, 'Oh non… il va danser 🙈', 200, 320);
+}
+function bDisco(u, D) {
+  salon(u, { nuit: 1 }); disco(u); boule(u, 1);
+  platine(860, 600, u, 1);
+  const ph = Math.floor(u / 1.6) % 3, b = Math.sin(u * 7);
+  const pose = ph == 0 ? { armL: b > 0 ? 2.9 : 0.6, armR: b > 0 ? 0.6 : 2.9, rot: b * 0.08, legL: b * 0.3 } : ph == 1 ? { armL: 1.6, armR: 1.6, rot: Math.sin(u * 14) * 0.2 } : { armL: 1.2, armR: 0.4, legL: Math.sin(u * 10) * 0.4, legR: -Math.sin(u * 10) * 0.4, rot: -0.1 };
+  P({ ...PAPY, X: 480 + (ph == 2 ? -((u % 1.6) * 60) : b * 16), Y: 640, s: 0.64, ...pose });
+  for (let i = 0; i < 4; i++) petit(i, { X: 110 + i * 90 + (i > 1 ? 480 : 0), Y: 640 - Math.abs(Math.sin(u * 7 + i)) * 20, ...pose, rot: (pose.rot || 0) * 0.6 });
+  bigWord('DISCO PAPY !', 480, 200, (u - 0.4) / 1.8, '#ffd23c');
+  B(u, 3.2, D - 0.2, 'Papy, t’es trop fort ! 🤩', 200, 450);
+}
+function bEcart(u, D) {
+  salon(u, { nuit: 1 }); disco(u); boule(u, 1);
+  const k = smooth(0.3, 1.4, u), bloque = u > 1.4;
+  P({ ...PAPY, X: 480, Y: lerp(640, 690, k), s: 0.62, legL: lerp(0, -1.25, k), legR: lerp(0, 1.25, k), armL: bloque ? 1.6 + Math.sin(u * 20) * 0.05 : 2.6, armR: bloque ? 1.6 : 2.6, rot: bloque ? 0.04 : 0 });
+  P({ ...MAMIE, X: 200, Y: 640, s: 0.56, armL: bloque ? 1.8 : 0.3, armR: bloque ? 1.8 : 0.3, rot: bloque ? Math.sin(u * 14) * 0.04 : 0 });
+  for (let i = 0; i < 2; i++) petit(i, { X: 720 + i * 90, Y: 640, armL: bloque ? 1.0 : 2.6, armR: bloque ? 1.0 : 2.6 });
+  if (bloque) { x.strokeStyle = '#ff5a3a'; x.lineWidth = 4; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.4; x.beginPath(); x.moveTo(480 + Math.cos(a) * 60, 540 + Math.sin(a) * 60); x.lineTo(480 + Math.cos(a) * 90, 540 + Math.sin(a) * 90); x.stroke(); } }
+  bigWord('CRAC !', 560, 200, (u - 1.4) / 1.4, '#ff8a3c');
+  B(u, 2.6, 4.4, 'Aïe… mon dos ! 😵', 480, 320);
+  B(u, 4.5, D - 0.2, 'Hahaha, mon chéri 😂', 200, 340);
+}
+function bPorte(u, D) {
+  salon(u, { soir: 1 }); canape(760, 560);
+  const k = smooth(0.4, D - 1.5, u), X = lerp(240, 600, k);
+  P({ ...PAPY, X: X + 40, Y: 430 + Math.sin(u * 10) * 4, s: 0.5, rot: -Math.PI / 2, legL: 0, legR: 0, armL: 1.6, armR: 1.6 });
+  for (let i = 0; i < 4; i++) petit(i, { X: X - 100 + i * 70, Y: 640, armL: 2.7, armR: 2.7, legL: Math.sin(u * 10 + i) * 0.3, legR: -Math.sin(u * 10 + i) * 0.3 });
+  B(u, 0.6, 2.8, 'Un, deux… HOP ! 💪', X - 40, 330);
+  B(u, 3.0, D - 0.2, 'Doucement, les enfants 😅', X + 120, 300);
+}
+function bMamie(u, D) {
+  salon(u, { nuit: 1 }); disco(u); boule(u, 1);
+  canape(780, 580); P({ ...PAPY, X: 780, Y: 620, s: 0.48, legL: -1.4, legR: -1.4, armL: 0.6, armR: u > 4.6 ? 2.6 : 0.6 });
+  const toupie = u > 2.0 && u < 4.4, b = Math.sin(u * 6);
+  if (toupie) { P({ ...MAMIE, robe: null, bot: '#6a4aa0', X: 400, Y: 410, s: 0.56, rot: Math.PI, legL: 0.9 + Math.sin(u * 14) * 0.5, legR: -0.9 + Math.sin(u * 14) * 0.5, armL: 2.9, armR: 2.9 }); x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 3; for (let i = 0; i < 3; i++) { x.beginPath(); x.ellipse(400, 560 - i * 60, 110 - i * 20, 18, 0, u * 8 + i, u * 8 + i + 2.2); x.stroke(); } }
+  else P({ ...MAMIE, X: 400, Y: 640, s: 0.6, armL: 2.4 + b * 0.4, armR: 2.4 - b * 0.4, rot: b * 0.06 });
+  for (let i = 0; i < 2; i++) petit(i, { X: 140 + i * 90, Y: 640 - Math.abs(Math.sin(u * 7 + i)) * 20, armL: 2.6, armR: 2.6 });
+  B(u, 0.4, 1.9, 'À mon tour ! 💃', 400, 330);
+  if (toupie) bigWord('MAMIE B-GIRL !', 480, 180, (u - 2.0) / 1.6, '#ff8ac8');
+  B(u, 4.6, D - 0.2, 'Je l’ai épousée pour ça 😍', 780, 380);
+}
+function bMedaille(u, D) {
+  salon(u, { soir: 1 }); canape(480, 600);
+  P({ ...PAPY, X: 420, Y: 640, s: 0.56, legL: -1.4, legR: -1.4, armL: 0.6, armR: u > 2.4 ? 2.4 : 0.6 });
+  P({ ...MAMIE, X: 560, Y: 640, s: 0.54, legL: -1.4, legR: -1.4, armL: 0.6, armR: 0.6 });
+  if (u > 1.2) { x.fillStyle = '#e0283f'; x.beginPath(); x.moveTo(406, 470); x.lineTo(420, 500); x.lineTo(434, 470); x.fill(); x.fillStyle = '#e8c25a'; circ(420, 512, 16); x.save(); x.globalCompositeOperation = 'lighter'; glow(420, 512, 40, '#ffe08a', 0.5); x.restore(); x.fillStyle = '#b08a2a'; x.font = '700 14px Inter'; x.textAlign = 'center'; x.fillText('1', 420, 517); }
+  for (let i = 0; i < 4; i++) petit(i, { X: 110 + i * 90 + (i > 1 ? 540 : 0), Y: 640, armL: 0.3, armR: 2.4 });
+  B(u, 0.4, 2.2, 'Pour toi, Papy ! 🏅', 210, 450);
+  B(u, 2.6, D - 0.2, 'Champion du monde de disco 😎', 420, 300);
+}
+function bPhoto(u, D) {
+  salon(u, { soir: 1 });
+  P({ ...PAPY, X: 400, Y: 620, s: 0.56, armL: 0.6, armR: 2.6 });
+  P({ ...MAMIE, X: 540, Y: 620, s: 0.54, armL: 0.6, armR: 0.6 });
+  for (let i = 0; i < 4; i++) petit(i, { X: 220 + i * 170, Y: 650, armL: 2.6, armR: 0.3 });
+  const f = u > 2.4 && u < 2.7; if (f) { x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(0, 0, W, H); }
+  B(u, 0.4, 2.2, 'Tout le monde dit… CHEEESE ! 📸', 400, 300);
+  coeurs(480, 300, (u - 2.7) / 2.2, 8);
+}
+const bFin = (u, D) => polaroidsFin(u, 'Papy et Mamie, toujours aussi fous ❤', 'UN DIMANCHE DE 2072');
 
 // ---------- le montage ----------
-window.ready = Promise.all([window.ready, load('p1', '../../../2026/media/album/f_papi.jpg'), load('p2', '../../../2026/media/album/f_vieux.jpg')]);
 const SC_BD = [ // [fonction, durée, titre en haut]
-  [sIntro, 5.0, null],
-  [bArrivee, 7.6, 'Dimanche chez Papy et Mamie 🏡'],
-  [bGouter, 8.0, 'Le goûter 🍰'],
-  [bCache, 8.0, 'Cache-cache 🙈'],
-  [bDisque, 7.4, 'Papy sort ses vinyles 🎶'],
-  [bDisco, 8.0, 'Le show commence 🕺'],
-  [bDos, 8.0, 'Le grand écart… 😬'],
-  [bMamie, 7.6, 'Mamie prend le relais 💃'],
-  [bMedaille, 7.4, 'Récompense 🏅'],
-  [bPhoto, 7.0, 'La photo de famille 📸'],
-  [bFin, 8.0, null],
+  [sIntro, 4.6, null],
+  [bArrivee, 7.5, 'Dimanche chez Papy et Mamie 🏡'],
+  [bCrepes, 7.3, 'Les crêpes de Papy 🥞'],
+  [bCache, 7.3, 'Cache-cache 🙈'],
+  [bVinyles, 7.5, 'DJ Papy 🎧'],
+  [bDisco, 7.9, 'Le show commence 🕺'],
+  [bEcart, 7.5, 'Le grand écart… 😬'],
+  [bPorte, 6.9, 'Évacuation de Papy 🚑'],
+  [bMamie, 7.7, 'Mamie prend le relais 💃'],
+  [bMedaille, 6.9, 'Récompense 🏅'],
+  [bPhoto, 6.5, 'La photo de famille 📸'],
+  [bFin, 7.5, null],
 ];
 
 const XF = 0.9;

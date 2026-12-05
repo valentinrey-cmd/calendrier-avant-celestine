@@ -273,6 +273,22 @@ def ding():
 
 
 # ---------- les étapes ----------
+def aiguille():  # l'aiguille qui se pose sur le vinyle (craquements)
+    d = 0.9
+    s = filtre(bruit(d), 1500, 7000) * 0.05
+    for k in np.arange(0, d, 0.09):
+        pose(s, filtre(bruit(0.01), 2000, 8000), k + rng.random() * 0.05, 0.5)
+    pose(s, clac(0.3), 0)
+    return norm(s, 0.3)
+
+
+def scratch():  # le disque qui raye : « wiiiik »
+    d = 0.6
+    t = t_(d)
+    f = 900 * (1 - t / d) + 200 + 400 * np.sin(2 * np.pi * 6 * t)
+    return norm(filtre(bruit(d), 300, 4000) * 0.5 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6, 0.45) * np.linspace(1, 0, len(t))
+
+
 def etape(nom, d):
     s = np.zeros(int(d * SR))
     if nom == 'sIntro':
@@ -280,23 +296,30 @@ def etape(nom, d):
     elif nom == 'bArrivee':
         pose(s, porte(), 0.2)
         pose(s, pas_course(3.0), 0.5)
-        for k in (0.3, 1.5):
+        for k in (0.3, 1.5, 2.6):
             pose(s, oiseau(), k)
-    elif nom == 'bGouter':
-        pose(s, clac(0.08), 0.6)
-        pose(s, rires(1.0, 0.08), 3.0)
+    elif nom == 'bCrepes':
+        pose(s, whoosh(0.8, 0.2), 1.2)
+        pose(s, pof(0.5), 2.8)
+        pose(s, rires(2.0, 0.14), 3.2)
     elif nom == 'bCache':
-        pose(s, rires(1.6, 0.12), 2.8)
-    elif nom == 'bDisque':
-        pose(s, clac(0.1), 1.4)
-        pose(s, filtre(bruit(1.0), 2000, 8000) * 0.02, 1.5)
+        pose(s, rires(1.4, 0.1), 2.4)
+        pose(s, whoosh(0.5, 0.2), 4.0)
+        pose(s, crac(0.2), 4.0)
+    elif nom == 'bVinyles':
+        pose(s, aiguille(), 1.9)
+        pose(s, scintille(1.6, 0.06), 3.0)
     elif nom == 'bDisco':
-        pose(s, applaudissements(2.0, 0.12), 3.0)
-    elif nom == 'bDos':
+        pose(s, applaudissements(2.0, 0.12), 3.4)
+    elif nom == 'bEcart':
+        pose(s, scratch(), 1.35)
         pose(s, crac(0.6), 1.4)
         pose(s, rires(1.8, 0.14), 4.5)
+    elif nom == 'bPorte':
+        pose(s, pas_course(d - 1.0, 5.0), 0.4)
     elif nom == 'bMamie':
-        pose(s, applaudissements(2.0, 0.1), 2.6)
+        pose(s, whoosh(2.2, 0.15), 2.0)
+        pose(s, applaudissements(2.0, 0.14), 4.4)
     elif nom == 'bMedaille':
         pose(s, ding(), 1.2)
         pose(s, applaudissements(1.8, 0.12), 2.6)

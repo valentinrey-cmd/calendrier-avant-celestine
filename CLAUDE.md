@@ -153,7 +153,7 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 - `outils/3d-badge/` : le script qui fabrique le badge de la blouse 3D et l'épingle dessus.
 - `outils/3d-tablette/` : la tablette de révision 3D (fiche redressée `ecran.jpg` + `fabrique.mjs`).
 - `outils/3d-colle/` : ajoute la trace de colle (petite pellicule de vernis rose brillant, intégrée à la surface) sur le cœur 3D `2026/3d/coeur-trace.glb`, voir son `LISEZMOI.md`.
-- `outils/videos/2-ski/`, `3-mariage/`, `5-tour-du-monde/`, `6-papy/` : les vidéos « Leçon de ski », « Notre mariage », « Notre tour du monde » et « Papy fait le show » (même style que Paris, ~1 min 15 chacune, un fichier `…-bd.html` + `bruitages.py`), voir leur `LISEZMOI.md`.
+- `outils/videos/2-ski/`, `3-mariage/`, `5-tour-du-monde/`, `6-papy/` : les vidéos « Leçon de ski », « Notre mariage », « Notre tour du monde » et « Papy fait le show » (même style que Paris, ~1 min 15 chacune, un fichier `…-bd.html` + `bruitages.py` ; Papy a une bande-son en 4 chansons `mixe.sh`), voir leur `LISEZMOI.md`.
 - `outils/videos/7-paris/` : la vidéo « Notre escapade à Paris » (même style que Tenerife), 2e vidéo de l'album (après Tenerife), voir son `LISEZMOI.md`.
 - `outils/formulaire/` : le formulaire d'accusation du puzzle (`formulaire.html` → `2026/media/puzzle/formulaire-un-coeur.webp` par `fabrique.mjs`, voir son `LISEZMOI.md`).
 - `outils/icone/` : l'icône de l'appli, faite à partir du vrai bracelet en 3D (toutes les tailles, les SVG et les icônes Android d'un coup), voir son `LISEZMOI.md`. Après l'avoir refaite, remettre `icon-512.png` dans `2026/avent.mobileconfig`.

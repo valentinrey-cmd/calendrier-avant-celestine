@@ -3,6 +3,12 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796504096
+- **« Papy fait le show » refait en mieux** : vrai salon (papier peint, lambris, parquet, bibliothèque, lampe, cheminée, photos de famille), ombres au sol, plus d'action (la crêpe collée au plafond, BOUH derrière le rideau, DJ Papy et la boule à facettes, l'évacuation de Papy, Mamie B-girl en toupie), la poêle bien tenue dans la main de Papy, et pas de chien.
+- **Bande-son qui suit l'histoire** : « Happy » au début, l'aiguille sur le vinyle lance « Stayin' Alive », coupée net par un scratch au CRAC du grand écart, « Jump Around » qui tombe pile sur la toupie de Mamie, puis « We Are the Champions » pour la médaille et la fin.
+- La vidéo test « Le Noël de Papy et Mamie » n'a pas été retenue : rien d'ajouté au projet.
+- Fichiers : `2026/videos/6-papy-show.mp4` et `.jpg`, `outils/videos/6-papy/` (`papy-bd.html`, `bruitages.py`, `mixe.sh` nouveau, `LISEZMOI.md`, `.gitignore`), `CLAUDE.md`.
+
 ## 5 décembre 2026 · version 1796500078
 - **Tour du monde** : le gondolier n'a plus de rayures qui débordent et son canotier est posé sur sa tête ; à Rio, un vrai Christ Rédempteur (bras ouverts, robe, socle) sur le Corcovado ; le voyage part de Lyon et y revient ; **nouvelle fin** : à Venise, Valentin offre « une petite cerise sur le gâteau » (un billet Venise → Tenerife), l'avion file à Tenerife, on refait le parapente au-dessus des nuages comme la première fois, puis retour à Lyon (« 9 pays, 1 seul amour »). 1 min 21.
 - Fichiers : `2026/videos/5-tour-du-monde-2035.mp4` et `.jpg`, `outils/videos/5-tour-du-monde/` (`monde-bd.html`, `bruitages.py`, `LISEZMOI.md`).
