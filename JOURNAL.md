@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796479014
+- **Album : la vidéo « Chef Valentin et la crêpe volante » est supprimée, « Notre escapade à Paris » prend sa place** (2e vidéo, juste après Tenerife, chapitre « Nos voyages »).
+- Fichiers : `2026/videos/1-crepe.mp4` et `.jpg` (supprimés), `2026/videos/7-paris-voyage.mp4` et `.jpg`, `2026/js/contenu.js`, `2026/js/langue-anglais.js`, `outils/videos/7-paris/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 5 décembre 2026 · version 1796461373
 - **Vidéo de Paris complétée (toujours pas dans l'album)** : carte Lyon → Paris, l'aller en train, l'appart' place de la Bastille (colonne de Juillet), puis le car vers le parc Astérix ; la photo du manège dit maintenant « Installés dans le wagon… ça va partir ! » (ce n'était pas la file d'attente) ; le retour en train le lendemain avant le collage de fin. 1 min 45.
 - Fichiers : `outils/videos/7-paris/` (`decors.js`, `paris-bd.html`, `bruitages.py`, `LISEZMOI.md`).
