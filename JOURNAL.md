@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796483854
+- **Leçon de ski : c'est notre première fois au ski ensemble** : titre « Notre première fois au ski · hiver 2028 », Célestine dit « J'ai skié une fois… toute petite 😬 », et la fin devient « Notre première fois au ski ❤ · tous les deux ».
+- Fichiers : `2026/videos/2-ski-piste-rouge.mp4` et `.jpg`, `outils/videos/2-ski/` (`ski-bd.html`, `LISEZMOI.md`).
+
 ## 5 décembre 2026 · version 1796483338
 - **Leçon de ski : nouveau scénario** : plus de « l'élève devient la prof ». Sur la piste rouge, c'est Célestine qui se gamelle sur une bosse (BADABOUM), Valentin se moque d'elle, elle prend sa revanche en boules de neige, et on finit en soirée raclette et chocolat chaud au chalet (« Notre première piste rouge ❤ »).
 - **Musiques calées sur les moments forts** : la batterie de « Don't Stop Me Now » entre pile au début de la piste rouge, la basse de « Perfect » arrive pile au baiser, le gros rythme de Coldplay arrive pile au décollage de l'avion ; « Stayin' Alive » démarre sans blanc.

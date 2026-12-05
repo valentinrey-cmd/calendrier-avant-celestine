@@ -2,7 +2,7 @@
 
 Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé (vos visages sur des personnages entiers, des bulles, un titre en haut), environ 1 min 13.
 
-Étapes : la station, la télécabine, le sommet (elle recule toute seule), la leçon de la pizza sur la verte, le télésiège (le gant qui tombe), le panneau PISTE ROUGE, la descente (la musique décolle à ce moment), Célestine qui se gamelle sur la bosse (BADABOUM), Valentin qui se moque d'elle, sa revanche en boules de neige, la soirée raclette et chocolat chaud au chalet, la fin « Notre première piste rouge ».
+Étapes : la station, la télécabine, le sommet (elle recule toute seule), la leçon de la pizza sur la verte, le télésiège (le gant qui tombe), le panneau PISTE ROUGE, la descente (la musique décolle à ce moment), Célestine qui se gamelle sur la bosse (BADABOUM), Valentin qui se moque d'elle, sa revanche en boules de neige, la soirée raclette et chocolat chaud au chalet, la fin « Notre première fois au ski ❤ » (notre toute première fois au ski ensemble : Célestine n'avait skié qu'une fois, toute petite).
 
 Musique : « Don't Stop Me Now » de Queen, choisie par Valentin. Le fichier n'est pas dans le dépôt : pour refaire la vidéo, il faut le remettre en `musique.mp3` dans ce dossier. Par-dessus, des bruitages synthétisés (`bruitages.py`).
 

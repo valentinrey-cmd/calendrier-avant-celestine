@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="960" height="640"></canvas>
 <script>
-// Vidéo de l'album « Leçon de ski sur la piste rouge » (hiver 2028).
+// Vidéo de l'album « Leçon de ski sur la piste rouge » (hiver 2028) : notre première fois au ski tous les deux.
 // Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé, vos visages en photo sur des personnages entiers, des bulles.
 const W = 960, H = 640;
 const main = document.getElementById('c'), M = main.getContext('2d');
@@ -177,7 +177,7 @@ function sIntro(u, D) {
   flocons(u, 70, 4, 30);
   x.save(); x.globalAlpha = smooth(0.3, 1.3, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(20,40,80,.6)'; x.shadowBlur = 18;
   x.font = 'italic 600 68px "Crimson Text"'; x.fillText('Leçon de ski', W / 2, 150);
-  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('SUR LA PISTE ROUGE · HIVER 2028', W / 2, 188); x.restore();
+  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('NOTRE PREMIÈRE FOIS AU SKI · HIVER 2028', W / 2, 188); x.restore();
 }
 function sStation(u, D) {
   ciel(false); montagnes(380, '#a9bdd8', 21, 220, 4);
@@ -268,8 +268,8 @@ function sOutro(u, D) {
   chalet(480, 520, 1.0, true); x.fillStyle = '#d8e2f0'; x.fillRect(0, 520, W, 120);
   flocons(u, 60, 14, 18);
   x.save(); x.globalAlpha = smooth(0.8, 2.0, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
-  x.font = 'italic 600 54px "Crimson Text"'; x.fillText('Notre première piste rouge ❤', W / 2, 140);
-  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('LEÇON DE SKI · HIVER 2028', W / 2, 180); x.restore();
+  x.font = 'italic 600 54px "Crimson Text"'; x.fillText('Notre première fois au ski ❤', W / 2, 140);
+  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('TOUS LES DEUX · HIVER 2028', W / 2, 180); x.restore();
 }
 
 // =====================================================================
@@ -283,7 +283,7 @@ function bStation(u, D) {
   person({ ...C_SKI, skis: null, X, Y: 625, s: 0.56, legL: st, legR: -st, armL: 0.2 - st, armR: 2.4 });
   person({ ...V_SKI, skis: null, X: X + 120, Y: 625, s: 0.6, legL: -st, legR: st, armL: 0.2 + st, armR: 2.4 });
   B(u, 0.4, 2.6, 'Aujourd’hui, c’est moi le prof ! 😎', X + 120, 330);
-  B(u, 2.8, D - 0.3, 'J’ai un peu peur… 😬', X, 345);
+  B(u, 2.8, D - 0.3, 'J’ai skié une fois… toute petite 😬', X, 345);
 }
 function bTelecabine(u, D) {
   const [cx, cy] = sTelecabine(u, D);
