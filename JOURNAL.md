@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796499748
+- **Tour du monde : tous les dessins revus** : vraie carte du monde (contours des continents en vraies coordonnées, le vol Bora Bora → Sydney passe par le bord de la carte), départ dans le terminal avec la baie vitrée (l'avion ne passe plus sur vous), New York depuis la promenade au bord de l'eau avec une vraie statue de la Liberté sur son île (plus de route qui défile sous vos pieds), Rio avec le Christ posé sur le Corcovado et le téléphérique du Pain de Sucre, Sydney avec un vrai Opéra, le Harbour Bridge et un kangourou propre, Venise avec une vraie gondole (proue, liseré doré, gondolier en marinière et canotier).
+- Fichiers : `2026/videos/5-tour-du-monde-2035.mp4` et `.jpg`, `outils/videos/5-tour-du-monde/monde-bd.html`.
+
 ## 5 décembre 2026 · version 1796498652
 - **Leçon de ski** : la station s'appelle **La Clusaz** (panneau, titre « Arrivée à La Clusaz », sous-titre du début), et la « pizza » est enfin dans le bon sens : un chasse-neige avec les spatules en pointe devant (avant, les skis étaient ouverts).
 - Fichiers : `2026/videos/2-ski-piste-rouge.mp4` et `.jpg`, `outils/videos/2-ski/` (`ski-bd.html`, `LISEZMOI.md`).
