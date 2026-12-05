@@ -305,15 +305,15 @@ def etape(nom, d):
         pose(s, ooh(), 2.8)
     elif nom == 'bDescente':
         s += vent(d, 0.25) + glisse(d, 0.35)
-    elif nom == 'bChute':
+    elif nom == 'bGamelle':
         s += vent(d, 0.08)
-        pose(s, glisse(1.8, 0.25), 0.4)
-        pose(s, whoosh(0.6, 0.25), 1.6)
-        pose(s, pof(0.7), 2.4)
-        pose(s, rires(2.0, 0.18), 2.8)
-    elif nom == 'bSauvetage':
-        s += vent(d, 0.06)
-        pose(s, pof(0.35), 2.4)
+        pose(s, glisse(1.6, 0.3), 0.3)
+        pose(s, whoosh(0.7, 0.25), 1.2)
+        pose(s, pof(0.8), 2.1)
+        pose(s, pof(0.4), 2.3)
+    elif nom == 'bMoque':
+        s += vent(d, 0.05)
+        pose(s, rires(2.4, 0.2), 0.2)
     elif nom == 'bBoules':
         s += vent(d, 0.05)
         for i in range(8):

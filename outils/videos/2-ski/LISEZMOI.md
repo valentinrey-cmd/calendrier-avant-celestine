@@ -1,8 +1,8 @@
 # Vidéo de l'album : « Leçon de ski sur la piste rouge » (hiver 2028)
 
-Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé (vos visages sur des personnages entiers, des bulles, un titre en haut), environ 1 min 15.
+Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé (vos visages sur des personnages entiers, des bulles, un titre en haut), environ 1 min 13.
 
-Étapes : la station, la télécabine, le sommet (elle recule toute seule), la leçon de la pizza sur la verte, le télésiège (le gant qui tombe), le panneau PISTE ROUGE, la descente, Valentin qui plante la tête dans la poudreuse, le sauvetage, la bataille de boules de neige, le chocolat chaud au chalet, la fin « L'élève est devenue la prof ».
+Étapes : la station, la télécabine, le sommet (elle recule toute seule), la leçon de la pizza sur la verte, le télésiège (le gant qui tombe), le panneau PISTE ROUGE, la descente (la musique décolle à ce moment), Célestine qui se gamelle sur la bosse (BADABOUM), Valentin qui se moque d'elle, sa revanche en boules de neige, la soirée raclette et chocolat chaud au chalet, la fin « Notre première piste rouge ».
 
 Musique : « Don't Stop Me Now » de Queen, choisie par Valentin. Le fichier n'est pas dans le dépôt : pour refaire la vidéo, il faut le remettre en `musique.mp3` dans ce dossier. Par-dessus, des bruitages synthétisés (`bruitages.py`).
 
@@ -16,10 +16,11 @@ Musique : « Don't Stop Me Now » de Queen, choisie par Valentin. Le fichier n'e
 ```
 PAGE=ski-bd.html python3 render.py frames
 python3 bruitages.py
-ffmpeg -y -ss 5 -i musique.mp3 -i bruitages.wav -filter_complex "[0:a]atrim=0:75.2,asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st=71.2:d=4,volume=0.8,aresample=44100,aformat=channel_layouts=mono[m];[1:a]volume=1.0[b];[m][b]amix=inputs=2:normalize=0,alimiter=limit=0.95[o]" -map "[o]" -ac 1 -ar 44100 son.wav
+ffmpeg -y -ss 5.0 -i musique.mp3 -i bruitages.wav -filter_complex "[0:a]atrim=0:73,asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st=69.0:d=4,volume=0.8,aresample=44100,aformat=channel_layouts=mono[m];[1:a]volume=1.0[b];[m][b]amix=inputs=2:normalize=0,alimiter=limit=0.95[o]" -map "[o]" -ac 1 -ar 44100 son.wav
 ffmpeg -y -framerate 30 -i frames/f%04d.png -i son.wav -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 1 -ar 44100 -shortest -movflags +faststart ../../../2026/videos/2-ski-piste-rouge.mp4
-ffmpeg -y -ss 46 -i ../../../2026/videos/2-ski-piste-rouge.mp4 -frames:v 1 -vf scale=640:427 -q:v 3 ../../../2026/videos/2-ski-piste-rouge.jpg
+ffmpeg -y -ss 44 -i ../../../2026/videos/2-ski-piste-rouge.mp4 -frames:v 1 -vf scale=640:427 -q:v 3 ../../../2026/videos/2-ski-piste-rouge.jpg
 ```
 
+- **Musique calée sur les scènes** : Quand la piste rouge commence (étape `bDescente`), la batterie de la chanson entre pile à ce moment (vers 39,6 s du fichier) : garder `-ss` = 39,6 − (début de `bDescente` + 0,9) si les durées changent.
 - Si la durée change (affichée par `render.py`), adapte `atrim` et le fondu (`afade=…:st=`).

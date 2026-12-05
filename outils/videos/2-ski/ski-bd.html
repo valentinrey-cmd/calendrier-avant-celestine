@@ -268,7 +268,7 @@ function sOutro(u, D) {
   chalet(480, 520, 1.0, true); x.fillStyle = '#d8e2f0'; x.fillRect(0, 520, W, 120);
   flocons(u, 60, 14, 18);
   x.save(); x.globalAlpha = smooth(0.8, 2.0, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
-  x.font = 'italic 600 54px "Crimson Text"'; x.fillText('L’élève est devenue la prof ❤', W / 2, 140);
+  x.font = 'italic 600 54px "Crimson Text"'; x.fillText('Notre première piste rouge ❤', W / 2, 140);
   x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('LEÇON DE SKI · HIVER 2028', W / 2, 180); x.restore();
 }
 
@@ -336,31 +336,35 @@ function bDescente(u, D) {
   bigWord('WOUHOU !', 480, 180, (u - 2.8) / 1.7, '#ffd23c');
   B(u, 4.2, D - 0.2, 'Attends-moiii ! 😳', lerp(500, 220, smooth(0.5, D - 1, u)), Y - 240);
 }
-function bChute(u, D) {
+function bGamelle(u, D) {
   sPoudreuse(u, D);
-  // il prend la bosse, fait une figure… et plante la tête dans la poudreuse
-  const k = clamp((u - 0.6) / 1.8, 0, 1), plante = u > 2.4;
-  if (!plante) person({ ...V_SKI, X: lerp(80, 560, k), Y: 600 - Math.sin(k * Math.PI) * 260, s: 0.5, rot: k * Math.PI * 1.1, poles: 1, armL: 2.2, armR: 2.2 });
+  // elle prend la bosse trop vite… roulé-boulé, skis qui volent, et la voilà plantée dans la neige
+  const k = clamp((u - 0.5) / 1.6, 0, 1), aTerre = u > 2.1;
+  person({ ...V_SKI, X: lerp(140, 300, smooth(0, 2, u)), Y: 630, s: 0.56, poles: 1, armL: aTerre ? 2.6 : 0.6, armR: aTerre ? 2.6 : 0.6, rot: aTerre ? Math.sin(u * 16) * 0.04 : 0 });
+  if (!aTerre) person({ ...C_SKI, X: lerp(200, 620, k), Y: 600 - Math.sin(k * Math.PI) * 220, s: 0.5, rot: k * Math.PI * 2.2, poles: 1, armL: 2.4, armR: 2.4, legL: 0.5, legR: -0.5 });
   else {
-    x.save(); x.beginPath(); x.rect(0, 0, W, 560); x.clip();
-    person({ ...V_SKI, X: 600, Y: 360, s: 0.5, rot: Math.PI + Math.sin(u * 8) * 0.06, poles: 0, legL: Math.sin(u * 12) * 0.4, legR: -Math.sin(u * 12) * 0.4 });
+    // les skis et les bâtons éparpillés
+    x.save(); x.translate(520, 560); x.rotate(-0.6); x.fillStyle = '#2ec2c9'; x.fillRect(-90, -5, 180, 10); x.restore();
+    x.save(); x.translate(760, 590); x.rotate(0.4); x.fillStyle = '#2ec2c9'; x.fillRect(-90, -5, 180, 10); x.restore();
+    x.save(); x.beginPath(); x.rect(0, 0, W, 590); x.clip();
+    person({ ...C_SKI, skis: null, X: 650, Y: 400, s: 0.48, rot: Math.PI - 0.2, legL: Math.sin(u * 10) * 0.5, legR: -Math.sin(u * 10) * 0.5 });
     x.restore();
-    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(600, 560, 90, 26, 0, 0, 7); x.fill(); // le trou dans la neige
-    if (u < 3.2) { const R = rand(5); x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 26; i++) { const a = R() * Math.PI, r = (u - 2.4) * 300 * R(); circ(600 + Math.cos(a) * r, 560 - Math.sin(a) * r, 6 + R() * 8); } }
+    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(650, 590, 100, 26, 0, 0, 7); x.fill();
+    if (u < 3.0) { const R = rand(8); x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 30; i++) { const a2 = R() * Math.PI, r = (u - 2.1) * 340 * R(); circ(650 + Math.cos(a2) * r, 590 - Math.sin(a2) * r, 6 + R() * 8); } }
+    bigWord('BADABOUM !', 640, 200, (u - 2.1) / 1.6, '#ffd23c');
   }
-  person({ ...C_SKI, X: 230, Y: 630, s: 0.56, poles: 1, armL: plante ? 2.6 : 0.3, armR: plante ? 2.6 : 0.3, rot: plante ? Math.sin(u * 16) * 0.03 : 0 });
-  B(u, 0.2, 1.4, 'Regarde ça ! 😎', 120, 400);
-  if (plante) for (let i = 0; i < 3; i++) bigWord('HA', 160 + i * 90, 250 - i * 40, (u - 2.8 - i * 0.3) / 1.4, '#ffd23c');
-  B(u, 4.4, D - 0.2, 'HAHAHA… pardon 😂', 230, 350);
+  B(u, 0.2, 1.6, 'Attention la bosse !! 😱', 260, 380);
 }
-function bSauvetage(u, D) {
+function bMoque(u, D) {
   sPoudreuse(u, D);
-  const tire = smooth(0.6, 2.8, u);
-  person({ ...V_SKI, X: 600, Y: lerp(440, 630, tire), s: 0.56, rot: lerp(Math.PI, 0, tire), poles: 0, bonnet: '#ffffff', armL: 0.5, armR: lerp(2.4, 0.6, tire) });
-  person({ ...C_SKI, X: 440, Y: 630, s: 0.56, armL: 0.3, armR: lerp(1.8, 0.6, tire) });
-  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(600, 600, 90, 22, 0, 0, 7); x.fill();
-  B(u, 3.0, 4.6, 'C’est qui la prof maintenant ? 😏', 440, 345);
-  B(u, 4.7, D - 0.2, '… C’est toi 😅', 600, 330);
+  // elle se relève couverte de neige… lui est plié de rire
+  const plie = Math.abs(Math.sin(u * 9));
+  person({ ...V_SKI, X: 300, Y: 630, s: 0.58, poles: 0, rot: 0.12 + plie * 0.06, armL: 1.0, armR: 1.6 + plie * 0.4 });
+  person({ ...C_SKI, skis: null, X: 640, Y: 630, s: 0.56, armL: 0.5, armR: 0.5, rot: -0.05 });
+  x.fillStyle = 'rgba(255,255,255,.95)'; circ(640, 388, 20); circ(622, 396, 12); circ(660, 398, 12); x.beginPath(); x.roundRect(604, 470, 72, 16, 8); x.fill(); circ(606, 472, 12); circ(674, 474, 12); // couverte de neige
+  for (let i = 0; i < 3; i++) bigWord('HA', 200 + i * 90, 230 - i * 40, (u - 0.2 - i * 0.3) / 1.3, '#ffd23c');
+  B(u, 1.4, 3.4, 'La plus belle gamelle de l’année 😂', 300, 345);
+  B(u, 3.6, D - 0.2, 'Arrête de rigoler !! 😤', 640, 330);
 }
 function bBoules(u, D) {
   sPoudreuse(u, D);
@@ -369,16 +373,16 @@ function bBoules(u, D) {
   // les boules de neige qui volent
   for (let i = 0; i < 8; i++) { const t0 = i * 0.62, k = (u - t0) / 0.7; if (k < 0 || k > 1) continue; const dir = i % 2 ? -1 : 1, a = dir > 0 ? 270 : 690, b = dir > 0 ? 690 : 270; x.fillStyle = '#fff'; x.strokeStyle = '#c9d8ea'; x.lineWidth = 2; circ(lerp(a, b, k), 380 - Math.sin(k * Math.PI) * 140, 14); x.beginPath(); x.arc(lerp(a, b, k), 380 - Math.sin(k * Math.PI) * 140, 14, 0, 7); x.stroke(); }
   if (u > 4.2) { x.fillStyle = 'rgba(255,255,255,.95)'; circ(720, 410, 34); circ(700, 400, 18); } // en pleine tête !
-  bigWord('BATAILLE !', 480, 200, (u - 0.3) / 1.6, '#9ad8ff');
-  B(u, 4.4, D - 0.2, 'En plein dans le mille 🎯', 240, 345);
+  bigWord('VENGEANCE !', 480, 200, (u - 0.3) / 1.6, '#9ad8ff');
+  B(u, 4.4, D - 0.2, 'Ça, c’est pour la moquerie 😏', 240, 345);
 }
 function bChalet(u, D) {
   sChaletSoir(u, D);
   person({ ...C_SKI, skis: null, X: 330, Y: 650, s: 0.52, armL: 0.3, armR: 1.4 });
   person({ ...V_SKI, skis: null, X: 640, Y: 650, s: 0.56, armL: 1.4, armR: 0.3 });
-  B(u, 0.5, 2.6, 'Le meilleur moment de la journée 😋', 330, 380);
-  B(u, 2.8, 4.4, 'On revient demain ? ⛷️', 640, 370);
-  B(u, 4.5, D - 0.2, 'Promis ! ❤️', 330, 380);
+  B(u, 0.5, 2.8, 'Raclette et chocolat chaud 🧀☕', 330, 380);
+  B(u, 3.0, 5.0, 'Le meilleur moment de la journée 😋', 640, 370);
+  B(u, 5.2, D - 0.2, 'On revient demain ? ⛷️❤️', 330, 380);
 }
 
 function bFin(u, D) {
@@ -389,20 +393,20 @@ function bFin(u, D) {
 }
 
 // ---------- le montage ----------
-const SC_BD = [ // [fonction, durée, titre en haut]
+const SC_BD = [ // [fonction, durée, titre en haut] : la piste rouge démarre pile sur l'entrée de la batterie (voir LISEZMOI)
   [sIntro, 4.8, null],
-  [bStation, 6.4, 'Arrivée à la station 🏔️'],
-  [bTelecabine, 6.4, 'La télécabine 🚡'],
-  [bChausser, 7.0, 'Au sommet ⛷️'],
-  [bLecon, 7.0, 'La leçon 🍕'],
-  [bTelesiege, 6.4, 'Le télésiège 🪑'],
-  [bPanneau, 6.4, 'Le grand moment… 😨'],
-  [bDescente, 7.0, 'La piste rouge 🔴'],
-  [bChute, 7.2, 'Le prof fait le malin 😎'],
-  [bSauvetage, 6.8, null],
-  [bBoules, 6.4, 'Pause bataille ❄️'],
-  [bChalet, 7.0, 'Chocolat chaud au chalet ☕'],
-  [bFin, 7.2, null],
+  [bStation, 5.4, 'Arrivée à la station 🏔️'],
+  [bTelecabine, 5.6, 'La télécabine 🚡'],
+  [bChausser, 6.4, 'Au sommet ⛷️'],
+  [bLecon, 6.4, 'La leçon 🍕'],
+  [bTelesiege, 5.8, 'Le télésiège 🪑'],
+  [bPanneau, 5.6, 'Le grand moment… 😨'],
+  [bDescente, 8.0, 'La piste rouge 🔴'],
+  [bGamelle, 6.6, null],
+  [bMoque, 7.0, 'La gamelle 😂'],
+  [bBoules, 7.4, 'La revanche ❄️'],
+  [bChalet, 8.0, 'Soirée raclette au chalet 🧀'],
+  [bFin, 6.8, null],
 ];
 
 const XF = 0.9;

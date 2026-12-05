@@ -3,6 +3,11 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796483338
+- **Leçon de ski : nouveau scénario** : plus de « l'élève devient la prof ». Sur la piste rouge, c'est Célestine qui se gamelle sur une bosse (BADABOUM), Valentin se moque d'elle, elle prend sa revanche en boules de neige, et on finit en soirée raclette et chocolat chaud au chalet (« Notre première piste rouge ❤ »).
+- **Musiques calées sur les moments forts** : la batterie de « Don't Stop Me Now » entre pile au début de la piste rouge, la basse de « Perfect » arrive pile au baiser, le gros rythme de Coldplay arrive pile au décollage de l'avion ; « Stayin' Alive » démarre sans blanc.
+- Fichiers : `2026/videos/` (les 4 vidéos et leurs miniatures refaites), `outils/videos/2-ski/` (`ski-bd.html`, `bruitages.py`), `LISEZMOI.md` des 4 dossiers.
+
 ## 5 décembre 2026 · version 1796482168
 - **4 vidéos de l'album refaites en version longue (~1 min 15), dans le style de Paris, avec une vraie musique choisie par Valentin** :
   - « Leçon de ski sur la piste rouge » (« Don't Stop Me Now », Queen) ;
