@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="960" height="640"></canvas>
+<script src="decors.js"></script>
+<script>
+// Vidéo n°7 : « Notre voyage à Paris », dans le style de la vidéo de Tenerife : chaque étape en dessin animé
+// (vos visages en photo sur des personnages entiers, des bulles), puis les vraies photos et les vraies vidéos.
+const SKIN = '#f2c3a2', SKINL = '#d99b78';
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+// les vraies photos (dossier photos/) et les vraies vidéos (images extraites par render.py dans vframes/<nom>/)
+const PHOTOS = ['asterix-selfie', 'asterix-manege', 'basket', 'dior', 'balade', 'soir', 'eiffel-selfie', 'eiffel'];
+window.ready = Promise.all([window.ready, load('v', '../../../2026/media/persos/valentin.webp'), load('c', '../../../2026/media/persos/celestine.webp'),
+  ...PHOTOS.map(n => load('p_' + n, 'photos/' + n + '.jpg')), document.fonts.load('italic 600 26px "Crimson Text"')]);
+const VIDS = { bowling: { n: 301 }, dior: { n: 81 }, scintille: { n: 169 } }; // t0 (début dans le montage) posé plus bas
+window.prep = t => { // avant chaque image : charge l'image de chaque vraie vidéo à l'écran
+  const L = [];
+  for (const k in VIDS) { const v = VIDS[k], i = Math.min(v.n - 1, Math.floor((t - v.t0) * 30)); if (v.t0 == null || i < 0 || t > v.t1) continue; L.push(load('vid_' + k, 'vframes/' + k + '/v' + String(i + 1).padStart(4, '0') + '.jpg')); }
+  return Promise.all(L);
+};
+
+// ---------- personnage (même style que les autres vidéos de l'album) ----------
+// o : X,Y (pieds), rot, s, face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+function person(o) {
+  x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
+  x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
+  const leg = (side, a) => {
+    x.save(); x.translate(side * 20, -150); x.rotate(a);
+    if (o.shorts) { x.fillStyle = SKIN; rr(-16, 0, 32, 140, 8); x.fill(); x.fillStyle = o.shorts; rr(-18, -4, 36, 50, 6); x.fill(); }
+    else { x.fillStyle = o.bot || '#26365e'; rr(-16, 0, 32, 142, 6); x.fill(); }
+    x.fillStyle = o.feet || (o.shorts ? SKIN : '#2f3238'); x.beginPath(); x.ellipse(side * 6, 144, 24, 12, 0, 0, 7); x.fill();
+    x.restore();
+  };
+  leg(-1, o.legL || 0); leg(1, o.legR || 0);
+  if (o.hair) { x.fillStyle = o.hair; x.beginPath(); x.moveTo(-50, -325); x.quadraticCurveTo(-58, -410, 0, -418); x.quadraticCurveTo(58, -410, 52, -325); x.lineTo(40, -262); x.lineTo(-42, -262); x.closePath(); x.fill(); }
+  x.fillStyle = SKIN; x.fillRect(-12, -298, 24, 22);
+  if (o.topSkin) { x.fillStyle = SKIN; rr(-62, -285, 124, 140, 14); x.fill(); if (o.bikini) { x.fillStyle = o.bikini; rr(-50, -262, 44, 30, 10); x.fill(); rr(6, -262, 44, 30, 10); x.fill(); } }
+  else { x.fillStyle = o.top; rr(-66, -285, 132, 145, 14); x.fill(); }
+  x.shadowBlur = 0;
+  if (o.harness) { x.strokeStyle = '#ffb020'; x.lineWidth = 9; x.beginPath(); x.moveTo(-60, -160); x.lineTo(60, -160); x.moveTo(-20, -160); x.lineTo(-20, -130); x.moveTo(20, -160); x.lineTo(20, -130); x.stroke(); }
+  if (o.hood) { x.fillStyle = 'rgba(0,0,0,.18)'; rr(-30, -250, 60, 36, 10); x.fill(); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 3; x.beginPath(); x.moveTo(-10, -285); x.lineTo(-12, -240); x.moveTo(10, -285); x.lineTo(12, -240); x.stroke(); }
+  if (o.logo) { x.fillStyle = '#d7a6c8'; x.beginPath(); x.moveTo(-14, -250); x.lineTo(0, -236); x.lineTo(14, -250); x.lineTo(0, -244); x.fill(); }
+  if (o.bag) { x.fillStyle = o.bag; rr(-48, -276, 20, 120, 8); x.fill(); }
+  const arm = (side, a) => {
+    x.save(); x.translate(side * 58, -272); x.rotate(-a * side);
+    x.fillStyle = o.topSkin ? SKIN : o.top; rr(-14, -6, 28, 116, 13); x.fill();
+    x.fillStyle = SKIN; x.strokeStyle = SKINL; x.lineWidth = 2; x.beginPath(); x.arc(0, 116, 16, 0, 7); x.fill(); x.stroke();
+    if (o.phone && side == 1) { x.fillStyle = '#1d1d24'; rr(-14, 120, 28, 48, 5); x.fill(); x.fillStyle = '#6fd0ff'; rr(-10, 124, 20, 38, 3); x.fill(); }
+    x.restore();
+  };
+  arm(-1, o.armL ?? 0.25); arm(1, o.armR ?? 0.25);
+  const im = o.face && IMG[o.face]; const hw = 92, hh = im ? hw * im.height / im.width : 110;
+  if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
+  else { // les copains : un visage dessiné (cheveux, yeux, sourire)
+    x.fillStyle = SKIN; circ(0, -340, 46);
+    x.fillStyle = o.hair || '#3a2a1e'; x.beginPath(); x.ellipse(0, -368, 48, 26, 0, Math.PI, 0); x.fill();
+    x.fillStyle = '#2a1e18'; circ(-16, -342, 5); circ(16, -342, 5);
+    x.strokeStyle = '#a0503c'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.arc(0, -330, 16, 0.25, Math.PI - 0.25); x.stroke(); x.lineCap = 'butt';
+  }
+  if (o.helmet) { x.fillStyle = o.helmet; x.beginPath(); x.ellipse(0, -372, 56, 40, 0, Math.PI, 0); x.fill(); x.fillRect(-58, -374, 116, 10); }
+  if (o.mask) {
+    x.fillStyle = 'rgba(140,220,255,.35)'; x.strokeStyle = '#ff5a3c'; x.lineWidth = 8; rr(-40, -362, 80, 38, 14); x.fill(); x.stroke();
+    x.strokeStyle = '#ffd23c'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(44, -330); x.lineTo(54, -330); x.lineTo(54, -410); x.stroke(); x.lineCap = 'butt';
+  }
+  x.restore();
+}
+function bubble(txt, X, Y, k) {
+  if (k <= 0) return;
+  x.save(); x.globalAlpha = clamp(k * 4, 0, 1);
+  x.font = '800 23px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const w = x.measureText(txt).width + 32, h = 44; const bx = clamp(X - w / 2, 10, W - w - 10), by = Y - h - 16;
+  const sc = 0.6 + 0.4 * Math.min(1, k * 6); x.translate(X, Y); x.scale(sc, sc); x.translate(-X, -Y);
+  x.fillStyle = '#fff'; x.strokeStyle = '#2a3550'; x.lineWidth = 3; rr(bx, by, w, h, 22); x.fill(); x.stroke();
+  x.beginPath(); x.moveTo(X - 10, by + h - 2); x.lineTo(X, Y - 2); x.lineTo(X + 12, by + h - 2); x.fill(); x.stroke();
+  x.fillStyle = '#fff'; x.fillRect(X - 9, by + h - 4, 20, 5);
+  x.fillStyle = '#1d2440'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, bx + w / 2, by + h / 2 + 1);
+  x.restore();
+}
+function bigWord(txt, X, Y, k, col) {
+  if (k <= 0 || k >= 1) return;
+  x.save(); x.translate(X, Y); const sc = k < 0.2 ? k / 0.2 * 1.2 : 1.2 - (k - 0.2) * 0.25; x.scale(sc, sc); x.rotate(-0.1);
+  x.globalAlpha = k > 0.75 ? (1 - k) / 0.25 : 1; x.font = '900 60px "Lilita One", system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 10; x.strokeStyle = '#1d2440'; x.strokeText(txt, 0, 0); x.fillStyle = col || '#fff'; x.fillText(txt, 0, 0); x.restore();
+}
+const B = (u, a, b, txt, X, Y) => { if (u >= a && u < b) bubble(txt, X, Y, Math.min(u - a, b - u)); };
+const walk = (u, sp = 6) => Math.sin(u * sp) * 0.28;
+const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
+
+// ---------- les étapes : le décor + vous deux (et les copains) par-dessus ----------
+const POTE = { face: null, top: '#6a6a78', bot: '#1d1d22', cheveux: '#3a2a1e' }, COPINE = { face: null, top: '#1d1d22', bot: '#3a3f5a', hair: '#1a1410' };
+function bGare(u, D) {
+  sGare(u, D);
+  const go = smooth(1.0, D - 2.2, u), st = go > 0 && go < 1 ? walk(u) : 0;
+  x.save(); x.globalAlpha = 1 - smooth(D - 2.6, D - 2.1, u);
+  person({ ...C, X: lerp(170, 640, go), Y: 615, s: 0.56, top: '#ffffff', bot: '#20202a', bag: '#c98a3a', legL: st, legR: -st, armL: 0.2 - st, armR: 0.2 + st });
+  person({ ...V, X: lerp(280, 700, go), Y: 615, s: 0.6, top: '#ffffff', bot: '#26365e', bag: '#3a5a8a', legL: -st, legR: st, armL: 0.2 + st, armR: u < 1 ? 2.4 : 0.2 - st });
+  x.restore();
+  B(u, 0.3, 1.9, 'Direction le parc Astérix ! 🎢', 280, 330);
+  B(u, 1.9, 3.2, 'J’ai trop hâte 🤩', lerp(170, 640, go), 345);
+}
+function bAsterix(u, D) {
+  sAsterix(u, D);
+  person({ ...C, X: 330, Y: 625, s: 0.58, top: '#ffffff', bot: '#3a3f5a', armL: 0.3, armR: 2.6 + Math.sin(u * 6) * 0.15 });
+  person({ ...V, X: 450, Y: 625, s: 0.62, top: '#ffffff', bot: '#26365e', armL: 0.2, armR: u > 2.6 ? 2.0 : 0.3 });
+  B(u, 0.5, 2.5, 'On fait TOUS les manèges ! 🎢', 330, 335);
+  B(u, 2.7, 4.8, 'Même celui-là ?! 😱', 450, 320);
+}
+function bRate(u, D) {
+  sRate(u, D);
+  const run = Math.sin(u * 12) * 0.6, X = lerp(120, 420, smooth(0, 2.4, u)), cours = u < 2.4;
+  person({ ...C, X, Y: 625, s: 0.56, top: '#ffffff', bot: '#3a3f5a', legL: cours ? run : 0, legR: cours ? -run : 0, armL: cours ? 1 + run : 0.3, armR: cours ? 1 - run : 0.3 });
+  person({ ...V, X: X + 110, Y: 625, s: 0.6, top: '#ffffff', bot: '#26365e', legL: cours ? -run : 0, legR: cours ? run : 0, armL: cours ? 1 - run : 0.2, armR: cours ? 2.6 : (u > D * 0.8 ? 2.2 : 0.2) });
+  B(u, 0.3, 1.9, 'Attendeeez !! 😭', X + 110, 325);
+  B(u, 2.1, 3.6, 'Il est parti sans nous… 😩', X, 345);
+  B(u, D * 0.78, D - 0.2, 'Bon… Uber ! 🚗💸', X + 110, 325);
+}
+function bBowling(u, D) {
+  sBowling(u, D);
+  person({ ...COPINE, X: 110, Y: 660, s: 0.5, armL: 0.3, armR: u > 2.5 ? 2.6 : 0.3 });
+  person({ ...POTE, X: 230, Y: 660, s: 0.54, armL: 0.2, armR: u > 2.5 ? 2.7 : 0.2 });
+  person({ ...C, X: 730, Y: 660, s: 0.52, top: '#ffffff', bot: '#3a3f5a', armL: u > 2.5 ? 2.6 : 0.3, armR: u > 2.5 ? 2.6 : 0.3 });
+  person({ ...V, X: 850, Y: 660, s: 0.56, top: '#ffffff', bot: '#26365e', armL: 0.3, armR: u > 2.5 ? 2.5 : 0.3 });
+  B(u, 0.3, 2.2, 'Bowling avec les copains ! 🎳', 230, 400);
+  bigWord('STRIKE !!', 480, 260, (u - 2.4) / 1.6, '#ffd23c');
+  B(u, 3.8, D - 0.3, 'Trop fort 🤩', 730, 400);
+}
+function bBasket(u, D) {
+  sBasket(u, D);
+  person({ ...C, X: 420, Y: 700, s: 0.55, top: '#ffffff', bot: '#3a3f5a', armL: 2.5 + Math.sin(u * 4.5) * 0.3, armR: 2.5 + Math.sin(u * 4.5) * 0.3 });
+  person({ ...V, X: 820, Y: 690, s: 0.6, top: '#ffffff', bot: '#26365e', armL: 0.3, armR: u > 2.2 ? 2.6 : 0.3 });
+  B(u, 0.9, 2.4, 'Panier !! 🏀', 420, 420);
+  B(u, 2.6, 4.4, 'Elle est trop forte 😳', 820, 410);
+}
+function bDior(u, D) {
+  sDior(u, D);
+  person({ ...C, X: 620, Y: 640, s: 0.5, top: '#ffffff', bot: '#3a3f5a', armL: 0.2, armR: u > 0.6 ? 2.3 : 0.2 });
+  person({ ...V, X: 730, Y: 640, s: 0.54, top: '#2b6a7a', bot: '#26365e', armL: 0.2, armR: 0.2 });
+  B(u, 0.6, 2.6, 'C’est magnifique… 😍', 620, 390);
+  B(u, 2.8, 4.8, 'Toutes les couleurs ! 🌈', 730, 375);
+}
+function bRue(u, D) {
+  sRue(u, D);
+  const st = walk(u);
+  person({ ...C, X: 400, Y: 625, s: 0.56, top: '#1d1d22', bot: '#2a2a33', bag: '#1d1d22', legL: st, legR: -st, armL: 0.2 - st, armR: 0.2 + st });
+  person({ ...V, X: 520, Y: 625, s: 0.6, top: '#2b6a7a', bot: '#26365e', bag: '#1d1d22', legL: -st, legR: st, armL: 0.2 + st, armR: 0.2 - st });
+  B(u, 0.5, 2.4, 'On se balade ? 🥐', 400, 355);
+  B(u, 2.6, 4.6, 'Paris, avec toi ❤️', 520, 340);
+}
+function bEiffel(u, D) {
+  sEiffel(u, D, 3.0);
+  x.save(); x.filter = 'brightness(.8)';
+  person({ ...C, X: 380, Y: 650, s: 0.5, top: '#f2efe6', bot: '#3a3f5a', armL: 0.2, armR: u > 3.1 ? 2.6 : 0.3 });
+  person({ ...V, X: 600, Y: 650, s: 0.54, top: '#ffffff', bot: '#26365e', armL: u > 3.1 ? 2.5 : 0.2, armR: 0.2 });
+  x.restore();
+  B(u, 0.8, 2.8, 'Elle s’allume !! ✨', 380, 400);
+  B(u, 3.2, D - 0.3, 'Elle scintille !!! 😍', 600, 380);
+}
+
+// ---------- le réel : les vraies photos et la vraie vidéo, par-dessus le dessin animé ----------
+// une photo en polaroïd : im, centre X,Y, côté max m, rotation r, k = arrivée (0 → 1), légende
+function polaroid(im, X, Y, m, r, k, cap, z = 1) {
+  if (!im || k <= 0) return;
+  const sc = Math.min(m / im.width, m / im.height), pw = im.width * sc, ph = im.height * sc, a = clamp(k * 2, 0, 1);
+  x.save(); x.globalAlpha = a; x.translate(X, Y + (1 - ease(k)) * -70); x.rotate(r + (1 - ease(k)) * 0.25); const e = lerp(1.18, 1, ease(k)); x.scale(e, e);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 28; x.shadowOffsetY = 12; x.fillStyle = '#fbf8f2';
+  x.fillRect(-pw / 2 - 14, -ph / 2 - 14, pw + 28, ph + (cap ? 70 : 28)); x.shadowBlur = 0; x.shadowOffsetY = 0;
+  x.save(); x.beginPath(); x.rect(-pw / 2, -ph / 2, pw, ph); x.clip(); x.drawImage(im, -pw * z / 2, -ph * z / 2, pw * z, ph * z); x.restore();
+  if (cap) { x.fillStyle = '#3a3040'; x.font = 'italic 600 25px "Crimson Text"'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(cap, 0, ph / 2 + 42); }
+  x.restore();
+}
+// fond : la photo floutée et assombrie, qui couvre l'écran
+function flou(im, a, z = 1.08) {
+  if (!im || a <= 0) return;
+  const s = Math.max(W / im.width, H / im.height) * z; x.save(); x.globalAlpha = a; x.filter = 'blur(18px) brightness(.55) saturate(1.1)';
+  x.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); x.restore();
+}
+// une scène « vraies photos » : L = [[photo, légende], …], dit = [qui, texte] (le personnage animé qui commente, en bas)
+const reel = (L, dit) => Object.assign((u, D) => {
+  const n = L.length, per = D / n, im0 = IMG['p_' + L[0][0]];
+  x.fillStyle = '#141a30'; x.fillRect(0, 0, W, H);
+  L.forEach(([p], i) => flou(IMG['p_' + p], i ? smooth(i * per - 0.2, i * per + 0.6, u) : 1, 1.08 + u * 0.01));
+  const deux = n == 2, m = deux ? 400 : 470;
+  L.forEach(([p, cap], i) => {
+    const k = (u - i * per - 0.15) / 0.8, im = IMG['p_' + p]; if (k <= 0) return;
+    const port = im.height > im.width;
+    // à deux photos : la 1re arrive au centre puis glisse à gauche quand la 2e arrive à droite
+    const X = deux ? (i ? W / 2 + 205 : lerp(W / 2, W / 2 - 205, smooth(per - 0.1, per + 0.7, u))) : W / 2;
+    polaroid(im, X, port ? 296 : 300, port ? m : (deux ? 400 : 560), i % 2 ? 0.045 : -0.04, clamp(k, 0, 1), cap, 1 + (u - i * per) * 0.012);
+  });
+  if (dit) { // vous deux, en dessin animé, qui regardez vos photos
+    const ap = smooth(0.6, 1.3, u), dy = (1 - ap) * 160;
+    x.save(); x.translate(0, dy);
+    person({ ...C, X: 80, Y: 735, s: 0.5, top: '#e8577a', bot: '#3a3f5a', armL: 0.2, armR: 2.3 + Math.sin(u * 3) * 0.15 });
+    person({ ...V, X: W - 80, Y: 735, s: 0.54, top: '#3a6aa0', bot: '#26365e', armL: 2.3 + Math.sin(u * 3 + 1) * 0.15, armR: 0.2 });
+    x.restore();
+    const [qui, txt] = dit; B(u, 1.0, D - 0.6, txt, qui == 'c' ? 140 : W - 140, 470 + dy);
+  }
+}, { nom: 'reel' + L.length });
+// une vraie vidéo (portrait), au centre, sur son image floutée
+const rVid = (k, leg) => Object.assign((u, D) => {
+  x.fillStyle = '#0d1424'; x.fillRect(0, 0, W, H);
+  const im = IMG['vid_' + k]; if (!im) return;
+  flou(im, 1, 1.15);
+  const k2 = smooth(0, 0.7, u), h = lerp(520, 600, k2), w = h * im.width / im.height;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 30; rr(W / 2 - w / 2, H / 2 - h / 2, w, h, 18); x.fillStyle = '#000'; x.fill(); x.clip(); x.shadowBlur = 0;
+  x.drawImage(im, W / 2 - w / 2, H / 2 - h / 2, w, h); x.restore();
+  x.save(); x.globalAlpha = smooth(0.4, 1.0, u) * (1 - smooth(D - 1.3, D - 0.7, u));
+  x.font = '800 20px Inter, system-ui'; const tw = x.measureText(leg).width + 36; x.textAlign = 'left'; x.textBaseline = 'middle';
+  x.fillStyle = 'rgba(0,0,0,.55)'; rr(24, H - 70, tw, 44, 22); x.fill(); x.fillStyle = '#fff'; x.fillText(leg, 42, H - 48); x.restore();
+}, { nom: 'vid_' + k });
+function sOutro(u, D) {
+  x.fillStyle = vgrad([[0, '#141a30'], [1, '#2a1a2c']]); x.fillRect(0, 0, W, H);
+  const R = rand(71); x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 22; i++) glow(R() * W, R() * H + Math.sin(u * 0.6 + i) * 10, 30 + R() * 50, ['#ffb547', '#ff9ab5', '#9ab8ff'][i % 3], 0.12); x.restore();
+  polaroid(IMG['p_asterix-manege'], 215, 290, 300, -0.12, (u - 0.1) / 0.8, null);
+  polaroid(IMG['p_balade'], 750, 290, 300, 0.1, (u - 0.5) / 0.8, null);
+  polaroid(IMG['p_eiffel-selfie'], W / 2, 270, 420, -0.03, (u - 0.9) / 0.8, 'Paris · août 2025', lerp(1, 1.04, u / D));
+  const b = smooth(2.0, 3.0, u); x.save(); x.globalAlpha = b; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 12;
+  x.font = 'italic 600 34px "Crimson Text"'; x.fillText('Paris, rien que nous deux ❤', W / 2, 612); x.restore();
+}
+
+// ---------- le montage ----------
+const SC_BD = [ // [fonction, durée, titre en haut]
+  [sIntro, 4.8, null],
+  [bGare, 5.4, 'Le départ, gare routière de Bercy 🚌'],
+  [bAsterix, 5.6, 'Le parc Astérix 🎢'],
+  [reel([['asterix-selfie', 'Dans la file d’attente'], ['asterix-manege', 'Les bras en l’air ! 🙌']], ['c', 'Encore un ! 🤩']), 7.2, null],
+  [bRate, 6.2, 'Le retour… 😅'],
+  [bBowling, 5.6, 'Le bowling 🎳'],
+  [rVid('bowling', '🎥 Pour de vrai, au bowling'), 10.6, null],
+  [bBasket, 5.0, 'Le basket 🏀'],
+  [reel([['basket', 'Le record à battre : 333 😅']], ['v', 'On y était presque… 😂']), 4.4, null],
+  [bDior, 5.4, 'La Galerie Dior 👗'],
+  [reel([['dior', 'La Galerie Dior']]), 4.2, null],
+  [rVid('dior', '🎥 Une robe de la Galerie'), 3.6, null],
+  [bRue, 5.0, 'Balade dans Paris 🥐'],
+  [reel([['balade', 'Balade dans Paris']], ['c', 'On est beaux 😎']), 4.2, null],
+  [bEiffel, 6.4, 'La tour Eiffel ✨'],
+  [reel([['soir', 'Le soir, près de la tour'], ['eiffel-selfie', 'Sous la tour Eiffel ✨']], ['v', 'Ta tête 😂']), 7.0, null],
+  [reel([['eiffel', 'Rien que pour nous']]), 4.2, null],
+  [rVid('scintille', '🎥 Pour de vrai : 23 h, elle scintille'), 6.4, null],
+  [sOutro, 6.5, null],
+];
+const XF = 0.9;
+const PLAN = []; { let t = 0; SC_BD.forEach(([f, d, n], i) => { PLAN.push({ f, t0: t, t1: t + d, n }); t += d - XF; }); }
+const DUR = PLAN[PLAN.length - 1].t1;
+for (const k in VIDS) { const p = PLAN.find(p => p.f.nom == 'vid_' + k); VIDS[k].t0 = p.t0; VIDS[k].t1 = p.t1; }
+function titre(txt, u, D) {
+  const a = smooth(0.3, 0.9, u) * (1 - smooth(D - 1.1, D - 0.5, u)); if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.font = 'italic 700 34px Georgia, "Times New Roman", serif'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = '#1d2a4a'; x.shadowOffsetY = 3; x.shadowBlur = 0;
+  x.fillText(txt, W / 2, 56); x.restore();
+}
+function renderScene(p, t, ctx) {
+  x = ctx; const u = t - p.t0, D = p.t1 - p.t0;
+  x.save(); x.clearRect(0, 0, W, H);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineCap = 'butt'; x.setLineDash([]); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  p.f(u, D); x.restore();
+  if (p.n) titre(p.n, u, D);
+}
+function draw(t) {
+  const act = PLAN.filter(p => t >= p.t0 && t < p.t1);
+  M.globalAlpha = 1; M.fillStyle = '#000'; M.fillRect(0, 0, W, H);
+  act.forEach((p, i) => { const buf = i ? bufB : bufA; renderScene(p, t, buf.getContext('2d')); M.globalAlpha = i ? smooth(p.t0, p.t0 + XF, t) : 1; M.drawImage(buf, 0, 0); M.globalAlpha = 1; });
+  if (t < 0.6) { M.fillStyle = 'rgba(0,0,0,' + (1 - t / 0.6) + ')'; M.fillRect(0, 0, W, H); }
+  if (t > DUR - 1.0) { M.fillStyle = 'rgba(0,0,0,' + clamp((t - (DUR - 1.0)) / 1.0, 0, 1) + ')'; M.fillRect(0, 0, W, H); }
+}
+window.draw = draw; window.DUR = DUR; window.PLAN = PLAN.map(p => [p.f.nom || p.f.name, +p.t0.toFixed(2), +p.t1.toFixed(2)]);
+</script></body></html>

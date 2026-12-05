@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796460807
+- **Nouvelle vidéo dans l'album : « Notre escapade à Paris »** (12 et 13 août 2025, 1 min 31), dans le style de la vidéo de Tenerife : le car, le parc Astérix, le BlaBlaCar raté et l'Uber, le bowling avec les copains, le basket, La Galerie Dior, la balade, la tour Eiffel qui scintille, avec les vraies photos et vidéos. Musique : « Les Champs-Élysées » de Joe Dassin. Elle vient juste après Tenerife dans la liste (débloquée par le boss suivant), pour ne rien retirer de ce que Célestine a déjà débloqué.
+- Fichiers : `2026/videos/7-paris-voyage.mp4`, `2026/videos/7-paris-voyage.jpg`, `2026/js/contenu.js`, `2026/js/langue-anglais.js`, `outils/videos/7-paris/` (nouveau), `CLAUDE.md`.
+
 ## 5 décembre 2026 · version 1796427309
 - **Jour 5 (La hutte de Panoramix) : plus de bouton « ↩️ Annuler »**, à la demande de Valentin. La partie n'est perdue que quand il n'y a **vraiment plus aucun versement possible** (ou plus de coups / plus de temps), et plus dès qu'on entre dans une impasse : si on peut encore verser, même si ça ne mène à rien, on continue jusqu'au vrai blocage.
 - Fichiers : `2026/js/jeux/j05-la-hutte-de-panoramix.js`, `2026/js/jours.js`, `2026/css/02-mini-jeux.css`, `2026/js/langue-anglais.js`.

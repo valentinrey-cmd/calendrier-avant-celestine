@@ -3565,4 +3565,6 @@ window.TRADUCTIONS_EN = {
   '✅ Code copié !': '✅ Code copied!',
   'Garde le doigt sur le code puis « Tout sélectionner » et « Copier »': 'Hold your finger on the code, then “Select All” and “Copy”',
   'tu es bloquée : plus aucun versement possible 🧪': "you're stuck: no pour possible anymore 🧪",
+  'Notre escapade à Paris': 'Our getaway to Paris',
+  '12 et 13 août 2025': 'August 12–13, 2025',
 };
