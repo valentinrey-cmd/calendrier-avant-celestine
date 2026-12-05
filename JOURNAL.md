@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796498652
+- **Leçon de ski** : la station s'appelle **La Clusaz** (panneau, titre « Arrivée à La Clusaz », sous-titre du début), et la « pizza » est enfin dans le bon sens : un chasse-neige avec les spatules en pointe devant (avant, les skis étaient ouverts).
+- Fichiers : `2026/videos/2-ski-piste-rouge.mp4` et `.jpg`, `outils/videos/2-ski/` (`ski-bd.html`, `LISEZMOI.md`).
+
 ## 5 décembre 2026 · version 1796483854
 - **Leçon de ski : c'est notre première fois au ski ensemble** : titre « Notre première fois au ski · hiver 2028 », Célestine dit « J'ai skié une fois… toute petite 😬 », et la fin devient « Notre première fois au ski ❤ · tous les deux ».
 - Fichiers : `2026/videos/2-ski-piste-rouge.mp4` et `.jpg`, `outils/videos/2-ski/` (`ski-bd.html`, `LISEZMOI.md`).
