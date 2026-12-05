@@ -736,7 +736,6 @@ window.TRADUCTIONS_EN = {
   'Notre première Saint-Valentin': "Our first Valentine's Day",
   'Notre première cousinade': "Our first cousins' reunion",
   'Notre première maison': 'Our first house',
-  'Notre slow sous les étoiles': 'Our slow dance under the stars',
   'Notre tour du monde': 'Our trip around the world',
   'Notre tout premier voyage': 'Our very first trip',
   "Nouveau morceau de l'image découvert !": 'New piece of the picture revealed!',

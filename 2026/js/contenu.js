@@ -205,32 +205,32 @@ const CONTENU = {
     {
       titre: 'Leçon de ski sur la piste rouge',
       date: 'Hiver 2028',
-      src: 'videos/2-ski.mp4',
-      poster: 'videos/2-ski.jpg',
+      src: 'videos/2-ski-piste-rouge.mp4',
+      poster: 'videos/2-ski-piste-rouge.jpg',
       ch: 'Nos grandes étapes',
       apres: ''
     },
     {
-      titre: 'Notre slow sous les étoiles',
-      date: 'Décembre 2032',
-      src: 'videos/3-slow.mp4',
-      poster: 'videos/3-slow.jpg',
-      ch: 'Nos grandes étapes',
-      apres: 'La demande en mariage'
+      titre: 'Notre mariage',
+      date: 'Juillet 2034',
+      src: 'videos/3-mariage.mp4',
+      poster: 'videos/3-mariage.jpg',
+      ch: 'Le grand oui',
+      apres: 'Notre mariage'
     },
     {
       titre: 'Notre tour du monde',
       date: '2035 · nos 30 ans',
-      src: 'videos/5-tour-du-monde.mp4',
-      poster: 'videos/5-tour-du-monde.jpg',
+      src: 'videos/5-tour-du-monde-2035.mp4',
+      poster: 'videos/5-tour-du-monde-2035.jpg',
       ch: 'Le grand oui',
       apres: 'Notre lune de miel à La Réunion'
     },
     {
       titre: 'Papy fait le show',
       date: '2072',
-      src: 'videos/6-papy-mamie.mp4',
-      poster: 'videos/6-papy-mamie.jpg',
+      src: 'videos/6-papy-show.mp4',
+      poster: 'videos/6-papy-show.jpg',
       ch: 'Le temps passe',
       apres: 'Papi et mamie'
     }

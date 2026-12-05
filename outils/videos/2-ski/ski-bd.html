@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="960" height="640"></canvas>
+<script>
+// Vidéo de l'album « Leçon de ski sur la piste rouge » (hiver 2028).
+// Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé, vos visages en photo sur des personnages entiers, des bulles.
+const W = 960, H = 640;
+const main = document.getElementById('c'), M = main.getContext('2d');
+const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+const bufA = mk(), bufB = mk();
+let x = M; // contexte de dessin courant (les scènes dessinent dans x)
+const IMG = {};
+function load(k, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = r; i.src = src; }); }
+window.ready = Promise.all([document.fonts.load('italic 600 40px "Crimson Text"'), document.fonts.load('300 20px Inter'), document.fonts.load('600 20px Inter'),
+  load('v', '../../../2026/media/persos/valentin.webp'), load('c', '../../../2026/media/persos/celestine.webp')]);
+window.prep = () => Promise.resolve();
+// ---------- outils ----------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => (1 - Math.cos(Math.PI * clamp(k, 0, 1))) / 2;
+const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+const hex = h => h.match(/\w\w/g).map(v => parseInt(v, 16));
+const rgba = (h, a) => { const c = hex(h); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
+function rand(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function vgrad(stops, y0 = 0, y1 = H) { const g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function glow(X, Y, r, col, a = 1) { const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); x.fillStyle = g; x.fillRect(X - r, Y - r, 2 * r, 2 * r); }
+function circ(X, Y, r) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); }
+function poly(P) { x.beginPath(); P.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); }
+function nuages(y, u, sp, col, seed, n = 7) {
+  const R = rand(seed); x.fillStyle = col;
+  for (let i = 0; i < n; i++) { const X = ((R() * (W + 300) + u * sp) % (W + 300)) - 150, Y = y + R() * 60, s = 40 + R() * 50; circ(X, Y, s); circ(X + s * 0.9, Y + 8, s * 0.8); circ(X - s * 0.8, Y + 10, s * 0.7); }
+}
+function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
+  x.fillStyle = '#6b5a48'; x.fillRect(X - 6 * s, Y - 120 * s, 12 * s, 120 * s);
+  const R = rand(Math.floor(X * 7 + Y)); x.fillStyle = col;
+  for (let i = 0; i < 9; i++) circ(X + (R() - 0.5) * 110 * s + sway, Y - 140 * s - R() * 90 * s, (34 + R() * 26) * s);
+}
+
+
+const SKIN = '#f2c3a2', SKINL = '#d99b78';
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+// ---------- personnage (même style que les autres vidéos de l'album) ----------
+// o : X,Y (pieds), rot, s, vieux (cheveux blancs), skis (couleur) + pizza (écart des spatules), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, face ('v'|'c'|null = moniteur), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+function person(o) {
+  x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
+  x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
+  const leg = (side, a) => {
+    x.save(); x.translate(side * 20, -150); x.rotate(a);
+    if (o.shorts) { x.fillStyle = SKIN; rr(-16, 0, 32, 140, 8); x.fill(); x.fillStyle = o.shorts; rr(-18, -4, 36, 50, 6); x.fill(); }
+    else { x.fillStyle = o.bot || '#26365e'; rr(-16, 0, 32, 142, 6); x.fill(); }
+    x.fillStyle = o.feet || (o.shorts ? SKIN : '#2f3238'); x.beginPath(); x.ellipse(side * 6, 144, 24, 12, 0, 0, 7); x.fill();
+    if (o.skis) { x.save(); x.translate(side * 6, 154); x.rotate(-a + (o.pizza || 0) * side); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
+    x.restore();
+  };
+  leg(-1, o.legL || 0); leg(1, o.legR || 0);
+  if (o.robe) { // robe longue (de mariée ou de soirée), par-dessus les jambes
+    x.fillStyle = o.robe; x.beginPath(); x.moveTo(-58, -175); x.lineTo(58, -175); x.quadraticCurveTo(72, -70, 118, 8); x.quadraticCurveTo(0, 22, -118, 8); x.quadraticCurveTo(-72, -70, -58, -175); x.fill();
+    x.strokeStyle = 'rgba(0,0,0,.07)'; x.lineWidth = 3; for (const k of [-60, -20, 20, 60]) { x.beginPath(); x.moveTo(k * 0.3, -160); x.quadraticCurveTo(k * 0.8, -60, k * 1.4, 10); x.stroke(); }
+  }
+  if (o.hair) { x.fillStyle = o.hair; x.beginPath(); x.moveTo(-50, -325); x.quadraticCurveTo(-58, -410, 0, -418); x.quadraticCurveTo(58, -410, 52, -325); x.lineTo(40, -262); x.lineTo(-42, -262); x.closePath(); x.fill(); }
+  const imF = o.face && IMG[o.face], hT = -292 - (imF ? 92 * imF.height / imF.width : 110) + 8; // haut de la tête
+  if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-30, hT + 20); x.quadraticCurveTo(-110, -200, -90, -40); x.lineTo(90, -40); x.quadraticCurveTo(110, -200, 30, hT + 20); x.fill(); }
+  if (o.vieux) { x.fillStyle = '#ececec'; x.beginPath(); x.ellipse(0, (hT - 292) / 2 + 6, 58, (-292 - hT) / 2 + 14, 0, 0, 7); x.fill(); } // cheveux blancs
+  x.fillStyle = SKIN; x.fillRect(-12, -298, 24, 22);
+  if (o.topSkin) { x.fillStyle = SKIN; rr(-62, -285, 124, 140, 14); x.fill(); if (o.bikini) { x.fillStyle = o.bikini; rr(-50, -262, 44, 30, 10); x.fill(); rr(6, -262, 44, 30, 10); x.fill(); } }
+  else { x.fillStyle = o.top; rr(-66, -285, 132, 145, 14); x.fill(); }
+  if (o.costume) { // chemise blanche, cravate (ou nœud papillon) et fleur à la boutonnière
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-26, -285); x.lineTo(0, -215); x.lineTo(26, -285); x.fill();
+    x.fillStyle = o.costume; x.beginPath(); x.moveTo(-7, -280); x.lineTo(7, -280); x.lineTo(10, -228); x.lineTo(0, -216); x.lineTo(-10, -228); x.fill();
+    x.fillStyle = '#f2a7b5'; circ(-40, -250, 8); x.fillStyle = '#fff'; circ(-40, -250, 3);
+  }
+  x.shadowBlur = 0;
+  if (o.harness) { x.strokeStyle = '#ffb020'; x.lineWidth = 9; x.beginPath(); x.moveTo(-60, -160); x.lineTo(60, -160); x.moveTo(-20, -160); x.lineTo(-20, -130); x.moveTo(20, -160); x.lineTo(20, -130); x.stroke(); }
+  if (o.hood) { x.fillStyle = 'rgba(0,0,0,.18)'; rr(-30, -250, 60, 36, 10); x.fill(); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 3; x.beginPath(); x.moveTo(-10, -285); x.lineTo(-12, -240); x.moveTo(10, -285); x.lineTo(12, -240); x.stroke(); }
+  if (o.logo) { x.fillStyle = '#d7a6c8'; x.beginPath(); x.moveTo(-14, -250); x.lineTo(0, -236); x.lineTo(14, -250); x.lineTo(0, -244); x.fill(); }
+  if (o.bag) { x.fillStyle = o.bag; rr(-48, -276, 20, 120, 8); x.fill(); }
+  const arm = (side, a) => {
+    x.save(); x.translate(side * 58, -272); x.rotate(-a * side);
+    x.fillStyle = o.topSkin ? SKIN : o.top; rr(-14, -6, 28, 116, 13); x.fill();
+    x.fillStyle = SKIN; x.strokeStyle = SKINL; x.lineWidth = 2; x.beginPath(); x.arc(0, 116, 16, 0, 7); x.fill(); x.stroke();
+    if (o.poles) { x.strokeStyle = '#3a3f4a'; x.lineWidth = 6; x.beginPath(); x.moveTo(0, 110); x.lineTo(0, 300); x.stroke(); x.fillStyle = '#3a3f4a'; x.fillRect(-12, 280, 24, 4); }
+    if (o.bouquet && side == 1) { for (const [a2, b2, c2] of [[-14, 126, '#fff'], [12, 124, '#f2a7b5'], [0, 112, '#fff'], [-6, 136, '#f7d6e0'], [10, 138, '#fff']]) { x.fillStyle = c2; circ(a2, b2, 11); } x.fillStyle = '#5f9a4a'; x.fillRect(-4, 140, 8, 34); }
+    if (o.phone && side == 1) { x.fillStyle = '#1d1d24'; rr(-14, 120, 28, 48, 5); x.fill(); x.fillStyle = '#6fd0ff'; rr(-10, 124, 20, 38, 3); x.fill(); }
+    x.restore();
+  };
+  arm(-1, o.armL ?? 0.25); arm(1, o.armR ?? 0.25);
+  const im = o.face && IMG[o.face]; const hw = 92, hh = im ? hw * im.height / im.width : 110;
+  if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
+  else { // les copains : un visage dessiné (cheveux, yeux, sourire)
+    x.fillStyle = SKIN; circ(0, -340, 46);
+    x.fillStyle = o.hair || '#3a2a1e'; x.beginPath(); x.ellipse(0, -368, 48, 26, 0, Math.PI, 0); x.fill();
+    x.fillStyle = '#2a1e18'; circ(-16, -342, 5); circ(16, -342, 5);
+    x.strokeStyle = '#a0503c'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.arc(0, -330, 16, 0.25, Math.PI - 0.25); x.stroke(); x.lineCap = 'butt';
+  }
+  if (o.bonnet) { x.fillStyle = o.bonnet; x.beginPath(); x.ellipse(0, hT + 30, 50, 36, 0, Math.PI, 0); x.fill(); x.fillStyle = 'rgba(255,255,255,.85)'; rr(-52, hT + 22, 104, 14, 6); x.fill(); x.fillStyle = '#fff'; circ(0, hT - 8, 12); }
+  if (o.helmet) { x.fillStyle = o.helmet; x.beginPath(); x.ellipse(0, -372, 56, 40, 0, Math.PI, 0); x.fill(); x.fillRect(-58, -374, 116, 10); }
+  if (o.mask) {
+    x.fillStyle = 'rgba(140,220,255,.35)'; x.strokeStyle = '#ff5a3c'; x.lineWidth = 8; rr(-40, -362, 80, 38, 14); x.fill(); x.stroke();
+    x.strokeStyle = '#ffd23c'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(44, -330); x.lineTo(54, -330); x.lineTo(54, -410); x.stroke(); x.lineCap = 'butt';
+  }
+  x.restore();
+}
+function bubble(txt, X, Y, k) {
+  if (k <= 0) return;
+  x.save(); x.globalAlpha = clamp(k * 4, 0, 1);
+  x.font = '800 23px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const w = x.measureText(txt).width + 32, h = 44; const bx = clamp(X - w / 2, 10, W - w - 10), by = Y - h - 16;
+  const sc = 0.6 + 0.4 * Math.min(1, k * 6); x.translate(X, Y); x.scale(sc, sc); x.translate(-X, -Y);
+  x.fillStyle = '#fff'; x.strokeStyle = '#2a3550'; x.lineWidth = 3; rr(bx, by, w, h, 22); x.fill(); x.stroke();
+  x.beginPath(); x.moveTo(X - 10, by + h - 2); x.lineTo(X, Y - 2); x.lineTo(X + 12, by + h - 2); x.fill(); x.stroke();
+  x.fillStyle = '#fff'; x.fillRect(X - 9, by + h - 4, 20, 5);
+  x.fillStyle = '#1d2440'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, bx + w / 2, by + h / 2 + 1);
+  x.restore();
+}
+function bigWord(txt, X, Y, k, col) {
+  if (k <= 0 || k >= 1) return;
+  x.save(); x.translate(X, Y); const sc = k < 0.2 ? k / 0.2 * 1.2 : 1.2 - (k - 0.2) * 0.25; x.scale(sc, sc); x.rotate(-0.1);
+  x.globalAlpha = k > 0.75 ? (1 - k) / 0.25 : 1; x.font = '900 60px "Lilita One", system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 10; x.strokeStyle = '#1d2440'; x.strokeText(txt, 0, 0); x.fillStyle = col || '#fff'; x.fillText(txt, 0, 0); x.restore();
+}
+const B = (u, a, b, txt, X, Y) => { if (u >= a && u < b) bubble(txt, X, Y, Math.min(u - a, b - u)); };
+const walk = (u, sp = 6) => Math.sin(u * sp) * 0.28;
+const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
+
+// =====================================================================
+//  LES DÉCORS DU SKI (u = temps dans la scène, D = durée)
+// =====================================================================
+const C_SKI = { ...C, top: '#e94b8a', bot: '#3a3f5a', bonnet: '#ffffff', skis: '#2ec2c9' }; // Célestine : doudoune rose
+const V_SKI = { ...V, top: '#d6332f', bot: '#26365e', bonnet: '#26365e', skis: '#ffb020' }; // Valentin : doudoune rouge
+function flocons(u, n = 90, seed = 3, vit = 40) {
+  const R = rand(seed); x.fillStyle = 'rgba(255,255,255,.9)';
+  for (let i = 0; i < n; i++) { const X = (R() * W + Math.sin(u * 0.8 + i) * 14) % W, Y = (R() * H + u * vit * (0.6 + R() * 0.8)) % H; circ(X, Y, 1 + R() * 2.4); }
+}
+function montagnes(y, col, seed, amp = 180, pics = 5, neige = true) {
+  const R = rand(seed), P = [[0, H], [-40, y]];
+  for (let i = 0; i <= pics; i++) P.push([i * (W / pics) + (R() - 0.5) * 60, y - amp * (0.5 + R() * 0.5)], [i * (W / pics) + W / pics / 2, y - amp * 0.15 * R()]);
+  P.push([W + 40, y], [W, H]);
+  x.fillStyle = col; poly(P); x.fill();
+  if (!neige) return;
+  x.fillStyle = 'rgba(255,255,255,.92)';
+  for (let i = 2; i < P.length - 2; i += 2) { const [a, b] = P[i]; x.beginPath(); x.moveTo(a, b); x.lineTo(a - 34, b + 46); x.lineTo(a - 12, b + 38); x.lineTo(a, b + 52); x.lineTo(a + 14, b + 38); x.lineTo(a + 36, b + 46); x.closePath(); x.fill(); }
+}
+function sapin(X, Y, s, col = '#2f6a4a', neige = true) {
+  x.fillStyle = '#5a3e2a'; x.fillRect(X - 5 * s, Y - 18 * s, 10 * s, 18 * s);
+  for (let k = 0; k < 3; k++) {
+    const yy = Y - 14 * s - k * 30 * s, w = (46 - k * 11) * s;
+    x.fillStyle = col; x.beginPath(); x.moveTo(X - w, yy); x.lineTo(X, yy - 52 * s); x.lineTo(X + w, yy); x.fill();
+    if (neige) { x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.moveTo(X - w * 0.5, yy - 26 * s); x.lineTo(X, yy - 52 * s); x.lineTo(X + w * 0.5, yy - 26 * s); x.quadraticCurveTo(X, yy - 34 * s, X - w * 0.5, yy - 26 * s); x.fill(); }
+  }
+}
+function ciel(soir) {
+  x.fillStyle = soir ? vgrad([[0, '#3a3a7a'], [0.55, '#e88a7a'], [1, '#ffd2a0']], 0, 420) : vgrad([[0, '#4f9ae6'], [1, '#d8ecfa']], 0, 420);
+  x.fillRect(0, 0, W, H);
+}
+function solNeige(y, inc = 0) {
+  x.fillStyle = vgrad([[0, '#ffffff'], [1, '#dfeaf5']], y, H);
+  x.beginPath(); x.moveTo(0, y + inc); x.lineTo(W, y - inc); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+  x.fillStyle = 'rgba(160,190,220,.25)'; for (let i = 0; i < 6; i++) { x.beginPath(); x.ellipse(80 + i * 170, y + 70 + (i % 2) * 40, 90, 10, 0, 0, 7); x.fill(); }
+}
+function chalet(X, Y, s, lumiere) {
+  x.save(); x.translate(X, Y); x.scale(s, s);
+  x.fillStyle = '#8a5a34'; x.fillRect(-120, -150, 240, 150);
+  x.strokeStyle = 'rgba(60,35,15,.4)'; x.lineWidth = 3; for (let i = 1; i < 8; i++) { x.beginPath(); x.moveTo(-120, -i * 19); x.lineTo(120, -i * 19); x.stroke(); }
+  x.fillStyle = '#5a3a22'; x.beginPath(); x.moveTo(-160, -140); x.lineTo(0, -250); x.lineTo(160, -140); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-168, -138); x.lineTo(0, -258); x.lineTo(168, -138); x.lineTo(150, -128); x.lineTo(0, -236); x.lineTo(-150, -128); x.fill();
+  for (const fx of [-80, 40]) { x.fillStyle = lumiere ? '#ffd27a' : '#9fc6e6'; x.fillRect(fx, -110, 44, 40); x.fillStyle = '#5a3a22'; x.fillRect(fx + 20, -110, 4, 40); x.fillRect(fx, -92, 44, 4); if (lumiere) { x.save(); x.globalCompositeOperation = 'lighter'; glow(fx + 22, -90, 60, '#ffb547', 0.4); x.restore(); } }
+  x.fillStyle = '#4a2e18'; x.fillRect(-20, -70, 40, 70);
+  x.restore();
+}
+
+function sIntro(u, D) {
+  ciel(false); x.fillStyle = 'rgba(255,190,140,.25)'; x.fillRect(0, 0, W, H);
+  glow(760, 140, 220, '#fff4d0', 0.7);
+  montagnes(420, '#8fa6c8', 11, 230, 4); montagnes(470, '#a9bdd8', 12, 150, 6);
+  for (let i = 0; i < 16; i++) sapin(i * 64 + 10, 520 + (i % 3) * 12, 0.9);
+  solNeige(530);
+  flocons(u, 70, 4, 30);
+  x.save(); x.globalAlpha = smooth(0.3, 1.3, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(20,40,80,.6)'; x.shadowBlur = 18;
+  x.font = 'italic 600 68px "Crimson Text"'; x.fillText('Leçon de ski', W / 2, 150);
+  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('SUR LA PISTE ROUGE · HIVER 2028', W / 2, 188); x.restore();
+}
+function sStation(u, D) {
+  ciel(false); montagnes(380, '#a9bdd8', 21, 220, 4);
+  for (let i = 0; i < 6; i++) sapin(i * 180 + 40, 430, 1.3);
+  chalet(170, 470, 0.9, false); chalet(800, 470, 0.8, false);
+  x.fillStyle = '#d6332f'; x.fillRect(420, 270, 120, 46); x.fillStyle = '#fff'; x.font = '800 20px Inter'; x.textAlign = 'center'; x.fillText('LA STATION', 480, 300); x.fillStyle = '#5a3a22'; x.fillRect(476, 316, 8, 150);
+  solNeige(470); flocons(u, 50, 7, 25);
+}
+function sTelecabine(u, D) {
+  ciel(false); montagnes(470, '#8fa6c8', 31, 260, 3); montagnes(560, '#b8c9e0', 32, 120, 5);
+  const dy = u * 30;
+  for (let i = 0; i < 14; i++) sapin((i * 90 + 30) % W, 620 + (i % 4) * 25 + dy, 1.2);
+  // le câble et la cabine qui monte
+  x.strokeStyle = '#333'; x.lineWidth = 3; x.beginPath(); x.moveTo(-20, 560); x.lineTo(W + 20, 60); x.stroke();
+  const k = 0.25 + (u / D) * 0.4, cx = lerp(-20, W + 20, k), cy = lerp(560, 60, k);
+  x.strokeStyle = '#444'; x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy + 60); x.stroke();
+  x.fillStyle = '#d6332f'; x.beginPath(); x.roundRect(cx - 110, cy + 60, 220, 170, 26); x.fill();
+  x.fillStyle = '#cfe6f7'; x.beginPath(); x.roundRect(cx - 96, cy + 76, 192, 92, 16); x.fill();
+  // vos têtes à la fenêtre
+  for (const [f, dx] of [['c', -44], ['v', 44]]) { const im = IMG[f]; if (!im) continue; const w = 70, h = w * im.height / im.width; x.save(); x.beginPath(); x.roundRect(cx - 96, cy + 76, 192, 92, 16); x.clip(); x.drawImage(im, cx + dx - w / 2, cy + 168 - h * 0.9, w, h); x.restore(); }
+  x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.moveTo(cx - 90, cy + 80); x.lineTo(cx - 50, cy + 80); x.lineTo(cx - 80, cy + 160); x.lineTo(cx - 92, cy + 160); x.fill();
+  flocons(u, 40, 9, 20);
+  return [cx, cy];
+}
+function sSommet(u, D) {
+  ciel(false); glow(800, 100, 200, '#fff4d0', 0.6);
+  montagnes(470, '#8fa6c8', 41, 120, 6, true);
+  // la gare d'arrivée de la télécabine
+  x.fillStyle = '#7c8189'; x.fillRect(40, 260, 220, 200); x.fillStyle = '#5d6168'; x.fillRect(30, 245, 240, 22); x.fillStyle = '#cfe6f7'; x.fillRect(70, 300, 160, 70);
+  for (let i = 0; i < 5; i++) sapin(600 + i * 80, 470, 0.9);
+  solNeige(460);
+}
+function sVerte(u, D) {
+  ciel(false); montagnes(440, '#a9bdd8', 51, 160, 5);
+  for (let i = 0; i < 10; i++) sapin(i * 100 + 20, 470, 0.9);
+  x.fillStyle = '#3aa65a'; x.beginPath(); x.roundRect(60, 300, 130, 40, 8); x.fill(); x.fillStyle = '#fff'; x.font = '800 18px Inter'; x.textAlign = 'center'; x.fillText('PISTE VERTE', 125, 327); x.fillStyle = '#5a3a22'; x.fillRect(122, 340, 6, 130);
+  solNeige(470);
+}
+function sTelesiege(u, D) {
+  ciel(false); montagnes(520, '#8fa6c8', 61, 250, 3);
+  for (let i = 0; i < 12; i++) sapin(i * 90, 650 + (i % 3) * 20, 1.4);
+  x.strokeStyle = '#333'; x.lineWidth = 3; x.beginPath(); x.moveTo(-20, 330); x.lineTo(W + 20, 120); x.stroke();
+  x.fillStyle = '#6d727a'; x.fillRect(140, 300, 16, 400); x.fillRect(110, 296, 76, 12);
+  const k = 0.15 + (u / D) * 0.5; return [lerp(-20, W + 20, k), lerp(330, 120, k)];
+}
+function sPanneau(u, D) {
+  ciel(false); montagnes(400, '#8fa6c8', 71, 200, 4);
+  for (let i = 0; i < 8; i++) sapin(i * 130 + 40, 450, 1.1);
+  solNeige(450, 30);
+  // le panneau « PISTE ROUGE » qui fait peur
+  const z = 1 + smooth(2.6, 3.4, u) * 0.12;
+  x.save(); x.translate(780, 330); x.scale(z, z); x.fillStyle = '#5a3a22'; x.fillRect(-5, 0, 10, 150);
+  x.fillStyle = '#e0283f'; circ(0, -20, 58); x.fillStyle = '#fff'; x.font = '900 22px Inter'; x.textAlign = 'center'; x.fillText('PISTE', 0, -26); x.fillText('ROUGE', 0, 0); x.restore();
+}
+function sPente(u, D, vit = 1) {
+  // une pente raide vue de profil : tout défile vers le haut
+  ciel(false); montagnes(260, '#a9bdd8', 81, 120, 6);
+  x.save(); x.translate(W / 2, H / 2); x.rotate(0.32); x.translate(-W / 2, -H / 2);
+  solNeige(330);
+  const dx = (u * 520 * vit) % 260;
+  for (let i = -2; i < 7; i++) sapin(i * 260 - dx, 320, 1.0);
+  for (let i = -2; i < 9; i++) { x.fillStyle = i % 2 ? '#e0283f' : '#fff'; x.fillRect(i * 200 - (u * 520 * vit) % 200 + 60, 560, 8, 40); } // piquets
+  x.restore();
+}
+function sPoudreuse(u, D) {
+  ciel(false); montagnes(380, '#8fa6c8', 91, 200, 4);
+  for (let i = 0; i < 7; i++) sapin(i * 150 + 30, 430, 1.1);
+  solNeige(430);
+  // la bosse
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(300, 470, 140, 50, 0, Math.PI, 0); x.fill();
+}
+function sChaletSoir(u, D) {
+  ciel(true); glow(480, 400, 300, '#ffb070', 0.5);
+  montagnes(400, '#6a6aa0', 101, 200, 4);
+  for (let i = 0; i < 8; i++) sapin(i * 130 + 30, 440, 1.0, '#2a4a40');
+  chalet(480, 470, 1.25, true);
+  solNeige(470);
+  // la terrasse : table, tasses fumantes, raclette
+  x.fillStyle = '#6b4a2a'; x.fillRect(300, 520, 360, 16); x.fillRect(320, 536, 12, 70); x.fillRect(628, 536, 12, 70);
+  for (const X of [400, 560]) { x.fillStyle = '#f2efe6'; x.fillRect(X - 14, 494, 28, 26); x.fillStyle = '#6b3a1e'; x.fillRect(X - 11, 494, 22, 5); for (let k = 0; k < 3; k++) { x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 3; x.beginPath(); x.moveTo(X - 6 + k * 6, 488); x.bezierCurveTo(X - 14 + k * 6, 470 - (u * 30 + k * 10) % 20, X + k * 6, 460, X - 4 + k * 6, 440); x.stroke(); } }
+  x.fillStyle = '#f2c35a'; x.beginPath(); x.ellipse(480, 506, 40, 12, 0, 0, 7); x.fill(); x.fillStyle = '#e0a83a'; x.beginPath(); x.ellipse(480, 500, 30, 7, 0, 0, 7); x.fill(); // le fromage à raclette
+  flocons(u, 30, 12, 15);
+}
+function sOutro(u, D) {
+  x.fillStyle = vgrad([[0, '#0f1638'], [1, '#2a2a5a']]); x.fillRect(0, 0, W, H);
+  const R = rand(7); for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(255,255,255,${0.3 + R() * 0.6})`; circ(R() * W, R() * 380, R() * 1.6 + 0.3); }
+  montagnes(440, '#2a3050', 111, 220, 4); for (let i = 0; i < 12; i++) sapin(i * 90, 500, 1.0, '#1a2a30');
+  chalet(480, 520, 1.0, true); x.fillStyle = '#d8e2f0'; x.fillRect(0, 520, W, 120);
+  flocons(u, 60, 14, 18);
+  x.save(); x.globalAlpha = smooth(0.8, 2.0, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
+  x.font = 'italic 600 54px "Crimson Text"'; x.fillText('L’élève est devenue la prof ❤', W / 2, 140);
+  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('LEÇON DE SKI · HIVER 2028', W / 2, 180); x.restore();
+}
+
+// =====================================================================
+//  LES ÉTAPES : le décor + vous deux par-dessus
+// =====================================================================
+function bStation(u, D) {
+  sStation(u, D);
+  const st = walk(u), X = lerp(120, 330, u / D);
+  // les skis sur l'épaule
+  for (const [dx, col] of [[0, '#2ec2c9'], [120, '#ffb020']]) { x.save(); x.translate(X + dx - 34, 440); x.rotate(0.35); x.fillStyle = col; x.fillRect(-6, -120, 12, 240); x.restore(); }
+  person({ ...C_SKI, skis: null, X, Y: 625, s: 0.56, legL: st, legR: -st, armL: 0.2 - st, armR: 2.4 });
+  person({ ...V_SKI, skis: null, X: X + 120, Y: 625, s: 0.6, legL: -st, legR: st, armL: 0.2 + st, armR: 2.4 });
+  B(u, 0.4, 2.6, 'Aujourd’hui, c’est moi le prof ! 😎', X + 120, 330);
+  B(u, 2.8, D - 0.3, 'J’ai un peu peur… 😬', X, 345);
+}
+function bTelecabine(u, D) {
+  const [cx, cy] = sTelecabine(u, D);
+  B(u, 0.5, 2.6, 'C’est haaaut !! 😱', cx - 44, cy + 70);
+  B(u, 2.8, D - 0.3, 'Regarde la vue ! 🏔️', cx + 44, cy + 70);
+}
+function bChausser(u, D) {
+  sSommet(u, D);
+  // elle chausse… et recule toute seule
+  const glisse = smooth(1.8, D - 0.5, u), X = lerp(560, 330, glisse), pan = Math.sin(u * 14) * (glisse > 0 && glisse < 1 ? 1 : 0);
+  person({ ...C_SKI, X, Y: 625, s: 0.56, poles: 1, armL: 1.6 + pan * 0.8, armR: 1.6 - pan * 0.8, rot: glisse > 0 && glisse < 1 ? -0.08 : 0 });
+  person({ ...V_SKI, X: 760, Y: 625, s: 0.6, poles: 1, armL: 0.3, armR: u > 2.4 ? 2.3 : 0.3 });
+  B(u, 0.4, 1.8, 'Bon, on y va ! ⛷️', 760, 330);
+  B(u, 2.0, 3.8, 'Ça bouge tout seul !! 😱', X, 345);
+  B(u, 3.9, D - 0.2, 'Fais la pizza !! 🍕', 760, 330);
+}
+function bLecon(u, D) {
+  sVerte(u, D);
+  const montre = u < 2.8, p = montre ? 0.35 : 0;
+  person({ ...V_SKI, X: 640, Y: 625, s: 0.6, poles: 1, pizza: montre ? 0.35 : 0, armL: 0.6, armR: montre ? 2.2 : 0.6 });
+  person({ ...C_SKI, X: 360, Y: 625, s: 0.56, poles: 1, pizza: u > 2.8 ? 0.35 : 0, armL: 0.6, armR: 0.6, rot: Math.sin(u * 3) * 0.03 });
+  B(u, 0.3, 2.6, 'La pizza pour freiner… 🍕', 640, 330);
+  B(u, 2.8, 4.3, 'Comme ça ?', 360, 345);
+  bigWord('BRAVO !', 480, 220, (u - 4.2) / 1.6, '#5ee07a');
+}
+function bTelesiege(u, D) {
+  const [cx, cy] = sTelesiege(u, D);
+  x.strokeStyle = '#444'; x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy + 160); x.stroke();
+  x.fillStyle = '#3a3f4a'; x.fillRect(cx - 130, cy + 160, 260, 16); x.fillRect(cx - 130, cy + 100, 260, 10);
+  // assis, les skis qui pendent
+  for (const [o, dx] of [[C_SKI, -55], [V_SKI, 55]]) person({ ...o, X: cx + dx, Y: cy + 300, s: 0.5, legL: -1.3 + Math.sin(u * 2 + dx) * 0.1, legR: -1.3 - Math.sin(u * 2 + dx) * 0.1, armL: 0.3, armR: 0.3 });
+  // le gant qui tombe
+  if (u > 2.6) { const k = u - 2.6; x.save(); x.translate(cx - 55 + k * 30, cy + 170 + k * k * 160); x.rotate(k * 5); x.fillStyle = '#e94b8a'; x.beginPath(); x.roundRect(-14, -10, 28, 26, 10); x.fill(); x.fillRect(10, -4, 10, 10); x.restore(); }
+  B(u, 0.4, 2.4, 'J’adore le télésiège 🥰', cx - 55, cy + 30);
+  B(u, 2.8, D - 0.3, 'Mon gant !!! 🧤😭', cx - 55, cy + 30);
+}
+function bPanneau(u, D) {
+  sPanneau(u, D);
+  person({ ...V_SKI, X: 300, Y: 640, s: 0.6, poles: 1, armL: 0.3, armR: u > 0.5 ? 2.0 : 0.3 });
+  person({ ...C_SKI, X: 470, Y: 640, s: 0.56, poles: 1, armL: 0.4, armR: 0.4, rot: u > 2.6 ? Math.sin(u * 30) * 0.02 : 0 });
+  B(u, 0.4, 2.4, 'On tente la rouge ? 😏', 300, 330);
+  B(u, 2.7, D - 0.3, 'Une piste ROUGE ?!! 😨', 470, 350);
+}
+function bDescente(u, D) {
+  sPente(u, D, 1.2);
+  const X = lerp(200, 620, smooth(0.5, D - 1, u)), Y = 470 + Math.sin(u * 3) * 10;
+  person({ ...C_SKI, X, Y, s: 0.5, rot: 0.32, poles: 1, pizza: 0.3, armL: 1.0, armR: 1.0, legL: 0.2, legR: -0.1 });
+  person({ ...V_SKI, X: lerp(500, 220, smooth(0.5, D - 1, u)), Y: Y - 20, s: 0.52, rot: 0.32, poles: 1, armL: 0.6, armR: 0.6 });
+  B(u, 0.4, 2.6, 'PIZZAAAA !!! 🍕', X, Y - 230);
+  bigWord('WOUHOU !', 480, 180, (u - 2.8) / 1.7, '#ffd23c');
+  B(u, 4.2, D - 0.2, 'Attends-moiii ! 😳', lerp(500, 220, smooth(0.5, D - 1, u)), Y - 240);
+}
+function bChute(u, D) {
+  sPoudreuse(u, D);
+  // il prend la bosse, fait une figure… et plante la tête dans la poudreuse
+  const k = clamp((u - 0.6) / 1.8, 0, 1), plante = u > 2.4;
+  if (!plante) person({ ...V_SKI, X: lerp(80, 560, k), Y: 600 - Math.sin(k * Math.PI) * 260, s: 0.5, rot: k * Math.PI * 1.1, poles: 1, armL: 2.2, armR: 2.2 });
+  else {
+    x.save(); x.beginPath(); x.rect(0, 0, W, 560); x.clip();
+    person({ ...V_SKI, X: 600, Y: 360, s: 0.5, rot: Math.PI + Math.sin(u * 8) * 0.06, poles: 0, legL: Math.sin(u * 12) * 0.4, legR: -Math.sin(u * 12) * 0.4 });
+    x.restore();
+    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(600, 560, 90, 26, 0, 0, 7); x.fill(); // le trou dans la neige
+    if (u < 3.2) { const R = rand(5); x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 26; i++) { const a = R() * Math.PI, r = (u - 2.4) * 300 * R(); circ(600 + Math.cos(a) * r, 560 - Math.sin(a) * r, 6 + R() * 8); } }
+  }
+  person({ ...C_SKI, X: 230, Y: 630, s: 0.56, poles: 1, armL: plante ? 2.6 : 0.3, armR: plante ? 2.6 : 0.3, rot: plante ? Math.sin(u * 16) * 0.03 : 0 });
+  B(u, 0.2, 1.4, 'Regarde ça ! 😎', 120, 400);
+  if (plante) for (let i = 0; i < 3; i++) bigWord('HA', 160 + i * 90, 250 - i * 40, (u - 2.8 - i * 0.3) / 1.4, '#ffd23c');
+  B(u, 4.4, D - 0.2, 'HAHAHA… pardon 😂', 230, 350);
+}
+function bSauvetage(u, D) {
+  sPoudreuse(u, D);
+  const tire = smooth(0.6, 2.8, u);
+  person({ ...V_SKI, X: 600, Y: lerp(440, 630, tire), s: 0.56, rot: lerp(Math.PI, 0, tire), poles: 0, bonnet: '#ffffff', armL: 0.5, armR: lerp(2.4, 0.6, tire) });
+  person({ ...C_SKI, X: 440, Y: 630, s: 0.56, armL: 0.3, armR: lerp(1.8, 0.6, tire) });
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(600, 600, 90, 22, 0, 0, 7); x.fill();
+  B(u, 3.0, 4.6, 'C’est qui la prof maintenant ? 😏', 440, 345);
+  B(u, 4.7, D - 0.2, '… C’est toi 😅', 600, 330);
+}
+function bBoules(u, D) {
+  sPoudreuse(u, D);
+  person({ ...C_SKI, skis: null, X: 240, Y: 630, s: 0.56, armL: 0.3, armR: 2.6 - ((u * 1.6) % 1) * 2 });
+  person({ ...V_SKI, skis: null, X: 720, Y: 630, s: 0.6, armL: 0.3, armR: 2.6 - (((u + 0.5) * 1.6) % 1) * 2 });
+  // les boules de neige qui volent
+  for (let i = 0; i < 8; i++) { const t0 = i * 0.62, k = (u - t0) / 0.7; if (k < 0 || k > 1) continue; const dir = i % 2 ? -1 : 1, a = dir > 0 ? 270 : 690, b = dir > 0 ? 690 : 270; x.fillStyle = '#fff'; x.strokeStyle = '#c9d8ea'; x.lineWidth = 2; circ(lerp(a, b, k), 380 - Math.sin(k * Math.PI) * 140, 14); x.beginPath(); x.arc(lerp(a, b, k), 380 - Math.sin(k * Math.PI) * 140, 14, 0, 7); x.stroke(); }
+  if (u > 4.2) { x.fillStyle = 'rgba(255,255,255,.95)'; circ(720, 410, 34); circ(700, 400, 18); } // en pleine tête !
+  bigWord('BATAILLE !', 480, 200, (u - 0.3) / 1.6, '#9ad8ff');
+  B(u, 4.4, D - 0.2, 'En plein dans le mille 🎯', 240, 345);
+}
+function bChalet(u, D) {
+  sChaletSoir(u, D);
+  person({ ...C_SKI, skis: null, X: 330, Y: 650, s: 0.52, armL: 0.3, armR: 1.4 });
+  person({ ...V_SKI, skis: null, X: 640, Y: 650, s: 0.56, armL: 1.4, armR: 0.3 });
+  B(u, 0.5, 2.6, 'Le meilleur moment de la journée 😋', 330, 380);
+  B(u, 2.8, 4.4, 'On revient demain ? ⛷️', 640, 370);
+  B(u, 4.5, D - 0.2, 'Promis ! ❤️', 330, 380);
+}
+
+function bFin(u, D) {
+  sOutro(u, D);
+  person({ ...C_SKI, skis: null, X: 400, Y: 640, s: 0.42, armL: 0.3, armR: 0.9 });
+  person({ ...V_SKI, skis: null, X: 470, Y: 640, s: 0.45, armL: 0.9, armR: 0.3 });
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(435, 470, 90, '#ff9ab5', 0.25 * smooth(1, 2, u)); x.restore();
+}
+
+// ---------- le montage ----------
+const SC_BD = [ // [fonction, durée, titre en haut]
+  [sIntro, 4.8, null],
+  [bStation, 6.4, 'Arrivée à la station 🏔️'],
+  [bTelecabine, 6.4, 'La télécabine 🚡'],
+  [bChausser, 7.0, 'Au sommet ⛷️'],
+  [bLecon, 7.0, 'La leçon 🍕'],
+  [bTelesiege, 6.4, 'Le télésiège 🪑'],
+  [bPanneau, 6.4, 'Le grand moment… 😨'],
+  [bDescente, 7.0, 'La piste rouge 🔴'],
+  [bChute, 7.2, 'Le prof fait le malin 😎'],
+  [bSauvetage, 6.8, null],
+  [bBoules, 6.4, 'Pause bataille ❄️'],
+  [bChalet, 7.0, 'Chocolat chaud au chalet ☕'],
+  [bFin, 7.2, null],
+];
+
+const XF = 0.9;
+const PLAN = []; { let t = 0; SC_BD.forEach(([f, d, n], i) => { PLAN.push({ f, t0: t, t1: t + d, n }); t += d - XF; }); }
+const DUR = PLAN[PLAN.length - 1].t1;
+function titre(txt, u, D) {
+  const a = smooth(0.3, 0.9, u) * (1 - smooth(D - 1.1, D - 0.5, u)); if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.font = 'italic 700 34px Georgia, "Times New Roman", serif'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = '#1d2a4a'; x.shadowOffsetY = 3; x.shadowBlur = 0;
+  x.fillText(txt, W / 2, 56); x.restore();
+}
+function renderScene(p, t, ctx) {
+  x = ctx; const u = t - p.t0, D = p.t1 - p.t0;
+  x.save(); x.clearRect(0, 0, W, H);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineCap = 'butt'; x.setLineDash([]); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  p.f(u, D); x.restore();
+  if (p.n) titre(p.n, u, D);
+}
+function draw(t) {
+  const act = PLAN.filter(p => t >= p.t0 && t < p.t1);
+  M.globalAlpha = 1; M.fillStyle = '#000'; M.fillRect(0, 0, W, H);
+  act.forEach((p, i) => { const buf = i ? bufB : bufA; renderScene(p, t, buf.getContext('2d')); M.globalAlpha = i ? smooth(p.t0, p.t0 + XF, t) : 1; M.drawImage(buf, 0, 0); M.globalAlpha = 1; });
+  if (t < 0.6) { M.fillStyle = 'rgba(0,0,0,' + (1 - t / 0.6) + ')'; M.fillRect(0, 0, W, H); }
+  if (t > DUR - 1.0) { M.fillStyle = 'rgba(0,0,0,' + clamp((t - (DUR - 1.0)) / 1.0, 0, 1) + ')'; M.fillRect(0, 0, W, H); }
+}
+window.draw = draw; window.DUR = DUR; window.PLAN = PLAN.map(p => [p.f.nom || p.f.name, +p.t0.toFixed(2), +p.t1.toFixed(2)]);
+</script></body></html>

@@ -3,6 +3,15 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796482168
+- **4 vidéos de l'album refaites en version longue (~1 min 15), dans le style de Paris, avec une vraie musique choisie par Valentin** :
+  - « Leçon de ski sur la piste rouge » (« Don't Stop Me Now », Queen) ;
+  - **« Notre mariage »** (« Perfect », Ed Sheeran), qui **remplace « Notre slow sous les étoiles »** : église, vœux, baiser, sortie, photos, buffet, première danse, pièce montée, bouquet, fête ; rangée dans « Le grand oui » après la photo du mariage ;
+  - « Notre tour du monde » (« Adventure of a Lifetime », Coldplay) : 8 étapes ;
+  - « Papy fait le show » (« Stayin' Alive », Bee Gees).
+- Les anciennes vidéos (ski, slow, tour du monde, papy) et l'ancienne source du ski sont supprimées ; les nouvelles ont de nouveaux noms de fichiers (pour ne pas garder l'ancienne en cache).
+- Fichiers : `2026/videos/` (2-ski-piste-rouge, 3-mariage, 5-tour-du-monde-2035, 6-papy-show ; anciens supprimés), `2026/js/contenu.js`, `2026/js/langue-anglais.js`, `outils/videos/2-ski/`, `outils/videos/3-mariage/`, `outils/videos/5-tour-du-monde/`, `outils/videos/6-papy/` (nouveaux), `CLAUDE.md`.
+
 ## 5 décembre 2026 · version 1796479014
 - **Album : la vidéo « Chef Valentin et la crêpe volante » est supprimée, « Notre escapade à Paris » prend sa place** (2e vidéo, juste après Tenerife, chapitre « Nos voyages »).
 - Fichiers : `2026/videos/1-crepe.mp4` et `.jpg` (supprimés), `2026/videos/7-paris-voyage.mp4` et `.jpg`, `2026/js/contenu.js`, `2026/js/langue-anglais.js`, `outils/videos/7-paris/LISEZMOI.md`, `CLAUDE.md`.

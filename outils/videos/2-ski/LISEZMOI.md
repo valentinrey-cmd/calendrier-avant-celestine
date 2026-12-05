@@ -1,15 +1,25 @@
-# Vidéo n°2 de l'album : « Leçon de ski sur la piste rouge »
+# Vidéo de l'album : « Leçon de ski sur la piste rouge » (hiver 2028)
 
-Dessin animé fabriqué par programme (13,5 s, 960×640, 30 images/s). Pour la refaire après une modification :
+Même style que les vidéos de Tenerife et de Paris : chaque étape en dessin animé (vos visages sur des personnages entiers, des bulles, un titre en haut), environ 1 min 15.
 
-```bash
-cd outils/videos/2-ski
-python3 render.py frames          # dessine les 405 images de ski.html (Chrome + Playwright)
-python3 son.py                    # fabrique la bande son son.wav
+Étapes : la station, la télécabine, le sommet (elle recule toute seule), la leçon de la pizza sur la verte, le télésiège (le gant qui tombe), le panneau PISTE ROUGE, la descente, Valentin qui plante la tête dans la poudreuse, le sauvetage, la bataille de boules de neige, le chocolat chaud au chalet, la fin « L'élève est devenue la prof ».
+
+Musique : « Don't Stop Me Now » de Queen, choisie par Valentin. Le fichier n'est pas dans le dépôt : pour refaire la vidéo, il faut le remettre en `musique.mp3` dans ce dossier. Par-dessus, des bruitages synthétisés (`bruitages.py`).
+
+## Fichiers
+
+- `ski-bd.html` : tout le dessin animé (personnage `person()` avec ses options, bulles, décors, étapes `b…()`, liste des étapes `SC_BD` à la fin).
+- `render.py` : rend les images (`frames/`) et `plan.json` ; `bruitages.py` : les bruitages (`etape()` = les sons de chaque étape).
+
+## Refaire la vidéo
+
+```
+PAGE=ski-bd.html python3 render.py frames
+python3 bruitages.py
+ffmpeg -y -ss 5 -i musique.mp3 -i bruitages.wav -filter_complex "[0:a]atrim=0:75.2,asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st=71.2:d=4,volume=0.8,aresample=44100,aformat=channel_layouts=mono[m];[1:a]volume=1.0[b];[m][b]amix=inputs=2:normalize=0,alimiter=limit=0.95[o]" -map "[o]" -ac 1 -ar 44100 son.wav
 ffmpeg -y -framerate 30 -i frames/f%04d.png -i son.wav -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
-  -c:a aac -b:a 80k -ac 1 -ar 44100 -shortest -movflags +faststart ../../../2026/videos/2-ski.mp4
-ffmpeg -y -ss 8.3 -i ../../../2026/videos/2-ski.mp4 -frames:v 1 -vf scale=640:427 -q:v 4 ../../../2026/videos/2-ski.jpg
+  -c:a aac -b:a 128k -ac 1 -ar 44100 -shortest -movflags +faststart ../../../2026/videos/2-ski-piste-rouge.mp4
+ffmpeg -y -ss 46 -i ../../../2026/videos/2-ski-piste-rouge.mp4 -frames:v 1 -vf scale=640:427 -q:v 3 ../../../2026/videos/2-ski-piste-rouge.jpg
 ```
 
-- `ski.html` : le scénario et les dessins. Les bulles et les temps sont à la fin de `draw()`.
-- `son.py` : la musique et les bruitages (synthétisés).
+- Si la durée change (affichée par `render.py`), adapte `atrim` et le fondu (`afade=…:st=`).
