@@ -195,14 +195,6 @@ const CONTENU = {
       apres: 'Tenerife'
     },
     {
-      titre: 'Notre escapade à Paris',
-      date: '12 et 13 août 2025',
-      src: 'videos/7-paris-voyage.mp4',
-      poster: 'videos/7-paris-voyage.jpg',
-      ch: 'Nos voyages',
-      apres: 'Tenerife'
-    },
-    {
       titre: 'Chef Valentin et la crêpe volante',
       date: 'Février 2027 · la Chandeleur',
       src: 'videos/1-crepe.mp4',

@@ -4,6 +4,8 @@ Même style que la vidéo de Tenerife (`../4-tenerife/`) : chaque étape en dess
 
 Étapes : carte Paris → parc Astérix, départ en car (gare routière de Bercy), parc Astérix, BlaBlaCar raté puis Uber, bowling avec les copains (+ vraie vidéo, son d'origine), basket d'arcade, La Galerie Dior (+ vraie vidéo de la robe), balade dans Paris, tour Eiffel qui scintille (+ vraie vidéo de 23 h), collage de fin.
 
+**Pas encore dans l'album** (Valentin dira quand l'ajouter) : il faudra alors refaire la vidéo (commandes plus bas), puis l'ajouter dans `CONTENU.videos` (`2026/js/contenu.js`, juste après Tenerife, `ch: 'Nos voyages'`, `apres: 'Tenerife'`) avec sa traduction.
+
 Musique : « Les Champs-Élysées » de Joe Dassin, choisie par Valentin. Le fichier n'est pas dans le dépôt : pour refaire la vidéo, il faut le remettre en `champs-elysees.mp3` dans ce dossier. Par-dessus, des bruitages synthétisés (`bruitages.py`) et le vrai son de la vidéo du bowling (`bowling-son.wav`, pendant lequel la musique baisse).
 
 ## Fichiers
