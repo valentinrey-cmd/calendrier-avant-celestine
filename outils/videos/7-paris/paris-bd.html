@@ -87,6 +87,29 @@ const V = { face: 'v' }, C = { face: 'c', hair: '#4a2a18' };
 
 // ---------- les étapes : le décor + vous deux (et les copains) par-dessus ----------
 const POTE = { face: null, top: '#6a6a78', bot: '#1d1d22', cheveux: '#3a2a1e' }, COPINE = { face: null, top: '#1d1d22', bot: '#3a3f5a', hair: '#1a1410' };
+function bTrain(u, D) {
+  sTrain(u, D, 1);
+  // vous deux, dans le train, à la fenêtre (en médaillons)
+  const k = smooth(0.4, 1.0, u);
+  x.save(); x.globalAlpha = k;
+  for (const [f, X] of [['c', 360], ['v', 600]]) { x.fillStyle = 'rgba(255,255,255,.95)'; circ(X, 220, 72); x.save(); x.beginPath(); x.arc(X, 220, 64, 0, 7); x.clip(); const im = IMG[f]; if (im) { const s2 = 140 / Math.min(im.width, im.height); x.drawImage(im, X - im.width * s2 / 2, 220 - im.height * s2 / 2, im.width * s2, im.height * s2); } x.restore(); }
+  x.restore();
+  B(u, 0.8, 2.6, 'Paris, nous voilà ! 🚄', 360, 130);
+  B(u, 2.8, 4.6, 'Deux heures et on y est 😍', 600, 130);
+}
+function bBastille(u, D) {
+  sBastille(u, D);
+  const st = walk(u);
+  person({ ...C, X: lerp(140, 300, u / D), Y: 625, s: 0.56, top: '#ffffff', bot: '#3a3f5a', bag: '#c98a3a', legL: st, legR: -st, armL: 0.2 - st, armR: 0.2 + st });
+  person({ ...V, X: lerp(250, 410, u / D), Y: 625, s: 0.6, top: '#ffffff', bot: '#26365e', bag: '#3a5a8a', legL: -st, legR: st, armL: 0.2 + st, armR: u > 2.6 ? 2.4 : 0.2 - st });
+  B(u, 0.5, 2.4, 'Notre appart’ est juste là ! 🏠', lerp(140, 300, u / D), 345);
+  B(u, 2.6, 4.6, 'On part visiter Paris ? 🗺️', lerp(250, 410, u / D), 330);
+}
+function bRetour(u, D) {
+  sTrain(u, D, -1);
+  B(u, 1.0, 3.2, 'Déjà fini… 🥲', 330, 190);
+  B(u, 3.2, D - 0.3, 'On reviendra, promis ❤️', 620, 190);
+}
 function bGare(u, D) {
   sGare(u, D);
   const go = smooth(1.0, D - 2.2, u), st = go > 0 && go < 1 ? walk(u) : 0;
@@ -220,9 +243,11 @@ function sOutro(u, D) {
 // ---------- le montage ----------
 const SC_BD = [ // [fonction, durée, titre en haut]
   [sIntro, 4.8, null],
-  [bGare, 5.4, 'Le départ, gare routière de Bercy 🚌'],
+  [bTrain, 5.4, 'Lyon → Paris en train 🚄'],
+  [bBastille, 5.4, 'Notre appart’, place de la Bastille 🏠'],
+  [bGare, 5.4, 'En car vers le parc Astérix 🚌'],
   [bAsterix, 5.6, 'Le parc Astérix 🎢'],
-  [reel([['asterix-selfie', 'Dans la file d’attente'], ['asterix-manege', 'Les bras en l’air ! 🙌']], ['c', 'Encore un ! 🤩']), 7.2, null],
+  [reel([['asterix-selfie', 'Installés dans le wagon… ça va partir !'], ['asterix-manege', 'Les bras en l’air ! 🙌']], ['c', 'Encore un ! 🤩']), 7.2, null],
   [bRate, 6.2, 'Le retour… 😅'],
   [bBowling, 5.6, 'Le bowling 🎳'],
   [rVid('bowling', '🎥 Pour de vrai, au bowling'), 10.6, null],
@@ -237,6 +262,7 @@ const SC_BD = [ // [fonction, durée, titre en haut]
   [reel([['soir', 'Le soir, près de la tour'], ['eiffel-selfie', 'Sous la tour Eiffel ✨']], ['v', 'Ta tête 😂']), 7.0, null],
   [reel([['eiffel', 'Rien que pour nous']]), 4.2, null],
   [rVid('scintille', '🎥 Pour de vrai : 23 h, elle scintille'), 6.4, null],
+  [bRetour, 5.6, 'Le lendemain, retour à Lyon 🚄'],
   [sOutro, 6.5, null],
 ];
 const XF = 0.9;

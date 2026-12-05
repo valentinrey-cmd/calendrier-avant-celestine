@@ -130,28 +130,80 @@ function sIntro(u, D) {
   x.fillStyle = vgrad([[0, '#20304f'], [1, '#121a30']]); x.fillRect(0, 0, W, H);
   glow(480, 360, 420, '#4a5f9a', 0.3);
   x.save(); x.globalAlpha = smooth(0, 0.9, u);
-  // la carte : l'Île-de-France en beige, la Seine qui serpente, Paris, puis le parc Astérix au nord
-  x.fillStyle = '#ece2c8'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 30;
-  poly([[150, 250], [260, 170], [420, 150], [600, 165], [760, 205], [820, 320], [780, 470], [620, 560], [420, 575], [250, 520], [160, 410]]); x.fill(); x.shadowBlur = 0;
-  x.fillStyle = 'rgba(120,160,100,.3)'; x.beginPath(); x.ellipse(620, 230, 120, 50, -0.2, 0, 7); x.fill(); // forêt d'Ermenonville
-  x.strokeStyle = '#6fa2d6'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(160, 330); x.bezierCurveTo(260, 300, 300, 470, 400, 420); x.bezierCurveTo(470, 385, 450, 470, 540, 440); x.bezierCurveTo(640, 410, 700, 500, 800, 470); x.stroke();
-  // Paris : le périphérique et une petite tour Eiffel
-  x.strokeStyle = 'rgba(80,70,60,.55)'; x.lineWidth = 2.5; x.beginPath(); x.ellipse(440, 420, 62, 44, 0, 0, 7); x.stroke();
-  tour(424, 430, 56, 1, 0, u);
-  // le parc Astérix : un petit grand huit
-  x.strokeStyle = '#7a5530'; x.lineWidth = 3; x.beginPath(); for (let q = 0; q <= 1; q += 0.05) { const X = 585 + q * 40, Y = 215 - Math.sin(q * Math.PI * 1.5) * 18; q ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke();
-  // l'itinéraire : gare routière (Bercy) → parc Astérix → retour dans Paris
-  const A = [478, 440], B = [600, 205], k = smooth(0.9, D - 0.6, u);
-  x.setLineDash([6, 8]); x.strokeStyle = '#e0283f'; x.lineWidth = 3; x.beginPath(); x.moveTo(...A);
-  for (let q = 0.05; q <= k + 1e-6; q += 0.05) { const cx = 600, cy = 360, m = 1 - q; x.lineTo(m * m * A[0] + 2 * m * q * cx + q * q * B[0], m * m * A[1] + 2 * m * q * cy + q * q * B[1]); }
+  // la France (contour simplifié), Lyon en bas à droite, Paris en haut
+  const FR = [[430, 160], [520, 150], [600, 185], [690, 215], [700, 300], [665, 360], [690, 440], [660, 520], [570, 560], [480, 545], [420, 590], [330, 560], [345, 450], [300, 360], [245, 305], [300, 270], [370, 250]];
+  x.fillStyle = '#ece2c8'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 30; poly(FR); x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 2; poly(FR); x.stroke();
+  x.strokeStyle = '#6fa2d6'; x.lineWidth = 3; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(440, 250); x.bezierCurveTo(470, 265, 495, 245, 520, 262); x.bezierCurveTo(545, 280, 560, 270, 585, 290); x.stroke(); // la Seine
+  x.beginPath(); x.moveTo(585, 420); x.bezierCurveTo(590, 455, 575, 490, 590, 530); x.stroke(); // le Rhône
+  const LY = [585, 425], PA = [500, 258], k = smooth(0.8, D - 0.8, u);
+  // le train : une ligne de Lyon à Paris
+  x.setLineDash([6, 8]); x.strokeStyle = '#e0283f'; x.lineWidth = 3; x.beginPath(); x.moveTo(...LY);
+  for (let q = 0.05; q <= k + 1e-6; q += 0.05) { const cx = 600, cy = 330, m = 1 - q; x.lineTo(m * m * LY[0] + 2 * m * q * cx + q * q * PA[0], m * m * LY[1] + 2 * m * q * cy + q * q * PA[1]); }
   x.stroke(); x.setLineDash([]);
-  x.fillStyle = '#fff'; circ(...A, 6); x.fillStyle = '#e0283f'; circ(...A, 3.5);
-  if (k > 0.98) { x.fillStyle = '#fff'; circ(...B, 7); x.fillStyle = '#e0283f'; circ(...B, 4.5); }
-  x.font = '600 14px Inter'; x.fillStyle = '#4a3a2a'; x.textAlign = 'left'; x.fillText('Paris', 500, 470); if (k > 0.9) x.fillText('Parc Astérix', 615, 200);
+  if (k > 0 && k < 1) { const q = k, m = 1 - q, tx = m * m * LY[0] + 2 * m * q * 600 + q * q * PA[0], ty = m * m * LY[1] + 2 * m * q * 330 + q * q * PA[1]; x.font = '22px sans-serif'; x.textAlign = 'center'; x.fillText('🚄', tx, ty - 8); }
+  for (const [p, n, dx] of [[LY, 'Lyon', 12], [PA, 'Paris', -58]]) { x.fillStyle = '#fff'; circ(...p, 7); x.fillStyle = '#e0283f'; circ(...p, 4.5); x.font = '600 15px Inter'; x.fillStyle = '#4a3a2a'; x.textAlign = 'left'; x.fillText(n, p[0] + dx, p[1] + 5); }
+  if (k > 0.95) tour(PA[0] + 2, PA[1] - 8, 40, 1, 0, u);
   x.restore();
   x.save(); x.globalAlpha = smooth(0.2, 1.2, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 18;
   x.font = 'italic 600 72px "Crimson Text"'; x.fillText('Paris', W / 2, 98);
   x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('AOÛT 2025', W / 2, 132); x.restore();
+}
+
+// le TGV : sens = 1 (vers Paris, de gauche à droite, le matin) ou -1 (le retour vers Lyon)
+function tgv(X, Y, s, sens) {
+  x.save(); x.translate(X, Y); x.scale(s * sens, s);
+  for (let v = 0; v < 4; v++) { // les voitures
+    const vx = -v * 250 - 250; x.fillStyle = '#f2f2f4'; x.beginPath(); x.roundRect(vx, -90, 246, 80, 10); x.fill();
+    x.fillStyle = '#3a4a6a'; x.fillRect(vx + 12, -70, 222, 24); x.fillStyle = '#7a1f4a'; x.fillRect(vx, -34, 246, 8);
+    x.fillStyle = '#1d1d22'; circ(vx + 40, -6, 12); circ(vx + 206, -6, 12);
+  }
+  // la motrice, avec son long nez
+  x.fillStyle = '#f2f2f4'; x.beginPath(); x.moveTo(0, -90); x.lineTo(120, -90); x.quadraticCurveTo(230, -70, 250, -12); x.lineTo(0, -10); x.closePath(); x.fill();
+  x.fillStyle = '#3a4a6a'; x.beginPath(); x.moveTo(110, -84); x.quadraticCurveTo(170, -78, 205, -55); x.lineTo(120, -55); x.closePath(); x.fill();
+  x.fillStyle = '#7a1f4a'; x.beginPath(); x.moveTo(0, -34); x.lineTo(232, -34); x.lineTo(240, -26); x.lineTo(0, -26); x.fill();
+  x.fillStyle = '#1d1d22'; circ(40, -6, 12); circ(190, -6, 12);
+  x.fillStyle = '#fff6c8'; circ(238, -20, 4);
+  x.restore();
+}
+function sTrain(u, D, sens = 1) {
+  const soir = sens < 0;
+  x.fillStyle = soir ? vgrad([[0, '#f0a868'], [1, '#fde2c0']], 0, 400) : vgrad([[0, '#7fb6e8'], [1, '#e6f2fa']], 0, 400); x.fillRect(0, 0, W, H);
+  glow(soir ? 200 : 780, 110, 220, '#fff6d0', 0.6); nuages(60, u, 12 * sens, 'rgba(255,255,255,.8)', 14, 5);
+  // la campagne qui défile
+  const dx = -u * 90 * sens;
+  x.fillStyle = soir ? '#9a8a6a' : '#9fc27a'; x.beginPath(); x.moveTo(0, 420); for (let X = 0; X <= W; X += 10) x.lineTo(X, 400 - Math.sin((X - dx * 0.3) * 0.006) * 30); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+  for (let i = 0; i < 8; i++) { const X = ((i * 160 + dx * 0.6) % (W + 200) + W + 200) % (W + 200) - 100; arbre(X, 440, 0.55, soir ? '#6a6a3a' : '#5f9a4a'); }
+  x.fillStyle = soir ? '#c9a868' : '#d9c26a'; x.fillRect(0, 450, W, 60); // champs de blé
+  x.fillStyle = '#8a8a8a'; x.fillRect(0, 512, W, 16); x.fillStyle = '#5a4a3a'; for (let i = -1; i < 30; i++) x.fillRect(((i * 40 + dx * 2) % 40) + i * 40, 528, 10, 6);
+  x.fillStyle = '#c9c9c9'; x.fillRect(0, 534, W, 106);
+  // le TGV traverse l'image
+  const tx = lerp(-260, W + 1200, u / D);
+  tgv(sens > 0 ? tx : W - tx, 528, 0.9, sens);
+}
+
+// place de la Bastille : la colonne de Juillet et son génie doré, l'opéra, nos immeubles
+function sBastille(u, D) {
+  x.fillStyle = vgrad([[0, '#8fc0ea'], [1, '#eaf2f8']], 0, 400); x.fillRect(0, 0, W, H);
+  nuages(50, u, 8, 'rgba(255,255,255,.85)', 21, 5);
+  haussmann(-30, 470, 240, 300, 41); haussmann(200, 470, 200, 280, 42); haussmann(720, 470, 270, 310, 43);
+  // l'opéra Bastille (façade de verre arrondie)
+  x.fillStyle = '#c8d4dc'; x.fillRect(560, 250, 200, 220); x.fillStyle = '#9fb2c0'; for (let i = 0; i < 8; i++) x.fillRect(566 + i * 24, 260, 18, 200);
+  x.fillStyle = '#e8eef2'; x.beginPath(); x.ellipse(660, 250, 100, 22, 0, 0, 7); x.fill();
+  // la colonne de Juillet
+  const CX = 470;
+  x.fillStyle = '#d6cfc0'; x.fillRect(CX - 60, 430, 120, 40); x.fillRect(CX - 44, 395, 88, 38);
+  x.fillStyle = vgrad([[0, '#4a5a4a'], [1, '#2e3a30']], 120, 400); x.fillRect(CX - 12, 140, 24, 258);
+  x.fillStyle = '#8a9a7a'; for (let i = 0; i < 6; i++) x.fillRect(CX - 14, 160 + i * 42, 28, 4);
+  x.fillStyle = '#3a4a3a'; x.fillRect(CX - 20, 128, 40, 14);
+  // le génie de la Liberté, doré, sur une jambe
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(CX, 100, 50, '#ffd36b', 0.35); x.restore();
+  x.fillStyle = '#e6b43c'; x.beginPath(); x.ellipse(CX, 104, 7, 20, 0.1, 0, 7); x.fill(); circ(CX + 2, 80, 6);
+  x.beginPath(); x.moveTo(CX + 4, 96); x.lineTo(CX + 26, 66); x.lineTo(CX + 22, 64); x.fill(); x.fillRect(CX - 22, 96, 20, 3);
+  x.beginPath(); x.moveTo(CX - 4, 100); x.lineTo(CX - 30, 88); x.lineTo(CX - 6, 108); x.fill(); // les ailes
+  // la place, les pavés
+  x.fillStyle = '#cfc6b4'; x.fillRect(0, 470, W, 170); x.fillStyle = 'rgba(0,0,0,.05)'; for (let i = 0; i < 10; i++) x.fillRect(0, 480 + i * 16, W, 1);
 }
 
 // la gare routière de Bercy : quais couverts, le car qui part

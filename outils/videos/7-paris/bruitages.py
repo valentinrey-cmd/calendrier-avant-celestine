@@ -247,6 +247,14 @@ def etape(nom, d):
         pose(s, ooh(), 3.3)
     elif nom == 'vid_scintille':
         s += foule(d, 0.05) + paillettes(d) * 0.8
+    elif nom == 'bTrain':
+        s += moteur(d, 55, 0.12) + filtre(bruit(d), 300, 2000) * 0.03
+    elif nom == 'bBastille':
+        s += ville(d, 0.14)
+        for k in np.arange(0.4, d, 1.0):
+            pose(s, oiseau(), k + rng.random() * 0.3)
+    elif nom == 'bRetour':
+        s += moteur(d, 55, 0.12) + filtre(bruit(d), 300, 2000) * 0.03
     elif nom == 'sOutro':
         for k in (0.1, 0.5, 0.9):
             pose(s, froissement(), k + 0.2)
