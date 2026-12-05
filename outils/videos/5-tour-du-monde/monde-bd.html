@@ -148,7 +148,7 @@ const TERRES = [
   [[114, -22], [114, -34], [118, -35], [124, -33], [131, -31], [137, -35], [140, -38], [146, -39], [150, -37], [153, -30], [153, -25], [146, -19], [142, -11], [136, -12], [132, -11], [129, -15], [122, -17]], // Australie
   [[166, -46], [172, -41], [174, -37], [178, -38], [174, -42], [170, -46]], // Nouvelle-Zélande
 ];
-const VILLES = { paris: [2.35, 48.85], ny: [-74, 40.7], rio: [-43.2, -22.9], bora: [-151.7, -16.5], sydney: [151.2, -33.9], tokyo: [139.7, 35.7], caire: [31.2, 30], venise: [12.3, 45.4] };
+const VILLES = { lyon: [4.85, 45.76], tenerife: [-16.6, 28.3], ny: [-74, 40.7], rio: [-43.2, -22.9], bora: [-151.7, -16.5], sydney: [151.2, -33.9], tokyo: [139.7, 35.7], caire: [31.2, 30], venise: [12.3, 45.4] };
 // un vol : arc au-dessus du trajet ; s'il traverse le bord de la carte, il ressort de l'autre côté
 function trajet(de, vers) {
   let [l1, b1] = VILLES[de], [l2, b2] = VILLES[vers];
@@ -175,7 +175,7 @@ function carte(u, de, vers, k, vus) {
 const vol = (de, vers, vus, nom) => Object.assign((u, D) => carte(u, de, vers, smooth(0.4, D - 0.6, u), vus), { nom });
 
 function sIntro(u, D) {
-  carte(u, null, null, 0, ['paris']);
+  carte(u, null, null, 0, ['lyon']);
   x.fillStyle = 'rgba(10,30,60,.35)'; x.fillRect(0, 0, W, H);
   x.save(); x.globalAlpha = smooth(0.3, 1.3, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 16;
   x.font = 'italic 600 70px "Crimson Text"'; x.fillText('Notre tour du monde', W / 2, 300);
@@ -234,11 +234,22 @@ function bNY(u, D) {
   B(u, 0.5, 2.6, 'I ❤️ New York !', 520, 320);
   B(u, 2.8, D - 0.2, 'Selfie avec la statue ! 🤳', 660, 300);
 }
+function christ(X, Y, sc) { // le Christ Rédempteur : socle, longue robe, bras grands ouverts, tête légèrement penchée
+  x.save(); x.translate(X, Y); x.scale(sc, sc);
+  x.save(); x.globalCompositeOperation = 'lighter'; glow(0, -60, 90, '#ffffff', 0.25); x.restore();
+  x.fillStyle = '#cfc8b8'; x.fillRect(-14, -14, 28, 14); x.fillStyle = '#e2dccd'; x.fillRect(-10, -22, 20, 8); // le socle
+  x.fillStyle = '#ece6d8'; x.beginPath(); x.moveTo(-9, -22); x.lineTo(9, -22); x.lineTo(7, -78); x.lineTo(-7, -78); x.fill(); // la robe
+  x.beginPath(); x.moveTo(-7, -80); x.lineTo(-58, -82); x.lineTo(-60, -76); x.lineTo(-8, -66); x.fill(); x.beginPath(); x.moveTo(7, -80); x.lineTo(58, -82); x.lineTo(60, -76); x.lineTo(8, -66); x.fill(); // les bras ouverts, avec les manches
+  x.fillRect(-58, -82, 6, 9); x.fillRect(52, -82, 6, 9); // les mains
+  x.fillStyle = 'rgba(150,140,120,.35)'; x.fillRect(-1, -76, 2, 52); x.fillRect(-6, -60, 12, 2); // les plis, la ceinture
+  x.fillStyle = '#ece6d8'; x.beginPath(); x.ellipse(1, -88, 6, 8, 0.15, 0, 7); x.fill(); // la tête penchée
+  x.restore();
+}
 function bRio(u, D) {
   x.fillStyle = vgrad([[0, '#3aa0e6'], [1, '#bfe6fa']], 0, 420); x.fillRect(0, 0, W, H);
   // le Corcovado (avec le Christ au sommet) et le Pain de Sucre (avec son téléphérique)
   x.fillStyle = '#3f7f44'; x.beginPath(); x.moveTo(-40, 470); x.bezierCurveTo(60, 300, 120, 150, 190, 150); x.bezierCurveTo(250, 150, 300, 330, 380, 470); x.fill();
-  x.fillStyle = '#e8e2d6'; x.fillRect(186, 104, 9, 48); x.fillRect(164, 114, 53, 8); circ(190, 98, 6); x.fillRect(182, 146, 17, 6);
+  christ(190, 152, 1.3);
   x.fillStyle = '#4a8a4a'; x.beginPath(); x.moveTo(470, 470); x.quadraticCurveTo(500, 380, 540, 380); x.quadraticCurveTo(580, 380, 600, 470); x.fill(); // le Morro da Urca
   x.fillStyle = '#4f8f4c'; x.beginPath(); x.moveTo(590, 470); x.bezierCurveTo(610, 300, 640, 190, 690, 190); x.bezierCurveTo(740, 190, 780, 330, 800, 470); x.fill();
   x.strokeStyle = '#333'; x.lineWidth = 2; x.beginPath(); x.moveTo(540, 380); x.lineTo(690, 192); x.stroke();
@@ -331,9 +342,8 @@ function bVenise(u, D) {
   // la gondole qui glisse, le gondolier debout à l'arrière, vous deux assis au milieu
   const gx = lerp(360, 560, u / D), gy = 540 + Math.sin(u * 2) * 3;
   x.save(); x.beginPath(); x.rect(0, 0, W, gy - 4); x.clip();
-  person({ face: null, hair: '#2a1e18', top: '#ffffff', bot: '#1d1d22', X: gx - 200, Y: gy + 40, s: 0.44, armL: 1.1, armR: 1.3 });
-  x.fillStyle = '#1d1d22'; for (let k = 0; k < 4; k++) x.fillRect(gx - 228, gy - 108 + k * 14, 56, 5); // la marinière
-  x.fillStyle = '#e8c870'; x.beginPath(); x.ellipse(gx - 200, gy - 178, 34, 8, 0, 0, 7); x.fill(); x.fillRect(gx - 216, gy - 196, 32, 18); x.fillStyle = '#d6332f'; x.fillRect(gx - 216, gy - 184, 32, 5); // le canotier
+  person({ face: null, hair: '#2a1e18', top: '#1d3a8a', bot: '#1d1d22', X: gx - 200, Y: gy + 40, s: 0.44, armL: 1.1, armR: 1.3 });
+  { const tete = gy + 40 - 0.44 * 386; x.fillStyle = '#e8c870'; x.beginPath(); x.ellipse(gx - 200, tete + 4, 30, 7, 0, 0, 7); x.fill(); x.fillRect(gx - 214, tete - 12, 28, 16); x.fillStyle = '#d6332f'; x.fillRect(gx - 214, tete - 2, 28, 5); } // le canotier, posé sur la tête
   person({ ...C_M, X: gx - 40, Y: gy + 50, s: 0.46, armL: 0.3, armR: 1.4 });
   person({ ...V_M, X: gx + 60, Y: gy + 50, s: 0.5, armL: 1.4, armR: 0.3 });
   x.restore();
@@ -345,28 +355,109 @@ function bVenise(u, D) {
   B(u, 0.6, 2.8, 'Une gondole à Venise… 🛶', gx - 40, 360);
   B(u, 3.0, D - 0.2, 'Le plus beau voyage ❤️', gx + 60, 340);
 }
+function teide(X, Y, w, h, fill, cap) { // le Teide : cône principal + épaule du Pico Viejo à gauche
+  x.fillStyle = fill; x.beginPath(); x.moveTo(X - w * 1.3, Y);
+  x.bezierCurveTo(X - w * 0.9, Y - h * 0.32, X - w * 0.62, Y - h * 0.46, X - w * 0.4, Y - h * 0.5);
+  x.bezierCurveTo(X - w * 0.28, Y - h * 0.55, X - w * 0.16, Y - h * 0.8, X - w * 0.06, Y - h);
+  x.lineTo(X + w * 0.06, Y - h); x.bezierCurveTo(X + w * 0.2, Y - h * 0.72, X + w * 0.5, Y - h * 0.35, X + w * 1.2, Y); x.fill();
+  if (cap) { x.fillStyle = cap; x.beginPath(); x.moveTo(X - w * 0.06, Y - h); x.lineTo(X + w * 0.06, Y - h); x.lineTo(X + w * 0.13, Y - h * 0.86); x.lineTo(X + w * 0.04, Y - h * 0.9); x.lineTo(X - w * 0.03, Y - h * 0.84); x.lineTo(X - w * 0.11, Y - h * 0.88); x.fill(); }
+}
+function cloudBank(y, t, sp, top, bottom, seed, scale = 1, n = 16) { // mer de nuages
+  const R = rand(seed);
+  const g = x.createLinearGradient(0, y - 60 * scale, 0, y + 80 * scale); g.addColorStop(0, top); g.addColorStop(1, bottom); x.fillStyle = g;
+  x.beginPath(); x.moveTo(-50, H + 10);
+  for (let i = 0; i <= n; i++) { const X = i * (W + 200) / n - 100 + ((t * sp) % ((W + 200) / n)); const r = (40 + R() * 50) * scale; x.lineTo(X - r, y); x.arc(X, y - r * 0.15, r, Math.PI, 0); }
+  x.lineTo(W + 50, H + 10); x.fill();
+}
+function sParapente(u, D) { // repris de la vidéo de Tenerife
+  const k = u / D;
+  x.fillStyle = vgrad([[0, '#1d5fb4'], [0.55, '#78b6ec'], [1, '#d6ecfb']]); x.fillRect(0, 0, W, H);
+  glow(150, 80, 300, '#fffbe6', 0.6);
+  // le Teide qui dépasse de la mer de nuages, au loin
+  teide(250 - k * 60, 420 + k * 40, 210, 230, '#7d5e4c', '#f4eee8');
+  x.fillStyle = 'rgba(160,190,220,.35)'; x.fillRect(0, 300, W, 200);
+  // la côte qui apparaît en dessous à la fin de la descente
+  const sea = smooth(0.45, 1, k);
+  cloudBank(470 + sea * 120, u, 8, '#ffffff', '#c8d8ea', 41, 1.1);
+  if (sea > 0) { x.save(); x.globalAlpha = sea; x.fillStyle = vgrad([[0, '#2a8fc9'], [1, '#155f94']], 560, H); x.fillRect(0, 580, W, 60); x.fillStyle = '#c9b07a'; x.beginPath(); x.moveTo(0, 598); x.bezierCurveTo(300, 575, 600, 605, W, 585); x.lineTo(W, 600); x.bezierCurveTo(600, 615, 300, 595, 0, 610); x.fill(); x.restore(); }
+  cloudBank(530 + sea * 120, u, 14, '#ffffff', '#b9cce2', 42, 1.4);
+  // les deux parapentes en tandem
+  const wing = (X, Y, c1, c2, who, col, sc) => {
+    const span = 150 * sc;
+    const g = x.createLinearGradient(X - span, 0, X + span, 0); g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, c1);
+    x.fillStyle = g; x.beginPath(); x.moveTo(X - span, Y - 150 * sc); x.bezierCurveTo(X - span * 0.6, Y - 205 * sc, X + span * 0.6, Y - 205 * sc, X + span, Y - 150 * sc); x.bezierCurveTo(X + span * 0.6, Y - 178 * sc, X - span * 0.6, Y - 178 * sc, X - span, Y - 150 * sc); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 1; for (let i = -4; i <= 4; i++) { x.beginPath(); x.moveTo(X + i * span / 5, Y - 186 * sc + Math.abs(i) * 6 * sc); x.lineTo(X + i * span / 5, Y - 166 * sc + Math.abs(i) * 4 * sc); x.stroke(); }
+    x.strokeStyle = 'rgba(40,40,60,.35)'; for (let i = -4; i <= 4; i++) { x.beginPath(); x.moveTo(X + i * span / 4.5, Y - 162 * sc + Math.abs(i) * 3 * sc); x.lineTo(X, Y - 42 * sc); x.stroke(); }
+  };
+  const px = lerp(260, 640, k), py = lerp(230, 330, k) + Math.sin(u * 1.3) * 8;
+  wing(px, py, '#ff4f6e', '#ffd166', 'c', '#e8577a', 1);
+  wing(px + 210, py + 70 + Math.sin(u * 1.1 + 1) * 8, '#2a8fd9', '#9ff0ff', 'v', '#c0392b', 0.8);
+  for (let i = 0; i < 3; i++) { const X = 700 - u * 40 + i * 30, Y = 120 + i * 14; x.strokeStyle = 'rgba(30,40,60,.6)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(X - 7, Y); x.quadraticCurveTo(X - 3, Y - 5, X, Y); x.quadraticCurveTo(X + 3, Y - 5, X + 7, Y); x.stroke(); }
+}
+
+function quai(u) {
+  x.fillStyle = vgrad([[0, '#e88a6a'], [1, '#fdd8b0']], 0, 380); x.fillRect(0, 0, W, H);
+  const cols = ['#e2a080', '#f2d0a0', '#d88a70', '#f0c890']; for (let i = 0; i < 6; i++) { x.fillStyle = cols[i % 4]; x.fillRect(i * 170 - 20, 120 + (i % 2) * 40, 160, 300); x.fillStyle = 'rgba(80,50,40,.5)'; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { x.beginPath(); x.roundRect(i * 170 + c * 48, 150 + (i % 2) * 40 + r * 64, 24, 40, [12, 12, 0, 0]); x.fill(); } }
+  x.fillStyle = '#3a8a9a'; x.fillRect(0, 420, W, 80); x.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 8; i++) x.fillRect(i * 130 + Math.sin(u * 2 + i) * 20, 446 + (i % 2) * 24, 50, 3);
+  x.fillStyle = '#d8cbb0'; x.fillRect(0, 500, W, 140); x.fillStyle = '#c4b698'; x.fillRect(0, 500, W, 10);
+}
+function bCerise(u, D) {
+  quai(u);
+  const ouvre = smooth(2.6, 3.4, u);
+  person({ ...C_M, X: 380, Y: 640, s: 0.58, armL: 0.3, armR: u > 2.0 ? 1.6 : 0.3 });
+  person({ ...V_M, X: 580, Y: 640, s: 0.62, armL: u < 2.4 ? 1.5 : 0.3, armR: 0.3 });
+  if (u < 2.6) { x.save(); x.translate(lerp(520, 450, smooth(1.4, 2.2, u)), 420); x.rotate(-0.1); x.fillStyle = '#fff'; x.fillRect(-34, -22, 68, 44); x.strokeStyle = '#d6332f'; x.lineWidth = 3; x.beginPath(); x.moveTo(-34, -22); x.lineTo(0, 4); x.lineTo(34, -22); x.stroke(); x.restore(); } // l'enveloppe
+  if (ouvre > 0) { // le billet d'avion, en gros plan
+    x.fillStyle = `rgba(0,0,0,${0.35 * ouvre})`; x.fillRect(0, 0, W, H);
+    x.save(); x.translate(480, 300); x.scale(lerp(0.3, 1, ouvre), lerp(0.3, 1, ouvre)); x.rotate(-0.05);
+    x.fillStyle = '#fffaf0'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 20; x.beginPath(); x.roundRect(-230, -90, 460, 180, 14); x.fill(); x.shadowBlur = 0;
+    x.fillStyle = '#e0283f'; x.fillRect(-230, -90, 460, 36); x.fillStyle = '#fff'; x.font = '800 18px Inter'; x.textAlign = 'left'; x.fillText('✈️  CARTE D’EMBARQUEMENT', -210, -65);
+    x.fillStyle = '#2a2a33'; x.font = '600 14px Inter'; x.fillText('DE', -200, -24); x.fillText('À', 20, -24);
+    x.font = '800 34px Inter'; x.fillText('VENISE', -200, 14); x.fillStyle = '#e0283f'; x.fillText('TENERIFE', 20, 14);
+    x.fillStyle = '#2a2a33'; x.font = '600 14px Inter'; x.fillText('PASSAGERS : CÉLESTINE ❤ VALENTIN', -200, 56);
+    x.setLineDash([5, 5]); x.strokeStyle = '#bbb'; x.beginPath(); x.moveTo(160, -50); x.lineTo(160, 86); x.stroke(); x.setLineDash([]);
+    x.restore();
+  }
+  B(u, 0.4, 2.4, 'Et une petite cerise sur le gâteau… 🍒', 580, 320);
+  if (u > 3.6) B(u, 3.6, D - 0.2, 'TENERIFE ?!! On y retourne !! 😍', 380, 480);
+}
+function bTenerife(u, D) {
+  sParapente(u, D);
+  const k = u / D, px = lerp(260, 640, k), py = lerp(230, 330, k) + Math.sin(u * 1.3) * 8;
+  const tandem = (X, Y, sc, o) => {
+    person({ face: null, hair: '#3a2a1e', X: X + 16 * sc, Y: Y + 30 * sc, s: 0.2 * sc, top: '#2a2f3a', bot: '#2a2f3a', legL: -1.2, legR: -1.0, armL: 2.7, armR: 2.7 });
+    person({ ...o, robe: null, bot: '#26365e', X: X - 12 * sc, Y: Y + 22 * sc, s: 0.22 * sc, legL: -1.25, legR: -1.05, armL: 1.6 + Math.sin(u * 3) * 0.3, armR: 1.5 });
+  };
+  tandem(px, py, 1, C_M);
+  tandem(px + 210, py + 70 + Math.sin(u * 1.1 + 1) * 8, 0.8, V_M);
+  B(u, 0.6, 2.8, 'Comme la première fois… 🥹', px, py - 200);
+  B(u, 3.0, D - 0.2, 'Notre île pour toujours ❤️', px + 210, py - 110);
+}
 function bRetour(u, D) {
-  carte(u, 'venise', 'paris', smooth(0.3, 2.0, u), ['paris', 'ny', 'rio', 'bora', 'sydney', 'tokyo', 'caire', 'venise']);
+  carte(u, 'tenerife', 'lyon', smooth(0.3, 2.0, u), ['lyon', 'ny', 'rio', 'bora', 'sydney', 'tokyo', 'caire', 'venise', 'tenerife']);
   x.fillStyle = `rgba(10,20,40,${0.55 * smooth(2.2, 3.2, u)})`; x.fillRect(0, 0, W, H);
   x.save(); x.globalAlpha = smooth(2.4, 3.4, u); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
-  x.font = 'italic 600 52px "Crimson Text"'; x.fillText('8 pays, 1 seul amour ❤', W / 2, 300);
-  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('NOTRE TOUR DU MONDE · 2035', W / 2, 340); x.restore();
+  x.font = 'italic 600 52px "Crimson Text"'; x.fillText('9 pays, 1 seul amour ❤', W / 2, 300);
+  x.font = '300 18px Inter'; x.letterSpacing = '6px'; x.fillText('NOTRE TOUR DU MONDE · 2035 · RETOUR À LYON', W / 2, 340); x.restore();
 }
 
 // ---------- le montage ----------
 const SC_BD = [ // [fonction, durée, titre en haut]
   [sIntro, 5.0, null],
-  [bDepart, 7.6, 'Le grand départ ✈️'],
-  [vol('paris', 'ny', ['paris'], 'vol1'), 4.2, null],
-  [bNY, 7.6, 'New York 🗽'],
-  [bRio, 7.6, 'Rio de Janeiro 🇧🇷'],
-  [bBora, 8.0, 'Bora Bora 🌴'],
-  [vol('bora', 'sydney', ['paris', 'ny', 'rio', 'bora'], 'vol2'), 4.2, null],
-  [bSydney, 7.6, 'Sydney 🦘'],
-  [bJapon, 7.6, 'Japon 🗻'],
-  [bCaire, 7.6, 'Égypte 🐪'],
-  [bVenise, 7.8, 'Venise 🇮🇹'],
-  [bRetour, 7.4, null],
+  [bDepart, 7.0, 'Le grand départ ✈️'],
+  [vol('lyon', 'ny', ['lyon'], 'vol1'), 4.0, null],
+  [bNY, 7.0, 'New York 🗽'],
+  [bRio, 7.0, 'Rio de Janeiro 🇧🇷'],
+  [bBora, 7.2, 'Bora Bora 🌴'],
+  [vol('bora', 'sydney', ['lyon', 'ny', 'rio', 'bora'], 'vol2'), 4.0, null],
+  [bSydney, 7.0, 'Sydney 🦘'],
+  [bJapon, 6.8, 'Japon 🗻'],
+  [bCaire, 6.8, 'Égypte 🐪'],
+  [bVenise, 7.2, 'Venise 🇮🇹'],
+  [bCerise, 7.0, 'La surprise 🍒'],
+  [vol('venise', 'tenerife', ['lyon', 'ny', 'rio', 'bora', 'sydney', 'tokyo', 'caire', 'venise'], 'vol3'), 4.0, null],
+  [bTenerife, 7.0, 'Retour à Tenerife 🌋'],
+  [bRetour, 7.0, null],
 ];
 
 const XF = 0.9;

@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 5 décembre 2026 · version 1796500078
+- **Tour du monde** : le gondolier n'a plus de rayures qui débordent et son canotier est posé sur sa tête ; à Rio, un vrai Christ Rédempteur (bras ouverts, robe, socle) sur le Corcovado ; le voyage part de Lyon et y revient ; **nouvelle fin** : à Venise, Valentin offre « une petite cerise sur le gâteau » (un billet Venise → Tenerife), l'avion file à Tenerife, on refait le parapente au-dessus des nuages comme la première fois, puis retour à Lyon (« 9 pays, 1 seul amour »). 1 min 21.
+- Fichiers : `2026/videos/5-tour-du-monde-2035.mp4` et `.jpg`, `outils/videos/5-tour-du-monde/` (`monde-bd.html`, `bruitages.py`, `LISEZMOI.md`).
+
 ## 5 décembre 2026 · version 1796499748
 - **Tour du monde : tous les dessins revus** : vraie carte du monde (contours des continents en vraies coordonnées, le vol Bora Bora → Sydney passe par le bord de la carte), départ dans le terminal avec la baie vitrée (l'avion ne passe plus sur vous), New York depuis la promenade au bord de l'eau avec une vraie statue de la Liberté sur son île (plus de route qui défile sous vos pieds), Rio avec le Christ posé sur le Corcovado et le téléphérique du Pain de Sucre, Sydney avec un vrai Opéra, le Harbour Bridge et un kangourou propre, Venise avec une vraie gondole (proue, liseré doré, gondolier en marinière et canotier).
 - Fichiers : `2026/videos/5-tour-du-monde-2035.mp4` et `.jpg`, `outils/videos/5-tour-du-monde/monde-bd.html`.

@@ -280,7 +280,7 @@ def etape(nom, d):
     elif nom == 'bDepart':
         s += foule(d, 0.04)
         pose(s, avion(d - 2.2, 0.35), 2.2)
-    elif nom in ('vol1', 'vol2'):
+    elif nom in ('vol1', 'vol2', 'vol3'):
         s += avion(d, 0.15)
     elif nom == 'bNY':
         s += ville(d, 0.14)
@@ -303,6 +303,14 @@ def etape(nom, d):
         s += vent(d, 0.1)
     elif nom == 'bVenise':
         s += vagues(d, 0.1)
+    elif nom == 'bCerise':
+        s += vagues(d, 0.08)
+        pose(s, froissement(), 2.4)
+        pose(s, scintille(1.4, 0.06), 2.8)
+        pose(s, ooh(), 3.7)
+    elif nom == 'bTenerife':
+        s += vent(d, 0.14)
+        pose(s, scintille(1.2, 0.04), 0.6)
     elif nom == 'bRetour':
         pose(s, avion(2.2, 0.15), 0)
         pose(s, scintille(1.5), 2.6)
