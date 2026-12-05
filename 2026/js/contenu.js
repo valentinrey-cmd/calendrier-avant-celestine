@@ -189,8 +189,8 @@ const CONTENU = {
     {
       titre: 'Notre escapade à Paris',
       date: '12 et 13 août 2025',
-      src: 'videos/7-paris-voyage.mp4',
-      poster: 'videos/7-paris-voyage.jpg',
+      src: 'videos/7-paris-escapade.mp4',
+      poster: 'videos/7-paris-escapade.jpg',
       ch: 'Nos voyages',
       apres: ''
     },

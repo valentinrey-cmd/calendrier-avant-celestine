@@ -26,9 +26,9 @@ function nuages(y, u, sp, col, seed, n = 7) {
   const R = rand(seed); x.fillStyle = col;
   for (let i = 0; i < n; i++) { const X = ((R() * (W + 300) + u * sp) % (W + 300)) - 150, Y = y + R() * 60, s = 40 + R() * 50; circ(X, Y, s); circ(X + s * 0.9, Y + 8, s * 0.8); circ(X - s * 0.8, Y + 10, s * 0.7); }
 }
-function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
+function arbre(X, Y, s, col, sway = 0, graine = Math.floor(X * 7 + Y)) { // platane / arbre de parc (graine fixe pour un arbre qui défile : sinon son feuillage change à chaque image)
   x.fillStyle = '#6b5a48'; x.fillRect(X - 6 * s, Y - 120 * s, 12 * s, 120 * s);
-  const R = rand(Math.floor(X * 7 + Y)); x.fillStyle = col;
+  const R = rand(graine); x.fillStyle = col;
   for (let i = 0; i < 9; i++) circ(X + (R() - 0.5) * 110 * s + sway, Y - 140 * s - R() * 90 * s, (34 + R() * 26) * s);
 }
 
@@ -174,7 +174,7 @@ function sTrain(u, D, sens = 1) {
   // la campagne qui défile
   const dx = -u * 90 * sens;
   x.fillStyle = soir ? '#9a8a6a' : '#9fc27a'; x.beginPath(); x.moveTo(0, 420); for (let X = 0; X <= W; X += 10) x.lineTo(X, 400 - Math.sin((X - dx * 0.3) * 0.006) * 30); x.lineTo(W, H); x.lineTo(0, H); x.fill();
-  for (let i = 0; i < 8; i++) { const X = ((i * 160 + dx * 0.6) % (W + 200) + W + 200) % (W + 200) - 100; arbre(X, 440, 0.55, soir ? '#6a6a3a' : '#5f9a4a'); }
+  for (let i = 0; i < 8; i++) { const X = ((i * 160 + dx * 0.6) % (W + 200) + W + 200) % (W + 200) - 100; arbre(X, 440, 0.55, soir ? '#6a6a3a' : '#5f9a4a', 0, 11 + i); }
   x.fillStyle = soir ? '#c9a868' : '#d9c26a'; x.fillRect(0, 450, W, 60); // champs de blé
   x.fillStyle = '#8a8a8a'; x.fillRect(0, 512, W, 16); x.fillStyle = '#5a4a3a'; for (let i = -1; i < 30; i++) x.fillRect(((i * 40 + dx * 2) % 40) + i * 40, 528, 10, 6);
   x.fillStyle = '#c9c9c9'; x.fillRect(0, 534, W, 106);
@@ -330,7 +330,7 @@ function sRue(u, D) {
   const dx = -u * 12;
   for (let i = 0; i < 6; i++) haussmann(i * 230 - 40 + dx, 470, 220, 300, 20 + i);
   x.fillStyle = '#d9cfb8'; x.fillRect(0, 470, W, 170); x.fillStyle = 'rgba(0,0,0,.06)'; for (let i = 0; i < 10; i++) x.fillRect(0, 480 + i * 16, W, 1);
-  for (let i = 0; i < 5; i++) arbre(i * 260 + 80 + dx * 1.3, 500, 1.3, i % 2 ? '#6b9a54' : '#7aa85e', Math.sin(u + i) * 4);
+  for (let i = 0; i < 5; i++) arbre(i * 260 + 80 + dx * 1.3, 500, 1.3, i % 2 ? '#6b9a54' : '#7aa85e', Math.sin(u + i) * 4, 31 + i);
   // un banc et un lampadaire parisien
   x.fillStyle = '#2f4a3a'; x.fillRect(760, 470, 6, -150 + 150); x.fillRect(757, 330, 12, 140); x.beginPath(); x.moveTo(752, 330); x.lineTo(774, 330); x.lineTo(768, 310); x.lineTo(758, 310); x.fill();
 }
