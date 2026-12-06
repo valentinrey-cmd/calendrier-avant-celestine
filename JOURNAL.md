@@ -3,6 +3,15 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 6 décembre 2026 · version 1796549253
+- **« Notre escapade à Paris » (1 min 58)** : après l'appart' de la Bastille et avant le car pour le parc Astérix, on visite Paris en touristes.
+  - Les Champs-Élysées avec l'Arc de Triomphe au bout (« Aux Champs-Élysées… 🎶 ») ;
+  - puis un selfie avec le flash au Louvre (la pyramide), à Notre-Dame (au bord de la Seine) et au Sacré-Cœur.
+  - La suite ne change pas. La musique dure plus longtemps et baisse toujours pendant la vraie vidéo du bowling.
+- **Leçon de ski** : « pizza » est remplacé partout par « chasse-neige » (« Fais le chasse-neige !! », « Le chasse-neige pour freiner… », « CHASSE-NEIIIGE !!! »), et le titre « La leçon » n'a plus l'emoji pizza.
+- Nouveaux noms de fichiers, pour ne pas garder les anciennes vidéos en cache. Les anciennes sont supprimées.
+- Fichiers : `2026/videos/7-paris-monuments.mp4` et `.jpg` (remplacent `7-paris-escapade`), `2026/videos/2-ski-chasse-neige.mp4` et `.jpg` (remplacent `2-ski-vue-de-dos`), `2026/js/contenu.js`, `2026/index.html`, `2026/version.json`, `outils/videos/7-paris/` (`paris-bd.html`, `decors.js`, `bruitages.py`, `LISEZMOI.md`), `outils/videos/2-ski/` (`ski-bd.html`, `LISEZMOI.md`).
+
 ## 6 décembre 2026 · version 1796512428
 - **« Notre escapade à Paris » : les arbres ne changent plus de forme.** Pendant le train et la balade dans Paris, le feuillage des arbres qui défilent se redessinait autrement à chaque image (on aurait dit qu'ils tournaient). Chaque arbre garde maintenant toujours la même forme. Nouveau nom de fichier, pour ne pas garder l'ancienne vidéo en cache.
 - Fichiers : `2026/videos/7-paris-escapade.mp4` et `.jpg` (remplacent `7-paris-voyage`), `2026/js/contenu.js`, `2026/index.html`, `2026/version.json`, `outils/videos/7-paris/` (`decors.js`, `LISEZMOI.md`), `CLAUDE.md`.

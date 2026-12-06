@@ -206,6 +206,67 @@ function sBastille(u, D) {
   x.fillStyle = '#cfc6b4'; x.fillRect(0, 470, W, 170); x.fillStyle = 'rgba(0,0,0,.05)'; for (let i = 0; i < 10; i++) x.fillRect(0, 480 + i * 16, W, 1);
 }
 
+// ---------- la visite de Paris en touristes : les Champs-Élysées et les monuments ----------
+function sChamps(u, D) { // l'avenue en perspective, l'Arc de Triomphe tout au bout
+  x.fillStyle = vgrad([[0, '#7fb6e6'], [1, '#e8f2fa']], 0, 330); x.fillRect(0, 0, W, H);
+  nuages(40, u, 6, 'rgba(255,255,255,.85)', 17, 5);
+  const VX = 480, VY = 300;
+  // l'Arc de Triomphe
+  x.fillStyle = '#e6dcc4'; x.fillRect(VX - 70, VY - 150, 140, 150); x.fillStyle = '#d6cbb0'; x.fillRect(VX - 76, VY - 162, 152, 16); x.fillRect(VX - 72, VY - 120, 144, 6);
+  x.fillStyle = '#9ab4d0'; x.beginPath(); x.moveTo(VX - 26, VY); x.lineTo(VX - 26, VY - 70); x.arc(VX, VY - 70, 26, Math.PI, 0); x.lineTo(VX + 26, VY); x.fill();
+  x.fillStyle = 'rgba(120,100,70,.35)'; x.fillRect(VX - 62, VY - 100, 22, 40); x.fillRect(VX + 40, VY - 100, 22, 40);
+  x.fillStyle = '#1d4aa0'; x.fillRect(VX - 3, VY - 60, 2, 30); x.fillStyle = '#fff'; x.fillRect(VX - 1, VY - 60, 2, 30); x.fillStyle = '#e0283f'; x.fillRect(VX + 1, VY - 60, 2, 30); // le drapeau sous l'arche
+  // l'avenue et les trottoirs qui fuient vers l'Arc
+  x.fillStyle = '#b9b2a6'; x.beginPath(); x.moveTo(VX - 60, VY); x.lineTo(VX + 60, VY); x.lineTo(W + 300, H); x.lineTo(-300, H); x.fill();
+  x.fillStyle = '#d8cfbe'; x.beginPath(); x.moveTo(0, VY + 10); x.lineTo(VX - 60, VY); x.lineTo(-300, H); x.lineTo(0, H); x.fill(); x.beginPath(); x.moveTo(W, VY + 10); x.lineTo(VX + 60, VY); x.lineTo(W + 300, H); x.lineTo(W, H); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.setLineDash([24, 26]); x.lineDashOffset = -u * 120; x.beginPath(); x.moveTo(VX, VY); x.lineTo(VX, H); x.stroke(); x.setLineDash([]);
+  // les immeubles et les arbres des deux côtés, en perspective
+  for (const sd of [-1, 1]) for (let k = 6; k >= 0; k--) {
+    const z = 1 + k * 0.9, X = VX + sd * 520 / z, Y = VY + 300 / z;
+    haussmann(sd < 0 ? X - 240 / z : X, Y - 10 / z, 240 / z, 300 / z, 60 + k + (sd > 0 ? 9 : 0));
+  }
+  for (const sd of [-1, 1]) for (let k = 7; k >= 0; k--) { const z = 0.9 + k * 0.8, X = VX + sd * 300 / z, Y = VY + 330 / z; arbre(X, Y, 1.1 / z, '#6b9a54', 0, 80 + k + (sd > 0 ? 20 : 0)); }
+}
+function sLouvre(u, D) { // le palais du Louvre et sa pyramide de verre
+  x.fillStyle = vgrad([[0, '#8cc0ec'], [1, '#eef5fb']], 0, 360); x.fillRect(0, 0, W, H);
+  nuages(46, u, 5, 'rgba(255,255,255,.85)', 23, 5);
+  x.fillStyle = '#e4d8bc'; x.fillRect(0, 250, W, 200); x.fillStyle = '#5a6670'; x.beginPath(); x.moveTo(0, 250); x.lineTo(20, 210); x.lineTo(W - 20, 210); x.lineTo(W, 250); x.fill();
+  for (let i = 0; i < 24; i++) { x.fillStyle = '#7a8a9a'; x.fillRect(14 + i * 40, 270, 18, 34); x.fillRect(14 + i * 40, 330, 18, 40); x.fillStyle = '#5a6670'; x.fillRect(16 + i * 40, 222, 14, 18); }
+  x.fillStyle = '#d6c9aa'; x.fillRect(0, 380, W, 8);
+  // la pyramide
+  const PX = 480, PB = 470;
+  x.fillStyle = 'rgba(150,200,235,.85)'; x.beginPath(); x.moveTo(PX - 170, PB); x.lineTo(PX, PB - 190); x.lineTo(PX + 170, PB); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.5;
+  for (let i = 1; i < 9; i++) { const k = i / 9; x.beginPath(); x.moveTo(PX - 170 * k, PB - 190 * (1 - k)); x.lineTo(PX + 170 * k, PB - 190 * (1 - k)); x.stroke(); x.beginPath(); x.moveTo(PX - 170 + 340 * k, PB); x.lineTo(PX, PB - 190); x.stroke(); }
+  x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.moveTo(PX, PB - 190); x.lineTo(PX + 170, PB); x.lineTo(PX + 60, PB); x.fill();
+  x.fillStyle = '#d9cfb8'; x.fillRect(0, PB, W, H - PB); x.fillStyle = '#7ab0d8'; x.fillRect(80, PB + 20, 200, 18); x.fillRect(680, PB + 20, 200, 18); // les bassins
+}
+function sNotreDame(u, D) { // Notre-Dame au bord de la Seine
+  x.fillStyle = vgrad([[0, '#9cc6ea'], [1, '#f0f6fb']], 0, 380); x.fillRect(0, 0, W, H);
+  nuages(40, u, 5, 'rgba(255,255,255,.85)', 29, 5);
+  arbre(120, 430, 1.1, '#6b9a54', 0, 141); arbre(840, 430, 1.1, '#6b9a54', 0, 142);
+  const NX = 480; x.fillStyle = '#d8ccb0';
+  x.fillRect(NX - 150, 90, 100, 340); x.fillRect(NX + 50, 90, 100, 340); x.fillRect(NX - 50, 150, 100, 280); // les deux tours et le centre
+  x.fillStyle = '#c4b698'; x.fillRect(NX - 156, 84, 112, 10); x.fillRect(NX + 44, 84, 112, 10); x.fillRect(NX - 156, 250, 312, 10);
+  for (const tx of [NX - 100, NX + 100]) { x.fillStyle = '#6a6050'; for (let i = -1; i <= 1; i++) { x.fillRect(tx + i * 26 - 7, 110, 14, 60); } }
+  x.fillStyle = '#3a5aa0'; circ(NX, 205, 38); const VC = ['#e04a5a', '#f2c35a', '#4a7ae0', '#9a6ad0']; for (let i = 0; i < 12; i++) { x.fillStyle = VC[i % 4]; x.beginPath(); x.moveTo(NX, 205); x.arc(NX, 205, 33, i * Math.PI / 6, (i + 1) * Math.PI / 6); x.fill(); } x.strokeStyle = '#c4b698'; x.lineWidth = 4; x.beginPath(); x.arc(NX, 205, 38, 0, 7); x.stroke();
+  x.fillStyle = '#6a5a48'; for (const px of [NX - 100, NX, NX + 100]) { x.beginPath(); x.moveTo(px - 26, 430); x.lineTo(px - 26, 345); x.arc(px, 345, 26, Math.PI, 0); x.lineTo(px + 26, 430); x.fill(); }
+  x.fillStyle = '#c9bea4'; x.fillRect(0, 430, W, 20); x.fillStyle = '#5f8ab0'; x.fillRect(0, 450, W, 52); x.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 12; i++) x.fillRect(((i * 97 + u * 30) % (W + 80)) - 40, 460 + (i % 3) * 13, 46, 3); // la Seine
+  x.fillStyle = '#b8ad96'; x.fillRect(0, 502, W, 10); x.fillStyle = '#d9cfb8'; x.fillRect(0, 512, W, 128); // le quai où ils se tiennent
+}
+function sSacreCoeur(u, D) { // le Sacré-Cœur en haut de Montmartre
+  x.fillStyle = vgrad([[0, '#7fb2e0'], [1, '#ffd9b0']], 0, 380); x.fillRect(0, 0, W, H);
+  glow(800, 110, 180, '#fff2c0', 0.5); nuages(46, u, 4, 'rgba(255,255,255,.8)', 33, 4);
+  x.fillStyle = '#7aa85e'; x.beginPath(); x.moveTo(0, 470); x.quadraticCurveTo(480, 300, W, 470); x.lineTo(W, H); x.lineTo(0, H); x.fill(); // la butte
+  const SX = 480, SY = 360; x.shadowColor = 'rgba(80,60,40,.35)'; x.shadowBlur = 10; x.fillStyle = '#f6f2ea';
+  x.fillRect(SX - 130, SY - 90, 260, 90); x.fillRect(SX - 46, SY - 170, 92, 90);
+  x.beginPath(); x.ellipse(SX, SY - 170, 54, 70, 0, Math.PI, 0); x.fill(); x.fillRect(SX - 6, SY - 270, 12, 34); circ(SX, SY - 272, 7); // le grand dôme
+  for (const d of [-1, 1]) { x.fillRect(SX + d * 100 - 24, SY - 130, 48, 40); x.beginPath(); x.ellipse(SX + d * 100, SY - 130, 28, 36, 0, Math.PI, 0); x.fill(); }
+  x.shadowBlur = 0;
+  x.fillStyle = '#d8d0c0'; for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(SX - 70 + i * 70 - 16, SY); x.lineTo(SX - 70 + i * 70 - 16, SY - 40); x.arc(SX - 70 + i * 70, SY - 40, 16, Math.PI, 0); x.lineTo(SX - 70 + i * 70 + 16, SY); x.fill(); }
+  x.fillStyle = '#e8e0d0'; for (let i = 0; i < 6; i++) x.fillRect(SX - 140 - i * 30, SY + 10 + i * 18, 280 + i * 60, 8); // les escaliers
+}
+
 // la gare routière de Bercy : quais couverts, le car qui part
 function sGare(u, D) {
   x.fillStyle = vgrad([[0, '#9cc4e6'], [1, '#e8eef2']], 0, 360); x.fillRect(0, 0, W, H);

@@ -105,6 +105,25 @@ function bBastille(u, D) {
   B(u, 0.5, 2.4, 'Notre appart’ est juste là ! 🏠', lerp(140, 300, u / D), 345);
   B(u, 2.6, 4.6, 'On part visiter Paris ? 🗺️', lerp(250, 410, u / D), 330);
 }
+function bChamps(u, D) {
+  sChamps(u, D);
+  const st = walk(u), k = u / D;
+  person({ ...C, X: lerp(300, 380, k), Y: 630, s: 0.6, top: '#ffffff', bot: '#3a3f5a', bag: '#c98a3a', legL: st, legR: -st, armL: 0.2 - st, armR: 0.2 + st });
+  person({ ...V, X: lerp(420, 500, k), Y: 630, s: 0.64, top: '#ffffff', bot: '#26365e', bag: '#3a5a8a', legL: -st, legR: st, armL: 0.2 + st, armR: u > 3 ? 2.2 : 0.2 - st });
+  B(u, 0.5, 2.6, 'Les Champs-Élysées ! 😍', lerp(300, 380, k), 330);
+  B(u, 2.9, D - 0.3, 'Aux Champs-Élysées… 🎶', lerp(420, 500, k), 315);
+}
+function bMonuments(u, D) {
+  // trois arrêts photo de touristes : le Louvre, Notre-Dame, le Sacré-Cœur (un selfie à chaque fois)
+  const P = D / 3, i = Math.min(2, Math.floor(u / P)), v = u - i * P;
+  [sLouvre, sNotreDame, sSacreCoeur][i](u, D);
+  person({ ...C, X: 400, Y: 630, s: 0.6, top: '#ffffff', bot: '#3a3f5a', bag: '#c98a3a', armL: 0.3, armR: [2.4, 0.3, 2.9][i], rot: -0.05 });
+  person({ ...V, X: 520, Y: 630, s: 0.64, top: '#ffffff', bot: '#26365e', bag: '#3a5a8a', armL: 0.3, armR: 2.7, rot: 0.03, phone: 1 }); // il tient le téléphone pour le selfie
+  const f = clamp(1 - (v - 1.2) / 0.35, 0, 1) * (v > 1.2 ? 1 : 0); if (f > 0) { x.fillStyle = `rgba(255,255,255,${0.85 * f})`; x.fillRect(0, 0, W, H); } // le flash du selfie
+  if (v < 0.35 && i > 0) { x.fillStyle = `rgba(255,255,255,${1 - v / 0.35})`; x.fillRect(0, 0, W, H); } // on passe au monument suivant
+  const [txt, qui] = [['Le Louvre ! Cheese 📸', 'c'], ['Notre-Dame ⛪', 'v'], ['Quelle vue sur Paris 😍', 'c']][i];
+  B(v, 0.2, P - 0.2, txt, qui == 'c' ? 400 : 520, qui == 'c' ? 330 : 315);
+}
 function bRetour(u, D) {
   sTrain(u, D, -1);
   B(u, 1.0, 3.2, 'Déjà fini… 🥲', 330, 190);
@@ -245,6 +264,8 @@ const SC_BD = [ // [fonction, durée, titre en haut]
   [sIntro, 4.8, null],
   [bTrain, 5.4, 'Lyon → Paris en train 🚄'],
   [bBastille, 5.4, 'Notre appart’, place de la Bastille 🏠'],
+  [bChamps, 6.0, 'Les Champs-Élysées 🇫🇷'],
+  [bMonuments, 8.4, 'On visite Paris 📸'],
   [bGare, 5.4, 'En car vers le parc Astérix 🚌'],
   [bAsterix, 5.6, 'Le parc Astérix 🎢'],
   [reel([['asterix-selfie', 'Installés dans le wagon… ça va partir !'], ['asterix-manege', 'Les bras en l’air ! 🙌']], ['c', 'Encore un ! 🤩']), 7.2, null],

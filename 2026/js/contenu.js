@@ -189,8 +189,8 @@ const CONTENU = {
     {
       titre: 'Notre escapade à Paris',
       date: '12 et 13 août 2025',
-      src: 'videos/7-paris-escapade.mp4',
-      poster: 'videos/7-paris-escapade.jpg',
+      src: 'videos/7-paris-monuments.mp4',
+      poster: 'videos/7-paris-monuments.jpg',
       ch: 'Nos voyages',
       apres: ''
     },
@@ -205,8 +205,8 @@ const CONTENU = {
     {
       titre: 'Leçon de ski sur la piste rouge',
       date: 'Hiver 2028',
-      src: 'videos/2-ski-vue-de-dos.mp4',
-      poster: 'videos/2-ski-vue-de-dos.jpg',
+      src: 'videos/2-ski-chasse-neige.mp4',
+      poster: 'videos/2-ski-chasse-neige.jpg',
       ch: 'Nos grandes étapes',
       apres: ''
     },

@@ -202,6 +202,14 @@ def etape(nom, d):
     if nom == 'sIntro':
         s += ville(d, 0.08)
         pose(s, whoosh(1.0, 0.2), 0.8)
+    elif nom == 'bChamps':
+        s += ville(d, 0.12)
+    elif nom == 'bMonuments':
+        s += ville(d, 0.08)
+        for k in range(3):
+            pose(s, declic(), k * d / 3 + 1.2)
+            if k:
+                pose(s, whoosh(0.4, 0.15), k * d / 3 - 0.1)
     elif nom == 'bGare':
         s += ville(d) + moteur(d, 32, 0.15)
         pose(s, klaxon(), 0.6)

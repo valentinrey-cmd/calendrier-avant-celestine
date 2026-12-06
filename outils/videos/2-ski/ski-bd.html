@@ -40,7 +40,7 @@ function arbre(X, Y, s, col, sway = 0) { // platane / arbre de parc
 const SKIN = '#f2c3a2', SKINL = '#d99b78';
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 // ---------- personnage (même style que les autres vidéos de l'album) ----------
-// o : X,Y (pieds), rot, s, vieux ('long' = longs cheveux blancs sur les épaules ; la tête doit être une photo aux cheveux blanchis), skis (couleur) + pizza (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), dos (vu de dos : 1, ou 'long' pour de longs cheveux ; mettre face: null, couleur hairDos), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
+// o : X,Y (pieds), rot, s, vieux ('long' = longs cheveux blancs sur les épaules ; la tête doit être une photo aux cheveux blanchis), skis (couleur) + chasse (chasse-neige vu de face, spatules en pointe), poles (bâtons), bonnet, robe (robe longue), voile, costume, bouquet, poele (poêle dans la main droite), face ('v'|'c'|null = moniteur), dos (vu de dos : 1, ou 'long' pour de longs cheveux ; mettre face: null, couleur hairDos), top, topSkin, bikini, bot ou shorts, legL/legR, armL/armR (0 = bas, π = levé), hair, helmet, mask, hood, harness
 function person(o) {
   x.save(); x.translate(o.X, o.Y); x.rotate(o.rot || 0); const s = o.s || 0.6; x.scale(s, s);
   x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 10;
@@ -49,11 +49,11 @@ function person(o) {
     if (o.shorts) { x.fillStyle = SKIN; rr(-16, 0, 32, 140, 8); x.fill(); x.fillStyle = o.shorts; rr(-18, -4, 36, 50, 6); x.fill(); }
     else { x.fillStyle = o.bot || '#26365e'; rr(-16, 0, 32, 142, 6); x.fill(); }
     x.fillStyle = o.feet || (o.shorts ? SKIN : '#2f3238'); x.beginPath(); x.ellipse(side * 6, 144, 24, 12, 0, 0, 7); x.fill();
-    if (o.skis && !o.pizza) { x.save(); x.translate(side * 6, 154); x.rotate(-a); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
+    if (o.skis && !o.chasse) { x.save(); x.translate(side * 6, 154); x.rotate(-a); x.fillStyle = o.skis; rr(-95, -5, 200, 11, 5); x.fill(); x.beginPath(); x.moveTo(100, -5); x.quadraticCurveTo(122, -8, 120, -22); x.lineTo(112, -20); x.quadraticCurveTo(110, -6, 98, 6); x.fill(); x.restore(); }
     x.restore();
   };
   leg(-1, o.legL || 0); leg(1, o.legR || 0);
-  if (o.skis && o.pizza) { // le chasse-neige (« la pizza ») vu de face : les spatules se rejoignent en pointe devant, les talons écartés
+  if (o.skis && o.chasse) { // le chasse-neige vu de face : les spatules se rejoignent en pointe devant, les talons écartés
     x.strokeStyle = o.skis; x.lineCap = 'round';
     for (const side of [-1, 1]) { x.lineWidth = 12; x.beginPath(); x.moveTo(side * 112, -32); x.lineTo(side * 8, 36); x.stroke(); x.lineWidth = 8; x.beginPath(); x.moveTo(side * 8, 36); x.lineTo(side * 1, 26); x.stroke(); }
     x.lineCap = 'butt';
@@ -107,6 +107,7 @@ function person(o) {
     }
     if (o.dos == 'long') { x.beginPath(); x.moveTo(-44, -350); x.quadraticCurveTo(-50, -270, -40, -226); x.quadraticCurveTo(0, -214, 40, -226); x.quadraticCurveTo(50, -270, 44, -350); x.fill(); }
     x.strokeStyle = 'rgba(0,0,0,.15)'; x.lineWidth = 2; for (const k of [-24, -8, 8, 24]) { x.beginPath(); x.moveTo(k * 0.6, -380); x.quadraticCurveTo(k * 1.1, -340, k, o.dos == 'long' ? -232 : -342); x.stroke(); }
+    if (o.voile) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.moveTo(-36, -380); x.quadraticCurveTo(0, -396, 36, -380); x.quadraticCurveTo(70, -250, 64, -120); x.quadraticCurveTo(0, -104, -64, -120); x.quadraticCurveTo(-70, -250, -36, -380); x.fill(); x.fillStyle = '#fff'; for (let k = -2; k <= 2; k++) circ(k * 12, -384, 5); } // le voile qui tombe dans son dos (et le peigne de fleurs)
   } else if (im) x.drawImage(im, -hw / 2, -292 - hh + 8, hw, hh);
   else { // les copains : un visage dessiné (cheveux, yeux, sourire)
     x.fillStyle = SKIN; circ(0, -340, 46);
@@ -284,9 +285,9 @@ function sPente(u, D, d) { // d = distance déjà parcourue
   for (const [z, t, X, k] of O) { if (z < 0.55) continue; const [sx, sy] = proj(X, z);
     if (t == 't') sapin(sx, sy, 2.4 / z); else { const h = 150 / z; x.fillStyle = k % 2 ? '#e0283f' : '#ffd23c'; x.fillRect(sx - 3 / z * 2, sy - h, 6 / z * 2, h); } }
 }
-function skisDos(X, Y, s, col, pizza, lean) { // les skis vus de derrière : les spatules partent devant (vers le haut de l'image)
+function skisDos(X, Y, s, col, chasse, lean) { // les skis vus de derrière : les spatules partent devant (vers le haut de l'image)
   x.save(); x.translate(X, Y); x.scale(s, s); x.strokeStyle = col; x.lineCap = 'round';
-  for (const sd of [-1, 1]) { const t0 = [sd * (pizza ? 34 : 20), 18], t1 = [sd * (pizza ? 5 : 20) + lean * 70, -86]; x.lineWidth = 14; x.beginPath(); x.moveTo(...t0); x.lineTo(...t1); x.stroke(); x.lineWidth = 9; x.beginPath(); x.moveTo(t1[0], t1[1]); x.lineTo(t1[0] - sd * 2, t1[1] - 10); x.stroke(); }
+  for (const sd of [-1, 1]) { const t0 = [sd * (chasse ? 34 : 20), 18], t1 = [sd * (chasse ? 5 : 20) + lean * 70, -86]; x.lineWidth = 14; x.beginPath(); x.moveTo(...t0); x.lineTo(...t1); x.stroke(); x.lineWidth = 9; x.beginPath(); x.moveTo(t1[0], t1[1]); x.lineTo(t1[0] - sd * 2, t1[1] - 10); x.stroke(); }
   x.lineCap = 'butt'; x.restore();
 }
 function gerbe(X, Y, s, cote, u, f) { // la neige qui gicle à l'extérieur du virage
@@ -350,14 +351,14 @@ function bChausser(u, D) {
   person({ ...V_SKI, X: 760, Y: 625, s: 0.6, poles: 1, armL: 0.3, armR: u > 2.4 ? 2.3 : 0.3 });
   B(u, 0.4, 1.8, 'Bon, on y va ! ⛷️', 760, 330);
   B(u, 2.0, 3.8, 'Ça bouge tout seul !! 😱', X, 345);
-  B(u, 3.9, D - 0.2, 'Fais la pizza !! 🍕', 760, 330);
+  B(u, 3.9, D - 0.2, 'Fais le chasse-neige !! ⛷️', 760, 330);
 }
 function bLecon(u, D) {
   sVerte(u, D);
   const montre = u < 2.8, p = montre ? 0.35 : 0;
-  person({ ...V_SKI, X: 640, Y: 625, s: 0.6, poles: 1, pizza: montre ? 0.35 : 0, armL: 0.6, armR: montre ? 2.2 : 0.6 });
-  person({ ...C_SKI, X: 360, Y: 625, s: 0.56, poles: 1, pizza: u > 2.8 ? 0.35 : 0, armL: 0.6, armR: 0.6, rot: Math.sin(u * 3) * 0.03 });
-  B(u, 0.3, 2.6, 'La pizza pour freiner… 🍕', 640, 330);
+  person({ ...V_SKI, X: 640, Y: 625, s: 0.6, poles: 1, chasse: montre ? 0.35 : 0, armL: 0.6, armR: montre ? 2.2 : 0.6 });
+  person({ ...C_SKI, X: 360, Y: 625, s: 0.56, poles: 1, chasse: u > 2.8 ? 0.35 : 0, armL: 0.6, armR: 0.6, rot: Math.sin(u * 3) * 0.03 });
+  B(u, 0.3, 2.6, 'Le chasse-neige pour freiner… ⛷️', 640, 330);
   B(u, 2.8, 4.3, 'Comme ça ?', 360, 345);
   bigWord('BRAVO !', 480, 220, (u - 4.2) / 1.6, '#5ee07a');
 }
@@ -380,7 +381,7 @@ function bPanneau(u, D) {
   B(u, 2.7, D - 0.3, 'Une piste ROUGE ?!! 😨', 470, 350);
 }
 function bDescente(u, D) {
-  // vus de dos, on descend la piste avec eux : lui fait de beaux virages, elle file en pizza… et le dépasse !
+  // vus de dos, on descend la piste avec eux : lui fait de beaux virages, elle file en chasse-neige… et le dépasse !
   const v = 2.2 + smooth(2.6, 4.0, u) * 1.8, d = u * v, roll = 0.06 + Math.sin(u * 1.3) * 0.015;
   x.save(); x.translate(480, 400); x.rotate(roll); x.scale(1.12, 1.12); x.translate(-480, -400); // la pente est penchée
   sPente(u, D, d);
@@ -393,7 +394,7 @@ function bDescente(u, D) {
   if (zv > zc) { dessV(); dessC(); } else { dessC(); dessV(); }
   x.restore();
   flocons(u, 40, 9, 220);
-  B(u, 0.4, 2.6, 'PIZZAAAA !!! 🍕', cx, cy - 430 * sc - 30);
+  B(u, 0.4, 2.6, 'CHASSE-NEIIIGE !!! 😱', cx, cy - 430 * sc - 30);
   bigWord('WOUHOU !', 480, 150, (u - 2.8) / 1.7, '#ffd23c');
   B(u, 4.4, D - 0.2, 'Attends-moiii ! 😳', Math.min(vx, 800), Math.max(120, vy - 430 * sv - 24));
 }
@@ -486,7 +487,7 @@ const SC_BD = [ // [fonction, durée, titre en haut] : la piste rouge démarre p
   [bStation, 5.4, 'Arrivée à La Clusaz 🏔️'],
   [bTelecabine, 5.6, 'La télécabine 🚡'],
   [bChausser, 6.4, 'Au sommet ⛷️'],
-  [bLecon, 6.4, 'La leçon 🍕'],
+  [bLecon, 6.4, 'La leçon ⛷️'],
   [bTelesiege, 5.8, 'Le télésiège 🪑'],
   [bPanneau, 5.6, 'Le grand moment… 😨'],
   [bDescente, 8.0, 'La piste rouge 🔴'],
