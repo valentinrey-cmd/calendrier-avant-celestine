@@ -357,7 +357,7 @@ function alPages() {
   if (P.length % 2) P.push({ blank: 1 });
   return P;
 }
-// Les vidéos se débloquent dans l'ordre de CONTENU.videos (ordre chronologique) : chaque boss vaincu,
+// Les vidéos se débloquent dans l'ordre de CONTENU.videos (Tenerife d'abord, déjà gagnée avant l'ajout de Paris, puis Paris, puis l'ordre chronologique) : chaque boss vaincu,
 // quel qu'il soit, boss final compris, débloque la vidéo suivante.
 function vidN() {
   const n = Object.keys(S.boss || {}).filter(k => S.boss[k]).length + (S.vbDone ? 1 : 0);

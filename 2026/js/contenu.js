@@ -187,20 +187,20 @@ const CONTENU = {
   videos: [
     // 🎬 VIDÉOS DE L'ALBUM (débloquées en battant les boss, dans l'ordre) · ch = chapitre, apres = titre de la photo d'avant (vide = début du chapitre)
     {
-      titre: 'Notre escapade à Paris',
-      date: '12 et 13 août 2025',
-      src: 'videos/7-paris-monuments.mp4',
-      poster: 'videos/7-paris-monuments.jpg',
-      ch: 'Nos voyages',
-      apres: ''
-    },
-    {
       titre: 'Notre voyage à Tenerife',
       date: '29 août 2026',
       src: 'videos/4-tenerife-voyage.mp4',
       poster: 'videos/4-tenerife-voyage.jpg',
       ch: 'Nos voyages',
       apres: 'Tenerife'
+    },
+    {
+      titre: 'Notre escapade à Paris',
+      date: '12 et 13 août 2025',
+      src: 'videos/7-paris-monuments.mp4',
+      poster: 'videos/7-paris-monuments.jpg',
+      ch: 'Nos voyages',
+      apres: ''
     },
     {
       titre: 'Leçon de ski sur la piste rouge',

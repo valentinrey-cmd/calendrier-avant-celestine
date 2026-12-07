@@ -4,7 +4,7 @@ Même style que la vidéo de Tenerife (`../4-tenerife/`) : chaque étape en dess
 
 Étapes : carte Lyon → Paris, le train, l'appart' place de la Bastille, la visite de Paris en touristes (les Champs-Élysées avec l'Arc de Triomphe, puis un selfie au Louvre, à Notre-Dame et au Sacré-Cœur), le car vers le parc Astérix (gare routière de Bercy), parc Astérix, BlaBlaCar raté puis Uber, bowling avec les copains (+ vraie vidéo, son d'origine), basket d'arcade, La Galerie Dior (+ vraie vidéo de la robe), balade dans Paris, tour Eiffel qui scintille (+ vraie vidéo de 23 h), le retour en train le lendemain, collage de fin.
 
-Dans l'album : 1re vidéo de `CONTENU.videos` (`2026/js/contenu.js`), avant Tenerife (ordre des dates), au début du chapitre « Nos voyages ».
+Dans l'album : 2e vidéo de `CONTENU.videos` (`2026/js/contenu.js`), donc débloquée par le 2e boss, juste après Tenerife (que Célestine avait déjà gagnée) ; dans le livre, elle est rangée au début du chapitre « Nos voyages », avant Tenerife (`apres: ''`).
 
 Musique : « Les Champs-Élysées » de Joe Dassin, choisie par Valentin. Le fichier n'est pas dans le dépôt : pour refaire la vidéo, il faut le remettre en `champs-elysees.mp3` dans ce dossier. Par-dessus, des bruitages synthétisés (`bruitages.py`) et le vrai son de la vidéo du bowling (`bowling-son.wav`, pendant lequel la musique baisse).
 

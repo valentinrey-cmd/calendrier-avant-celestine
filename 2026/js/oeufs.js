@@ -363,7 +363,7 @@ function eggArt(d) {
     default:
       df = g('#fff', '#f6e7c8', '#d9bb85');
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><defs>${df}<clipPath id="${id}c"><path d="${E}"/></clipPath></defs><path d="${E}" fill="#0003" transform="translate(1.2 1.6)"/><path d="${E}" fill="url(#${id}g)"/><g clip-path="url(#${id}c)">${pat}</g><path d="${E}" fill="none" stroke="#0002" stroke-width="1"/><ellipse cx="17" cy="14" rx="4" ry="7" fill="#fff" opacity=".3" transform="rotate(-20 17 14)"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><defs>${df}<clipPath id="${id}c"><path d="${E}"/></clipPath></defs><path d="${E}" fill="#0003" transform="translate(1.2 1.6)"/><path d="${E}" fill="url(#${id}g)"/><g clip-path="url(#${id}c)">${pat}</g><path d="${E}" fill="none" stroke="#0002" stroke-width="1"/><ellipse cx="17" cy="14" rx="4" ry="7" fill="#fff" opacity=".3" transform="rotate(-20 17 14)"/></svg>`;
 }
 const EGGU = {},
   EGGI = {};

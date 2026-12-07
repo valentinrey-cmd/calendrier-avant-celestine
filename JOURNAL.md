@@ -3,6 +3,15 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 7 décembre 2026 · version 1796638031
+- **Vidéos de l'album : Tenerife redevient la 1re débloquée.** Célestine l'avait déjà gagnée avec le 1er boss, avant l'ajout de Paris. Depuis que Paris était passée en tête de liste, c'est Paris qui s'affichait à la place.
+  - Ordre de déblocage : Tenerife (déjà gagnée), puis Paris au prochain boss, puis l'ordre chronologique (ski, mariage, tour du monde, Papy).
+  - Dans le livre, Paris reste rangée avant Tenerife dans « Nos voyages ».
+- **Panier des œufs sur iPad** : les œufs de la colonne de droite sortaient du cadre. Les dessins d'œufs n'avaient pas de taille, et Safari les prenait trop larges, ce qui élargissait la grille.
+  - Les œufs ont maintenant une taille, et la grille ne peut plus déborder (6 colonnes qui tiennent toujours dans la fenêtre).
+  - Les règles de style du panier, qui étaient en double dans deux fichiers, sont réunies en un seul endroit.
+- Fichiers : `2026/js/contenu.js`, `2026/js/album.js` (commentaire), `2026/js/oeufs.js`, `2026/css/04-oeufs-casino-succes.css`, `2026/css/05-album.css`, `2026/index.html`, `2026/version.json`, `outils/videos/7-paris/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 6 décembre 2026 · version 1796549253
 - **« Notre escapade à Paris » (1 min 58)** : après l'appart' de la Bastille et avant le car pour le parc Astérix, on visite Paris en touristes.
   - Les Champs-Élysées avec l'Arc de Triomphe au bout (« Aux Champs-Élysées… 🎶 ») ;
