@@ -980,10 +980,6 @@ function vBoss(test, sp, so) {
         ['v', 'Je ne l’ai pas volé, ton bracelet : je l’ai fait graver. C’était ça, la boutique de Bellecour.'],
         ['v', 'Regarde à l’intérieur. 💖', { fx: 'engrave' }],
         ['n', 'Gravé en lettres fines : « 03.06.2025 ». Le jour où tout a commencé.'],
-        ['v', 'Et maintenant… tu te souviens de la petite boîte que je t’ai donnée avec le calendrier ?'],
-        ['v', 'Celle que tu ne devais SURTOUT PAS ouvrir avant que le calendrier te le dise… 🤫'],
-        ['v', 'C’est le moment. Tu peux l’ouvrir. 🎁', { fx: 'boite' }],
-        ['n', 'Prends la petite boîte, ouvre-la… et regarde ce qu’il y a dedans. 💝', { fx: 'boite' }],
         ['v', 'Joyeux Noël, Célestine. Je t’aime. 💘', { fx: 'hearts' }]
       ]
     }
@@ -1056,8 +1052,6 @@ function vBoss(test, sp, so) {
           res();
         }, 400);
       };
-      // la scène finale ne se passe pas : elle contient le moment où Célestine ouvre la vraie petite boîte
-      if (k == 5) c.querySelector('.vb-skip').hidden = true;
       c.querySelector('.vb-skip').onclick = e => {
         e.stopPropagation();
         done();
@@ -1455,7 +1449,6 @@ function vBoss(test, sp, so) {
           } catch (_) {}
         }
         if (f == 'hearts') emo('💖', 14, 'up');
-        if (f == 'boite') emo('🎁', 10, 'up');
         try {
           bkT(f == 'dark' ? 90 : f == 'ball' ? 880 : f == 'remote' ? 1200 : 200, 0.15, 'triangle', 0.04, f == 'ball' ? 440 : 300);
         } catch (_) {}

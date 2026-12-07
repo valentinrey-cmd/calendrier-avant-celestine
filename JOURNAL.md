@@ -3,6 +3,12 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 7 décembre 2026 · version 1796662245
+- **Fin du boss final : retour à l'ancienne fin, sans la petite boîte.** Valentin ne peut pas faire graver le vrai bracelet à temps. La dernière scène s'arrête donc comme avant : il révèle qu'il a fait graver le bracelet à Bellecour, on voit la gravure « 03.06.2025 » sur le bracelet en 3D, puis « Joyeux Noël, Célestine. Je t'aime. 💘 ».
+  - Les 4 répliques sur la petite boîte à ouvrir en vrai sont retirées, avec leurs traductions et l'effet 🎁.
+  - Le bouton « Passer » revient sur cette dernière scène.
+- Fichiers : `2026/js/boss/boss-final.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 7 décembre 2026 · version 1796638031
 - **Vidéos de l'album : Tenerife redevient la 1re débloquée.** Célestine l'avait déjà gagnée avec le 1er boss, avant l'ajout de Paris. Depuis que Paris était passée en tête de liste, c'est Paris qui s'affichait à la place.
   - Ordre de déblocage : Tenerife (déjà gagnée), puis Paris au prochain boss, puis l'ordre chronologique (ski, mariage, tour du monde, Papy).
