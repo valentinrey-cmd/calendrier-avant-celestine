@@ -1,4 +1,4 @@
-# Vidéo n°7 : « Notre escapade à Paris » (12 et 13 août 2025)
+# Vidéo n°7 : « Notre escapade à Paris » (août 2025)
 
 Même style que la vidéo de Tenerife (`../4-tenerife/`) : chaque étape en dessin animé (vos visages sur des personnages, des bulles), puis les vraies photos en polaroïds et les vraies vidéos.
 

@@ -401,7 +401,7 @@ window.TRADUCTIONS_EN = {
   'Flèches en fuite': 'Escaping arrows',
   'Fond rose': 'Pink background',
   'Félicitations, tu possèdes maintenant…': 'Congratulations, you now own…',
-  '12 et 13 août 2025': 'August 12–13, 2025',
+  'Août 2025': 'August 2025',
   'Gagne 2 parties': 'Win 2 games',
   'Gagne 3 000 ⭐ au total.': 'Earn 3,000 ⭐ in total.',
   'Gagne 60 ⭐': 'Earn 60 ⭐',
