@@ -2,22 +2,22 @@
    Validés par Valentin. Chaque événement : une annonce une fois (S.evVu), puis son effet.
    Pour essayer : menu triche (mode admin) → « 🎉 Événements spéciaux » (petit calendrier, gardé sur l'appareil dans
    avent_evt), ou dans la version de test &evt=<id> dans l'adresse (ex. 2026/?test&evt=neige).
-   neige    ven. 11 : tempête de neige, cases à déneiger, une case cache un cadeau (S.evNz)
-   casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains ×2, coffre de Pépin (S.evJack)
-   panne    mar. 15, 21 h → minuit : panne de courant, lampe torche, interrupteur caché (S.evPanne)
+   neige    ven. 11 : tempête de neige, cases à déneiger (une case cache un cadeau), givre à gratter sur l'écran (S.evNz)
+   casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains ×2
+   marche   mar. 15 : Marché de Noël dans la boutique (5 décos rares dans SHOP, marche: 1)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
    de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; prix doublés jusqu'au prochain achat : S.evDe.paye) (S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
-   marche   mar. 22 : Marché de Noël dans la boutique (3 décos rares : aurore, guirlande, traîneau, dans SHOP) */
+   panne    mar. 22, 21 h → minuit : panne de courant, lampe torche, objets cachés, tableau électrique (S.evPanne) */
 const EVTS = {
   neige: { j: 20261211 },
   casino: { j: 20261213 },
-  panne: { j: 20261215, h: [21, 24] },
+  marche: { j: 20261215 },
   vacances: { j: 20261217 },
   de: { j: 20261219 },
   bebe: { j: 20261221 },
-  marche: { j: 20261222 }
+  panne: { j: 20261222, h: [21, 24] }
 };
 const EVF = (() => {
   try {
@@ -66,12 +66,12 @@ const EVIC = { neige: '❄️', casino: '🍸', vacances: '📧', marche: '🎄'
 const EVANN = {
   neige: [
     'Tempête de neige !',
-    'Cette nuit, il a neigé sur le calendrier : toutes les cases sont sous la neige. <b>Touche une case pour la déneiger</b> (ou frotte-la avec la souris).<br>Une des cases cache un cadeau 🎁…',
+    'Cette nuit, il a neigé sur le calendrier : toutes les cases sont sous la neige. <b>Touche une case pour la déneiger</b> : l’une d’elles cache un cadeau 🎁.<br>Et l’écran gèle petit à petit : <b>gratte le givre avec ton doigt</b> 🧊',
     '❄️ Au boulot !'
   ],
   casino: [
     'Happy Hour au casino',
-    'Aujourd’hui seulement, le casino ouvre en avant-première : <b>tous les gains sont doublés</b>, à la roulette, à la machine à sous et à la roue de la chance.<br>Et Pépin a perdu la clé de son coffre… <b>1 essai gratuit</b> 🔑',
+    'Aujourd’hui seulement, le casino ouvre en avant-première : <b>tous les gains sont doublés</b>, à la roulette, à la machine à sous et à la roue de la chance. 🎰',
     '🎰 J’y vais !',
     'casino'
   ],
@@ -83,7 +83,7 @@ const EVANN = {
   ],
   marche: [
     'Le Marché de Noël est arrivé !',
-    'Pour une seule journée, un petit chalet s’installe dans la boutique avec <b>3 décorations rares</b> : une aurore boréale, une guirlande lumineuse et le traîneau du Père Noël.<br>Demain, le chalet repart…',
+    'Pour une seule journée, un chalet s’installe dans la boutique avec <b>5 décorations de Noël rares</b> : un village enneigé, un grand sapin illuminé, le traîneau du Père Noël, une aurore boréale et une guirlande d’ampoules.<br>Achetées, elles restent à toi. Demain, le chalet repart…',
     '🛍️ Aller au marché',
     'shop'
   ]
@@ -218,124 +218,385 @@ function evFlocons() {
   ).join('');
   document.body.appendChild(f);
 }
-
-/* ----- 🍸 casino : le coffre de Pépin (un essai gratuit) ----- */
-const evCasinoX = () => (evt('casino') ? 2 : 1);
-function evCasinoBan() {
-  if (!evt('casino')) return '';
-  return evBandeau(
-    'casino',
-    '🍸',
-    'Happy Hour · gains ×2',
-    'Aujourd’hui seulement · Pépin a perdu la clé de son coffre',
-    S.evJack ? '<span class="evban-ok">Coffre ouvert ✓</span>' : `<button class="sm" onclick="evCoffre()">🔑 Coffre de Pépin</button>`
-  );
+/* le givre : l'écran gèle petit à petit (cristaux qui partent des bords), on le gratte au doigt ou à la souris ;
+   il repousse doucement. Écran gratté à 85 % une première fois : « pare-brise impeccable », +15 ⭐ (S.evNz.gv). */
+const EVG = { c: null, tex: null, n: 0, grille: new Set(), toast: 0 };
+function evGivreTex(w, h) {
+  const t = document.createElement('canvas');
+  t.width = w;
+  t.height = h;
+  const g = t.getContext('2d'),
+    m = Math.max(w, h),
+    d = g.createRadialGradient(w / 2, h / 2, m * 0.15, w / 2, h / 2, m * 0.75);
+  d.addColorStop(0, 'rgba(214,232,246,.30)');
+  d.addColorStop(0.6, 'rgba(226,240,250,.62)');
+  d.addColorStop(1, 'rgba(240,248,255,.9)');
+  g.fillStyle = d;
+  g.fillRect(0, 0, w, h);
+  // des fougères de givre qui poussent depuis les bords
+  const branche = (x, y, a, l, ep, n) => {
+    if (n <= 0 || l < 4) return;
+    const x2 = x + Math.cos(a) * l,
+      y2 = y + Math.sin(a) * l;
+    g.lineWidth = ep;
+    g.strokeStyle = `rgba(255,255,255,${0.25 + n * 0.1})`;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x2, y2);
+    g.stroke();
+    for (let k = 1; k <= 3; k++) {
+      const px = x + Math.cos(a) * l * (k / 4),
+        py = y + Math.sin(a) * l * (k / 4);
+      branche(px, py, a + 0.9, l * 0.42, ep * 0.6, n - 1);
+      branche(px, py, a - 0.9, l * 0.42, ep * 0.6, n - 1);
+    }
+    branche(x2, y2, a + (Math.random() - 0.5) * 0.5, l * 0.75, ep * 0.8, n - 1);
+  };
+  g.lineCap = 'round';
+  const nb = Math.round((w + h) / 18);
+  for (let i = 0; i < nb; i++) {
+    const cote = i % 4,
+      x = cote == 0 ? 0 : cote == 1 ? w : Math.random() * w,
+      y = cote == 2 ? 0 : cote == 3 ? h : Math.random() * h,
+      a = Math.atan2(h / 2 - y, w / 2 - x) + (Math.random() - 0.5) * 1.2;
+    branche(x, y, a, 30 + Math.random() * 60, 1.6, 4);
+  }
+  // paillettes de glace
+  for (let i = 0; i < (w * h) / 260; i++) {
+    g.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.6})`;
+    g.fillRect(Math.random() * w, Math.random() * h, 0.6 + Math.random() * 1.2, 0.6 + Math.random() * 1.2);
+  }
+  return t;
 }
-function evCoffre() {
-  if (S.evJack || !evt('casino')) return;
-  S.evJack = evJour();
-  const g = [60, 80, 100, 150][Math.floor(Math.random() * 4)];
-  save();
-  popup(
-    evCarte(
-      'casino',
-      '🔐',
-      'Le coffre de Pépin',
-      `<div class="evsafe" id="evcof"><div class="evsafe-in">💰</div><div class="evsafe-door"><i class="evsafe-dial"></i><i class="evsafe-h"></i></div></div><p id="evcoft" class="muted">Ça force… ça force…</p>`,
-      '',
-      'Happy Hour'
-    )
-  );
+function evGivre() {
+  let c = document.getElementById('evgivre');
+  if (!evt('neige')) return c && c.remove();
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'evgivre';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    EVG.c = c;
+    const taille = () => {
+      c.width = innerWidth;
+      c.height = innerHeight;
+      EVG.tex = evGivreTex(c.width, c.height);
+      c.getContext('2d').drawImage(EVG.tex, 0, 0);
+      EVG.grille.clear();
+    };
+    taille();
+    addEventListener('resize', taille);
+    const gratte = e => {
+      const p = e.touches ? e.touches[0] : e;
+      if (p) evGratte(p.clientX, p.clientY);
+    };
+    addEventListener('pointermove', gratte, { passive: true });
+    addEventListener('pointerdown', gratte, { passive: true });
+    addEventListener('touchmove', gratte, { passive: true });
+    // le givre repousse doucement
+    setInterval(() => {
+      if (!c.isConnected || c.hidden || document.hidden) return;
+      const g = c.getContext('2d');
+      g.globalAlpha = 0.045;
+      g.drawImage(EVG.tex, 0, 0);
+      g.globalAlpha = 1;
+      if (EVG.grille.size) EVG.grille.delete([...EVG.grille][Math.floor(Math.random() * EVG.grille.size)]);
+    }, 2500);
+    if (!EVG.toast) {
+      EVG.toast = 1;
+      setTimeout(() => toast('🧊 L’écran gèle ! Gratte le givre avec ton doigt.'), 1500);
+    }
+  }
+  c.hidden = document.body.classList.contains('playing') || !!document.querySelector('#storyo,#smo,#vbo,.mysl,#v3z');
+}
+function evGratte(x, y) {
+  const c = EVG.c;
+  if (!c || c.hidden || !c.isConnected) return;
+  const g = c.getContext('2d'),
+    r = 46,
+    d = g.createRadialGradient(x, y, r * 0.3, x, y, r);
+  d.addColorStop(0, 'rgba(0,0,0,.9)');
+  d.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-out';
+  g.fillStyle = d;
+  g.beginPath();
+  g.arc(x, y, r, 0, 7);
+  g.fill();
+  g.globalCompositeOperation = 'source-over';
+  // on retient les zones grattées (grille de 60 px) pour le « pare-brise impeccable »
+  const k = Math.floor(x / 60) + ',' + Math.floor(y / 60);
+  EVG.grille.add(k);
+  const tot = Math.ceil(c.width / 60) * Math.ceil(c.height / 60),
+    z = evNz();
+  if (!z.gv && EVG.grille.size / tot > 0.85) {
+    z.gv = 1;
+    save();
+    award(15, 'pare-brise impeccable 🧊');
+    slog('🧊', 'Tempête de neige : a gratté tout le givre de l’écran');
+  }
+}
+
+/* ----- 🍸 casino : Happy Hour, gains ×2 ----- */
+const evCasinoX = () => (evt('casino') ? 2 : 1);
+const evCasinoBan = () =>
+  evt('casino') ? evBandeau('casino', '🍸', 'Happy Hour · gains ×2', 'Aujourd’hui seulement : roulette, machine à sous et roue de la chance') : '';
+
+/* ----- ⚡ panne de courant (21 h → minuit) -----
+   Tout est noir. La lampe torche suit le doigt (le calque prend le toucher : elle suit bien sur iPad). Dans le noir :
+   une bougie (une fois allumée, elle éclaire son coin), des piles (lampe plus grande), le chat de Pépin (ses yeux
+   brillent ; touché 3 fois, il va s'asseoir à côté du tableau électrique) et le tableau électrique : 3 disjoncteurs à
+   relever (celui de la machine à café de Pépin saute tant que les autres ne sont pas relevés). « Plus tard » laisse
+   10 minutes de répit. Récompense : 40 ⭐ + 10 ⭐ par objet trouvé (bougie, piles, chat). */
+const EVP = { x: innerWidth / 2, y: innerHeight / 2, R: 105, bougie: 0, pile: 0, chat: 0, plusTard: 0, boucle: 0, ouvert: 0 };
+function evPanneMaj() {
+  const o = document.getElementById('evpanne'),
+    on = evt('panne') && S.evPanne != evJour() && evLibre() && Date.now() > EVP.plusTard;
+  if (!on) {
+    if (o && (!evt('panne') || S.evPanne == evJour())) o.remove();
+    else if (o) o.hidden = true;
+    return;
+  }
+  if (!o) evPanneCree();
+  else if (o.hidden) {
+    o.hidden = false;
+    evPanneBoucle();
+  }
+}
+function evPanneCree() {
+  const o = document.createElement('div');
+  o.id = 'evpanne';
+  o.className = 'flic';
+  o.innerHTML = `<canvas class="evnoir"></canvas><button class="evpo evp-bougie" data-k="bougie" aria-label="Bougie"><i class="evp-flamme"></i>🕯️</button><button class="evpo evp-pile" data-k="pile" aria-label="Piles">🔋</button><button class="evpo evp-tableau" data-k="tableau" aria-label="Tableau électrique"><b></b><b></b><b></b><span>⚡</span></button><button class="evp-chat" data-k="chat" aria-label="Chat"><i></i><i></i></button><div class="evp-hud"><b>⚡ Panne de courant</b><span class="evp-but">Trouve le tableau électrique</span><span class="evp-inv"></span></div><button class="evp-tard">Plus tard</button><div class="evp-pan" hidden></div>`;
+  document.body.appendChild(o);
+  // les objets sont cachés au hasard dans la pièce, pas trop près les uns des autres
+  const pos = [];
+  o.querySelectorAll('.evpo,.evp-chat').forEach(el => {
+    let x,
+      y,
+      k = 0;
+    do {
+      x = 10 + Math.random() * 78;
+      y = 22 + Math.random() * 54;
+    } while (++k < 60 && pos.some(([a, b]) => Math.hypot(((a - x) * innerWidth) / 100, ((b - y) * innerHeight) / 100) < 130));
+    pos.push([x, y]);
+    el.style.left = x + '%';
+    el.style.top = y + '%';
+  });
+  const c = o.querySelector('canvas'),
+    taille = () => {
+      c.width = innerWidth;
+      c.height = innerHeight;
+    };
+  taille();
+  addEventListener('resize', taille);
+  const bouge = e => {
+    EVP.x = e.clientX;
+    EVP.y = e.clientY;
+  };
+  o.addEventListener('pointermove', bouge);
+  o.addEventListener('pointerdown', bouge);
+  o.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (b) evPanneObj(b.dataset.k, b);
+  });
+  o.querySelector('.evp-tard').onclick = e => {
+    e.stopPropagation();
+    EVP.plusTard = Date.now() + 10 * 60e3;
+    o.hidden = true;
+    toast('🕯️ D’accord… mais le courant ne reviendra pas tout seul !');
+  };
+  try {
+    SFX('bad');
+  } catch (_) {}
+  toast('⚡ Panne de courant ! Promène ta lampe torche 🔦 pour trouver le tableau électrique…');
+  if (!window.__evPanneLog) {
+    window.__evPanneLog = 1;
+    slog('⚡', 'Panne de courant : elle cherche le tableau électrique');
+  }
+  evPanneBoucle();
+}
+// le noir est redessiné ~30 fois par seconde tant que la panne est à l'écran (lampe, bougie qui vacille, yeux du chat)
+function evPanneBoucle() {
+  if (EVP.boucle) return;
+  EVP.boucle = 1;
+  let t0 = 0;
+  const f = t => {
+    const o = document.getElementById('evpanne');
+    if (!o || o.hidden || document.hidden) return (EVP.boucle = 0);
+    if (t - t0 > 30) {
+      t0 = t;
+      evPanneDessin(o, t);
+    }
+    requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+function evPanneDessin(o, t) {
+  const c = o.querySelector('canvas'),
+    g = c.getContext('2d'),
+    w = c.width,
+    h = c.height,
+    lum = [],
+    trou = (x, y, r) => {
+      const d = g.createRadialGradient(x, y, r * 0.12, x, y, r);
+      d.addColorStop(0, 'rgba(0,0,0,1)');
+      d.addColorStop(0.55, 'rgba(0,0,0,.9)');
+      d.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = d;
+      g.beginPath();
+      g.arc(x, y, r, 0, 7);
+      g.fill();
+      lum.push([x, y, r]);
+    },
+    halo = (x, y, r, col) => {
+      const d = g.createRadialGradient(x, y, 0, x, y, r);
+      d.addColorStop(0, col);
+      d.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = d;
+      g.beginPath();
+      g.arc(x, y, r, 0, 7);
+      g.fill();
+    };
+  g.globalCompositeOperation = 'source-over';
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = 'rgba(3,3,12,.97)';
+  g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'destination-out';
+  // la lampe tremble un tout petit peu, comme une vraie lampe de poche
+  const R = EVP.R * (EVP.pile ? 1.6 : 1) * (1 + Math.sin(t / 170) * 0.015);
+  trou(EVP.x, EVP.y, R);
+  let bx = 0,
+    by = 0;
+  if (EVP.bougie) {
+    const r = o.querySelector('.evp-bougie').getBoundingClientRect();
+    bx = r.left + r.width / 2;
+    by = r.top + r.height / 3;
+    trou(bx, by, 95 + Math.sin(t / 80) * 6 + Math.sin(t / 37) * 3);
+  }
+  if (EVP.ouvert) {
+    const r = o.querySelector('.evp-pan').getBoundingClientRect();
+    trou(r.left + r.width / 2, r.top + r.height / 2, Math.max(r.width, r.height) * 0.85);
+  }
+  g.globalCompositeOperation = 'source-over';
+  halo(EVP.x, EVP.y, R, 'rgba(255,224,160,.10)');
+  if (EVP.bougie) halo(bx, by, 110, 'rgba(255,150,60,.16)');
+  // les objets n'apparaissent que dans la lumière
+  o.querySelectorAll('.evpo').forEach(el => {
+    const r = el.getBoundingClientRect(),
+      x = r.left + r.width / 2,
+      y = r.top + r.height / 2,
+      v = Math.max(...lum.map(([lx, ly, lr]) => 1 - (Math.hypot(lx - x, ly - y) - lr * 0.3) / (lr * 0.55)));
+    el.style.opacity = Math.max(el.classList.contains('allumee') ? 1 : 0, Math.min(1, v));
+  });
+}
+function evPanneInv() {
+  const o = document.getElementById('evpanne');
+  if (o) o.querySelector('.evp-inv').textContent = (EVP.bougie ? '🕯️' : '') + (EVP.pile ? '🔋' : '') + (EVP.chat >= 3 ? '🐈‍⬛' : '');
+}
+function evPanneObj(k, el) {
+  const o = document.getElementById('evpanne');
+  if (k != 'chat' && +el.style.opacity < 0.35) return; // trop dans le noir pour le voir
   try {
     SFX('tap');
   } catch (_) {}
-  setTimeout(() => {
-    const c = document.getElementById('evcof');
-    if (c) c.classList.add('ouvert');
-    const t = document.getElementById('evcoft');
-    if (t) t.outerHTML = `<div class="evgain">+${g} ⭐</div><p class="muted">Ne dis rien à Pépin.</p><div class="evc-bt"><button onclick="closePop();casinoView()">Merci Pépin 🤫</button></div>`;
-    S.pts += g;
-    save();
-    hdr();
-    confetti();
-    try {
-      SFX('win');
-    } catch (_) {}
-    slog('🔑', `Coffre de Pépin (Happy Hour) : +${g} ⭐`);
-  }, 1600);
-}
-
-/* ----- ⚡ panne de courant (21 h → minuit) : lampe torche et interrupteur caché ----- */
-let evTx = innerWidth / 2,
-  evTy = innerHeight / 2;
-function evPanneMaj() {
-  let o = document.getElementById('evpanne');
-  const on = evt('panne') && S.evPanne != evJour() && evLibre();
-  if (!on) {
-    if (o && !evt('panne')) o.remove();
-    if (o) o.hidden = true;
-    return;
+  if (k == 'bougie' && !EVP.bougie) {
+    EVP.bougie = 1;
+    el.classList.add('allumee');
+    toast('🕯️ Une bougie ! Elle éclaire un coin de la pièce.');
   }
-  if (!o) {
-    o = document.createElement('div');
-    o.id = 'evpanne';
-    o.innerHTML =
-      '<div class="evnoir"></div><button id="evsw" aria-label="Interrupteur"><b></b><b></b><i></i></button><div class="evpanne-aide">🔦 Promène ta lampe pour trouver l’interrupteur</div>';
-    document.body.appendChild(o);
-    // l'interrupteur se cache à un endroit différent chaque soir (ou presque)
-    const sw = o.querySelector('#evsw'),
-      r = (Math.random() * 1e9) | 0;
-    sw.style.left = 8 + (r % 78) + 'vw';
-    sw.style.top = 18 + ((r >> 8) % 62) + 'vh';
-    sw.onclick = evLumiere;
-    const bouge = e => {
-      const p = e.touches ? e.touches[0] : e;
-      if (!p) return;
-      evTx = p.clientX;
-      evTy = p.clientY;
-      evTorche();
-    };
-    addEventListener('pointermove', bouge, { passive: true });
-    addEventListener('pointerdown', bouge, { passive: true });
-    addEventListener('touchmove', bouge, { passive: true });
-    o.classList.add('flic');
-    toast('⚡ Panne de courant ! Promène ta lampe torche 🔦 pour trouver l’interrupteur…');
+  if (k == 'pile' && !EVP.pile) {
+    EVP.pile = 1;
+    el.remove();
+    toast('🔋 Des piles neuves : ta lampe éclaire beaucoup plus loin !');
+  }
+  if (k == 'chat') {
+    EVP.chat++;
+    const T = o.querySelector('.evp-tableau');
+    if (EVP.chat < 3) {
+      toast(EVP.chat == 1 ? '🐈‍⬛ Miaou ! (c’est le chat de Pépin…)' : '🐈‍⬛ Miaaaou ! Il a l’air de vouloir te montrer quelque chose…');
+      el.style.left = 10 + Math.random() * 78 + '%';
+      el.style.top = 22 + Math.random() * 54 + '%';
+    } else if (EVP.chat == 3) {
+      toast('🐈‍⬛ Le chat file s’asseoir à côté de quelque chose…');
+      el.style.left = `calc(${T.style.left} + 46px)`;
+      el.style.top = `calc(${T.style.top} + 20px)`;
+    } else toast('🐈‍⬛ Rrrr… rrrr… (il ronronne)');
+  }
+  if (k == 'tableau') evPanneTableau();
+  evPanneInv();
+}
+// le tableau électrique : 3 disjoncteurs ; celui de la machine à café saute tant que les deux autres ne sont pas relevés
+function evPanneTableau() {
+  const o = document.getElementById('evpanne'),
+    p = o.querySelector('.evp-pan');
+  EVP.ouvert = 1;
+  EVP.dj = EVP.dj || [0, 0, 0];
+  const D = [
+    ['💡', 'Lumières'],
+    ['🎄', 'Sapin'],
+    ['☕', 'Café de Pépin']
+  ];
+  const vue = () =>
+    (p.innerHTML = `<div class="evp-pan-h">⚡ Tableau électrique</div><div class="evp-dj">${D.map(
+      ([ic, n], i) =>
+        `<button class="evp-d ${EVP.dj[i] ? 'on' : ''}" data-d="${i}"><span class="evp-led"></span><span class="evp-lev"><i></i></span><small>${ic} ${n}</small></button>`
+    ).join('')}</div><p class="evp-pan-t">Relève les disjoncteurs</p>`);
+  vue();
+  p.hidden = false;
+  o.querySelector('.evp-but').textContent = 'Relève les 3 disjoncteurs';
+  p.onclick = e => {
+    e.stopPropagation();
+    const b = e.target.closest('.evp-d');
+    if (!b) return;
+    const i = +b.dataset.d;
+    EVP.dj[i] = EVP.dj[i] ? 0 : 1;
     try {
-      SFX('bad');
+      SFX('tap');
     } catch (_) {}
-    if (!window.__evPanneLog) {
-      window.__evPanneLog = 1;
-      slog('⚡', 'Panne de courant : elle cherche l’interrupteur');
+    vue();
+    if (i == 2 && EVP.dj[2] && !(EVP.dj[0] && EVP.dj[1])) {
+      setTimeout(() => {
+        EVP.dj[2] = 0;
+        vue();
+        p.querySelector('.evp-pan-t').textContent = '💥 Ça disjoncte ! La machine à café de Pépin tire trop de courant… relève d’abord les autres.';
+        try {
+          SFX('bad');
+        } catch (_) {}
+      }, 450);
+      return;
     }
-  }
-  o.hidden = false;
-  evTorche();
-}
-function evTorche() {
-  const o = document.getElementById('evpanne');
-  if (!o) return;
-  o.style.setProperty('--x', evTx + 'px');
-  o.style.setProperty('--y', evTy + 'px');
-  const s = o.querySelector('#evsw'),
-    R = s.getBoundingClientRect(),
-    d = Math.hypot(R.left + R.width / 2 - evTx, R.top + R.height / 2 - evTy);
-  s.style.opacity = Math.max(0, Math.min(1, (150 - d) / 70));
+    if (EVP.dj.every(Boolean)) setTimeout(evLumiere, 400);
+  };
 }
 function evLumiere() {
+  if (S.evPanne == evJour()) return;
   S.evPanne = evJour();
   save();
   const o = document.getElementById('evpanne');
   if (o) {
     o.classList.add('fin');
-    setTimeout(() => o.remove(), 700);
+    setTimeout(() => o.remove(), 900);
   }
-  award(25, 'lumière rallumée 💡');
-  confetti();
-  try {
-    SFX('win');
-  } catch (_) {}
-  toast('💡 Et la lumière fut !');
-  slog('💡', 'Panne de courant : interrupteur trouvé (+25 ⭐)');
+  const bonus = (EVP.bougie ? 10 : 0) + (EVP.pile ? 10 : 0) + (EVP.chat >= 3 ? 10 : 0),
+    g = 40 + bonus;
+  setTimeout(() => {
+    popup(
+      evCarte(
+        'panne',
+        '💡',
+        'Et la lumière fut !',
+        `<p>Le courant est revenu dans tout le calendrier.${bonus ? ' Et tu as trouvé :' : ''}</p>${bonus ? `<p class="evp-fin">${EVP.bougie ? '<span>🕯️ la bougie</span>' : ''}${EVP.pile ? '<span>🔋 les piles</span>' : ''}${EVP.chat >= 3 ? '<span>🐈‍⬛ le chat de Pépin</span>' : ''}</p>` : ''}<div class="evgain">+${g} ⭐</div>`,
+        '<button onclick="closePop()">Merci ⚡</button>',
+        'Panne de courant'
+      )
+    );
+    award(g, 'lumière rallumée 💡');
+    confetti();
+    try {
+      SFX('win');
+    } catch (_) {}
+  }, 700);
+  slog('💡', `Panne de courant : lumière rallumée (+${g} ⭐, bougie ${EVP.bougie ? 'oui' : 'non'}, piles ${EVP.pile ? 'oui' : 'non'}, chat ${EVP.chat >= 3 ? 'oui' : 'non'})`);
 }
 
 /* ----- 🏖️ Valentin en vacances : le brigadier Gérald tient la boutique ----- */
@@ -454,26 +715,59 @@ function evFlip() {
   document.documentElement.classList.toggle('evflip', on);
 }
 
-/* ----- 🎄 Marché de Noël : les 3 décos rares (achetées, elles restent) ----- */
-const EVMAR = ['aurore', 'guirlande', 'traineau'];
+/* ----- 🎄 Marché de Noël : 5 décorations rares (en vente le jour du marché ; achetées, elles restent) -----
+   dessinées en SVG : village de Noël en bas de l'écran, grand sapin illuminé, traîneau doré qui traverse le ciel,
+   aurore boréale, guirlande d'ampoules. Elles se cachent pendant les jeux. */
+const EVMAR = ['village', 'sapin', 'traineau', 'aurore', 'guirlande'];
 const evMarcheItems = () => SHOP.filter(x => x.marche && (evt('marche') || S.own.includes(x.id)));
+// une maison du village (x = gauche, l = largeur, h = hauteur des murs)
+const dkMaison = (x, l, h, mur, toit, k) => {
+  const y = 64 - h,
+    f = (fx, fy) => `<rect class="dkf" style="animation-delay:${-(k * 1.7 + fx) % 5}s" x="${x + fx}" y="${y + fy}" width="7" height="8" rx="1"/>`;
+  return `<g><rect x="${x}" y="${y}" width="${l}" height="${h}" fill="${mur}"/><rect x="${x + l * 0.68}" y="${y - 16}" width="6" height="14" fill="#5a3a2a"/><g class="dkfum" style="animation-delay:${-k * 1.3}s"><circle cx="${x + l * 0.68 + 3}" cy="${y - 20}" r="3"/><circle cx="${x + l * 0.68 + 6}" cy="${y - 27}" r="4"/><circle cx="${x + l * 0.68 + 3}" cy="${y - 35}" r="5"/></g><path d="M${x - 4} ${y + 1} L${x + l / 2} ${y - 18} L${x + l + 4} ${y + 1}Z" fill="${toit}"/><path d="M${x - 5} ${y + 2} L${x + l / 2} ${y - 19} L${x + l + 5} ${y + 2} L${x + l + 2} ${y + 4} Q${x + l * 0.75} ${y + 1} ${x + l / 2} ${y - 13} Q${x + l * 0.25} ${y + 1} ${x - 2} ${y + 4}Z" fill="#fff"/>${f(5, 8)}${l > 34 ? f(l - 12, 8) : ''}<rect x="${x + l / 2 - 4}" y="${y + h - 13}" width="8" height="13" rx="4" fill="#3a2418"/><circle cx="${x + l / 2 + 2}" cy="${y + h - 6}" r=".9" fill="#ffd76a"/></g>`;
+};
+const dkArbre = (x, s) =>
+  `<g transform="translate(${x} 64) scale(${s})"><path d="M0 -40 L11 -18 L5 -18 L14 0 L-14 0 L-5 -18 L-11 -18Z" fill="#1f5a3a"/><path d="M0 -40 L5 -30 L0 -32 L-5 -30Z M-5 -18 L0 -22 L5 -18 L2 -17 L0 -19 L-2 -17Z M-14 0 L-6 -6 L0 -3 L6 -6 L14 0Z" fill="#fff"/><rect x="-2" y="0" width="4" height="4" fill="#5a3a2a"/></g>`;
+const DKVILLAGE = `<svg viewBox="0 0 400 70" preserveAspectRatio="xMinYMax meet"><path d="M0 52 Q60 36 120 48 T240 46 T400 44 V70 H0Z" fill="#dbeaf6" opacity=".55"/>${dkArbre(14, 0.9)}${dkMaison(30, 40, 30, '#b5473a', '#7a2a22', 0)}${dkArbre(84, 0.7)}${dkMaison(98, 32, 24, '#e2c48a', '#5a3a2a', 1)}${dkMaison(146, 46, 34, '#3f6f8f', '#24435a', 2)}<g><rect x="202" y="30" width="3" height="34" fill="#2a2a32"/><circle class="dklp" cx="203.5" cy="29" r="4" fill="#ffe39a"/></g>${dkArbre(222, 1)}${dkMaison(240, 36, 26, '#7a9a5a', '#3e5a2a', 3)}${dkMaison(290, 44, 32, '#c98a4a', '#7a4a22', 4)}${dkArbre(348, 0.8)}${dkMaison(362, 30, 22, '#9a5a8a', '#5a2a4a', 5)}<path d="M0 62 Q100 56 200 61 T400 60 V70 H0Z" fill="#fff"/></svg>`;
+const DKSAPIN = `<svg viewBox="0 0 120 170"><defs><linearGradient id="dkSv" x1="0" x2="1"><stop offset="0" stop-color="#1d5a38"/><stop offset=".5" stop-color="#2d7a4c"/><stop offset="1" stop-color="#174a2e"/></linearGradient></defs><path d="M60 14 L84 52 L74 52 L94 86 L82 86 L106 124 L14 124 L38 86 L26 86 L46 52 L36 52Z" fill="url(#dkSv)"/><path d="M36 52 Q60 60 84 52 M26 86 Q60 96 94 86 M14 124 Q60 134 106 124" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><path d="M44 46 Q62 58 78 44 M34 80 Q60 92 88 78 M24 116 Q60 128 98 114" stroke="#ffd76a" stroke-width="1.6" fill="none" stroke-dasharray="2 3"/>${[
+  [52, 40, '#e8344a'],
+  [70, 46, '#ffd23f'],
+  [44, 66, '#4a8dff'],
+  [62, 72, '#ff7ab6'],
+  [80, 64, '#e8344a'],
+  [38, 100, '#ffd23f'],
+  [56, 108, '#e8344a'],
+  [74, 104, '#4a8dff'],
+  [90, 110, '#ff7ab6'],
+  [28, 116, '#4a8dff']
+]
+  .map(([x, y, c], i) => `<circle class="dkb" style="animation-delay:${-i * 0.37}s" cx="${x}" cy="${y}" r="4.2" fill="${c}"/><circle cx="${x - 1.3}" cy="${y - 1.4}" r="1.2" fill="#fff" opacity=".8"/>`)
+  .join(
+    ''
+  )}<g class="dkst"><path d="M60 0 L64 10 L75 10 L66 16 L69 27 L60 20 L51 27 L54 16 L45 10 L56 10Z" fill="#ffd23f"/></g><rect x="52" y="124" width="16" height="14" fill="#5a3a2a"/><rect x="22" y="132" width="26" height="22" rx="2" fill="#e8344a"/><rect x="33" y="132" width="4" height="22" fill="#ffd76a"/><rect x="70" y="136" width="30" height="18" rx="2" fill="#2f7ad6"/><rect x="83" y="136" width="4" height="18" fill="#fff"/><rect x="50" y="140" width="20" height="14" rx="2" fill="#ffd23f"/><rect x="58" y="140" width="4" height="14" fill="#e8344a"/></svg>`;
+const dkRenne = x =>
+  `<g transform="translate(${x} 0)"><ellipse cx="0" cy="30" rx="15" ry="6.5"/><path d="M11 27 L19 16 L23 17 L16 29Z"/><ellipse cx="22" cy="15" rx="6" ry="3.6"/><path d="M20 12 L17 3 M17 6 L13 4 M19 8 L22 2 M24 12 L27 4 M26 7 L30 5" stroke-width="1.6" fill="none"/><path class="dkpa" d="M-10 34 L-16 44 M-6 34 L-3 45 M8 34 L14 43 M11 33 L19 40" stroke-width="2.4" fill="none"/></g>`;
+const DKTRAINEAU = `<svg viewBox="0 0 260 60"><g fill="#ffd76a" stroke="#ffd76a">${dkRenne(30)}${dkRenne(78)}<path d="M50 28 L110 34 M98 28 L118 34" stroke-width="1" opacity=".8" fill="none"/><path d="M120 44 Q150 50 190 44 L196 38 Q200 34 204 36 L200 44 Q160 58 118 50Z"/><path d="M126 42 L128 26 Q150 20 176 24 L186 42Z"/><circle cx="160" cy="16" r="7" fill="#fff" stroke="none"/><path d="M152 26 Q160 8 170 24Z" fill="#e8344a" stroke="none"/><rect x="164" y="14" width="18" height="12" rx="2" fill="#e8344a" stroke="none"/></g>${Array.from({ length: 14 }, (_, i) => `<circle class="dktr" style="animation-delay:${-i * 0.09}s" cx="${210 + i * 4}" cy="${44 + Math.sin(i) * 3}" r="${1.8 - i * 0.1}" fill="#fff6cf"/>`).join('')}</svg>`;
 function evDeco() {
   const R = document.documentElement;
   EVMAR.forEach(id => {
     const on = S.own.includes(id) && S[id] !== false;
     R.classList.toggle('dk-' + id, on);
-    if (on && !document.getElementById('dk-' + id)) {
-      const e = document.createElement('div');
-      e.id = 'dk-' + id;
-      e.setAttribute('aria-hidden', 'true');
-      e.innerHTML =
-        id == 'aurore'
-          ? '<i></i><i></i><i></i>'
-          : id == 'guirlande'
-            ? Array.from({ length: 22 }, (_, k) => `<i style="--k:${k}"></i>`).join('')
-            : '<span>🦌🦌🛷</span>';
-      document.body.appendChild(e);
-    }
+    if (!on || document.getElementById('dk-' + id)) return;
+    const e = document.createElement('div');
+    e.id = 'dk-' + id;
+    e.setAttribute('aria-hidden', 'true');
+    if (id == 'village') e.innerHTML = DKVILLAGE.repeat(5);
+    if (id == 'sapin') e.innerHTML = DKSAPIN;
+    if (id == 'traineau') e.innerHTML = DKTRAINEAU;
+    if (id == 'aurore') e.innerHTML = '<i></i><i></i><i></i><i></i>';
+    if (id == 'guirlande')
+      e.innerHTML = Array.from(
+        { length: 40 },
+        (_, k) =>
+          `<svg viewBox="0 0 40 34"><path d="M0 4 Q20 16 40 4" stroke="#1c2a22" stroke-width="1.6" fill="none"/><rect x="17" y="8" width="6" height="5" rx="1" fill="#3a3a3a"/><path class="dkg" style="animation-delay:${-(k % 5) * 0.4}s" d="M20 12 C26 14 26 26 20 30 C14 26 14 14 20 12Z" fill="${['#ff3b5c', '#ffd23f', '#3fd77d', '#4a8dff', '#ff7ab6'][k % 5]}"/></svg>`
+      ).join('');
+    document.body.appendChild(e);
   });
 }
 
@@ -482,6 +776,7 @@ function evRender() {
   try {
     evDeco();
     evFlocons();
+    evGivre();
     evFlip();
     evPanneMaj();
     evAnnonces();
@@ -493,6 +788,7 @@ setInterval(() => {
   try {
     evFlip();
     evPanneMaj();
+    evGivre();
   } catch (_) {}
 }, 1000);
 
@@ -503,11 +799,11 @@ const EVCAL = [
   [10, 'soldes', '🏷️'],
   [11, 'neige', '❄️', 'Tempête de neige'],
   [13, 'casino', '🍸', 'Happy Hour au casino'],
-  [15, 'panne', '⚡', 'Panne de courant (21 h → minuit)'],
+  [15, 'marche', '🎄', 'Marché de Noël'],
   [17, 'vacances', '🏖️', 'Valentin en vacances'],
   [19, 'de', '🎲', 'Dé du destin'],
   [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
-  [22, 'marche', '🎄', 'Marché de Noël']
+  [22, 'panne', '⚡', 'Panne de courant (21 h → minuit)']
 ];
 function evAdmin() {
   const [, , j] = today(),
@@ -531,7 +827,6 @@ function evForce(id) {
   if (id) {
     S.evVu = (S.evVu || []).filter(k => !k.startsWith(id));
     if (id == 'neige') S.evNz = null;
-    if (id == 'casino') S.evJack = 0;
     if (id == 'panne') S.evPanne = 0;
     if (id == 'de') S.evDe = null;
     if (id == 'bebe' && S.story) S.story.bebe = 0;

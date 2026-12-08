@@ -800,10 +800,12 @@ const SHOP = [
     k: 'own'
   },
   { id: 'jeton', ic: '🎟️', n: 'Jeton de casino', d: 'Une mise gratuite de 10 ⭐ au casino.', p: 0, k: 'inv' },
-  // Marché de Noël (événement du 22 décembre, js/evenements.js) : en vente ce jour-là seulement, puis gardées
-  { id: 'aurore', ic: '🌌', n: 'Aurore boréale', d: 'Des voiles verts et roses ondulent doucement dans le ciel de ton calendrier.', p: 120, k: 'own', marche: 1 },
-  { id: 'guirlande', ic: '💡', n: 'Guirlande lumineuse', d: 'Une guirlande d’ampoules de couleur qui clignotent en haut de l’écran.', p: 90, k: 'own', marche: 1 },
-  { id: 'traineau', ic: '🛷', n: 'Traîneau du Père Noël', d: 'De temps en temps, le traîneau et ses rennes traversent le ciel de l’appli.', p: 150, k: 'own', marche: 1 }
+  // Marché de Noël (événement du 15 décembre, js/evenements.js) : en vente ce jour-là seulement, puis gardées
+  { id: 'village', ic: '🏘️', n: 'Village de Noël', d: 'Un petit village enneigé s’installe en bas de ton écran : fenêtres allumées, cheminées qui fument, réverbère.', p: 180, k: 'own', marche: 1 },
+  { id: 'sapin', ic: '🎄', n: 'Grand sapin illuminé', d: 'Un sapin décoré dans le coin de l’écran : boules qui scintillent, guirlande dorée, étoile qui brille et cadeaux au pied.', p: 150, k: 'own', marche: 1 },
+  { id: 'traineau', ic: '🛷', n: 'Traîneau du Père Noël', d: 'De temps en temps, le traîneau doré et ses rennes traversent le ciel, en laissant une traînée d’étoiles.', p: 140, k: 'own', marche: 1 },
+  { id: 'aurore', ic: '🌌', n: 'Aurore boréale', d: 'De grands voiles verts, bleus et roses ondulent doucement dans le ciel de ton calendrier.', p: 120, k: 'own', marche: 1 },
+  { id: 'guirlande', ic: '💡', n: 'Guirlande lumineuse', d: 'Une vraie guirlande d’ampoules de couleur qui clignotent tout en haut de l’écran.', p: 90, k: 'own', marche: 1 }
 ];
 const WHEEL = [2, 5, 8, 10, 15, 25, 'hint', 'joker', 's15', 's30', 'gem'];
 const wLab = w => (typeof w == 'number' ? w + '⭐' : { hint: '💡', joker: '🃏', s15: '15🔩', s30: '30🔩', gem: '💎' }[w]);
