@@ -84,6 +84,14 @@ try {
       return o.map(([a, b]) => [r + a, c + b]).filter(([a, b]) => a >= 0 && b >= 0 && b < cols(a));
     };
     const get = (r, c) => grid[r] && grid[r][c];
+    const prendOeuf = ([a, c]) => {
+      // la bulle dorée éclate : l'œuf du jour 8 est trouvé
+      if (!get(a, c) || !get(a, c).egg) return;
+      EGG(8);
+      pops.push({ x: cx(a, c), y: cy(a), c: '#ffd700', t: 0.6 });
+      grid[a][c] = null;
+      say('🥚 Une bulle dorée !');
+    };
     const say = t => {
       quip = t;
       qT = 1.8;
@@ -120,6 +128,11 @@ try {
         }
       let dropped = 0;
       if (same.length >= 3) {
+        // des bulles qui éclatent juste à côté de la bulle dorée la libèrent aussi
+        same.forEach(([a, b]) => {
+          const e = nb(a, b).find(([x2, y2]) => get(x2, y2) && get(x2, y2).egg);
+          if (e) prendOeuf(e);
+        });
         same.forEach(([a, b]) => {
           const q = grid[a][b];
           if (q.k) {
@@ -316,12 +329,9 @@ try {
               best = [a, c];
             }
           });
-          if (eg) {
-            EGG(8);
-            pops.push({ x: cx(eg[0], eg[1]), y: cy(eg[0]), c: '#ffd700', t: 0.6 });
-            grid[eg[0]][eg[1]] = null;
-            say('🥚 Une bulle dorée !');
-          }
+          // une bulle qui vient se coller juste à côté de la bulle dorée compte aussi (avant, il fallait la viser pile, c'était presque impossible)
+          if (!eg && best) eg = nb(...best).find(([a, c]) => get(a, c) && get(a, c).egg) || null;
+          if (eg) prendOeuf(eg);
           const col = shot.c;
           shot = null;
           if (best) land(best[0], best[1], col);
