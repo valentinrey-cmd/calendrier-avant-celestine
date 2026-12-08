@@ -1,6 +1,7 @@
 /* ---------- Événements spéciaux (se lancent tout seuls à leur date, heure de Paris) ----------
    Validés par Valentin. Chaque événement : une annonce une fois (S.evVu), puis son effet.
-   Version de test : ajouter &evt=<id> à l'adresse (ex. 2026/?test&evt=neige) pour forcer un événement.
+   Pour essayer : menu triche (mode admin) → « 🎉 Événements spéciaux » (petit calendrier, gardé sur l'appareil dans
+   avent_evt), ou dans la version de test &evt=<id> dans l'adresse (ex. 2026/?test&evt=neige).
    neige    ven. 11 : tempête de neige, cases à déneiger, une case cache un cadeau (S.evNz)
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains ×2, coffre de Pépin (S.evJack)
    panne    mar. 15, 21 h → minuit : panne de courant, lampe torche, interrupteur caché (S.evPanne)
@@ -18,7 +19,13 @@ const EVTS = {
   bebe: { j: 20261221 },
   marche: { j: 20261222 }
 };
-const EVF = VERSION_TEST ? new URLSearchParams(location.search).get('evt') : null;
+const EVF = (() => {
+  try {
+    return (VERSION_TEST && new URLSearchParams(location.search).get('evt')) || localStorage.getItem('avent_evt') || null;
+  } catch (_) {
+    return null;
+  }
+})();
 const evHeure = () => +new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
 function evt(id) {
   if (EVF) return EVF == id;
@@ -488,3 +495,51 @@ setInterval(() => {
     evPanneMaj();
   } catch (_) {}
 }, 1000);
+
+/* ----- menu triche : petit calendrier des événements, et bouton pour en forcer un sur cet appareil ----- */
+const EVCAL = [
+  [8, 'soldes', '🏷️', 'Soldes de Noël (8 au 10)'],
+  [9, 'soldes', '🏷️'],
+  [10, 'soldes', '🏷️'],
+  [11, 'neige', '❄️', 'Tempête de neige'],
+  [13, 'casino', '🍸', 'Happy Hour au casino'],
+  [15, 'panne', '⚡', 'Panne de courant (21 h → minuit)'],
+  [17, 'vacances', '🏖️', 'Valentin en vacances'],
+  [19, 'de', '🎲', 'Dé du destin'],
+  [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
+  [22, 'marche', '🎄', 'Marché de Noël']
+];
+function evAdmin() {
+  const [, , j] = today(),
+    ev = d => EVCAL.find(x => x[0] == d);
+  return `<div class="evadm"><div class="evadm-h"><b>🎉 Événements spéciaux</b><small>${EVF ? `Forcé sur cet appareil : <b>${EVF}</b>` : 'Date réelle'}</small></div><div class="evadm-cal">${['L', 'M', 'M', 'J', 'V', 'S', 'D']
+    .map(x => `<span class="evadm-j">${x}</span>`)
+    .join('')}${Array.from({ length: 21 }, (_, i) => {
+    const d = 7 + i,
+      e = ev(d);
+    return `<button class="evadm-c${e ? ' ev' : ''}${d == j ? ' auj' : ''}${e && EVF == e[1] ? ' on' : ''}" ${e ? `onclick="evForce('${e[1]}')"` : 'disabled'}><small>${d}</small>${e ? `<i>${e[2]}</i>` : ''}</button>`;
+  }).join('')}</div><div class="evadm-l">${EVCAL.filter(x => x[3])
+    .map(([d, id, ic, n]) => `<button class="sm ${EVF == id ? '' : 'alt'}" onclick="evForce('${id}')">${ic} ${n}</button>`)
+    .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p></div>`;
+}
+function evForce(id) {
+  try {
+    if (id) localStorage.setItem('avent_evt', id);
+    else localStorage.removeItem('avent_evt');
+  } catch (_) {}
+  // remise à zéro de l'événement pour pouvoir le revoir (on ne supprime aucun champ, on le remet à vide)
+  if (id) {
+    S.evVu = (S.evVu || []).filter(k => !k.startsWith(id));
+    if (id == 'neige') S.evNz = null;
+    if (id == 'casino') S.evJack = 0;
+    if (id == 'panne') S.evPanne = 0;
+    if (id == 'de') S.evDe = null;
+    if (id == 'bebe' && S.story) S.story.bebe = 0;
+    if (id == 'soldes') S.solVu = [];
+  }
+  save();
+  try {
+    slog('🎉', id ? 'Triche : événement forcé « ' + id + ' »' : 'Triche : événements à la date réelle');
+  } catch (_) {}
+  location.reload();
+}

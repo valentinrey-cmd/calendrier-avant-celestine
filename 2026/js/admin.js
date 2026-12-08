@@ -90,6 +90,7 @@ function admin() {
  <p><button class="alt" onclick="vrecExport()">⚔️ Code de mes records (à lui envoyer)</button></p>
  <p><button class="alt" onclick="achReset()">🏆 Réinitialiser les succès</button></p>
  <p><button class="${S.demOn ? '' : 'alt'}" onclick="demToggle()">⚖️ Accusation débloquée (test) : <b>${S.demOn ? 'ON' : 'OFF'}</b></button>${S.demOn ? `<button class="alt" onclick="demGo()">⚖️ Aller au fax du procureur</button>` : ''}</p>
+ ${typeof evAdmin == 'function' ? evAdmin() : ''}
  <p><button class="${S.casesTout ? '' : 'alt'}" onclick="casesToggle()">📅 Toutes les cases ouvertes (triche) : <b>${S.casesTout ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {

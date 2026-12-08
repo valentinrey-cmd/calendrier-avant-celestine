@@ -23,7 +23,7 @@ const solDate = () => {
   const [y, m, d] = today();
   return y * 10000 + m * 100 + d;
 };
-const soldes = () => solDate() >= SOLDES.du && solDate() <= SOLDES.au;
+const soldes = () => (typeof EVF != 'undefined' && EVF ? EVF == 'soldes' : solDate() >= SOLDES.du && solDate() <= SOLDES.au);
 // le goûter : en rupture jusqu'au 9 (Valentin a tout mangé), puis plus qu'un seul en stock le 10
 const gouterAchete = () => S.bons.some(b => b.id == 'gouter' && b.at >= new Date('2026-12-10T00:00:00+01:00').getTime());
 const gouterRupture = () => soldes() && (solDate() < 20261210 || gouterAchete());

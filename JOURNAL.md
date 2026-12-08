@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 9 décembre 2026 · version 1796772043
+- **Menu triche : « 🎉 Événements spéciaux »** avec un petit calendrier (7 → 27 décembre) qui montre d'un coup d'œil tous les événements (soldes, neige, Happy Hour, panne, vacances, dé, bébé, marché) et le jour d'aujourd'hui. Toucher un jour (ou un bouton de la liste) force l'événement **sur cet appareil seulement** (clé `avent_evt` du localStorage), le remet à zéro pour pouvoir le revoir, puis l'appli redémarre ; « ↩️ Revenir à la date réelle » annule. Les soldes peuvent aussi être forcées.
+- Fichiers : `2026/js/evenements.js` (`evAdmin()`, `evForce()`, `EVCAL`, `EVF` lit aussi `avent_evt`), `2026/js/admin.js`, `2026/js/boutique.js` (`soldes()`), `2026/js/langue.js` (mode bébé forcé), `2026/css/12-gags.css` (`.evadm`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 9 décembre 2026 · version 1796771848
 - **Soldes : le bon surprise devient 🥞 « Une soirée crêpes faites par Valentin » (100 ⭐)**, à la place du petit-déjeuner au lit (demande de Valentin).
 - Fichiers : `2026/js/boutique.js` (`SOLDES.extra`), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.

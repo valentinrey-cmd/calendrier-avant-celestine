@@ -14,6 +14,7 @@ window.I18N = (() => {
     BB =
       !on &&
       ((VERSION_TEST && new URLSearchParams(location.search).get('evt') == 'bebe') ||
+        localStorage.getItem('avent_evt') == 'bebe' ||
         new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()) == '2026-12-21');
   } catch (_) {}
   const bebe = s =>
