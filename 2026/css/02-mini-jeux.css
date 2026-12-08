@@ -2521,42 +2521,49 @@ html.gl body {
 .ag .agel {
   pointer-events: none;
 }
-.ag .agel rect {
-  fill: url(#agelG);
-  stroke: #ffffffd9;
-  stroke-width: 0.035;
-  filter: drop-shadow(0 0 0.06px #7cc8ff);
-}
-.ag .agel .agf {
+.ag .agel path {
   fill: none;
-  stroke: #ffffffb3;
-  stroke-width: 0.025;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ag .agel .agr {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 0.05;
-  stroke-linecap: round;
-  opacity: 0.8;
+.ag .agel .agh {
+  stroke: #8fd6ff;
+  stroke-width: 1;
+  opacity: 0.3;
+}
+.ag .agel .agi {
+  stroke: #9fd9ff;
+  stroke-width: 0.8;
+  opacity: 0.4;
+}
+.ag .agel .agp {
+  stroke: url(#agelP);
+  stroke-width: 0.74;
+}
+.ag .agel .agb {
+  stroke: #f4fcff;
+  stroke-width: 0.9;
+}
+.ag .agel .ags {
+  stroke: #d8f2ff;
+  stroke-width: 0.76;
+  opacity: 0.45;
 }
 .ag .agel .agx {
   fill: #fff;
-  animation: agx 2.2s ease-in-out infinite;
+  stroke: none;
+  opacity: 0;
+  animation: agx 3s ease-in-out infinite;
 }
 @keyframes agx {
   0%,
-  70%,
+  72%,
   100% {
     opacity: 0;
   }
-  85% {
+  84% {
     opacity: 1;
   }
-}
-.ag.gel .ab {
-  stroke: #9fd8ff;
 }
 .aport .apf {
   fill: var(--p);
@@ -2652,13 +2659,13 @@ html.gl body {
   opacity: 0.75;
 }
 .ag .agn circle {
-  fill: #e8f7ff;
+  fill: #f2fbff;
   stroke: #5bb8ff;
   stroke-width: 0.06;
 }
 .ag .agn text {
   fill: #0b4a7a;
-  font: 900 0.42px system-ui;
+  font: 900 0.36px system-ui;
   text-anchor: middle;
   dominant-baseline: central;
 }

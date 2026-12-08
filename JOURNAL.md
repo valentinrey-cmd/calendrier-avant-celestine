@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796763556
+- **Flèches en fuite (jour 9) : la glace refaite en vrai tube de glace.** Une flèche gelée n'est plus couverte de carrés : elle est prise dans un tube de glace qui suit tout son corps, avec un bord blanc brillant, du givre sur le pourtour intérieur, des éclats de givre et de petites étoiles qui scintillent. La glace est translucide : on voit la couleur et la pointe de la flèche dessous. Le chiffre du gel est maintenant au bout de la queue, pour ne plus cacher la pointe. Les anciens glaçons carrés sont supprimés.
+- Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js` (`glace()`, motif `agelP`), `2026/css/02-mini-jeux.css`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796763398
 - **Flèches en fuite (jour 9) : nouvelle texture de glace.** Chaque case d'une flèche gelée est un vrai bloc de glace : dégradé givré blanc-bleu, petites fissures, reflet en haut à gauche, léger halo bleu et un petit éclat qui scintille. Plus le gel est fort, plus la glace est opaque.
 - Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js` (`glacon()`, dégradés `agelG`), `2026/css/02-mini-jeux.css`, `2026/index.html`, `2026/version.json`.
