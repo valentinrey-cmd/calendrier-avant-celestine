@@ -151,6 +151,7 @@ function render() {
     me: meView
   })[view]();
   if (typeof updBadge == 'function') updBadge();
+  if (typeof solOnglet == 'function') solOnglet();
   clearTimeout(window.__stT);
   window.__stT = setTimeout(storyCheck, 1200);
 }

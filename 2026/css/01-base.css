@@ -720,6 +720,15 @@ textarea {
     transform: translateX(-50%);
   }
 }
+.solpop {
+  margin: 0 0 12px;
+}
+.solpop .soltt b {
+  font-size: 1.4rem;
+}
+.solpop .soldeco {
+  font-size: 1.8rem;
+}
 .soltag.solhaut {
   background: #ffd23f;
   color: #7a0014;

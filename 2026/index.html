@@ -3,7 +3,7 @@
 <script>
 /* 🔢 VERSION DU SITE — à changer à CHAQUE modification, avec la même valeur dans version.json
    (l'appli compare les deux pour se recharger toute seule quand une nouvelle version est en ligne). */
-const APPV='1796768703';
+const APPV='1796769036';
 document.write('<script src="js/fichiers.js'+(location.protocol=='file:'?'':'?v='+APPV)+'"><\/script>');
 </script>
 <script>charger(FICHIERS.tete)</script>
@@ -28,7 +28,7 @@ document.write('<script src="js/fichiers.js'+(location.protocol=='file:'?'':'?v=
 <nav id="tabs" aria-label="Navigation">
  <button data-v="cal"><span>📅</span>Calendrier</button>
  <button data-v="puz"><span>🧩</span>Puzzle</button>
- <button data-v="shop"><span>🛍️</span>Boutique</button>
+ <button data-v="shop"><span>🛍️</span>Boutique<i class="bdg solbdg" id="sbdg" hidden>SOLDES</i></button>
  <button data-v="lab"><span>🧪</span>Labo<i class="bdg" id="lbdg" hidden>!</i></button>
  <button data-v="casino"><span>🎰</span>Casino</button>
  <button data-v="book"><span>📖</span>Album<i class="bdg" id="albdg" hidden>!</i></button>

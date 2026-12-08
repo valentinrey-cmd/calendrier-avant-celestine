@@ -3291,6 +3291,30 @@ canvas#fx {
   box-shadow: 0 0 0 2px #000a;
   animation: bdgp 1.2s ease-in-out infinite;
 }
+/* pastille « SOLDES » de l'onglet Boutique (soldes de Noël, js/boutique.js) */
+#tabs .solbdg {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  top: -6px;
+  width: auto;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 0.55rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #e8213f, #ff4d6a);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #ffd76a;
+  font-style: normal;
+  line-height: 1.4;
+  animation: solbdg 1.4s ease-in-out infinite;
+}
+@keyframes solbdg {
+  50% {
+    transform: translateX(-50%) rotate(-8deg) scale(1.15);
+  }
+}
 @keyframes bdgp {
   50% {
     transform: scale(1.25);

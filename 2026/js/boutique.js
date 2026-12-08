@@ -35,6 +35,39 @@ function solTemps() {
   return [z(Math.floor(t / 3600000)), z(Math.floor((t % 3600000) / 60000)), z(Math.floor((t % 60000) / 1000))];
 }
 const solCases = () => solTemps().map((x, i) => `<span class="solbx"><b>${x}</b><i>${['h', 'min', 's'][i]}</i></span>`).join('');
+// prévenir Célestine : pastille « SOLDES » sur l'onglet Boutique, et une fois par jour de soldes une fenêtre qui les annonce
+// (quand rien d'autre n'est ouvert : pas de scène, de fenêtre, de menu ni de jeu)
+function solOnglet() {
+  const b = document.getElementById('sbdg');
+  if (b) b.hidden = !soldes();
+  if (!soldes() || window.__solP) return;
+  const k = today().join('-');
+  if ((S.solVu || []).includes(k)) return;
+  window.__solP = 1;
+  let n = 0;
+  const essai = () => {
+    if (!soldes()) return (window.__solP = 0);
+    if (
+      document.getElementById('storyo') ||
+      $('#pop').innerHTML ||
+      document.getElementById('smo') ||
+      document.body.classList.contains('playing') ||
+      view == 'shop'
+    )
+      return ++n < 200 ? setTimeout(essai, 3000) : (window.__solP = 0);
+    S.solVu = [...(S.solVu || []), k];
+    save();
+    window.__solP = 0;
+    popup(
+      `<div class="solban solpop"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Dans la boutique · 48 h seulement</em></div><span class="soldeco">🎄</span></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solsuc"></div></div><p>Massage à <b>-50 %</b>, ciné à <b>-30 %</b>, escape game, Lego mystère… et un bon surprise qui n’existe que pendant les soldes 🙋</p><p class="muted" style="font-size:.85rem">Le patron est devenu fou. Ne lui dis pas.</p><button onclick="go('shop')">🛍️ Voir les soldes</button><button class="alt" onclick="closePop()">Plus tard</button>`
+    );
+    try {
+      SFX('perfect');
+    } catch (_) {}
+    slog('🏷️', 'Voit l’annonce des soldes de Noël');
+  };
+  setTimeout(essai, 5000);
+}
 // le compte à rebours et les « personnes qui regardent » bougent tout seuls tant que la boutique est affichée
 let solTic = 0;
 setInterval(() => {

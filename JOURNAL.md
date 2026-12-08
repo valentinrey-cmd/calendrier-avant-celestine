@@ -3,6 +3,12 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796769036
+- **Soldes de Noël : Célestine est prévenue.**
+  - Pastille rouge et dorée « SOLDES » (penchée, qui palpite) sur l'onglet 🛍️ Boutique pendant les soldes.
+  - Une fois par jour de soldes (le 9, puis le 10), une fenêtre les annonce dès que rien d'autre n'est ouvert (pas de scène, de fenêtre, de menu ni de jeu, et pas si elle est déjà dans la boutique) : mini-banderole « SOLDES DE NOËL » avec le compte à rebours, « Massage à -50 %, ciné à -30 %… et un bon surprise », « Le patron est devenu fou. Ne lui dis pas. », boutons « 🛍️ Voir les soldes » et « Plus tard ». Les jours déjà annoncés sont gardés dans le nouveau champ `S.solVu`. Le suivi reçoit « Voit l'annonce des soldes de Noël ».
+- Fichiers : `2026/js/boutique.js` (`solOnglet()`), `2026/js/interface.js` (appel dans `render()`), `2026/index.html` (pastille `#sbdg`), `2026/css/01-base.css`, `2026/css/02-mini-jeux.css`, `2026/js/langue-anglais.js`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796768703
 - **Soldes de Noël : nouvelle banderole et prix fou pour l'Écosse.**
   - Banderole refaite : bords en sucre d'orge, cadre doré, « Opération spéciale », grand titre doré « SOLDES DE NOËL », « Jusqu'à -50 % · 48 h seulement », petites étoiles qui scintillent, compte à rebours en cases blanches (heures, minutes, secondes, à la seconde près) et ruban qui défile en bas (« Le patron est devenu fou · Tout doit disparaître · Valentin n'a pas été consulté · Stocks très limités »).
