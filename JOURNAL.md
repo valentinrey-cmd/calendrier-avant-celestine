@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796763398
+- **Flèches en fuite (jour 9) : nouvelle texture de glace.** Chaque case d'une flèche gelée est un vrai bloc de glace : dégradé givré blanc-bleu, petites fissures, reflet en haut à gauche, léger halo bleu et un petit éclat qui scintille. Plus le gel est fort, plus la glace est opaque.
+- Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js` (`glacon()`, dégradés `agelG`), `2026/css/02-mini-jeux.css`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796761515
 - **Flèches en fuite (jour 9), suite des réglages de Valentin :**
   - **Un chrono par niveau :** 75 s, 110 s, puis 150 s. Il repart de zéro au début de chaque niveau.

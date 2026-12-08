@@ -329,7 +329,10 @@ GAMES.arrows = function (p, el, win, fail) {
       for (const [x, d] of t.cells) if (own[x] >= 0 && own[x] != k) return d;
       return 0;
     };
-    const glaceOp = g => Math.min(1, 0.45 + g * 0.13);
+    const glaceOp = g => Math.min(1, 0.55 + g * 0.09);
+    // un bloc de glace sur une case : dégradé givré, fissures, reflet et petit éclat qui scintille
+    const glacon = (x0, y0) =>
+      `<rect x="${x0 + 0.06}" y="${y0 + 0.06}" width=".88" height=".88" rx=".16"/><path class="agf" d="M${x0 + 0.22} ${y0 + 0.3} l.2 .14 l-.05 .22 M${x0 + 0.42} ${y0 + 0.44} l.24 -.08 M${x0 + 0.62} ${y0 + 0.2} l.1 .22 l.12 .04 M${x0 + 0.55} ${y0 + 0.66} l.18 .14"/><path class="agr" d="M${x0 + 0.17} ${y0 + 0.5} Q${x0 + 0.17} ${y0 + 0.17} ${x0 + 0.5} ${y0 + 0.16}"/><circle class="agx" cx="${x0 + 0.74}" cy="${y0 + 0.27}" r=".05"/>`;
     const tete = a =>
       `${a.rot ? '<circle class="rdisc" r=".44"/><path class="rarc" d="M.3 -.33 A.45 .45 0 0 1 .44 .1"/><path class="rarh" d="M.44 .22 L.33 .04 L.55 .05Z"/>' : ''}<path class="hd" d="${a.rot ? 'M0 -.3 L.24 .1 L-.24 .1Z' : 'M0 -.46 L.4 .06 L-.4 .06Z'}" transform="rotate(${a.d * 90})"/>`;
     const svg = AR.map((a, k) => {
@@ -344,7 +347,7 @@ GAMES.arrows = function (p, el, win, fail) {
             : a.ouvre != null
               ? `<g class="akey" transform="translate(${mx} ${my})"><circle r=".42" style="fill:${AR[a.ouvre].c}"/><text y=".03">🔑</text></g>`
               : '';
-      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel" style="opacity:${glaceOp(a.gel)}">${a.cells.map(i => `<rect x="${(i % n) + 0.08}" y="${Math.floor(i / n) + 0.08}" width=".84" height=".84" rx=".18"/>`).join('')}<g class="agn" transform="translate(${hx} ${hy})"><circle r=".36"/><text y=".03">${a.gel}</text></g></g>` : ''}</g>`;
+      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel" style="opacity:${glaceOp(a.gel)}">${a.cells.map(i => glacon(i % n, Math.floor(i / n))).join('')}<g class="agn" transform="translate(${hx} ${hy})"><circle r=".36"/><text y=".03">${a.gel}</text></g></g>` : ''}</g>`;
     }).join('');
     const spec = Object.entries(SP)
       .map(([i, s]) => {
@@ -364,7 +367,7 @@ GAMES.arrows = function (p, el, win, fail) {
     ]
       .filter(Boolean)
       .join('');
-    el.innerHTML = `<p class="center" id="arl"></p><div class="ashk" id="ashk"><div class="arw2 arsp" id="arw"><svg viewBox="-.15 -.15 ${n + 0.3} ${n + 0.3}" id="asv"><g id="arot"><g class="adots">${Array.from({ length: n * n }, (_, i) => (SP[i] ? '' : `<circle cx="${(i % n) + 0.5}" cy="${Math.floor(i / n) + 0.5}" r=".06"/>`)).join('')}</g>${spec}${
+    el.innerHTML = `<p class="center" id="arl"></p><div class="ashk" id="ashk"><div class="arw2 arsp" id="arw"><svg viewBox="-.15 -.15 ${n + 0.3} ${n + 0.3}" id="asv"><defs><linearGradient id="agelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#d4f1ff" stop-opacity=".85"/><stop offset=".7" stop-color="#8fd3ff" stop-opacity=".8"/><stop offset="1" stop-color="#e6f7ff" stop-opacity=".9"/></linearGradient><radialGradient id="agelR" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g id="arot"><g class="adots">${Array.from({ length: n * n }, (_, i) => (SP[i] ? '' : `<circle cx="${(i % n) + 0.5}" cy="${Math.floor(i / n) + 0.5}" r=".06"/>`)).join('')}</g>${spec}${
       EGA >= 0
         ? (() => {
             const a = AR[EGA],
