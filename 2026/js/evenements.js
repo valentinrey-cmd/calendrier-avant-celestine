@@ -27,6 +27,23 @@ function evt(id) {
   return !E.h || (evHeure() >= E.h[0] && evHeure() < E.h[1]);
 }
 const evJour = () => today().join('-');
+// couleurs de chaque événement (dégradé de l'en-tête des fenêtres et des bandeaux)
+const EVTH = {
+  neige: ['#0d3b66', '#5fb6e6', '#e8f6ff'],
+  casino: ['#3a1260', '#c27a1e', '#ffe3a3'],
+  vacances: ['#0b4f7c', '#2bb5d6', '#fff1c2'],
+  marche: ['#123d2e', '#a3182c', '#ffe3a3'],
+  de: ['#1d1450', '#4a7dff', '#e3e9ff'],
+  piege: ['#4a0a16', '#d1364a', '#ffd9de'],
+  panne: ['#0b0b12', '#3a3550', '#ffe9a0']
+};
+const evTh = k => `--ea:${EVTH[k][0]};--eb:${EVTH[k][1]};--ec:${EVTH[k][2]}`;
+// une fenêtre d'événement : en-tête en dégradé avec un grand pictogramme, petit bandeau « événement spécial », titre, texte, boutons
+const evCarte = (k, ic, t, x, bt, kick) =>
+  `<div class="evc" style="${evTh(k)}"><div class="evc-hd"><span class="evc-k">${kick || 'Événement spécial · aujourd’hui seulement'}</span><i class="evc-st s1">✦</i><i class="evc-st s2">✦</i><i class="evc-st s3">✦</i><span class="evc-ic">${ic}</span></div><div class="evc-bd"><h2 class="evc-t">${t}</h2><div class="evc-x">${x}</div><div class="evc-bt">${bt}</div></div></div>`;
+// un bandeau en haut d'un écran (boutique, casino)
+const evBandeau = (k, ic, t, x, plus) =>
+  `<div class="evban" style="${evTh(k)}"><span class="evban-ic">${ic}</span><div class="evban-tx"><b>${t}</b><small>${x}</small></div>${plus || ''}</div>`;
 const evLibre = () =>
   !(
     document.getElementById('storyo') ||
@@ -38,26 +55,27 @@ const evLibre = () =>
   );
 
 /* ----- annonces (une fois par événement) ----- */
+const EVIC = { neige: '❄️', casino: '🍸', vacances: '📧', marche: '🎄' };
 const EVANN = {
   neige: [
-    '❄️ Tempête de neige !',
+    'Tempête de neige !',
     'Cette nuit, il a neigé sur le calendrier : toutes les cases sont sous la neige. <b>Touche une case pour la déneiger</b> (ou frotte-la avec la souris).<br>Une des cases cache un cadeau 🎁…',
     '❄️ Au boulot !'
   ],
   casino: [
-    '🍸 Happy Hour au casino !',
+    'Happy Hour au casino',
     'Aujourd’hui seulement, le casino ouvre en avant-première : <b>tous les gains sont doublés</b>, à la roulette, à la machine à sous et à la roue de la chance.<br>Et Pépin a perdu la clé de son coffre… <b>1 essai gratuit</b> 🔑',
     '🎰 J’y vais !',
     'casino'
   ],
   vacances: [
-    '📧 Réponse automatique',
-    '<i>Bonjour,<br>Valentin est actuellement <b>absent</b> (vacances bien méritées 🏖️) et reviendra demain.<br>Pour toute urgence, la boutique est tenue par le <b>brigadier Gérald</b>.<br>Attention : il ne connaît pas les prix.<br>Cordialement, le répondeur.</i>',
+    'Réponse automatique',
+    '<div class="evmail"><div class="evmail-h"><b>De :</b> Valentin<br><b>Objet :</b> Absent du bureau 🏖️</div>Bonjour,<br><br>Valentin est actuellement <b>absent</b> (vacances bien méritées) et reviendra demain.<br>Pour toute urgence, la boutique est tenue par le <b>brigadier Gérald</b>.<br><br><i>Attention : il ne connaît pas les prix.</i><br><br>Cordialement,<br>le répondeur</div>',
     '🛍️ Voir la boutique de Gérald',
     'shop'
   ],
   marche: [
-    '🎄 Le Marché de Noël est arrivé !',
+    'Le Marché de Noël est arrivé !',
     'Pour une seule journée, un petit chalet s’installe dans la boutique avec <b>3 décorations rares</b> : une aurore boréale, une guirlande lumineuse et le traîneau du Père Noël.<br>Demain, le chalet repart…',
     '🛍️ Aller au marché',
     'shop'
@@ -78,12 +96,18 @@ function evAnnonces() {
     evAttend = 0;
     const [t, x, b, ou] = EVANN[id];
     popup(
-      `<div class="evpop ev-${id}"><h2>${t}</h2><p>${x}</p><button onclick="${ou ? `go('${ou}')` : 'closePop()'}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}</div>`
+      evCarte(
+        id,
+        EVIC[id],
+        t,
+        id == 'vacances' ? x : `<p>${x}</p>`,
+        `<button onclick="${ou ? `go('${ou}')` : 'closePop()'}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}`
+      )
     );
     try {
       SFX('perfect');
     } catch (_) {}
-    slog('🎉', 'Événement spécial : ' + t.replace(/<[^>]+>/g, ''));
+    slog('🎉', 'Événement spécial : ' + EVIC[id] + ' ' + t);
   };
   setTimeout(essai, 4500);
 }
@@ -102,7 +126,7 @@ function evNeigeCal() {
   document.querySelectorAll('main .cal .day').forEach((b, i) => {
     const d = i + 1,
       v = evNzNiv(d);
-    if (v > 0) b.insertAdjacentHTML('beforeend', `<span class="evnz" data-d="${d}" style="opacity:${v / 3}"><i>❄️</i></span>`);
+    if (v > 0) b.insertAdjacentHTML('beforeend', `<span class="evnz" data-d="${d}" style="opacity:${v / 3}"><i class="evnz-b"></i><i class="evnz-p">❄</i></span>`);
   });
   const c = document.querySelector('main .cal');
   if (c && !c.dataset.nz) {
@@ -134,6 +158,18 @@ function evNzPelle(d) {
     SFX('tap');
   } catch (_) {}
   if (el) {
+    // petite gerbe de neige qui s'envole du coup de pelle
+    const b = el.parentNode;
+    for (let q = 0; q < 7; q++) {
+      const f = document.createElement('i');
+      f.className = 'evpouf';
+      f.style.left = 20 + Math.random() * 60 + '%';
+      f.style.top = 20 + Math.random() * 50 + '%';
+      f.style.setProperty('--dx', (Math.random() - 0.5) * 70 + 'px');
+      f.style.setProperty('--dy', -20 - Math.random() * 45 + 'px');
+      b.appendChild(f);
+      setTimeout(() => f.remove(), 700);
+    }
     el.style.opacity = (v - 1) / 3;
     el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 220 });
     if (v - 1 <= 0) setTimeout(() => el.remove(), 250);
@@ -143,7 +179,14 @@ function evNzPelle(d) {
     save();
     setTimeout(() => {
       popup(
-        `<div class="evpop"><h2>🎁 Il y avait un cadeau sous la neige !</h2><p style="font-size:3rem;margin:.1em 0">🎁</p><p>Sous la case ${d}, tu trouves <b>30 ⭐</b> bien au chaud.</p><button onclick="closePop()">Merci la neige ❄️</button></div>`
+        evCarte(
+          'neige',
+          '🎁',
+          'Un cadeau sous la neige !',
+          `<p>Sous la case ${d}, tu trouves un petit paquet bien au chaud.</p><div class="evgain">+30 ⭐</div>`,
+          '<button onclick="closePop()">Merci la neige ❄️</button>',
+          'Tempête de neige'
+        )
       );
       award(30, 'cadeau sous la neige');
       confetti();
@@ -173,22 +216,37 @@ function evFlocons() {
 const evCasinoX = () => (evt('casino') ? 2 : 1);
 function evCasinoBan() {
   if (!evt('casino')) return '';
-  return `<div class="evban evcas"><b>🍸 HAPPY HOUR · GAINS ×2</b><small>Aujourd’hui seulement · Pépin a perdu la clé du coffre</small>${S.evJack ? '' : `<button class="sm" onclick="evCoffre()">🔑 Ouvrir le coffre de Pépin (gratuit)</button>`}</div>`;
+  return evBandeau(
+    'casino',
+    '🍸',
+    'Happy Hour · gains ×2',
+    'Aujourd’hui seulement · Pépin a perdu la clé de son coffre',
+    S.evJack ? '<span class="evban-ok">Coffre ouvert ✓</span>' : `<button class="sm" onclick="evCoffre()">🔑 Coffre de Pépin</button>`
+  );
 }
 function evCoffre() {
   if (S.evJack || !evt('casino')) return;
   S.evJack = evJour();
   const g = [60, 80, 100, 150][Math.floor(Math.random() * 4)];
   save();
-  popup(`<div class="evpop"><h2>🔐 Le coffre de Pépin</h2><div class="evcof" id="evcof">🔐</div><p id="evcoft">Ça force… ça force…</p></div>`);
+  popup(
+    evCarte(
+      'casino',
+      '🔐',
+      'Le coffre de Pépin',
+      `<div class="evsafe" id="evcof"><div class="evsafe-in">💰</div><div class="evsafe-door"><i class="evsafe-dial"></i><i class="evsafe-h"></i></div></div><p id="evcoft" class="muted">Ça force… ça force…</p>`,
+      '',
+      'Happy Hour'
+    )
+  );
   try {
     SFX('tap');
   } catch (_) {}
   setTimeout(() => {
     const c = document.getElementById('evcof');
-    if (c) c.textContent = '💰';
+    if (c) c.classList.add('ouvert');
     const t = document.getElementById('evcoft');
-    if (t) t.outerHTML = `<p>Le coffre s'ouvre : <b>+${g} ⭐</b> !<br><small class="muted">Ne dis rien à Pépin.</small></p><button onclick="closePop();casinoView()">Merci Pépin 🤫</button>`;
+    if (t) t.outerHTML = `<div class="evgain">+${g} ⭐</div><p class="muted">Ne dis rien à Pépin.</p><div class="evc-bt"><button onclick="closePop();casinoView()">Merci Pépin 🤫</button></div>`;
     S.pts += g;
     save();
     hdr();
@@ -214,7 +272,8 @@ function evPanneMaj() {
   if (!o) {
     o = document.createElement('div');
     o.id = 'evpanne';
-    o.innerHTML = '<div class="evnoir"></div><button id="evsw" aria-label="Interrupteur"><i></i></button>';
+    o.innerHTML =
+      '<div class="evnoir"></div><button id="evsw" aria-label="Interrupteur"><b></b><b></b><i></i></button><div class="evpanne-aide">🔦 Promène ta lampe pour trouver l’interrupteur</div>';
     document.body.appendChild(o);
     // l'interrupteur se cache à un endroit différent chaque soir (ou presque)
     const sw = o.querySelector('#evsw'),
@@ -291,12 +350,12 @@ function evGerald(x) {
 }
 const evBoutiqueBan = () =>
   (evt('vacances')
-    ? '<div class="evban evvac"><b>🏖️ Valentin est en vacances</b><small>Aujourd’hui, la boutique est tenue par le brigadier Gérald. Il ne connaît pas les prix.</small></div>'
+    ? evBandeau('vacances', '🏖️', 'Valentin est en vacances', 'Aujourd’hui, la boutique est tenue par le brigadier Gérald. Il ne connaît pas les prix.')
     : '') +
   (evDePrix() < 1
-    ? '<div class="evban evde"><b>🎲 Le dé du destin : -30 % sur les bons</b><small>Toute la journée</small></div>'
+    ? evBandeau('de', '🎲', 'Dé du destin : -30 % sur les bons', 'Toute la journée')
     : evDePrix() > 1
-      ? '<div class="evban evde piege"><b>🎲 Le dé du destin : prix doublés</b><small>Jusqu’à ton prochain achat… courage</small></div>'
+      ? evBandeau('piege', '🎲', 'Dé du destin : prix doublés', 'Jusqu’à ton prochain achat… courage')
       : '');
 
 /* ----- 🎲 le dé du destin ----- */
@@ -326,11 +385,20 @@ function evDeOffre() {
     if (!evLibre()) return ++n < 200 ? setTimeout(essai, 3000) : (window.__evDe = 0);
     window.__evDe = 0;
     popup(
-      `<div class="evpop"><h2>🎲 Le dé du destin</h2><p>Aujourd’hui, c’est le dé qui décide de ta journée. 3 faces porte-bonheur… et 3 faces pièges.</p><div class="evde" id="evde">🎲</div><p id="evdet" class="muted">Tu n’as droit qu’à un seul lancer.</p><button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button></div>`
+      evCarte(
+        'de',
+        '🎲',
+        'Le dé du destin',
+        `<p>Aujourd’hui, c’est le dé qui décide de ta journée : 3 faces porte-bonheur… et 3 faces pièges.</p><div class="evde" id="evde">${evPips(5)}</div><div class="evdel">${EVDE.map(([ic, , b]) => `<span class="${b ? 'eok' : 'pg'}">${ic}</span>`).join('')}</div><p id="evdet" class="muted">Tu n’as droit qu’à un seul lancer.</p>`,
+        '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>'
+      )
     );
   };
   setTimeout(essai, 4500);
 }
+// une face de dé avec ses points (1 à 6)
+const EVPIP = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const evPips = n => `<div class="evdf">${Array.from({ length: 9 }, (_, i) => `<i class="${EVPIP[n].includes(i) ? 'on' : ''}"></i>`).join('')}</div>`;
 function evDeLance() {
   if (evDeF()) return;
   const f = Math.floor(Math.random() * 6);
@@ -340,8 +408,9 @@ function evDeLance() {
   if (b) b.disabled = true;
   const de = document.getElementById('evde');
   let i = 0;
+  if (de) de.classList.add('roule');
   const tic = setInterval(() => {
-    if (de) de.textContent = EVDE[i++ % 6][0];
+    if (de) de.innerHTML = evPips((i++ % 6) + 1);
     try {
       SFX('tap');
     } catch (_) {}
@@ -350,11 +419,13 @@ function evDeLance() {
     clearInterval(tic);
     const [ic, t, bon] = EVDE[f];
     if (de) {
-      de.textContent = ic;
-      de.classList.add(bon ? 'bon' : 'piege');
+      de.classList.remove('roule');
+      de.innerHTML = evPips(f + 1);
+      de.classList.add(bon ? 'eok' : 'piege');
     }
+    document.querySelectorAll('.evdel span').forEach((e, k) => e.classList.toggle('sel', k == f));
     const p = document.getElementById('evdet');
-    if (p) p.outerHTML = `<p class="evder"><b>${t}</b></p>`;
+    if (p) p.outerHTML = `<div class="evres ${bon ? 'eok' : 'piege'}"><span class="evres-ic">${ic}</span><div><small>${bon ? 'Porte-bonheur' : 'Piège'}</small><b>${t}</b></div></div>`;
     if (b) b.outerHTML = `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`;
     if (f == 2) award(40, 'dé du destin 🎁');
     if (f == 3) {

@@ -3,6 +3,20 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 9 décembre 2026 · version 1796771764
+- **Événements spéciaux : tout le graphisme refait, plus professionnel.**
+  - Fenêtres d'événement (`evCarte()`) : en-tête en dégradé aux couleurs de l'événement (`EVTH`), petit bandeau « Événement spécial · aujourd'hui seulement », étoiles qui scintillent, grand pictogramme dans un médaillon, titre en serif, gains dans une pastille dorée (`.evgain`).
+  - Bandeaux des écrans (`evBandeau()`) : pictogramme rond, titre, sous-titre, bouton intégré (Happy Hour, Valentin en vacances, dé du destin).
+  - Réponse automatique de Valentin présentée comme un vrai mail (De / Objet).
+  - Dé du destin : vrai dé à points qui roule, les 6 faces affichées (3 vertes, 3 rouges), la face tirée mise en avant et une carte « Porte-bonheur » / « Piège ».
+  - Coffre de Pépin : coffre-fort dessiné, la molette tourne puis la porte s'ouvre sur le sac d'or.
+  - Tempête de neige : neige plus réaliste sur les cases (relief, grains), petite gerbe de neige à chaque coup de pelle.
+  - Panne de courant : lampe torche à lumière chaude, interrupteur avec vis, aide « Promène ta lampe… » en bas de l'écran.
+  - Marché de Noël : chalet avec toit en bois enneigé et guirlande, articles marqués « Édition limitée ».
+  - Boutique de Gérald : étiquette « ✍️ Étiquette de Gérald » et prix réécrits à la main.
+- **Soldes : le bon « Une soirée où Valentin dit oui à tout » est remplacé par 🥐 « Un petit-déjeuner au lit » (90 ⭐)** (demande de Valentin).
+- Fichiers : `2026/js/evenements.js`, `2026/js/boutique.js`, `2026/css/12-gags.css`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796770261
 - **Dé du destin : le piège « prix doublés » dure jusqu'au prochain achat** (et plus 1 heure, qu'il suffisait d'attendre). Le premier bon acheté au prix double arrête le piège (`S.evDe.paye`).
 - Fichiers : `2026/js/evenements.js`, `2026/js/boutique.js`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.

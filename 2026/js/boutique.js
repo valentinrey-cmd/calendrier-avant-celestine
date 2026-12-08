@@ -17,7 +17,7 @@ const SOLDES = {
     resto: { pepin: 1, tag: 'Prix négocié par Pépin', d: 'Il a essayé' }
   },
   ecosse: { avant: '9 999', prix: '999 999', tag: '+9 900 %', d: 'Prix spécial soldes · paiement par carte' },
-  extra: { id: 'ouitout', ic: '🙋', n: 'Une soirée où Valentin dit oui à tout', p: 120, tag: 'Seulement pendant les soldes' }
+  extra: { id: 'petitdej', ic: '🥐', n: 'Un petit-déjeuner au lit', p: 90, tag: 'Seulement pendant les soldes' }
 };
 const solDate = () => {
   const [y, m, d] = today();
@@ -67,7 +67,7 @@ function solOnglet() {
     save();
     window.__solP = 0;
     popup(
-      `<div class="solban solpop"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Dans la boutique · 48 h seulement</em></div><span class="soldeco">🎄</span></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solsuc"></div></div><p>Massage à <b>-50 %</b>, ciné à <b>-30 %</b>, escape game, Lego mystère… et un bon surprise qui n’existe que pendant les soldes 🙋</p><p class="muted" style="font-size:.85rem">Le patron est devenu fou. Ne lui dis pas.</p><button onclick="go('shop')">🛍️ Voir les soldes</button><button class="alt" onclick="closePop()">Plus tard</button>`
+      `<div class="solban solpop"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Dans la boutique · 48 h seulement</em></div><span class="soldeco">🎄</span></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solsuc"></div></div><p>Massage à <b>-50 %</b>, ciné à <b>-30 %</b>, escape game, Lego mystère… et un bon surprise qui n’existe que pendant les soldes 🥐</p><p class="muted" style="font-size:.85rem">Le patron est devenu fou. Ne lui dis pas.</p><button onclick="go('shop')">🛍️ Voir les soldes</button><button class="alt" onclick="closePop()">Plus tard</button>`
     );
     try {
       SFX('perfect');
@@ -104,7 +104,7 @@ function shopView() {
       : x.k == 'bon' && x.id == 'gouter' && soldes()
         ? 'Réapprovisionné : plus que 1 en stock !'
         : x.k == 'bon' && typeof evt == 'function' && evt('vacances')
-          ? `<span class="soltag evger">Gérald</span>${esc(evGerald(x).note)}`
+          ? `<span class="soltag evger">✍️ Étiquette de Gérald</span>${esc(evGerald(x).note)}`
           : esc(x.d || 'Bon à échanger avec moi');
     const bt =
       so && so.p && so != SOLDES.extra
@@ -112,7 +112,7 @@ function shopView() {
         : so && so.pepin
           ? `<s>${x.p}</s> <span class="solpep">${x.p}</span> ⭐`
           : x.k == 'bon' && px != x.p
-            ? `<s>${x.p}</s> ${px} ⭐`
+            ? `<s>${x.p}</s> ${typeof evt == 'function' && evt('vacances') ? `<span class="solpep">${px}</span>` : px} ⭐`
             : `${px} ⭐`;
     return `<div class="item${so ? ' solon' : ''}"><div class="ic">${x.ic}</div><div class="tx"><b>${esc(x.n)}</b><small>${sous}${cnt ? ` · tu en as ${cnt}` : ''}</small></div>${lk ? `<button class="alt sm" disabled>🔒 Jour ${x.day}</button>` : own ? `<button class="sm deco ${S[x.id] !== false ? '' : 'alt'}" onclick="togDeco('${x.id}')" aria-pressed="${S[x.id] !== false}">${S[x.id] !== false ? '✓ Activé' : 'Désactivé'}</button>` : `<button class="sm" ${S.pts < px ? 'disabled' : ''} onclick="buy('${x.id}')">${bt}</button>`}</div>`;
   };
@@ -125,7 +125,7 @@ function shopView() {
  ${typeof evBoutiqueBan == 'function' ? evBoutiqueBan() : ''}
  ${
    typeof evMarcheItems == 'function' && evMarcheItems().length
-     ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · aujourd’hui seulement' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? '<div class="evban evmar"><b>🎄 Le chalet du Marché de Noël</b><small>3 décorations rares, en vente aujourd’hui seulement. Une fois achetées, elles restent à toi.</small></div>' : ''}<div class="shop">${evMarcheItems().map(it).join('')}</div>`
+     ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · aujourd’hui seulement' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? `<div class="evchalet"><div class="evchalet-toit"></div><div class="evchalet-lum">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div>${evBandeau('marche', '🎄', 'Le chalet du Marché de Noël', '3 décorations rares, en vente aujourd’hui seulement. Une fois achetées, elles restent à toi.')}</div>` : ''}<div class="shop evmarche">${evMarcheItems().map(it).join('')}</div>`
      : ''
  }
  <h2>💌 Bons à échanger avec moi</h2><div class="shop">${(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons).map(b => it({ ...b, k: 'bon' })).join('')}</div>

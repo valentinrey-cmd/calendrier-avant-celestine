@@ -158,7 +158,7 @@ window.TRADUCTIONS_EN = {
   'Bombe sucrée': 'Sugar bomb',
   'Bon :': 'Good:',
   'Bon ajouté dans tes Trésors 💌': 'Voucher added to your Treasures 💌',
-  'Une soirée où Valentin dit oui à tout': 'An evening where Valentin says yes to everything',
+  'Un petit-déjeuner au lit': 'Breakfast in bed',
   'Seulement pendant les soldes': 'Only during the sale',
   'Offre limitée : les mains de Valentin fatiguent vite': "Limited offer: Valentin's hands get tired quickly",
   'On ne pourra pas dire qu’on n’a pas fait d’effort': "Nobody can say we didn't make an effort",
