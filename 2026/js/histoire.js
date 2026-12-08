@@ -786,3 +786,26 @@ Object.assign(STORY, {
     ]
   }
 });
+// 👶 événement spécial du lundi 21 décembre (js/evenements.js) : Pépin a un « imprévu », son fils le remplace
+Object.assign(STORY, {
+  bebe: {
+    t: 'Imprévu au commissariat',
+    sc: 'pole',
+    l: [
+      ['n', 'Lundi 21 décembre. Commissariat du 8e arrondissement, 8 h 02.', { fx: 'ein' }],
+      ['e', 'Ah, Célestine ! Mauvaise nouvelle : j’ai un imprévu. Une réunion très importante avec le commissaire. Très, très importante. 📋'],
+      ['c', 'Une réunion… avec une serviette de plage sous le bras ? 🏖️', { fx: 'cin' }],
+      ['e', 'C’est… un dossier. Bref. Je ne peux pas vous laisser seule sur l’enquête, alors j’ai demandé à mon fils de me remplacer aujourd’hui.'],
+      ['c', 'Votre fils ? Il a quel âge ?'],
+      ['e', 'Il est très mature pour son âge. Je file ! Bon courage… à tous les deux. 🏃', { fx: 'eout' }],
+      ['n', 'La porte claque. Quelques secondes plus tard, un tout petit lieutenant entre en trottinant.', { fx: ['fils', 'ein'] }],
+      ['e', 'Bonzour madame la détective ! Moi c’est Pépin zunior. Z’ai trois ans et demi. 🍼'],
+      ['c', '…Bonjour. Tu… tu remplaces ton papa ?'],
+      ['e', 'Voui ! Papa il a dit que ze suis le sef auzourd’hui. Alors tout le monde il parle comme moi. C’est la loi. 👶'],
+      ['c', 'Tout le monde ?'],
+      ['e', 'Tout le calendwier ! Les boutons, la boutique, tout ! Et si t’es saze, peut-être ze te donne un bonbon. 🍬', { fx: 'pop:🍬' }],
+      ['c', 'Bon. Ça va être une longue journée…'],
+      ['e', 'Aweuh ! On commence l’enquête ? Ze veux zouer avec les menottes ! 👮']
+    ]
+  }
+});

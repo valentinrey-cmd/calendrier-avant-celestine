@@ -1060,6 +1060,7 @@ function storyCheck() {
     } catch (_) {}
     const C = [
       ['pro', true],
+      ['bebe', typeof evt == 'function' && evt('bebe')],
       ['fiche', op.includes(1)],
       ['lab', op.includes(3)],
       ['s5', op.includes(5)],

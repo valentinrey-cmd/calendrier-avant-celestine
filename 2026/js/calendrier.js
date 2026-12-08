@@ -48,6 +48,7 @@ function calView() {
      dn = S.days[d] && S.days[d].done;
    return `<button class="day ${o ? 'done' : ok ? 'ok' : 'lock'}" style="${o ? pcs(S.map[i]) : ''}" aria-label="Jour ${d}${o ? ', ouvert' : ok ? ', disponible' : ', verrouillé'}" onclick="tapDay(${d})">${o || ok ? d : '🔒'}${D.ev && (o || ok) ? `<span class="ev">${D.ev}</span>` : ''}${o ? `<span class="ck">${dn ? (S.days[d].lost ? '😢' : '✅') : '⏳'}</span>` : ''}${bossCfg(d) ? `<span class="bsb ${(S.boss || {})[d] ? 'won' : ''}" title="Boss">${(S.boss || {})[d] ? '🏆' : '👹'}</span>` : ''}</button>`;
  }).join('')}</div>`;
+  if (typeof evNeigeCal == 'function') evNeigeCal();
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const JK = {
@@ -84,6 +85,7 @@ const JK = {
 };
 let lockT = { d: 0, n: 0 };
 function tapDay(d) {
+  if (typeof evNeigeTap == 'function' && evNeigeTap(d)) return; // tempête de neige : la case se déneige d'abord
   if (!avail(d)) {
     SFX('bad');
     if (d > unl()) {

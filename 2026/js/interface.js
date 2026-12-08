@@ -28,6 +28,7 @@ function lvl() {
 }
 function award(n, why) {
   if (n <= 0) return;
+  if (typeof evMult == 'function') n = Math.round(n * evMult()); // dé du destin : points ×3 (js/evenements.js)
   S.pts += n;
   S.earned += n;
   try {
@@ -152,6 +153,7 @@ function render() {
   })[view]();
   if (typeof updBadge == 'function') updBadge();
   if (typeof solOnglet == 'function') solOnglet();
+  if (typeof evRender == 'function') evRender();
   clearTimeout(window.__stT);
   window.__stT = setTimeout(storyCheck, 1200);
 }

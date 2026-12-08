@@ -23,7 +23,7 @@ function spin() {
       const r = WHEEL[k];
       if (r === Math.min(...WHEEL.filter(v => typeof v == 'number')))
         setTimeout(() => toast('La roue a été truquée par Valentin. Toutes nos excuses. (Non.)'), 1800);
-      if (typeof r == 'number') award(r, 'roue de la chance');
+      if (typeof r == 'number') award(r * (typeof evCasinoX == 'function' ? evCasinoX() : 1), 'roue de la chance');
       else if (r == 's15' || r == 's30') {
         S.scr += +r.slice(1);
         save();
@@ -39,7 +39,7 @@ function spin() {
         toast(r == 'hint' ? '+1 💡 Indice' : '+1 🃏 Joker');
       }
       $('#spin').outerHTML =
-        `<p><b>${typeof r == 'number' ? '+' + r + ' ⭐' : r == 'hint' ? 'Un indice 💡' : r == 'joker' ? 'Un joker 🃏' : r == 'gem' ? 'Une gemme 💎 !' : '+' + r.slice(1) + ' 🔩'}</b></p><button onclick="go('cal')">Super !</button>`;
+        `<p><b>${typeof r == 'number' ? '+' + r * (typeof evCasinoX == 'function' ? evCasinoX() : 1) + ' ⭐' : r == 'hint' ? 'Un indice 💡' : r == 'joker' ? 'Un joker 🃏' : r == 'gem' ? 'Une gemme 💎 !' : '+' + r.slice(1) + ' 🔩'}</b></p><button onclick="go('cal')">Super !</button>`;
     },
     rm ? 300 : 3400
   );
@@ -122,7 +122,7 @@ function casinoView() {
       $('#app').appendChild(p);
     }
   }, 0);
-  if (!feat(14)) {
+  if (!feat(14) && !(typeof evt == 'function' && evt('casino'))) {
     app.innerHTML = `<h1>Casino</h1><div class="panel center"><p style="font-size:2.5rem;margin:0">🔒</p><p>Le casino ouvre avec la case du 14 décembre.</p></div>`;
     return;
   }
@@ -132,7 +132,7 @@ function casinoView() {
   }
   if (!(S.inv.jeton > 0)) cJet = false;
   const can = S.pts >= 5 || cJet;
-  app.innerHTML = `<h1>🎰 Casino</h1>
+  app.innerHTML = `<h1>🎰 Casino</h1>${typeof evCasinoBan == 'function' ? evCasinoBan() : ''}
  <div class="panel center csn"><div class="csolde">Ton solde <b>⭐ ${S.pts}</b></div>
   <div class="cgames"><button class="${cGame == 'roue' ? '' : 'alt'} sm" onclick="if(!cBusy){cGame='roue';casinoView()}">🎡 Roulette</button><button class="${cGame == 'slot' ? '' : 'alt'} sm" onclick="if(!cBusy){cGame='slot';casinoView()}">🎰 Machine à sous</button></div>
   <div class="cbet"><span>Ta mise</span><div class="cchips">${[5, 10, 25, 50, 100].map(v => `<button class="chip ${cBet == v ? 'on' : ''}" ${S.pts < v ? 'disabled' : ''} onclick="cSet(${v})">${v}</button>`).join('')}<button class="chip allin ${cBet == S.pts && S.pts > 100 ? 'on' : ''}" ${S.pts < 5 ? 'disabled' : ''} onclick="cSet(S.pts)">Tapis</button></div>
@@ -180,7 +180,7 @@ function cTake() {
   return b;
 }
 function cWin(b, m, label) {
-  const g = Math.round(b * m);
+  const g = Math.round(b * m * (typeof evCasinoX == 'function' ? evCasinoX() : 1)); // Happy Hour : gains ×2
   cBusy = false;
   if (g > 0) {
     S.pts += g;

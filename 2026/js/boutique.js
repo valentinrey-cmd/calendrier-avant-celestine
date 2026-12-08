@@ -28,7 +28,15 @@ const soldes = () => solDate() >= SOLDES.du && solDate() <= SOLDES.au;
 const gouterAchete = () => S.bons.some(b => b.id == 'gouter' && b.at >= new Date('2026-12-10T00:00:00+01:00').getTime());
 const gouterRupture = () => soldes() && (solDate() < 20261210 || gouterAchete());
 const bonDe = id => CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.extra.id == id ? SOLDES.extra : null);
-const prix = x => (x.k == 'bon' && soldes() && SOLDES.bons[x.id] && SOLDES.bons[x.id].p) || x.p;
+const prix = x => {
+  let p = (x.k == 'bon' && soldes() && SOLDES.bons[x.id] && SOLDES.bons[x.id].p) || x.p;
+  // événements spéciaux (js/evenements.js) : Valentin en vacances (prix de Gérald), dé du destin (-30 % ou ×2)
+  if (x.k == 'bon' && typeof evt == 'function') {
+    if (evt('vacances')) p = evGerald(x).p;
+    p = Math.max(1, Math.round(p * evDePrix()));
+  }
+  return p;
+};
 function solTemps() {
   const t = Math.max(0, new Date(SOLDES.fin) - Date.now()),
     z = x => String(x).padStart(2, '0');
@@ -95,14 +103,29 @@ function shopView() {
       ? `${so.tag ? `<span class="soltag">${esc(so.tag)}</span>` : ''}${so.d ? esc(so.d) : ''}${so.vu ? `Plus que 1 en stock ! 🔥 <span id="solvu" class="solvu">${8 + Math.floor(Math.random() * 8)}</span> personnes regardent cet article` : ''}`
       : x.k == 'bon' && x.id == 'gouter' && soldes()
         ? 'Réapprovisionné : plus que 1 en stock !'
-        : esc(x.d || 'Bon à échanger avec moi');
-    const bt = so && so.p && so != SOLDES.extra ? `<s>${x.p}</s> ${px} ⭐` : so && so.pepin ? `<s>${x.p}</s> <span class="solpep">${x.p}</span> ⭐` : `${px} ⭐`;
+        : x.k == 'bon' && typeof evt == 'function' && evt('vacances')
+          ? `<span class="soltag evger">Gérald</span>${esc(evGerald(x).note)}`
+          : esc(x.d || 'Bon à échanger avec moi');
+    const bt =
+      so && so.p && so != SOLDES.extra
+        ? `<s>${x.p}</s> ${px} ⭐`
+        : so && so.pepin
+          ? `<s>${x.p}</s> <span class="solpep">${x.p}</span> ⭐`
+          : x.k == 'bon' && px != x.p
+            ? `<s>${x.p}</s> ${px} ⭐`
+            : `${px} ⭐`;
     return `<div class="item${so ? ' solon' : ''}"><div class="ic">${x.ic}</div><div class="tx"><b>${esc(x.n)}</b><small>${sous}${cnt ? ` · tu en as ${cnt}` : ''}</small></div>${lk ? `<button class="alt sm" disabled>🔒 Jour ${x.day}</button>` : own ? `<button class="sm deco ${S[x.id] !== false ? '' : 'alt'}" onclick="togDeco('${x.id}')" aria-pressed="${S[x.id] !== false}">${S[x.id] !== false ? '✓ Activé' : 'Désactivé'}</button>` : `<button class="sm" ${S.pts < px ? 'disabled' : ''} onclick="buy('${x.id}')">${bt}</button>`}</div>`;
   };
   app.innerHTML = `<h1>Boutique</h1><p class="center">Tu as <b>${S.pts} ⭐</b> à dépenser.</p>
  ${
    soldes()
      ? `<div class="solban"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Jusqu’à -50 % · 48 h seulement</em></div><span class="soldeco">🎄</span><i class="solet" style="left:14%;top:22%">✦</i><i class="solet" style="left:83%;top:18%;animation-delay:-.8s">✦</i><i class="solet" style="left:76%;top:70%;animation-delay:-1.5s">✦</i><i class="solet" style="left:22%;top:72%;animation-delay:-2.1s">✦</i></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solmq"><span>Le patron est devenu fou · Tout doit disparaître · Valentin n’a pas été consulté · Stocks très limités · </span><span>Le patron est devenu fou · Tout doit disparaître · Valentin n’a pas été consulté · Stocks très limités · </span></div><div class="solsuc"></div></div>`
+     : ''
+ }
+ ${typeof evBoutiqueBan == 'function' ? evBoutiqueBan() : ''}
+ ${
+   typeof evMarcheItems == 'function' && evMarcheItems().length
+     ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · aujourd’hui seulement' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? '<div class="evban evmar"><b>🎄 Le chalet du Marché de Noël</b><small>3 décorations rares, en vente aujourd’hui seulement. Une fois achetées, elles restent à toi.</small></div>' : ''}<div class="shop">${evMarcheItems().map(it).join('')}</div>`
      : ''
  }
  <h2>💌 Bons à échanger avec moi</h2><div class="shop">${(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons).map(b => it({ ...b, k: 'bon' })).join('')}</div>

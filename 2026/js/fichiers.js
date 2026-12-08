@@ -71,6 +71,7 @@ const FICHIERS = {
     'js/jeux/j24-puzzle-final.js',
     'js/roue-casino.js',
     'js/boutique.js',
+    'js/evenements.js',
     'js/playlist-voix.js',
     'js/aide-calendrier.js',
     'js/pickpocket.js',

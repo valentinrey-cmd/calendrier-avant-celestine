@@ -799,7 +799,11 @@ const SHOP = [
     p: 200,
     k: 'own'
   },
-  { id: 'jeton', ic: '🎟️', n: 'Jeton de casino', d: 'Une mise gratuite de 10 ⭐ au casino.', p: 0, k: 'inv' }
+  { id: 'jeton', ic: '🎟️', n: 'Jeton de casino', d: 'Une mise gratuite de 10 ⭐ au casino.', p: 0, k: 'inv' },
+  // Marché de Noël (événement du 22 décembre, js/evenements.js) : en vente ce jour-là seulement, puis gardées
+  { id: 'aurore', ic: '🌌', n: 'Aurore boréale', d: 'Des voiles verts et roses ondulent doucement dans le ciel de ton calendrier.', p: 120, k: 'own', marche: 1 },
+  { id: 'guirlande', ic: '💡', n: 'Guirlande lumineuse', d: 'Une guirlande d’ampoules de couleur qui clignotent en haut de l’écran.', p: 90, k: 'own', marche: 1 },
+  { id: 'traineau', ic: '🛷', n: 'Traîneau du Père Noël', d: 'De temps en temps, le traîneau et ses rennes traversent le ciel de l’appli.', p: 150, k: 'own', marche: 1 }
 ];
 const WHEEL = [2, 5, 8, 10, 15, 25, 'hint', 'joker', 's15', 's30', 'gem'];
 const wLab = w => (typeof w == 'number' ? w + '⭐' : { hint: '💡', joker: '🃏', s15: '15🔩', s30: '30🔩', gem: '💎' }[w]);

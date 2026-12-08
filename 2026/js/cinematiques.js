@@ -2433,6 +2433,8 @@ function story(id, cb, tst) {
       CV.src = VIMG.v;
     }
     if (f == 'ein') EL.classList.remove('off-b');
+    if (f == 'eout') EL.classList.add('off-b');
+    if (f == 'fils') c.classList.add('fils'); // le petit Pépin junior (scène « bebe »)
     if (f == 'bin' && BS) {
       BS.classList.remove('off-r');
       CV.classList.add('off-r');
