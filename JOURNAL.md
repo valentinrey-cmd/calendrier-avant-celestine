@@ -3,6 +3,15 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796766535
+- **Flèches en fuite (jour 9) : tout l'aspect graphique refait, plus propre.**
+  - Plateau : un vrai quadrillage de cases arrondies (au lieu des petits points), fond dégradé et bord plus net.
+  - Flèches : corps plus fin, pointe en triangle arrondi qui rejoint bien le corps, petite queue dans la dernière case (fini les flèches d'une case réduites à un point + un triangle). Plus d'ombre floue sur chaque flèche (c'était lourd sur iPad).
+  - Couleurs : nouvelle palette plus vive, et deux flèches qui se touchent n'ont plus jamais la même couleur ; deux flèches à cadenas n'ont jamais la même couleur.
+  - **Bug corrigé :** un bout de la flèche apparaissait à la sortie d'un portail (le tracé repartait de zéro après le portail). Le tracé est maintenant coupé en morceaux, chacun avec son propre décalage.
+  - Portails dessinés (anneaux de couleur qui tournent) au lieu de l'émoji 🌀, miroirs plus nets, bombes / clés / cadenas plus petits, chiffre du gel discret dans le coin sur une flèche d'une seule case.
+- Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js`, `2026/css/02-mini-jeux.css`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796763556
 - **Flèches en fuite (jour 9) : la glace refaite en vrai tube de glace.** Une flèche gelée n'est plus couverte de carrés : elle est prise dans un tube de glace qui suit tout son corps, avec un bord blanc brillant, du givre sur le pourtour intérieur, des éclats de givre et de petites étoiles qui scintillent. La glace est translucide : on voit la couleur et la pointe de la flèche dessous. Le chiffre du gel est maintenant au bout de la queue, pour ne plus cacher la pointe. Les anciens glaçons carrés sont supprimés.
 - Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js` (`glace()`, motif `agelP`), `2026/css/02-mini-jeux.css`, `2026/index.html`, `2026/version.json`.

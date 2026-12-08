@@ -8,7 +8,7 @@ GAMES.arrows = function (p, el, win, fail) {
       [1, 0],
       [0, -1]
     ],
-    COL = ['#f3c623', '#ff7ab6', '#14c8c8', '#ff8a2a', '#b77bff', '#3ddc84', '#5b8cff', '#ffd1e8', '#9be15d'],
+    COL = ['#ffc933', '#ff5c8a', '#1fd1c1', '#ff8c3a', '#a97cff', '#3fd77d', '#4f8dff', '#f06ce0', '#b5e43f'],
     PCOL = ['#c77dff', '#00e5ff', '#ffb703'], // couleurs des paires de portails
     M1 = { 0: 1, 1: 0, 2: 3, 3: 2 }, // miroir « / »
     M2 = { 0: 3, 3: 0, 1: 2, 2: 1 }; // miroir « \ »
@@ -259,10 +259,35 @@ GAMES.arrows = function (p, el, win, fail) {
       const cd = [...ls].sort((a, b) => dist(a) - dist(b));
       EGA = cd.length ? cd[0] : -1;
     }
+    // couleurs : deux flèches voisines n'ont jamais la même couleur, et les couleurs sont réparties au mieux
+    {
+      const nb = COL.map(() => 0);
+      AR.forEach((a, k) => {
+        const pris = new Set();
+        a.cells.forEach(i =>
+          [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1]
+          ].forEach(([dr, dc]) => {
+            const r2 = Math.floor(i / n) + dr,
+              c2 = (i % n) + dc;
+            if (r2 >= 0 && r2 < n && c2 >= 0 && c2 < n && own[r2 * n + c2] >= 0 && own[r2 * n + c2] < k) pris.add(AR[own[r2 * n + c2]].c);
+          })
+        );
+        if (a.cle >= 0) AR.forEach((b, j) => j < k && b.cle >= 0 && pris.add(b.c));
+        const ok = COL.map((c, j) => j).filter(j => !pris.has(COL[j]));
+        const j = (ok.length ? ok : COL.map((c, j2) => j2)).sort((x, y) => nb[x] - nb[y] || Math.random() - 0.5)[0];
+        nb[j]++;
+        a.c = COL[j];
+      });
+    }
     let busy = 0;
     const total = AR.length;
     G = { n, left: () => AR.filter(a => !a.gone).length };
-    const ctr = i => [(i % n) + 0.5, Math.floor(i / n) + 0.5];
+    const ctr = i => [(i % n) + 0.5, Math.floor(i / n) + 0.5],
+      QUEUE = 0.3;
     // le chemin complet d'une flèche (queue → tête → trajet → sortie), avec les distances, pour le dessin et le départ
     const route = a => {
       const t = trace(a.cells[0], a.d),
@@ -284,9 +309,23 @@ GAMES.arrows = function (p, el, win, fail) {
         ey = fy + DV[fd][0] * ext;
       s += Math.hypot(ex - px, ey - py);
       R.push([ex, ey, fd, s, 0]);
-      let dPath = 'M' + [...a.cells].reverse().map(ctr).map(v => v.join(' ')).join(' L');
-      R.slice(1).forEach(([x2, y2, , , saut]) => (dPath += (saut ? ' M' : ' L') + x2 + ' ' + y2));
-      return { R, d: dPath, da: `${Math.max(0.001, L)} ${s + L + 6}`, tot: s };
+      const Q = QUEUE * !a.rot,
+        [tx, ty] = ctr(a.cells[L]),
+        [vx, vy] = L ? ctr(a.cells[L - 1]) : [tx + DV[a.d][1], ty + DV[a.d][0]];
+      // un morceau de tracé par portail traversé : le pointillé repart de zéro à chaque morceau, donc chacun a son propre
+      // décalage (o = distance depuis la queue), sinon un bout de flèche apparaîtrait à la sortie du portail
+      const segs = [];
+      let d = `M${tx - (vx - tx) * Q} ${ty - (vy - ty) * Q} L` + [...a.cells].reverse().map(ctr).map(v => v.join(' ')).join(' L'),
+        o = 0;
+      R.slice(1).forEach(([x2, y2, , s2, saut]) => {
+        if (saut) {
+          segs.push({ d, o });
+          d = `M${x2} ${y2}`;
+          o = Q + L + s2;
+        } else d += ` L${x2} ${y2}`;
+      });
+      segs.push({ d, o });
+      return { R, segs, da: `${Math.max(0.001, L + Q)} ${s + L + 6}`, tot: s };
     };
     // images clés de la tête le long du chemin, jusqu'à la distance smax (aller simple, ou aller-retour quand elle est bloquée)
     const cleTete = (a, smax, aller) => {
@@ -347,32 +386,33 @@ GAMES.arrows = function (p, el, win, fail) {
       return `${anneau('agm' + k, 0.88, 0.72)}${anneau('agn' + k, 0.74, 0.56)}<path class="agh" d="${d}"/><path class="agi" d="${d}"/><path class="agp" d="${d}"/><path class="agb" d="${d}" mask="url(#agm${k})"/><path class="ags" d="${d}" mask="url(#agn${k})"/>${et}`;
     };
     const tete = a =>
-      `${a.rot ? '<circle class="rdisc" r=".44"/><path class="rarc" d="M.3 -.33 A.45 .45 0 0 1 .44 .1"/><path class="rarh" d="M.44 .22 L.33 .04 L.55 .05Z"/>' : ''}<path class="hd" d="${a.rot ? 'M0 -.3 L.24 .1 L-.24 .1Z' : 'M0 -.46 L.4 .06 L-.4 .06Z'}" transform="rotate(${a.d * 90})"/>`;
+      `${a.rot ? '<circle class="rdisc" r=".44"/><path class="rarc" d="M.3 -.33 A.45 .45 0 0 1 .44 .1"/><path class="rarh" d="M.44 .22 L.33 .04 L.55 .05Z"/>' : ''}<path class="hd" d="${a.rot ? 'M0 -.28 L.22 .08 L-.22 .08Z' : 'M0 -.38 L.29 .03 L-.29 .03Z'}" transform="rotate(${a.d * 90})"/>`;
+    const corps = P => P.segs.map(g => `<path class="ab" d="${g.d}" stroke-dasharray="${P.da}" stroke-dashoffset="${g.o}" data-o="${g.o}"/>`).join('');
     const svg = AR.map((a, k) => {
       const P = route(a),
         [hx, hy] = ctr(a.cells[0]),
         m = a.cells[Math.floor(a.cells.length / 2)],
         [mx, my] = ctr(m),
         badge = a.bomb
-          ? `<g class="abomb" transform="translate(${mx} ${my})"><circle r=".42"/><text y=".03">${a.cd}</text></g>`
+          ? `<g class="abomb" transform="translate(${mx} ${my})"><circle r=".32"/><text y=".03">${a.cd}</text></g>`
           : a.cle >= 0
-            ? `<g class="alock" transform="translate(${mx} ${my})"><circle r=".42" style="fill:${a.c}"/><text y=".03">🔒</text></g>`
+            ? `<g class="alock" transform="translate(${mx} ${my})"><circle r=".32" style="fill:${a.c}"/><text y=".03">🔒</text></g>`
             : a.ouvre != null
-              ? `<g class="akey" transform="translate(${mx} ${my})"><circle r=".42" style="fill:${AR[a.ouvre].c}"/><text y=".03">🔑</text></g>`
+              ? `<g class="akey" transform="translate(${mx} ${my})"><circle r=".32" style="fill:${AR[a.ouvre].c}"/><text y=".03">🔑</text></g>`
               : '';
-      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel" style="opacity:${glaceOp(a.gel)}">${glace(a, k)}<g class="agn" transform="translate(${ctr(a.cells[a.cells.length - 1]).join(' ')})"><circle r=".3"/><text y=".03">${a.gel}</text></g></g>` : ''}</g>`;
+      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}">${corps(P)}<g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel" style="opacity:${glaceOp(a.gel)}">${glace(a, k)}<g class="agn" transform="translate(${ctr(a.cells[a.cells.length - 1]).map(v => v + (a.cells.length > 1 ? 0 : -0.24)).join(' ')}) scale(${a.cells.length > 1 ? 1 : 0.75})"><circle r=".3"/><text y=".03">${a.gel}</text></g></g>` : ''}</g>`;
     }).join('');
     const spec = Object.entries(SP)
       .map(([i, s]) => {
         const [x2, y2] = ctr(+i);
         return s.t == 'p'
-          ? `<g class="aport" transform="translate(${x2} ${y2})" style="--p:${s.c}"><circle class="apf" r=".4"/><circle class="aps" r=".3"/><text y=".03">🌀</text></g>`
+          ? `<g class="aport" transform="translate(${x2} ${y2})" style="--p:${s.c}"><circle class="apf" r=".42"/><circle class="aps" r=".32"/><circle class="api" r=".2"/><circle class="apc" r=".09"/></g>`
           : `<g class="amir" transform="translate(${x2} ${y2})"><rect x="-.42" y="-.42" width=".84" height=".84" rx=".12"/><line x1="${s.m == '/' ? -0.36 : -0.36}" y1="${s.m == '/' ? 0.36 : -0.36}" x2="${s.m == '/' ? 0.36 : 0.36}" y2="${s.m == '/' ? -0.36 : 0.36}"/></g>`;
       })
       .join('');
     const leg = [
       q.glace && `<span><i class="lg">❄️</i>flèche gelée : elle fond d’un cran à chaque flèche qui part, et ne peut partir qu’une fois dégelée</span>`,
-      q.portails && `<span><i class="lp">🌀</i>portail : la flèche ressort par le portail de la même couleur et continue tout droit</span>`,
+      q.portails && `<span><i class="lp"></i>portail : la flèche ressort par le portail de la même couleur et continue tout droit</span>`,
       q.miroirs && `<span><i class="lm">⟋</i>miroir : la flèche tourne d’un quart de tour en passant dessus</span>`,
       q.cadenas && `<span><i class="lk">🔒</i>cadenas : la flèche part seulement après la flèche 🔑 de sa couleur</span>`,
       q.rot && `<span><i class="lr">↻</i>flèche dans un rond : tourne d’un quart de tour à chaque flèche qui part</span>`,
@@ -380,7 +420,7 @@ GAMES.arrows = function (p, el, win, fail) {
     ]
       .filter(Boolean)
       .join('');
-    el.innerHTML = `<p class="center" id="arl"></p><div class="ashk" id="ashk"><div class="arw2 arsp" id="arw"><svg viewBox="-.15 -.15 ${n + 0.3} ${n + 0.3}" id="asv"><defs><pattern id="agelP" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.08 .18 L.3 .4 L.26 .68 M.3 .4 L.58 .33 L.78 .52 L.92 .47 M.58 .33 L.55 .08 M.26 .68 L.5 .86 M.78 .52 L.72 .8" fill="none" stroke="#fff" stroke-width=".02" stroke-linecap="round" opacity=".7"/><path d="M.3 .4 L.58 .33 L.55 .6Z M.78 .52 L.72 .8 L.95 .75Z" fill="#fff" opacity=".18"/><circle cx=".15" cy=".8" r=".018" fill="#fff"/><circle cx=".66" cy=".16" r=".014" fill="#fff"/><circle cx=".88" cy=".9" r=".02" fill="#fff" opacity=".8"/><circle cx=".42" cy=".55" r=".012" fill="#fff"/></pattern></defs><g id="arot"><g class="adots">${Array.from({ length: n * n }, (_, i) => (SP[i] ? '' : `<circle cx="${(i % n) + 0.5}" cy="${Math.floor(i / n) + 0.5}" r=".06"/>`)).join('')}</g>${spec}${
+    el.innerHTML = `<p class="center" id="arl"></p><div class="ashk" id="ashk"><div class="arw2 arsp" id="arw"><svg viewBox="-.1 -.1 ${n + 0.2} ${n + 0.2}" id="asv"><defs><pattern id="agelP" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.08 .18 L.3 .4 L.26 .68 M.3 .4 L.58 .33 L.78 .52 L.92 .47 M.58 .33 L.55 .08 M.26 .68 L.5 .86 M.78 .52 L.72 .8" fill="none" stroke="#fff" stroke-width=".02" stroke-linecap="round" opacity=".7"/><path d="M.3 .4 L.58 .33 L.55 .6Z M.78 .52 L.72 .8 L.95 .75Z" fill="#fff" opacity=".18"/><circle cx=".15" cy=".8" r=".018" fill="#fff"/><circle cx=".66" cy=".16" r=".014" fill="#fff"/><circle cx=".88" cy=".9" r=".02" fill="#fff" opacity=".8"/><circle cx=".42" cy=".55" r=".012" fill="#fff"/></pattern></defs><g id="arot"><g class="acases">${Array.from({ length: n * n }, (_, i) => `<rect x="${(i % n) + 0.05}" y="${Math.floor(i / n) + 0.05}" width=".9" height=".9" rx=".2"/>`).join('')}</g>${spec}${
       EGA >= 0
         ? (() => {
             const a = AR[EGA],
@@ -398,10 +438,8 @@ GAMES.arrows = function (p, el, win, fail) {
       const a = AR[k],
         g = S.querySelector(`[data-a="${k}"]`);
       if (!g) return;
-      const P = route(a),
-        ab = g.querySelector('.ab');
-      ab.setAttribute('d', P.d);
-      ab.setAttribute('stroke-dasharray', P.da);
+      g.querySelectorAll('.ab').forEach(x => x.remove());
+      g.insertAdjacentHTML('afterbegin', corps(route(a)));
       if (a.rot) {
         const hd = g.querySelector('.ah .hd');
         hd.animate([{ transform: `rotate(${(a.rt - 1) * 90}deg)` }, { transform: `rotate(${a.rt * 90}deg)` }], { duration: 280, easing: 'ease-out' });
@@ -447,10 +485,9 @@ GAMES.arrows = function (p, el, win, fail) {
     const part = (k, aller, smax, dur) => {
       const g = S.querySelector(`[data-a="${k}"]`),
         a = AR[k],
-        ab = g.querySelector('.ab'),
         ah = g.querySelector('.ah'),
         o = aller ? { duration: dur, easing: 'cubic-bezier(.45,0,.85,.55)' } : { duration: dur, easing: 'ease-in-out' };
-      ab.animate((aller ? [0, -smax] : [0, -smax, 0]).map(v => ({ strokeDashoffset: v })), o);
+      g.querySelectorAll('.ab').forEach(ab => ab.animate((aller ? [0, -smax] : [0, -smax, 0]).map(v => ({ strokeDashoffset: +ab.dataset.o + v })), o));
       return ah.animate(cleTete(a, smax, aller), o);
     };
     const dit = t => {
@@ -528,8 +565,8 @@ GAMES.arrows = function (p, el, win, fail) {
         uy = dx0 * Math.sin(a0) + dy0 * Math.cos(a0),
         sw = S.clientWidth,
         sh = S.clientHeight,
-        c = Math.floor(((ux + sw / 2) / sw) * (n + 0.3) - 0.15),
-        rr = Math.floor(((uy + sh / 2) / sh) * (n + 0.3) - 0.15);
+        c = Math.floor(((ux + sw / 2) / sw) * (n + 0.2) - 0.1),
+        rr = Math.floor(((uy + sh / 2) / sh) * (n + 0.2) - 0.1);
       if (!inb(rr, c)) return;
       const k = own[rr * n + c];
       if (k < 0) return;

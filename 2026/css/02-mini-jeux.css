@@ -1807,12 +1807,13 @@ html.gl body {
 .arw2 {
   max-width: min(100%, 420px);
   margin: 6px auto;
-  background: radial-gradient(circle at 50% 40%, #173e30, #0a1d16);
-  border-radius: 16px;
-  padding: 6px;
+  background: linear-gradient(160deg, #1d4535, #0d261d 60%, #0a1f17);
+  border-radius: 18px;
+  padding: 8px;
   box-shadow:
-    inset 0 0 0 2px #ffffff1c,
-    0 6px 18px #0006;
+    inset 0 1px 0 #ffffff26,
+    inset 0 0 0 1px #ffffff14,
+    0 10px 24px #0008;
   touch-action: manipulation;
 }
 .arw2 svg {
@@ -1821,8 +1822,10 @@ html.gl body {
   height: auto;
   overflow: visible;
 }
-.adots circle {
-  fill: #ffffff22;
+.acases rect {
+  fill: #ffffff0b;
+  stroke: #ffffff0d;
+  stroke-width: 0.02;
 }
 .ag {
   cursor: pointer;
@@ -1830,19 +1833,22 @@ html.gl body {
 .ag .ab {
   fill: none;
   stroke: var(--c);
-  stroke-width: 0.3;
+  stroke-width: 0.22;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0.04px 0.06px #000a);
 }
 .ag .ah path {
   fill: var(--c);
+  stroke: var(--c);
+  stroke-width: 0.08;
+  stroke-linejoin: round;
 }
 .ag.bad .ab {
   stroke: #ff3b5c;
 }
 .ag.bad .ah .hd {
   fill: #ff3b5c;
+  stroke: #ff3b5c;
 }
 .ag.hitb {
   filter: brightness(1.8) drop-shadow(0 0 0.2px #fff);
@@ -2432,11 +2438,11 @@ html.gl body {
 .abomb circle {
   fill: #1b1f24;
   stroke: #ff4d6a;
-  stroke-width: 0.07;
+  stroke-width: 0.06;
 }
 .abomb text {
   fill: #fff;
-  font: 800 0.42px system-ui;
+  font: 800 0.34px system-ui;
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -2486,7 +2492,7 @@ html.gl body {
 .ag .ah .rdisc {
   fill: #0d241c;
   stroke: var(--c);
-  stroke-width: 0.07;
+  stroke-width: 0.06;
 }
 .ag .ah .rarc {
   fill: none;
@@ -2496,6 +2502,7 @@ html.gl body {
 }
 .ag .ah .rarh {
   fill: #fff;
+  stroke: none;
   opacity: 0.85;
 }
 .ag .ah .hd {
@@ -2506,8 +2513,11 @@ html.gl body {
   border: 2px solid #ff4d6a;
   color: #fff;
 }
+.aleg i.lp {
+  border: 2px dashed #c77dff;
+  background: radial-gradient(circle, #c77dff 28%, transparent 32%);
+}
 .aleg i.lg,
-.aleg i.lp,
 .aleg i.lk {
   background: #ffffff1a;
   font-size: 0.7rem;
@@ -2567,34 +2577,42 @@ html.gl body {
 }
 .aport .apf {
   fill: var(--p);
-  opacity: 0.35;
+  opacity: 0.18;
 }
 .aport .aps {
   fill: none;
   stroke: var(--p);
-  stroke-width: 0.08;
-  stroke-dasharray: 0.25 0.12;
+  stroke-width: 0.06;
+  stroke-dasharray: 0.22 0.12;
+  stroke-linecap: round;
   animation: gspin 2.4s linear infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
-.aport text,
+.aport .api {
+  fill: none;
+  stroke: var(--p);
+  stroke-width: 0.05;
+  opacity: 0.7;
+}
+.aport .apc {
+  fill: var(--p);
+}
 .akey text,
 .alock text {
-  font: 800 0.4px system-ui;
+  font: 800 0.3px system-ui;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .amir rect {
-  fill: #ffffff14;
-  stroke: #ffffff33;
+  fill: #9fd8ff1a;
+  stroke: #cfeaff55;
   stroke-width: 0.03;
 }
 .amir line {
-  stroke: #e8f1ff;
-  stroke-width: 0.12;
+  stroke: #eef6ff;
+  stroke-width: 0.1;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 0.08px #9fd8ff);
 }
 .akey,
 .alock {
@@ -2603,7 +2621,7 @@ html.gl body {
 .akey circle,
 .alock circle {
   stroke: #fff;
-  stroke-width: 0.06;
+  stroke-width: 0.05;
 }
 .ashk {
   position: relative;
