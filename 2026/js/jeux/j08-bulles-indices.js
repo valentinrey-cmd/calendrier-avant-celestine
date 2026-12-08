@@ -452,13 +452,31 @@ try {
         x.fillText('🔎', X, Y + 1);
       }
       if (e) {
-        const tw = (Math.sin(performance.now() / 260) + 1) / 2;
-        x.globalAlpha = (a == null ? 1 : a) * tw;
-        x.font = '12px system-ui';
+        // la bulle dorée de l'œuf : un halo qui pulse, un anneau doré et un œuf dedans, pour qu'on ne la confonde pas avec les bulles jaunes
+        const tw = (Math.sin(performance.now() / 260) + 1) / 2,
+          A = a == null ? 1 : a;
+        x.globalAlpha = A * (0.35 + 0.35 * tw);
+        const g = x.createRadialGradient(X, Y, R * 0.6, X, Y, R * 1.7);
+        g.addColorStop(0, '#fff3a0');
+        g.addColorStop(1, '#fff3a000');
+        x.fillStyle = g;
+        x.beginPath();
+        x.arc(X, Y, R * 1.7, 0, 7);
+        x.fill();
+        x.globalAlpha = A;
+        x.strokeStyle = '#fff6c8';
+        x.lineWidth = 2.5;
+        x.beginPath();
+        x.arc(X, Y, R - 1, 0, 7);
+        x.stroke();
+        x.font = '17px system-ui';
         x.textAlign = 'center';
         x.textBaseline = 'middle';
         x.fillStyle = '#000';
-        x.fillText('✨', X + 9, Y - 9);
+        x.fillText('🥚', X, Y + 1);
+        x.globalAlpha = A * tw;
+        x.font = '12px system-ui';
+        x.fillText('✨', X + 11, Y - 11);
       }
       x.restore();
     };

@@ -3,6 +3,11 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796753695
+- **Jeu du jour 8 (Bulles d'indices) : la bulle dorée de l'œuf se voit enfin.** Elle avait presque la même couleur que les bulles jaunes, avec juste une petite étincelle, donc on ne la remarquait pas.
+  - Elle a maintenant un œuf 🥚 dessiné dedans, un anneau doré et un halo qui pulse.
+- Fichiers : `2026/js/jeux/j08-bulles-indices.js`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796753053
 - **Jeu du jour 8 (Bulles d'indices) : l'œuf est enfin attrapable.** Avant, il fallait toucher pile la bulle dorée tout en haut. Elle était entourée de bulles et le jeu se finissait souvent avant qu'on y arrive, donc c'était presque impossible.
   - Maintenant, la bulle dorée éclate (et l'œuf est trouvé) dès qu'une bulle tirée vient se coller juste à côté d'elle, ou que des bulles qui la touchent éclatent.
