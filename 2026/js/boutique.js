@@ -17,7 +17,7 @@ const SOLDES = {
     resto: { pepin: 1, tag: 'Prix négocié par Pépin', d: 'Il a essayé' }
   },
   ecosse: { avant: '9 999', prix: '999 999', tag: '+9 900 %', d: 'Prix spécial soldes · paiement par carte' },
-  extra: { id: 'petitdej', ic: '🥐', n: 'Un petit-déjeuner au lit', p: 90, tag: 'Seulement pendant les soldes' }
+  extra: { id: 'crepes', ic: '🥞', n: 'Une soirée crêpes faites par Valentin', p: 100, tag: 'Seulement pendant les soldes' }
 };
 const solDate = () => {
   const [y, m, d] = today();
@@ -67,7 +67,7 @@ function solOnglet() {
     save();
     window.__solP = 0;
     popup(
-      `<div class="solban solpop"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Dans la boutique · 48 h seulement</em></div><span class="soldeco">🎄</span></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solsuc"></div></div><p>Massage à <b>-50 %</b>, ciné à <b>-30 %</b>, escape game, Lego mystère… et un bon surprise qui n’existe que pendant les soldes 🥐</p><p class="muted" style="font-size:.85rem">Le patron est devenu fou. Ne lui dis pas.</p><button onclick="go('shop')">🛍️ Voir les soldes</button><button class="alt" onclick="closePop()">Plus tard</button>`
+      `<div class="solban solpop"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Dans la boutique · 48 h seulement</em></div><span class="soldeco">🎄</span></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solsuc"></div></div><p>Massage à <b>-50 %</b>, ciné à <b>-30 %</b>, escape game, Lego mystère… et un bon surprise qui n’existe que pendant les soldes 🥞</p><p class="muted" style="font-size:.85rem">Le patron est devenu fou. Ne lui dis pas.</p><button onclick="go('shop')">🛍️ Voir les soldes</button><button class="alt" onclick="closePop()">Plus tard</button>`
     );
     try {
       SFX('perfect');

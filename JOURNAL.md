@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 9 décembre 2026 · version 1796771848
+- **Soldes : le bon surprise devient 🥞 « Une soirée crêpes faites par Valentin » (100 ⭐)**, à la place du petit-déjeuner au lit (demande de Valentin).
+- Fichiers : `2026/js/boutique.js` (`SOLDES.extra`), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 9 décembre 2026 · version 1796771764
 - **Événements spéciaux : tout le graphisme refait, plus professionnel.**
   - Fenêtres d'événement (`evCarte()`) : en-tête en dégradé aux couleurs de l'événement (`EVTH`), petit bandeau « Événement spécial · aujourd'hui seulement », étoiles qui scintillent, grand pictogramme dans un médaillon, titre en serif, gains dans une pastille dorée (`.evgain`).
