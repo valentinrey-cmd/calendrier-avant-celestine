@@ -3,6 +3,16 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796768610
+- **Boutique : soldes de Noël pendant 2 jours (mercredi 9 et jeudi 10 décembre).** Validé par Valentin. Tout s'arrête tout seul le 11 à minuit (heure de Paris) ; les bons achetés restent. Dans la version de test, les soldes sont déjà visibles.
+  - Bandeau rouge qui défile « 🎄 SOLDES DE NOËL · 48 H SEULEMENT · Le patron est devenu fou 🎄 » + compte à rebours.
+  - Prix barrés : massage -50 % (75 ⭐, « Offre limitée : les mains de Valentin fatiguent vite »), ciné -30 % (175), escape game -25 % (340), Lego mystère -20 % (280, « Plus que 1 en stock ! 🔥 N personnes regardent cet article », le nombre bouge), repas -10 % (225), série -5 % (142), Écosse -1 % (495, « On ne pourra pas dire qu'on n'a pas fait d'effort »).
+  - Vaisselle : 2 achetés = le 3e offert (« Valentin n'a pas été consulté »). Resto : « Prix négocié par Pépin », 450 barré réécrit 450 (« Il a essayé »).
+  - Goûter surprise en rupture le 9 (« Valentin a tout mangé 🧁 »), un seul en stock le 10.
+  - Bon en plus seulement pendant les soldes : 🙋 « Une soirée où Valentin dit oui à tout » (120 ⭐).
+  - Les achats pendant les soldes arrivent dans le suivi avec « pendant les soldes 🏷️ ».
+- Fichiers : `2026/js/boutique.js` (`SOLDES`), `2026/css/01-base.css` (`.solban`, `.soltag`…), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796766535
 - **Flèches en fuite (jour 9) : tout l'aspect graphique refait, plus propre.**
   - Plateau : un vrai quadrillage de cases arrondies (au lieu des petits points), fond dégradé et bord plus net.

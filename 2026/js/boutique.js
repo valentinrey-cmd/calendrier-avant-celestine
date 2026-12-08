@@ -1,4 +1,46 @@
 /* ---------- Boutique ---------- */
+// Soldes de Noël : seulement du 9 au 10 décembre 2026 (heure de Paris) ; la version de test les montre dès maintenant
+// pour que Valentin les voie. Après le 10, tout revient comme avant (les bons achetés restent).
+const SOLDES = {
+  du: 20261209,
+  au: 20261210,
+  fin: '2026-12-11T00:00:00+01:00',
+  bons: {
+    massage: { p: 75, tag: '-50 %', d: 'Offre limitée : les mains de Valentin fatiguent vite' },
+    cine: { p: 175, tag: '-30 %' },
+    escape: { p: 340, tag: '-25 %' },
+    lego: { p: 280, tag: '-20 %', vu: 1 },
+    repas: { p: 225, tag: '-10 %' },
+    serie: { p: 142, tag: '-5 %' },
+    ecosse: { p: 495, tag: '-1 %', d: 'On ne pourra pas dire qu’on n’a pas fait d’effort' },
+    vaisselle: { tag: '2 achetés = le 3e offert', d: 'Valentin n’a pas été consulté' },
+    resto: { pepin: 1, tag: 'Prix négocié par Pépin', d: 'Il a essayé' }
+  },
+  extra: { id: 'ouitout', ic: '🙋', n: 'Une soirée où Valentin dit oui à tout', p: 120, tag: 'Seulement pendant les soldes' }
+};
+const solDate = () => {
+  const [y, m, d] = today();
+  return y * 10000 + m * 100 + d;
+};
+const soldes = () => solDate() <= SOLDES.au && (solDate() >= SOLDES.du || VERSION_TEST);
+// le goûter : en rupture le 9 (Valentin a tout mangé), puis plus qu'un seul en stock le 10
+const gouterAchete = () => S.bons.some(b => b.id == 'gouter' && b.at >= new Date('2026-12-10T00:00:00+01:00').getTime());
+const gouterRupture = () => soldes() && (solDate() < 20261210 || gouterAchete());
+const bonDe = id => CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.extra.id == id ? SOLDES.extra : null);
+const prix = x => (x.k == 'bon' && soldes() && SOLDES.bons[x.id] && SOLDES.bons[x.id].p) || x.p;
+function solTemps() {
+  const t = Math.max(0, new Date(SOLDES.fin) - Date.now()),
+    h = Math.floor(t / 3600000),
+    mn = Math.floor((t % 3600000) / 60000);
+  return h >= 24 ? `${Math.floor(h / 24)} j ${h % 24} h` : `${h} h ${String(mn).padStart(2, '0')} min`;
+}
+// le compte à rebours et les « personnes qui regardent » bougent tout seuls tant que la boutique est affichée
+setInterval(() => {
+  const c = document.getElementById('solcpt');
+  if (c) c.textContent = solTemps();
+  const v = document.getElementById('solvu');
+  if (v) v.textContent = Math.max(4, Math.min(23, +v.textContent + Math.round(Math.random() * 4 - 2)));
+}, 3000);
 function shopView() {
   if (!feat(1)) {
     app.innerHTML = `<h1>Boutique</h1><div class="panel center"><p style="font-size:2.5rem;margin:0">🔒</p><p>La boutique ouvre avec la case du 1er décembre.</p></div>`;
@@ -9,11 +51,26 @@ function shopView() {
       return `<div class="item"><div class="ic">${x.ic}</div><div class="tx"><b>${esc(x.n)}</b><small>Bientôt disponible…</small></div><button class="alt sm" disabled>Bientôt</button></div>`;
     const lk = x.day && !feat(x.day),
       own = x.k == 'own' && S.own.includes(x.id),
-      cnt = x.k == 'inv' ? S.inv[x.id] : 0;
-    return `<div class="item"><div class="ic">${x.ic}</div><div class="tx"><b>${esc(x.n)}</b><small>${esc(x.d || 'Bon à échanger avec moi')}${cnt ? ` · tu en as ${cnt}` : ''}</small></div>${lk ? `<button class="alt sm" disabled>🔒 Jour ${x.day}</button>` : own ? `<button class="sm deco ${S[x.id] !== false ? '' : 'alt'}" onclick="togDeco('${x.id}')" aria-pressed="${S[x.id] !== false}">${S[x.id] !== false ? '✓ Activé' : 'Désactivé'}</button>` : `<button class="sm" ${S.pts < x.p ? 'disabled' : ''} onclick="buy('${x.id}')">${x.p} ⭐</button>`}</div>`;
+      cnt = x.k == 'inv' ? S.inv[x.id] : 0,
+      so = x.k == 'bon' && soldes() ? SOLDES.bons[x.id] || (x.id == SOLDES.extra.id ? SOLDES.extra : null) : null,
+      px = prix(x);
+    if (x.k == 'bon' && x.id == 'gouter' && gouterRupture())
+      return `<div class="item solko"><div class="ic">${x.ic}</div><div class="tx"><b>${esc(x.n)}</b><small>Rupture de stock : Valentin a tout mangé 🧁 · Plus que 0 en stock</small></div><button class="alt sm" disabled>Épuisé</button></div>`;
+    const sous = so
+      ? `${so.tag ? `<span class="soltag">${esc(so.tag)}</span>` : ''}${so.d ? esc(so.d) : ''}${so.vu ? `Plus que 1 en stock ! 🔥 <span id="solvu" class="solvu">${8 + Math.floor(Math.random() * 8)}</span> personnes regardent cet article` : ''}`
+      : x.k == 'bon' && x.id == 'gouter' && soldes()
+        ? 'Réapprovisionné : plus que 1 en stock !'
+        : esc(x.d || 'Bon à échanger avec moi');
+    const bt = so && so.p && so != SOLDES.extra ? `<s>${x.p}</s> ${px} ⭐` : so && so.pepin ? `<s>${x.p}</s> <span class="solpep">${x.p}</span> ⭐` : `${px} ⭐`;
+    return `<div class="item${so ? ' solon' : ''}"><div class="ic">${x.ic}</div><div class="tx"><b>${esc(x.n)}</b><small>${sous}${cnt ? ` · tu en as ${cnt}` : ''}</small></div>${lk ? `<button class="alt sm" disabled>🔒 Jour ${x.day}</button>` : own ? `<button class="sm deco ${S[x.id] !== false ? '' : 'alt'}" onclick="togDeco('${x.id}')" aria-pressed="${S[x.id] !== false}">${S[x.id] !== false ? '✓ Activé' : 'Désactivé'}</button>` : `<button class="sm" ${S.pts < px ? 'disabled' : ''} onclick="buy('${x.id}')">${bt}</button>`}</div>`;
   };
   app.innerHTML = `<h1>Boutique</h1><p class="center">Tu as <b>${S.pts} ⭐</b> à dépenser.</p>
- <h2>💌 Bons à échanger avec moi</h2><div class="shop">${CONTENU.bons.map(b => it({ ...b, k: 'bon' })).join('')}</div>
+ ${
+   soldes()
+     ? `<div class="solban"><div class="solmq"><span>🎄 SOLDES DE NOËL · 48 H SEULEMENT · Le patron est devenu fou 🎄 · </span><span>🎄 SOLDES DE NOËL · 48 H SEULEMENT · Le patron est devenu fou 🎄 · </span></div><p>⏳ Fin des soldes dans <b id="solcpt">${solTemps()}</b></p></div>`
+     : ''
+ }
+ <h2>💌 Bons à échanger avec moi</h2><div class="shop">${(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons).map(b => it({ ...b, k: 'bon' })).join('')}</div>
  <h2>🛒 Articles spéciaux</h2><div class="shop"><div class="item"><div class="ic">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div><div class="tx"><b>Bon pour : Valentin ne part pas en Écosse</b><small>Offre exceptionnelle · paiement par carte</small></div><button class="sm" onclick="payEco()">9 999 €</button></div><div class="item"><div class="ic">🧦</div><div class="tx"><b>Valentin qui ne laisse pas traîner ses vêtements sales par terre</b><small>999 999 ⭐ · épuisé depuis 2025</small></div><button class="alt sm" disabled>Épuisé</button></div>${unl() >= 1 ? `<div class="item"><div class="ic">🌙</div><div class="tx"><b>Une nuit sans que Valentin ne te demande de te mettre toute nue</b><small>Article introuvable</small></div><button class="alt sm" disabled>Introuvable</button></div>` : ''}<div class="item"><div class="ic">🕳️</div><div class="tx"><b>Rien</b><small>Vraiment rien. Garanti.</small></div><button class="sm" onclick="buyNothing()">0 ⭐</button></div></div>`;
 }
 function payEco() {
@@ -91,19 +148,21 @@ function togDeco(id) {
   render();
 }
 function buy(id) {
-  const x = SHOP.find(s => s.id == id) || { ...CONTENU.bons.find(b => b.id == id), k: 'bon' };
-  if (!x || S.pts < x.p) return;
+  const x = SHOP.find(s => s.id == id) || { ...bonDe(id), k: 'bon' };
+  if (!x || !x.n || S.pts < prix(x) || (id == 'gouter' && gouterRupture())) return;
   if (x.k == 'bon')
     return popup(
-      `<h2>${x.ic} ${esc(x.n)}</h2><p>Échanger <b>${x.p} ⭐</b> contre ce bon ?</p><button onclick="buyOk('${id}')">Oui, je le veux !</button><button class="alt" onclick="closePop()">Annuler</button>`
+      `<h2>${x.ic} ${esc(x.n)}</h2><p>Échanger <b>${prix(x)} ⭐</b> contre ce bon ?</p><button onclick="buyOk('${id}')">Oui, je le veux !</button><button class="alt" onclick="closePop()">Annuler</button>`
     );
   buyOk(id);
 }
 function buyOk(id) {
-  const x = SHOP.find(s => s.id == id) || { ...CONTENU.bons.find(b => b.id == id), k: 'bon' };
-  if (S.pts < x.p) return;
-  slog('🛍️', `Achète ${x.ic} ${x.n} (${x.p} ⭐)`);
-  S.pts -= x.p;
+  const x = SHOP.find(s => s.id == id) || { ...bonDe(id), k: 'bon' };
+  if (!x.n || S.pts < prix(x) || (id == 'gouter' && gouterRupture())) return;
+  const px = prix(x),
+    so = x.k == 'bon' && soldes();
+  slog('🛍️', `Achète ${x.ic} ${x.n} (${px} ⭐${so ? ', pendant les soldes 🏷️' : ''})`);
+  S.pts -= px;
   ACH('shop');
   EV('buy');
   if (x.k == 'inv') S.inv[id]++;
@@ -115,9 +174,19 @@ function buyOk(id) {
     S.bons.push({ id, ic: x.ic, n: x.n, used: false, at: Date.now() });
     confetti();
   }
+  // vaisselle pendant les soldes : 2 achetés = le 3e offert
+  let offert = 0;
+  if (so && id == 'vaisselle') {
+    const nb = S.bons.filter(b => b.id == 'vaisselle' && !b.offert && b.at >= new Date('2026-12-09T00:00:00+01:00').getTime()).length;
+    if (nb % 2 == 0) {
+      S.bons.push({ id, ic: x.ic, n: x.n, used: false, at: Date.now() + 1, offert: true });
+      offert = 1;
+      slog('🎁', 'Soldes : 3e bon vaisselle offert');
+    }
+  }
   save();
   ding();
   closePop();
-  toast(x.k == 'bon' ? 'Bon ajouté dans tes Trésors 💌' : `${x.ic} ${x.n} acheté !`);
+  toast(offert ? '2 achetés = le 3e offert : 3e bon vaisselle ajouté 🎁' : x.k == 'bon' ? 'Bon ajouté dans tes Trésors 💌' : `${x.ic} ${x.n} acheté !`);
   render();
 }
