@@ -191,7 +191,7 @@ window.TRADUCTIONS_EN = {
   'La boutique à -30 % toute la journée !': 'The shop at -30% all day!',
   'Un cadeau : +40 ⭐ !': 'A gift: +40 ⭐!',
   'Le chat de Pépin te vole 15 ⭐…': "Pépin's cat steals 15 ⭐…",
-  'Les prix de la boutique sont doublés pendant 1 heure…': 'Shop prices are doubled for 1 hour…',
+  'Les prix de la boutique sont doublés jusqu’à ton prochain achat…': 'Shop prices are doubled until your next purchase…',
   'L’écran est à l’envers pendant 5 minutes…': 'The screen is upside down for 5 minutes…',
   '⚡ Panne de courant ! Promène ta lampe torche 🔦 pour trouver l’interrupteur…': '⚡ Power cut! Move your torch 🔦 around to find the switch…',
   '💡 Et la lumière fut !': '💡 And then there was light!',

@@ -233,6 +233,8 @@ function buyOk(id) {
     S.bons.push({ id, ic: x.ic, n: x.n, used: false, at: Date.now() });
     confetti();
   }
+  // dé du destin (js/evenements.js) : les prix doublés s'arrêtent après ce premier achat d'un bon
+  if (x.k == 'bon' && typeof evDeF == 'function' && evDeF() && evDeF().f == 4 && !S.evDe.paye) S.evDe.paye = 1;
   // vaisselle pendant les soldes : 2 achetés = le 3e offert
   let offert = 0;
   if (so && id == 'vaisselle') {

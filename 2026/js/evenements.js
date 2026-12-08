@@ -5,7 +5,7 @@
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains ×2, coffre de Pépin (S.evJack)
    panne    mar. 15, 21 h → minuit : panne de courant, lampe torche, interrupteur caché (S.evPanne)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
-   de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges) (S.evDe)
+   de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; prix doublés jusqu'au prochain achat : S.evDe.paye) (S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
    marche   mar. 22 : Marché de Noël dans la boutique (3 décos rares : aurore, guirlande, traîneau, dans SHOP) */
@@ -296,7 +296,7 @@ const evBoutiqueBan = () =>
   (evDePrix() < 1
     ? '<div class="evban evde"><b>🎲 Le dé du destin : -30 % sur les bons</b><small>Toute la journée</small></div>'
     : evDePrix() > 1
-      ? '<div class="evban evde piege"><b>🎲 Le dé du destin : prix doublés</b><small>Pendant 1 heure… courage</small></div>'
+      ? '<div class="evban evde piege"><b>🎲 Le dé du destin : prix doublés</b><small>Jusqu’à ton prochain achat… courage</small></div>'
       : '');
 
 /* ----- 🎲 le dé du destin ----- */
@@ -305,7 +305,7 @@ const EVDE = [
   ['🛍️', 'La boutique à -30 % toute la journée !', 1],
   ['🎁', 'Un cadeau : +40 ⭐ !', 1],
   ['😼', 'Le chat de Pépin te vole 15 ⭐…', 0],
-  ['💸', 'Les prix de la boutique sont doublés pendant 1 heure…', 0],
+  ['💸', 'Les prix de la boutique sont doublés jusqu’à ton prochain achat…', 0],
   ['🙃', 'L’écran est à l’envers pendant 5 minutes…', 0]
 ];
 const evDeF = () => (evt('de') && S.evDe && S.evDe.k == evJour() ? S.evDe : null);
@@ -315,7 +315,7 @@ const evMult = () => {
 };
 const evDePrix = () => {
   const D = evDeF();
-  return !D ? 1 : D.f == 1 ? 0.7 : D.f == 4 && Date.now() - D.t < 3600e3 ? 2 : 1;
+  return !D ? 1 : D.f == 1 ? 0.7 : D.f == 4 && !D.paye ? 2 : 1;
 };
 function evDeOffre() {
   if (!evt('de') || evDeF() || window.__evDe) return;
