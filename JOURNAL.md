@@ -3,6 +3,10 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796769239
+- **Soldes de Noël ouvertes dès maintenant** (demande de Valentin) : elles commencent ce soir, le 8, au lieu du 9, et finissent toujours le 11 à minuit. L'annonce s'affiche dès ce soir (puis une fois le 9 et une fois le 10), le goûter est en rupture le 8 et le 9, la vaisselle « 3e offert » compte les achats depuis le 8. Plus de cas à part pour la version de test.
+- Fichiers : `2026/js/boutique.js` (`SOLDES.du`, `soldes()`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796769036
 - **Soldes de Noël : Célestine est prévenue.**
   - Pastille rouge et dorée « SOLDES » (penchée, qui palpite) sur l'onglet 🛍️ Boutique pendant les soldes.

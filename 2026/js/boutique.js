@@ -1,8 +1,8 @@
 /* ---------- Boutique ---------- */
-// Soldes de Noël : seulement du 9 au 10 décembre 2026 (heure de Paris) ; la version de test les montre dès maintenant
-// pour que Valentin les voie. Après le 10, tout revient comme avant (les bons achetés restent).
+// Soldes de Noël : du soir du 8 au 10 décembre 2026 inclus (heure de Paris). Après le 10, tout revient comme avant
+// (les bons achetés restent).
 const SOLDES = {
-  du: 20261209,
+  du: 20261208,
   au: 20261210,
   fin: '2026-12-11T00:00:00+01:00',
   bons: {
@@ -23,8 +23,8 @@ const solDate = () => {
   const [y, m, d] = today();
   return y * 10000 + m * 100 + d;
 };
-const soldes = () => solDate() <= SOLDES.au && (solDate() >= SOLDES.du || VERSION_TEST);
-// le goûter : en rupture le 9 (Valentin a tout mangé), puis plus qu'un seul en stock le 10
+const soldes = () => solDate() >= SOLDES.du && solDate() <= SOLDES.au;
+// le goûter : en rupture jusqu'au 9 (Valentin a tout mangé), puis plus qu'un seul en stock le 10
 const gouterAchete = () => S.bons.some(b => b.id == 'gouter' && b.at >= new Date('2026-12-10T00:00:00+01:00').getTime());
 const gouterRupture = () => soldes() && (solDate() < 20261210 || gouterAchete());
 const bonDe = id => CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.extra.id == id ? SOLDES.extra : null);
@@ -213,7 +213,7 @@ function buyOk(id) {
   // vaisselle pendant les soldes : 2 achetés = le 3e offert
   let offert = 0;
   if (so && id == 'vaisselle') {
-    const nb = S.bons.filter(b => b.id == 'vaisselle' && !b.offert && b.at >= new Date('2026-12-09T00:00:00+01:00').getTime()).length;
+    const nb = S.bons.filter(b => b.id == 'vaisselle' && !b.offert && b.at >= new Date('2026-12-08T00:00:00+01:00').getTime()).length;
     if (nb % 2 == 0) {
       S.bons.push({ id, ic: x.ic, n: x.n, used: false, at: Date.now() + 1, offert: true });
       offert = 1;
