@@ -602,28 +602,115 @@ textarea {
 }
 /* soldes de Noël de la boutique (SOLDES dans js/boutique.js) */
 .solban {
-  margin: 10px 0 4px;
-  border-radius: 14px;
+  position: relative;
+  margin: 12px 0 6px;
+  border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(90deg, #c8102e, #ff4d6a);
+  background: radial-gradient(circle at 50% 0%, #e8213f, #a3001b 70%, #7a0014);
   color: #fff;
   text-align: center;
-  box-shadow: 0 4px 14px #c8102e55;
+  box-shadow:
+    inset 0 0 0 2px #ffd76a,
+    inset 0 0 0 5px #a3001b,
+    inset 0 0 0 6px #ffd76a88,
+    0 8px 22px #a3001b66;
 }
-.solban p {
-  margin: 0;
-  padding: 4px 8px 7px;
+.solsuc {
+  height: 9px;
+  background: repeating-linear-gradient(-45deg, #fff 0 8px, #e8213f 8px 16px);
+  opacity: 0.95;
+}
+.solhd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 10px 6px;
+}
+.soldeco {
+  font-size: 2.2rem;
+}
+.soltt small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffe9a8;
+}
+.soltt b {
+  display: block;
+  font: 900 1.75rem/1.05 Georgia, 'Times New Roman', serif;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #fff6cf, #ffd23f 55%, #e0a100);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #6b0010);
+}
+.soltt em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-weight: 700;
   font-size: 0.85rem;
-  background: #0003;
+}
+.solet {
+  position: absolute;
+  font-style: normal;
+  color: #ffe58a;
+  font-size: 0.9rem;
+  opacity: 0;
+  animation: solet 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes solet {
+  50% {
+    opacity: 1;
+  }
+}
+.solfin {
+  padding: 4px 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffe9a8;
+}
+.solcpt {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+.solbx {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: #fff;
+  color: #a3001b;
+  box-shadow: 0 2px 0 #6b0010;
+}
+.solbx b {
+  font: 900 1.15rem system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.solbx i {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
 }
 .solmq {
   display: flex;
   width: max-content;
-  padding: 7px 0;
-  font-weight: 900;
-  letter-spacing: 1px;
+  padding: 6px 0;
+  background: #0003;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   white-space: nowrap;
-  animation: solmq 14s linear infinite;
+  animation: solmq 16s linear infinite;
 }
 .solmq span {
   padding-right: 6px;
@@ -632,6 +719,10 @@ textarea {
   to {
     transform: translateX(-50%);
   }
+}
+.soltag.solhaut {
+  background: #ffd23f;
+  color: #7a0014;
 }
 .item.solon {
   box-shadow: inset 0 0 0 2px #ff4d6a88;

@@ -3,6 +3,12 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796768703
+- **Soldes de Noël : nouvelle banderole et prix fou pour l'Écosse.**
+  - Banderole refaite : bords en sucre d'orge, cadre doré, « Opération spéciale », grand titre doré « SOLDES DE NOËL », « Jusqu'à -50 % · 48 h seulement », petites étoiles qui scintillent, compte à rebours en cases blanches (heures, minutes, secondes, à la seconde près) et ruban qui défile en bas (« Le patron est devenu fou · Tout doit disparaître · Valentin n'a pas été consulté · Stocks très limités »).
+  - « Bon pour : Valentin ne part pas en Écosse » pendant les soldes : 9 999 € barré → **999 999 €**, étiquette dorée « +9 900 % », « Prix spécial soldes » (la page de paiement affiche aussi 999 999,00 €). Revient à 9 999 € après les soldes.
+- Fichiers : `2026/js/boutique.js` (`SOLDES.ecosse`, `ecoPrix()`, `solCases()`), `2026/css/01-base.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796768610
 - **Boutique : soldes de Noël pendant 2 jours (mercredi 9 et jeudi 10 décembre).** Validé par Valentin. Tout s'arrête tout seul le 11 à minuit (heure de Paris) ; les bons achetés restent. Dans la version de test, les soldes sont déjà visibles.
   - Bandeau rouge qui défile « 🎄 SOLDES DE NOËL · 48 H SEULEMENT · Le patron est devenu fou 🎄 » + compte à rebours.

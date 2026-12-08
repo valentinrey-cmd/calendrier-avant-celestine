@@ -16,6 +16,7 @@ const SOLDES = {
     vaisselle: { tag: '2 achetés = le 3e offert', d: 'Valentin n’a pas été consulté' },
     resto: { pepin: 1, tag: 'Prix négocié par Pépin', d: 'Il a essayé' }
   },
+  ecosse: { avant: '9 999', prix: '999 999', tag: '+9 900 %', d: 'Prix spécial soldes · paiement par carte' },
   extra: { id: 'ouitout', ic: '🙋', n: 'Une soirée où Valentin dit oui à tout', p: 120, tag: 'Seulement pendant les soldes' }
 };
 const solDate = () => {
@@ -30,17 +31,18 @@ const bonDe = id => CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.ex
 const prix = x => (x.k == 'bon' && soldes() && SOLDES.bons[x.id] && SOLDES.bons[x.id].p) || x.p;
 function solTemps() {
   const t = Math.max(0, new Date(SOLDES.fin) - Date.now()),
-    h = Math.floor(t / 3600000),
-    mn = Math.floor((t % 3600000) / 60000);
-  return h >= 24 ? `${Math.floor(h / 24)} j ${h % 24} h` : `${h} h ${String(mn).padStart(2, '0')} min`;
+    z = x => String(x).padStart(2, '0');
+  return [z(Math.floor(t / 3600000)), z(Math.floor((t % 3600000) / 60000)), z(Math.floor((t % 60000) / 1000))];
 }
+const solCases = () => solTemps().map((x, i) => `<span class="solbx"><b>${x}</b><i>${['h', 'min', 's'][i]}</i></span>`).join('');
 // le compte à rebours et les « personnes qui regardent » bougent tout seuls tant que la boutique est affichée
+let solTic = 0;
 setInterval(() => {
   const c = document.getElementById('solcpt');
-  if (c) c.textContent = solTemps();
+  if (c) c.innerHTML = solCases();
   const v = document.getElementById('solvu');
-  if (v) v.textContent = Math.max(4, Math.min(23, +v.textContent + Math.round(Math.random() * 4 - 2)));
-}, 3000);
+  if (v && ++solTic % 3 == 0) v.textContent = Math.max(4, Math.min(23, +v.textContent + Math.round(Math.random() * 4 - 2)));
+}, 1000);
 function shopView() {
   if (!feat(1)) {
     app.innerHTML = `<h1>Boutique</h1><div class="panel center"><p style="font-size:2.5rem;margin:0">🔒</p><p>La boutique ouvre avec la case du 1er décembre.</p></div>`;
@@ -67,24 +69,25 @@ function shopView() {
   app.innerHTML = `<h1>Boutique</h1><p class="center">Tu as <b>${S.pts} ⭐</b> à dépenser.</p>
  ${
    soldes()
-     ? `<div class="solban"><div class="solmq"><span>🎄 SOLDES DE NOËL · 48 H SEULEMENT · Le patron est devenu fou 🎄 · </span><span>🎄 SOLDES DE NOËL · 48 H SEULEMENT · Le patron est devenu fou 🎄 · </span></div><p>⏳ Fin des soldes dans <b id="solcpt">${solTemps()}</b></p></div>`
+     ? `<div class="solban"><div class="solsuc"></div><div class="solhd"><span class="soldeco">🎁</span><div class="soltt"><small>Opération spéciale</small><b>SOLDES DE NOËL</b><em>Jusqu’à -50 % · 48 h seulement</em></div><span class="soldeco">🎄</span><i class="solet" style="left:14%;top:22%">✦</i><i class="solet" style="left:83%;top:18%;animation-delay:-.8s">✦</i><i class="solet" style="left:76%;top:70%;animation-delay:-1.5s">✦</i><i class="solet" style="left:22%;top:72%;animation-delay:-2.1s">✦</i></div><div class="solfin"><span>Fin des soldes dans</span><div id="solcpt" class="solcpt">${solCases()}</div></div><div class="solmq"><span>Le patron est devenu fou · Tout doit disparaître · Valentin n’a pas été consulté · Stocks très limités · </span><span>Le patron est devenu fou · Tout doit disparaître · Valentin n’a pas été consulté · Stocks très limités · </span></div><div class="solsuc"></div></div>`
      : ''
  }
  <h2>💌 Bons à échanger avec moi</h2><div class="shop">${(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons).map(b => it({ ...b, k: 'bon' })).join('')}</div>
- <h2>🛒 Articles spéciaux</h2><div class="shop"><div class="item"><div class="ic">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div><div class="tx"><b>Bon pour : Valentin ne part pas en Écosse</b><small>Offre exceptionnelle · paiement par carte</small></div><button class="sm" onclick="payEco()">9 999 €</button></div><div class="item"><div class="ic">🧦</div><div class="tx"><b>Valentin qui ne laisse pas traîner ses vêtements sales par terre</b><small>999 999 ⭐ · épuisé depuis 2025</small></div><button class="alt sm" disabled>Épuisé</button></div>${unl() >= 1 ? `<div class="item"><div class="ic">🌙</div><div class="tx"><b>Une nuit sans que Valentin ne te demande de te mettre toute nue</b><small>Article introuvable</small></div><button class="alt sm" disabled>Introuvable</button></div>` : ''}<div class="item"><div class="ic">🕳️</div><div class="tx"><b>Rien</b><small>Vraiment rien. Garanti.</small></div><button class="sm" onclick="buyNothing()">0 ⭐</button></div></div>`;
+ <h2>🛒 Articles spéciaux</h2><div class="shop"><div class="item"><div class="ic">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div><div class="tx"><b>Bon pour : Valentin ne part pas en Écosse</b><small>${soldes() ? `<span class="soltag solhaut">${SOLDES.ecosse.tag}</span>${SOLDES.ecosse.d}` : 'Offre exceptionnelle · paiement par carte'}</small></div><button class="sm" onclick="payEco()">${soldes() ? `<s>${SOLDES.ecosse.avant}</s> ${SOLDES.ecosse.prix}` : '9 999'} €</button></div><div class="item"><div class="ic">🧦</div><div class="tx"><b>Valentin qui ne laisse pas traîner ses vêtements sales par terre</b><small>999 999 ⭐ · épuisé depuis 2025</small></div><button class="alt sm" disabled>Épuisé</button></div>${unl() >= 1 ? `<div class="item"><div class="ic">🌙</div><div class="tx"><b>Une nuit sans que Valentin ne te demande de te mettre toute nue</b><small>Article introuvable</small></div><button class="alt sm" disabled>Introuvable</button></div>` : ''}<div class="item"><div class="ic">🕳️</div><div class="tx"><b>Rien</b><small>Vraiment rien. Garanti.</small></div><button class="sm" onclick="buyNothing()">0 ⭐</button></div></div>`;
 }
+const ecoPrix = () => (soldes() ? SOLDES.ecosse.prix : '9 999');
 function payEco() {
   try {
     slog('💳', 'Regarde le bon Écosse');
   } catch (_) {}
   popup(`<div class="payx"><h2 style="margin:.1em 0">💳 Paiement sécurisé</h2><p class="muted" style="margin:0 0 6px;font-size:.85rem">Banque du 8e arrondissement 🏦 · Bon « Valentin ne part pas en Écosse »</p>
- <div class="payam">9 999,00 €</div>
+ <div class="payam">${ecoPrix()},00 €</div>
  <form id="payf" autocomplete="off" onsubmit="event.preventDefault();payGo()">
  <label>Nom sur la carte<input name="x1" autocomplete="off" placeholder="CÉLESTINE …" spellcheck="false"></label>
  <label>Numéro de carte<input name="x2" autocomplete="off" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="23" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,19).replace(/(.{4})(?=.)/g,'$1 ')"></label>
  <div class="payrow"><label>Expiration<input name="x3" autocomplete="off" inputmode="numeric" placeholder="MM/AA" maxlength="5" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,4).replace(/^(\\d\\d)(?=.)/,'$1/')"></label><label>CVC<input name="x4" autocomplete="off" inputmode="numeric" placeholder="123" maxlength="3" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,3)"></label></div>
  <p id="payerr" class="payerr" hidden></p>
- <button type="submit" id="payb" class="big">🔒 Payer 9 999,00 €</button></form>
+ <button type="submit" id="payb" class="big">🔒 Payer ${ecoPrix()},00 €</button></form>
  <button class="alt" onclick="closePop()">Annuler</button></div>`);
 }
 function payGo() {
@@ -119,7 +122,7 @@ function payGo() {
   setTimeout(() => {
     f.querySelectorAll('input').forEach(i => (i.value = ''));
     b.disabled = false;
-    b.textContent = '🔒 Payer 9 999,00 €';
+    b.textContent = `🔒 Payer ${ecoPrix()},00 €`;
     e.hidden = false;
     e.innerHTML = '❌ <b>Paiement refusé : fonds insuffisants.</b><br><small>Valentin part donc bien en Écosse 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Désolé.</small>';
     try {
