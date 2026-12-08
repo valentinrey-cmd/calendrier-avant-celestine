@@ -2416,20 +2416,6 @@ html.gl body {
       inset 0 0 0 2px #fff;
   }
 }
-.alock {
-  pointer-events: none;
-}
-.alock rect {
-  fill: #0b1f18;
-  stroke: #f3c623;
-  stroke-width: 0.06;
-}
-.alock text {
-  fill: #f3c623;
-  font: 800 0.42px system-ui;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
 .ag.lockd .ab {
   opacity: 0.75;
 }
@@ -2519,6 +2505,140 @@ html.gl body {
   background: #1b1f24;
   border: 2px solid #ff4d6a;
   color: #fff;
+}
+.aleg i.lg,
+.aleg i.lp,
+.aleg i.lk {
+  background: #ffffff1a;
+  font-size: 0.7rem;
+}
+.aleg i.lm {
+  background: #cfd8e6;
+  color: #1b1f24;
+  font-size: 0.85rem;
+}
+/* flèches en fuite : glace, portails, miroirs, clés, combos, bannière des niveaux */
+.ag .agel rect {
+  fill: #cfeeffaa;
+  stroke: #ffffff;
+  stroke-width: 0.04;
+  pointer-events: none;
+}
+.ag.gel .ab {
+  stroke: #9fd8ff;
+}
+.aport .apf {
+  fill: var(--p);
+  opacity: 0.35;
+}
+.aport .aps {
+  fill: none;
+  stroke: var(--p);
+  stroke-width: 0.08;
+  stroke-dasharray: 0.25 0.12;
+  animation: gspin 2.4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.aport text,
+.akey text,
+.alock text {
+  font: 800 0.4px system-ui;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.amir rect {
+  fill: #ffffff14;
+  stroke: #ffffff33;
+  stroke-width: 0.03;
+}
+.amir line {
+  stroke: #e8f1ff;
+  stroke-width: 0.12;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 0.08px #9fd8ff);
+}
+.akey,
+.alock {
+  pointer-events: none;
+}
+.akey circle,
+.alock circle {
+  stroke: #fff;
+  stroke-width: 0.06;
+}
+.ashk {
+  position: relative;
+}
+.acombo {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  font: 900 1.9rem system-ui;
+  color: #ffd23f;
+  text-shadow:
+    0 2px 0 #b3541e,
+    0 0 14px #ff8a2a;
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+}
+.acombo.on {
+  animation: acmb 0.9s ease-out;
+}
+@keyframes acmb {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(1);
+  }
+}
+.aban {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: #0a1d16e6;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-radius: 16px;
+  text-align: center;
+  padding: 20px;
+  min-height: 260px;
+  animation: abanin 0.45s ease-out backwards;
+}
+.aban small {
+  display: block;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.aban b {
+  display: block;
+  font-size: 2rem;
+  margin: 6px 0 10px;
+  color: #ffd23f;
+}
+.aban p {
+  max-width: 320px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+@keyframes abanin {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
 }
 #vbtn {
   position: fixed;

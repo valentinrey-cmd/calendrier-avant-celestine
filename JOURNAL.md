@@ -3,6 +3,16 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796760683
+- **Jeu du jour 9 « Flèches en fuite » refait en 3 niveaux à réussir à la suite** (5 minutes et 3 cœurs pour toute la partie). Chaque niveau a son thème et commence par une bannière « Nouveau : … » :
+  1. **❄️ Le dégel** (8 × 8) : des flèches gelées. Un 1er toucher casse la glace, un 2e fait partir la flèche.
+  2. **🌀 Les portails** (10 × 10, la grille tourne doucement) : une flèche qui entre dans un portail ressort par celui de la même couleur et continue tout droit. Il y a aussi de la glace, des flèches tournantes et 1 bombe.
+  3. **🪞 Les miroirs** (11 × 11, la grille tourne plus vite) : des miroirs qui font tourner les flèches d'un quart de tour, et des cadenas 🔒 qui attendent que la flèche 🔑 de leur couleur parte. Il y a aussi un portail, de la glace, des flèches tournantes et 2 bombes. L'œuf est dans ce niveau, sous la flèche du milieu qui part en dernier.
+  - **Pour le fun :** des combos (« COMBO ×3 🔥 ») quand on enchaîne vite, une petite explosion de couleur à la sortie de chaque flèche, et la grille qui tremble sur une erreur.
+  - Chaque grille est tirée au hasard, et le jeu vérifie qu'elle a une solution. Le bouton indice marche toujours.
+  - Les règles affichées sont mises à jour, avec les traductions anglaises. Les styles du cadenas, qui ne servaient plus, sont réutilisés.
+- Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js` (réécrit), `2026/js/jours.js` (réglages des 3 niveaux, règles), `2026/css/02-mini-jeux.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796753695
 - **Jeu du jour 8 (Bulles d'indices) : la bulle dorée de l'œuf se voit enfin.** Elle avait presque la même couleur que les bulles jaunes, avec juste une petite étincelle, donc on ne la remarquait pas.
   - Elle a maintenant un œuf 🥚 dessiné dedans, un anneau doré et un halo qui pulse.

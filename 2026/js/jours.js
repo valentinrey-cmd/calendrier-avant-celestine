@@ -512,7 +512,41 @@ const DAYS = {
   9: {
     t: 'Flèches en fuite',
     g: 'arrows',
-    p: { n: 11, min: 2, max: 5, time: 80, err: 1, rot: 0.12, bombs: 3, slack: 2, spin: 12 },
+    p: {
+      time: 300,
+      err: 3,
+      slack: 2,
+      niv: [
+        { titre: '❄️ Le dégel', nouveau: 'les flèches gelées ❄️ : touche une fois pour casser la glace, une 2e fois pour la faire partir', n: 8, min: 2, max: 5, rot: 0, glace: 6 },
+        {
+          titre: '🌀 Les portails',
+          nouveau: 'les portails 🌀 : une flèche qui entre dans un portail ressort par celui de la même couleur et continue tout droit',
+          n: 10,
+          min: 2,
+          max: 5,
+          rot: 0.1,
+          glace: 4,
+          portails: 2,
+          bombs: 1,
+          spin: 5
+        },
+        {
+          titre: '🪞 Les miroirs',
+          nouveau: 'les miroirs 🪞 qui font tourner les flèches, et les cadenas 🔒 qui attendent leur clé 🔑',
+          n: 11,
+          min: 2,
+          max: 5,
+          rot: 0.12,
+          glace: 4,
+          portails: 1,
+          miroirs: 5,
+          cadenas: 2,
+          bombs: 2,
+          spin: 10,
+          oeuf: 1
+        }
+      ]
+    },
     tier: 2
   },
   10: { t: 'Picross', g: 'picross', p: { pics: ['loupe', 'menottes', 'badge'] }, tier: 2 },
@@ -676,7 +710,8 @@ const RULES = {
   bubble: p =>
     `Vise et tire des bulles : 3 bulles de la même couleur éclatent. Libère les ${p.clues} indices 🔎 coincés avant que les bulles touchent la ligne rouge. Le plafond descend tous les ${p.drop} tirs. ${Math.round(p.time / 60)} minutes.`,
   zip: p => `Trace un seul chemin qui passe par toutes les cases en reliant les numéros de 1 à ${p.k} dans l'ordre. ${p.time} secondes.`,
-  arrows: p => `Libère toutes les flèches !`,
+  arrows: p =>
+    `3 niveaux à réussir à la suite : ❄️ le dégel, 🌀 les portails, 🪞 les miroirs. Touche une flèche pour la faire sortir : son chemin doit être libre jusqu’au bord. ${p.err} cœurs pour toute la partie, ${Math.round(p.time / 60)} minutes en tout.`,
   picross: p => `Retrouve le dessin caché grâce aux nombres, puis valide ta grille. Chaque validation fausse te coûte un essai.`,
   simon: p => `Répète la mélodie des clochettes jusqu'à la manche ${p.goal}. Monte le son 🔔`,
   stack: p =>

@@ -1,386 +1,580 @@
+/* ➡️ Jour 9 : Flèches en fuite, en 3 niveaux (❄️ le dégel, 🌀 les portails, 🪞 les miroirs) */
 GAMES.arrows = function (p, el, win, fail) {
   const id = RUN,
-    n = p.n,
+    NIV = p.niv,
     DV = [
       [-1, 0],
       [0, 1],
       [1, 0],
       [0, -1]
     ],
-    COL = ['#f3c623', '#ff7ab6', '#14c8c8', '#ff8a2a', '#b77bff', '#3ddc84', '#5b8cff', '#ffd1e8', '#9be15d'];
-  const inb = (r, c) => r >= 0 && r < n && c >= 0 && c < n,
-    nb = i => {
-      const r = Math.floor(i / n),
-        c = i % n;
-      return DV.filter(([a, b]) => inb(r + a, c + b)).map(([a, b]) => (r + a) * n + c + b);
-    };
-  const rayO = (own, h, d) => {
-    const o = [];
-    let r = Math.floor(h / n) + DV[d][0],
-      c = (h % n) + DV[d][1];
-    while (inb(r, c)) {
-      o.push(r * n + c);
-      r += DV[d][0];
-      c += DV[d][1];
-    }
-    return o;
+    COL = ['#f3c623', '#ff7ab6', '#14c8c8', '#ff8a2a', '#b77bff', '#3ddc84', '#5b8cff', '#ffd1e8', '#9be15d'],
+    PCOL = ['#c77dff', '#00e5ff', '#ffb703'], // couleurs des paires de portails
+    M1 = { 0: 1, 1: 0, 2: 3, 3: 2 }, // miroir « / »
+    M2 = { 0: 3, 3: 0, 1: 2, 2: 1 }; // miroir « \ »
+  el.style.position = 'relative';
+  let niv = 0,
+    err = 0,
+    combo = 0,
+    tCombo = 0;
+  timer(p.time, () => fail(`le temps est écoulé ⏱️ (niveau ${niv + 1} sur ${NIV.length})`), id);
+  const snd = k => {
+    try {
+      SFX(k);
+    } catch (_) {}
   };
-  function gen() {
-    const own = Array(n * n).fill(-1),
-      AR = [];
-    for (let t = 0; t < 20000; t++) {
-      const em = [];
-      own.forEach((v, i) => {
-        if (v < 0) em.push(i);
-      });
-      if (!em.length) break;
-      const h = em[Math.floor(Math.random() * em.length)];
-      const ds = shuffle([0, 1, 2, 3]).filter(d => rayO(own, h, d).every(x => own[x] < 0));
-      if (!ds.length) continue;
-      const d = ds[0],
-        ry = new Set(rayO(own, h, d)),
-        L = p.min + Math.floor(Math.random() * (p.max - p.min + 1)),
-        body = [h];
-      const fl = Math.random() < p.rot;
-      let cu = h;
-      if (!fl)
-        for (let k = 1; k < L; k++) {
-          const op = nb(cu).filter(x => own[x] < 0 && !body.includes(x) && !ry.has(x));
-          if (!op.length) break;
-          const nx = op[Math.floor(Math.random() * op.length)];
-          body.push(nx);
-          cu = nx;
-        }
-      if (body.length < 2 && !fl && t < 16000) continue;
-      AR.push({ d, d0: d, cells: body, c: COL[AR.length % COL.length], gone: false, rot: fl ? 1 : 0, rt: d });
-      body.forEach(x => (own[x] = AR.length - 1));
-    }
-    // pièges : flèches tournantes et bombes
-    const early = [...AR.keys()]
-      .reverse()
-      .slice(1, Math.max(4, Math.floor(AR.length * 0.45)))
-      .filter(k => !AR[k].rot);
-    shuffle(early)
-      .slice(0, p.bombs)
-      .forEach(k => (AR[k].bomb = 1));
-    return { own, AR };
-  }
-  const FL = a => {
-    a.d = (a.d + 1) % 4;
-    a.rt++;
-  };
-  // vérifie qu'une partie est faisable (recherche aléatoire) et règle le compte à rebours des bombes
-  function solve(B) {
-    for (let tr = 0; tr < 250; tr++) {
-      const own = [...B.own],
-        A = B.AR.map(a => ({ ...a, cells: [...a.cells] })),
-        bt = {};
-      A.forEach((a, k) => {
-        if (a.bomb) bt[k] = 0;
-      });
-      let mv = 0,
-        ok = true;
-      while (A.some(a => !a.gone)) {
-        const fr = A.map((a, k) => k).filter(k => !A[k].gone && rayO(own, A[k].cells[0], A[k].d).every(x => own[x] < 0));
-        if (!fr.length) {
-          ok = false;
+
+  // ---------- un niveau ----------
+  function manche(q, fin) {
+    const n = q.n,
+      inb = (r, c) => r >= 0 && r < n && c >= 0 && c < n,
+      nb = i => {
+        const r = Math.floor(i / n),
+          c = i % n;
+        return DV.filter(([a, b]) => inb(r + a, c + b)).map(([a, b]) => (r + a) * n + c + b);
+      };
+    // cases spéciales : portails (t 'p', j = la case jumelle) et miroirs (t 'm', m = '/' ou '\')
+    let SP = {};
+    const poseSpeciales = () => {
+      SP = {};
+      const libres = shuffle([...Array(n * n).keys()]),
+        prend = () => libres.find(i => !SP[i] && nb(i).every(j => !SP[j]));
+      for (let k = 0; k < (q.portails || 0); k++) {
+        const a = prend();
+        if (a == null) break;
+        SP[a] = { t: 'p', c: PCOL[k % PCOL.length] };
+        const b = libres.find(i => !SP[i] && nb(i).every(j => !SP[j]) && Math.abs(Math.floor(i / n) - Math.floor(a / n)) + Math.abs((i % n) - (a % n)) > 3);
+        if (b == null) {
+          delete SP[a];
           break;
         }
-        const bf = fr.filter(k => A[k].bomb),
+        SP[b] = { t: 'p', c: PCOL[k % PCOL.length], j: a };
+        SP[a].j = b;
+      }
+      for (let k = 0; k < (q.miroirs || 0); k++) {
+        const a = prend();
+        if (a == null) break;
+        SP[a] = { t: 'm', m: Math.random() < 0.5 ? '/' : '\\' };
+      }
+    };
+    // le trajet d'une flèche depuis sa tête : cases à traverser (avec leur distance), points du dessin, boucle sans fin
+    const trace = (h, d) => {
+      let r = Math.floor(h / n),
+        c = h % n,
+        dd = d,
+        s = 0,
+        dist = 0;
+      const cells = [],
+        pts = [];
+      for (;;) {
+        r += DV[dd][0];
+        c += DV[dd][1];
+        if (!inb(r, c)) break;
+        if (++s > 4 * n * n) return { boucle: 1, cells, pts };
+        dist++;
+        const i = r * n + c,
+          sp = SP[i];
+        if (!sp) {
+          cells.push([i, dist]);
+          pts.push([c + 0.5, r + 0.5, dd]);
+        } else if (sp.t == 'm') {
+          pts.push([c + 0.5, r + 0.5, dd]);
+          dd = sp.m == '/' ? M1[dd] : M2[dd];
+        } else {
+          pts.push([c + 0.5, r + 0.5, dd]);
+          r = Math.floor(sp.j / n);
+          c = sp.j % n;
+          pts.push([c + 0.5, r + 0.5, dd, 1]); // saut d'un portail à l'autre
+        }
+      }
+      return { cells, pts, fin: [c + 0.5 - DV[dd][1] * 0.5, r + 0.5 - DV[dd][0] * 0.5, dd] };
+    };
+    const libre = (o, A, k) => {
+      const a = A[k];
+      if (a.gone) return false;
+      if (a.cle >= 0 && !A[a.cle].gone) return false;
+      const t = trace(a.cells[0], a.d);
+      return !t.boucle && t.cells.every(([x]) => o[x] == -1 || o[x] == k);
+    };
+    const FL = a => {
+      a.d = (a.d + 1) % 4;
+      a.rt++;
+    };
+    function gen() {
+      poseSpeciales();
+      const own = Array(n * n).fill(-1),
+        AR = [];
+      Object.keys(SP).forEach(i => (own[i] = -2));
+      for (let t = 0; t < 20000; t++) {
+        const em = [];
+        own.forEach((v, i) => {
+          if (v == -1) em.push(i);
+        });
+        if (!em.length) break;
+        const h = em[Math.floor(Math.random() * em.length)];
+        const ds = shuffle([0, 1, 2, 3]).filter(d => {
+          const tr = trace(h, d);
+          return !tr.boucle && tr.cells.every(([x]) => own[x] == -1 && x != h);
+        });
+        if (!ds.length) continue;
+        const d = ds[0],
+          ry = new Set(trace(h, d).cells.map(([x]) => x)),
+          L = q.min + Math.floor(Math.random() * (q.max - q.min + 1)),
+          body = [h];
+        const fl = Math.random() < q.rot;
+        let cu = h;
+        if (!fl)
+          for (let k = 1; k < L; k++) {
+            const op = nb(cu).filter(x => own[x] == -1 && !body.includes(x) && !ry.has(x));
+            if (!op.length) break;
+            const nx = op[Math.floor(Math.random() * op.length)];
+            body.push(nx);
+            cu = nx;
+          }
+        if (body.length < 2 && !fl && t < 16000) continue;
+        AR.push({ d, d0: d, cells: body, c: COL[AR.length % COL.length], gone: false, rot: fl ? 1 : 0, rt: d, cle: -1 });
+        body.forEach(x => (own[x] = AR.length - 1));
+      }
+      // pièges : bombes, cadenas + clés, glace
+      const early = [...AR.keys()]
+        .reverse()
+        .slice(1, Math.max(4, Math.floor(AR.length * 0.45)))
+        .filter(k => !AR[k].rot);
+      shuffle(early)
+        .slice(0, q.bombs || 0)
+        .forEach(k => (AR[k].bomb = 1));
+      const simples = shuffle([...AR.keys()].filter(k => !AR[k].rot && !AR[k].bomb));
+      for (let k = 0; k < (q.cadenas || 0) && simples.length >= 2; k++) {
+        const fermee = simples.pop(),
+          cle = simples.pop();
+        AR[fermee].cle = cle;
+        AR[cle].ouvre = fermee;
+      }
+      shuffle([...AR.keys()].filter(k => !AR[k].rot))
+        .slice(0, q.glace || 0)
+        .forEach(k => (AR[k].gel = 1));
+      return { own, AR };
+    }
+    // vérifie qu'une partie est faisable (recherche au hasard) et règle le compte à rebours des bombes
+    const joue = (B, cdOk) => {
+      const o = [...B.own],
+        A = B.AR.map(a => ({ ...a, cells: [...a.cells] })),
+        bt = {},
+        ordre = [];
+      let mv = 0;
+      while (A.some(a => !a.gone)) {
+        const fr = A.map((a, k) => k).filter(k => libre(o, A, k));
+        if (!fr.length) return null;
+        const bf = fr.filter(k => A[k].bomb).sort((x, y) => (A[x].cd || 0) - (A[y].cd || 0)),
           k = bf.length && Math.random() < 0.7 ? bf[0] : fr[Math.floor(Math.random() * fr.length)];
         A[k].gone = true;
-        A[k].cells.forEach(x => (own[x] = -1));
+        A[k].cells.forEach(x => (o[x] = -1));
         mv++;
+        ordre.push(k);
         if (A[k].bomb) bt[k] = mv;
         A.forEach(a => {
-          if (a.rot && !a.gone) FL(a);
-        });
-      }
-      if (ok) return bt;
-    }
-    return null;
-  }
-  let B, bt;
-  for (let g2 = 0; g2 < 40; g2++) {
-    B = gen();
-    bt = solve(B);
-    if (bt) break;
-  }
-  if (!bt) {
-    B.AR.forEach(a => {
-      a.rot = 0;
-      a.bomb = 0;
-    });
-    bt = {};
-  }
-  const own = B.own,
-    AR = B.AR;
-  AR.forEach((a, k) => {
-    if (a.bomb) a.cd = bt[k] + p.slack;
-  });
-  let EGA = -1;
-  {
-    const ls = new Set();
-    for (let tr = 0; tr < 300; tr++) {
-      const o = [...own],
-        A = AR.map(a => ({ ...a, cells: [...a.cells] }));
-      let ok = true,
-        lk = -1;
-      while (A.some(a => !a.gone)) {
-        const fr = A.map((a, k) => k).filter(k => !A[k].gone && rayO(o, A[k].cells[0], A[k].d).every(x => o[x] < 0));
-        if (!fr.length) {
-          ok = false;
-          break;
-        }
-        const bf = fr.filter(k => A[k].bomb).sort((x, y) => A[x].cd - A[y].cd),
-          k = bf.length && Math.random() < 0.7 ? bf[0] : fr[Math.floor(Math.random() * fr.length)];
-        lk = k;
-        A[k].gone = true;
-        A[k].cells.forEach(x => (o[x] = -1));
-        A.forEach(a => {
           if (a.gone) return;
           if (a.rot) FL(a);
-          if (a.bomb) a.cd--;
+          if (cdOk && a.bomb) a.cd--;
         });
-        if (A.some(a => a.bomb && !a.gone && a.cd <= 0)) {
-          ok = false;
-          break;
+        if (cdOk && A.some(a => a.bomb && !a.gone && a.cd <= 0)) return null;
+      }
+      return { bt, ordre };
+    };
+    let B = null,
+      bt = null;
+    for (let g2 = 0; g2 < 60 && !bt; g2++) {
+      B = gen();
+      for (let tr = 0; tr < 200 && !bt; tr++) {
+        const j = joue(B, false);
+        if (j) bt = j.bt;
+      }
+    }
+    if (!bt) {
+      // filet de sécurité : sans les pièges, l'ordre inverse de création marche toujours
+      B.AR.forEach(a => {
+        a.rot = 0;
+        a.bomb = 0;
+        a.cle = -1;
+        a.ouvre = undefined;
+      });
+      bt = {};
+    }
+    const own = B.own,
+      AR = B.AR;
+    AR.forEach((a, k) => {
+      if (a.bomb) a.cd = bt[k] + p.slack;
+    });
+    // l'œuf (dernier niveau) : sous la flèche du milieu qui part en dernier
+    let EGA = -1;
+    if (q.oeuf) {
+      const ls = new Set();
+      for (let tr = 0; tr < 300; tr++) {
+        const j = joue(B, true);
+        if (j) {
+          const lk = j.ordre[j.ordre.length - 1];
+          if (!AR[lk].bomb && AR[lk].cells.length > 1) ls.add(lk);
         }
       }
-      if (ok && lk >= 0 && !AR[lk].bomb && AR[lk].cells.length > 1) ls.add(lk);
+      const mid = (n - 1) / 2,
+        dist = k => Math.min(...AR[k].cells.map(c => Math.hypot(Math.floor(c / n) - mid, (c % n) - mid)));
+      const cd = [...ls].sort((a, b) => dist(a) - dist(b));
+      EGA = cd.length ? cd[0] : -1;
     }
-    const mid = (n - 1) / 2,
-      dist = k => Math.min(...AR[k].cells.map(c => Math.hypot(Math.floor(c / n) - mid, (c % n) - mid)));
-    const cd = [...ls].sort((a, b) => dist(a) - dist(b));
-    EGA = cd.length ? cd[0] : -1;
-  }
-  let err = 0,
-    busy = 0,
-    moves = 0;
-  const total = AR.length;
-  G = { n, left: () => AR.filter(a => !a.gone).length };
-  const ray = (h, d) => rayO(own, h, d),
-    blk = k => {
+    let busy = 0;
+    const total = AR.length;
+    G = { n, left: () => AR.filter(a => !a.gone).length };
+    const ctr = i => [(i % n) + 0.5, Math.floor(i / n) + 0.5];
+    // le chemin complet d'une flèche (queue → tête → trajet → sortie), avec les distances, pour le dessin et le départ
+    const route = a => {
+      const t = trace(a.cells[0], a.d),
+        L = a.cells.length - 1,
+        [hx, hy] = ctr(a.cells[0]),
+        R = [[hx, hy, a.d, 0, 0]];
+      let s = 0,
+        px = hx,
+        py = hy;
+      t.pts.forEach(([x2, y2, dd, saut]) => {
+        if (!saut) s += Math.hypot(x2 - px, y2 - py);
+        R.push([x2, y2, dd, s, saut]);
+        px = x2;
+        py = y2;
+      });
+      const [fx, fy, fd] = t.fin,
+        ext = L + 2.5,
+        ex = fx + DV[fd][1] * ext,
+        ey = fy + DV[fd][0] * ext;
+      s += Math.hypot(ex - px, ey - py);
+      R.push([ex, ey, fd, s, 0]);
+      let dPath = 'M' + [...a.cells].reverse().map(ctr).map(v => v.join(' ')).join(' L');
+      R.slice(1).forEach(([x2, y2, , , saut]) => (dPath += (saut ? ' M' : ' L') + x2 + ' ' + y2));
+      return { R, d: dPath, da: `${Math.max(0.001, L)} ${s + L + 6}`, tot: s };
+    };
+    // images clés de la tête le long du chemin, jusqu'à la distance smax (aller simple, ou aller-retour quand elle est bloquée)
+    const cleTete = (a, smax, aller) => {
+      const { R } = route(a),
+        K = [];
+      let an = 0;
+      const vers = dd => {
+        // angle de la tête, toujours par le plus court chemin
+        let v = (dd - a.d) * 90 - an;
+        while (v > 180) v -= 360;
+        while (v < -180) v += 360;
+        an += v;
+        return an;
+      };
+      K.push([R[0][0], R[0][1], vers(a.d), 0]);
+      for (let i = 1; i < R.length; i++) {
+        const [x2, y2, dd, s, saut] = R[i];
+        if (saut) {
+          K.push([x2, y2, an, s]); // saut instantané d'un portail à l'autre
+          continue;
+        }
+        if (s > smax) {
+          const [x1, y1, , s1] = R[i - 1],
+            f = (smax - s1) / Math.max(1e-6, s - s1);
+          K.push([x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, vers(dd), smax]);
+          break;
+        }
+        K.push([x2, y2, vers(dd), s]);
+        if (R[i + 1] && !R[i + 1][4] && R[i + 1][2] != dd) K.push([x2, y2, vers(R[i + 1][2]), s]); // un miroir : elle tourne sur place
+      }
+      const fin = K[K.length - 1][3] || 1,
+        kf = K.map(([x2, y2, ag, s]) => ({ transform: `translate(${x2}px,${y2}px) rotate(${ag}deg)`, offset: aller ? s / fin : (s / fin) * 0.5 }));
+      if (!aller) [...kf].reverse().forEach(k2 => kf.push({ ...k2, offset: 1 - k2.offset }));
+      return kf;
+    };
+    const blk = k => {
       const a = AR[k],
-        r = ray(a.cells[0], a.d);
-      for (let i = 0; i < r.length; i++) if (own[r[i]] >= 0) return i + 1;
+        t = trace(a.cells[0], a.d);
+      if (t.boucle) return 1;
+      for (const [x, d] of t.cells) if (own[x] >= 0 && own[x] != k) return d;
       return 0;
     };
-  timer(p.time, () => fail(`le temps est écoulé ⏱️ (${AR.filter(a => !a.gone).length} flèches restantes)`), id);
-  const ctr = i => [(i % n) + 0.5, Math.floor(i / n) + 0.5];
-  const pathOf = a => {
-    const pts = [...a.cells].reverse().map(ctr),
-      [hx, hy] = ctr(a.cells[0]),
-      ext = n + a.cells.length + 2,
-      ex = [hx + DV[a.d][1] * ext, hy + DV[a.d][0] * ext],
-      L = a.cells.length - 1;
-    return { d: `M${pts.map(q => q.join(' ')).join(' L')} L${ex.join(' ')}`, da: `${Math.max(0.001, L)} ${ext + L + 4}` };
-  };
-  const svg = AR.map((a, k) => {
-    const P = pathOf(a),
-      [hx, hy] = ctr(a.cells[0]),
-      m = a.cells[Math.floor(a.cells.length / 2)],
-      [mx, my] = ctr(m);
-    return `<g class="ag ${a.rot ? 'rotr' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${a.rot ? '<circle class="rdisc" r=".44"/><path class="rarc" d="M.3 -.33 A.45 .45 0 0 1 .44 .1"/><path class="rarh" d="M.44 .22 L.33 .04 L.55 .05Z"/>' : ''}<path class="hd" d="${a.rot ? 'M0 -.3 L.24 .1 L-.24 .1Z' : 'M0 -.46 L.4 .06 L-.4 .06Z'}" transform="rotate(${a.d * 90})"/></g>${a.bomb ? `<g class="abomb" transform="translate(${mx} ${my})"><circle r=".42"/><text y=".03">${a.cd}</text></g>` : ''}</g>`;
-  }).join('');
-  el.innerHTML = `<p class="center" id="arl"></p><div class="arw2 arsp" id="arw"><svg viewBox="-.15 -.15 ${n + 0.3} ${n + 0.3}" id="asv"><g id="arot"><g class="adots">${Array.from({ length: n * n }, (_, i) => `<circle cx="${(i % n) + 0.5}" cy="${Math.floor(i / n) + 0.5}" r=".06"/>`).join('')}</g>${
-    EGA >= 0
-      ? (() => {
-          const a = AR[EGA],
-            m = a.cells[Math.floor(a.cells.length / 2)];
-          return `<image class="aegg" href="${eggSrc(9)}" x="${(m % n) + 0.1}" y="${Math.floor(m / n) + 0.1}" width=".8" height=".8"/>`;
-        })()
-      : ''
-  }${svg}</g></svg></div>
-  <div class="aleg"><span><i class="lr">↻</i>flèche dans un rond : tourne d'un quart de tour (sens des aiguilles d'une montre) à chaque flèche qui part</span><span><i class="lb">5</i>💣 bombe : à faire partir avant la fin du compte à rebours</span></div>`;
-  const S = $('#asv');
-  const lab = () =>
-    ($('#arl').innerHTML =
-      `Flèches : <b>${AR.filter(a => !a.gone).length}</b> / ${total} · Erreurs : ${'❌'.repeat(err)}${'▫️'.repeat(Math.max(0, p.err - err))}`);
-  lab();
-  const refresh = k => {
-    const a = AR[k],
-      g = S.querySelector(`[data-a="${k}"]`);
-    if (!g) return;
-    const P = pathOf(a),
-      ab = g.querySelector('.ab'),
-      hp = g.querySelector('.ah path');
-    ab.setAttribute('d', P.d);
-    ab.setAttribute('stroke-dasharray', P.da);
-    if (a.rot) {
-      const hd = g.querySelector('.ah .hd');
-      hd.animate([{ transform: `rotate(${(a.rt - 1) * 90}deg)` }, { transform: `rotate(${a.rt * 90}deg)` }], {
-        duration: 280,
-        easing: 'ease-out'
-      });
-      hd.setAttribute('transform', `rotate(${a.d * 90})`);
-    }
-    const bb = g.querySelector('.abomb text');
-    if (bb) {
-      bb.textContent = a.cd;
-      g.querySelector('.abomb').classList.toggle('hot', a.cd <= 2);
-    }
-  };
-  const anim = (k, D, back, dur) => {
-    const g = S.querySelector(`[data-a="${k}"]`),
-      a = AR[k],
-      ab = g.querySelector('.ab'),
-      ah = g.querySelector('.ah'),
-      [hx, hy] = ctr(a.cells[0]),
-      dx = DV[a.d][1],
-      dy = DV[a.d][0];
-    const kf = back ? [0, -D, 0] : [0, -D],
-      tk = back ? [0, D, 0] : [0, D],
-      o = back ? { duration: dur, easing: 'ease-in-out' } : { duration: dur, easing: 'cubic-bezier(.45,0,.85,.55)' };
-    ab.animate(
-      kf.map(v => ({ strokeDashoffset: v })),
-      o
-    );
-    return ah.animate(
-      tk.map(v => ({ transform: `translate(${hx + dx * v}px,${hy + dy * v}px)` })),
-      o
-    );
-  };
-  let ANG = 0;
-  {
-    let lt = performance.now();
-    const W0 = $('#arw'),
-      spin = now => {
-        if (id != RUN) return;
-        ANG = (ANG + ((now - lt) * (fastSpin() ? 540 : p.spin || 4)) / 1000) % 360;
-        lt = now;
-        W0.style.transform = `rotate(${ANG.toFixed(2)}deg)`;
-        requestAnimationFrame(spin);
-      };
-    requestAnimationFrame(spin);
-  }
-  S.onclick = e => {
-    if (id != RUN || busy) return;
-    const R0 = $('#arw').getBoundingClientRect(),
-      a0 = (-ANG * Math.PI) / 180,
-      dx0 = (e.clientX - (R0.left + R0.width / 2)) / TKX(),
-      dy0 = (e.clientY - (R0.top + R0.height / 2)) / TKX(),
-      ux = dx0 * Math.cos(a0) - dy0 * Math.sin(a0),
-      uy = dx0 * Math.sin(a0) + dy0 * Math.cos(a0),
-      sw = S.clientWidth,
-      sh = S.clientHeight,
-      c = Math.floor(((ux + sw / 2) / sw) * (n + 0.3) - 0.15),
-      rr = Math.floor(((uy + sh / 2) / sh) * (n + 0.3) - 0.15);
-    if (!inb(rr, c)) return;
-    const k = own[rr * n + c];
-    if (k < 0) return;
-    const a = AR[k],
-      b = blk(k),
-      g = S.querySelector(`[data-a="${k}"]`);
-    if (!b) {
-      a.gone = true;
-      moves++;
-      a.cells.forEach(x2 => (own[x2] = -1));
-      lab();
-      if (k == EGA) {
-        const eg = S.querySelector('.aegg');
-        if (AR.every(q => q.gone)) {
-          EGG(9);
-          if (eg) eg.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 1400, fill: 'forwards' });
-        } else if (eg) eg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 300, fill: 'forwards' });
+    const tete = a =>
+      `${a.rot ? '<circle class="rdisc" r=".44"/><path class="rarc" d="M.3 -.33 A.45 .45 0 0 1 .44 .1"/><path class="rarh" d="M.44 .22 L.33 .04 L.55 .05Z"/>' : ''}<path class="hd" d="${a.rot ? 'M0 -.3 L.24 .1 L-.24 .1Z' : 'M0 -.46 L.4 .06 L-.4 .06Z'}" transform="rotate(${a.d * 90})"/>`;
+    const svg = AR.map((a, k) => {
+      const P = route(a),
+        [hx, hy] = ctr(a.cells[0]),
+        m = a.cells[Math.floor(a.cells.length / 2)],
+        [mx, my] = ctr(m),
+        badge = a.bomb
+          ? `<g class="abomb" transform="translate(${mx} ${my})"><circle r=".42"/><text y=".03">${a.cd}</text></g>`
+          : a.cle >= 0
+            ? `<g class="alock" transform="translate(${mx} ${my})"><circle r=".42" style="fill:${a.c}"/><text y=".03">🔒</text></g>`
+            : a.ouvre != null
+              ? `<g class="akey" transform="translate(${mx} ${my})"><circle r=".42" style="fill:${AR[a.ouvre].c}"/><text y=".03">🔑</text></g>`
+              : '';
+      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel">${a.cells.map(i => `<rect x="${(i % n) + 0.08}" y="${Math.floor(i / n) + 0.08}" width=".84" height=".84" rx=".18"/>`).join('')}</g>` : ''}</g>`;
+    }).join('');
+    const spec = Object.entries(SP)
+      .map(([i, s]) => {
+        const [x2, y2] = ctr(+i);
+        return s.t == 'p'
+          ? `<g class="aport" transform="translate(${x2} ${y2})" style="--p:${s.c}"><circle class="apf" r=".4"/><circle class="aps" r=".3"/><text y=".03">🌀</text></g>`
+          : `<g class="amir" transform="translate(${x2} ${y2})"><rect x="-.42" y="-.42" width=".84" height=".84" rx=".12"/><line x1="${s.m == '/' ? -0.36 : -0.36}" y1="${s.m == '/' ? 0.36 : -0.36}" x2="${s.m == '/' ? 0.36 : 0.36}" y2="${s.m == '/' ? -0.36 : 0.36}"/></g>`;
+      })
+      .join('');
+    const leg = [
+      q.glace && `<span><i class="lg">❄️</i>flèche gelée : un 1er toucher casse la glace, un 2e la fait partir</span>`,
+      q.portails && `<span><i class="lp">🌀</i>portail : la flèche ressort par le portail de la même couleur et continue tout droit</span>`,
+      q.miroirs && `<span><i class="lm">⟋</i>miroir : la flèche tourne d’un quart de tour en passant dessus</span>`,
+      q.cadenas && `<span><i class="lk">🔒</i>cadenas : la flèche part seulement après la flèche 🔑 de sa couleur</span>`,
+      q.rot && `<span><i class="lr">↻</i>flèche dans un rond : tourne d’un quart de tour à chaque flèche qui part</span>`,
+      q.bombs && `<span><i class="lb">5</i>💣 bombe : à faire partir avant la fin du compte à rebours</span>`
+    ]
+      .filter(Boolean)
+      .join('');
+    el.innerHTML = `<p class="center" id="arl"></p><div class="ashk" id="ashk"><div class="arw2 arsp" id="arw"><svg viewBox="-.15 -.15 ${n + 0.3} ${n + 0.3}" id="asv"><g id="arot"><g class="adots">${Array.from({ length: n * n }, (_, i) => (SP[i] ? '' : `<circle cx="${(i % n) + 0.5}" cy="${Math.floor(i / n) + 0.5}" r=".06"/>`)).join('')}</g>${spec}${
+      EGA >= 0
+        ? (() => {
+            const a = AR[EGA],
+              m = a.cells[Math.floor(a.cells.length / 2)];
+            return `<image class="aegg" href="${eggSrc(9)}" x="${(m % n) + 0.1}" y="${Math.floor(m / n) + 0.1}" width=".8" height=".8"/>`;
+          })()
+        : ''
+    }${svg}<g id="afx"></g></g></svg></div><div class="acombo" id="acombo"></div></div><div class="aleg">${leg}</div>`;
+    const S = $('#asv');
+    const lab = () =>
+      ($('#arl').innerHTML =
+        `<b>Niveau ${niv + 1}/${NIV.length}</b> · ${q.titre} · Flèches : <b>${AR.filter(a => !a.gone).length}</b> / ${total} · ${'❤️'.repeat(Math.max(0, p.err - err))}${'🤍'.repeat(Math.min(p.err, err))}`);
+    lab();
+    const refresh = k => {
+      const a = AR[k],
+        g = S.querySelector(`[data-a="${k}"]`);
+      if (!g) return;
+      const P = route(a),
+        ab = g.querySelector('.ab');
+      ab.setAttribute('d', P.d);
+      ab.setAttribute('stroke-dasharray', P.da);
+      if (a.rot) {
+        const hd = g.querySelector('.ah .hd');
+        hd.animate([{ transform: `rotate(${(a.rt - 1) * 90}deg)` }, { transform: `rotate(${a.rt * 90}deg)` }], { duration: 280, easing: 'ease-out' });
+        hd.setAttribute('transform', `rotate(${a.d * 90})`);
       }
-      const D = ray(a.cells[0], a.d).length + a.cells.length + 1;
-      g.classList.add('go');
-      anim(k, D, false, Math.max(320, D * 55)).onfinish = () => g.remove();
-      if (AR.every(q => q.gone)) {
+      const bb = g.querySelector('.abomb text');
+      if (bb) {
+        bb.textContent = a.cd;
+        g.querySelector('.abomb').classList.toggle('hot', a.cd <= 2);
+      }
+    };
+    // petite explosion de couleur
+    const pouf = (x2, y2, c, nb2 = 10) => {
+      const fx = $('#afx');
+      for (let i = 0; i < nb2; i++) {
+        const an = (i / nb2) * 6.28 + Math.random() * 0.4,
+          v = 0.6 + Math.random() * 0.8,
+          ci = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ci.setAttribute('r', 0.09 + Math.random() * 0.08);
+        ci.setAttribute('fill', c);
+        fx.appendChild(ci);
+        ci.animate(
+          [
+            { transform: `translate(${x2}px,${y2}px)`, opacity: 1 },
+            { transform: `translate(${x2 + Math.cos(an) * v}px,${y2 + Math.sin(an) * v}px)`, opacity: 0 }
+          ],
+          { duration: 520, easing: 'ease-out' }
+        ).onfinish = () => ci.remove();
+      }
+    };
+    const part = (k, aller, smax, dur) => {
+      const g = S.querySelector(`[data-a="${k}"]`),
+        a = AR[k],
+        ab = g.querySelector('.ab'),
+        ah = g.querySelector('.ah'),
+        o = aller ? { duration: dur, easing: 'cubic-bezier(.45,0,.85,.55)' } : { duration: dur, easing: 'ease-in-out' };
+      ab.animate((aller ? [0, -smax] : [0, -smax, 0]).map(v => ({ strokeDashoffset: v })), o);
+      return ah.animate(cleTete(a, smax, aller), o);
+    };
+    const showCombo = () => {
+      const now = performance.now();
+      combo = now - tCombo < 1600 ? combo + 1 : 1;
+      tCombo = now;
+      if (combo < 2) return;
+      const c = $('#acombo');
+      if (!c) return;
+      c.textContent = `COMBO ×${combo}${combo >= 4 ? ' 🔥' : ''}`;
+      c.classList.remove('on');
+      void c.offsetWidth;
+      c.classList.add('on');
+      try {
+        bkT(440 + combo * 90, 0.08, 'triangle', 0.05);
+      } catch (_) {}
+    };
+    let ANG = 0;
+    if (q.spin) {
+      let lt = performance.now();
+      const W0 = $('#arw'),
+        spin = now => {
+          if (id != RUN || !document.body.contains(W0)) return;
+          ANG = (ANG + ((now - lt) * (fastSpin() ? 540 : q.spin)) / 1000) % 360;
+          lt = now;
+          W0.style.transform = `rotate(${ANG.toFixed(2)}deg)`;
+          requestAnimationFrame(spin);
+        };
+      requestAnimationFrame(spin);
+    }
+    const apres = () => {
+      // après chaque départ : flèches tournantes, comptes à rebours, flèche plus possible
+      AR.forEach((a, j) => {
+        if (a.gone) return;
+        if (a.rot) FL(a);
+        if (a.bomb) a.cd--;
+        refresh(j);
+      });
+      if (!AR.some((a, j) => libre(own, AR, j))) {
         busy = 1;
         setTimeout(() => {
-          if (id == RUN) win();
-        }, 600);
+          if (id == RUN) fail("plus aucune flèche ne peut s'envoler : mauvais ordre 🔁");
+        }, 500);
         return;
       }
-      busy = 1;
-      setTimeout(() => {
-        busy = 0;
-        if (id != RUN) return;
-        AR.forEach((q, j) => {
-          if (q.gone) return;
-          if (q.rot) FL(q);
-          if (q.bomb) q.cd--;
-          refresh(j);
-        });
-        if (!AR.some((q, j) => !q.gone && !blk(j))) {
+      const bo = AR.findIndex(a => a.bomb && !a.gone && a.cd <= 0);
+      if (bo >= 0) {
+        const bg = S.querySelector(`[data-a="${bo}"]`);
+        if (bg) bg.classList.add('boom');
+        snd('burn');
+        busy = 1;
+        setTimeout(() => {
+          if (id == RUN) fail('une bombe a explosé 💣');
+        }, 700);
+      }
+    };
+    const erreur = () => {
+      err++;
+      lab();
+      $('#ashk').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 320 });
+      combo = 0;
+    };
+    S.onclick = e => {
+      if (id != RUN || busy) return;
+      const R0 = $('#arw').getBoundingClientRect(),
+        a0 = (-ANG * Math.PI) / 180,
+        dx0 = (e.clientX - (R0.left + R0.width / 2)) / TKX(),
+        dy0 = (e.clientY - (R0.top + R0.height / 2)) / TKX(),
+        ux = dx0 * Math.cos(a0) - dy0 * Math.sin(a0),
+        uy = dx0 * Math.sin(a0) + dy0 * Math.cos(a0),
+        sw = S.clientWidth,
+        sh = S.clientHeight,
+        c = Math.floor(((ux + sw / 2) / sw) * (n + 0.3) - 0.15),
+        rr = Math.floor(((uy + sh / 2) / sh) * (n + 0.3) - 0.15);
+      if (!inb(rr, c)) return;
+      const k = own[rr * n + c];
+      if (k < 0) return;
+      const a = AR[k],
+        g = S.querySelector(`[data-a="${k}"]`);
+      // glace : le premier toucher la casse
+      if (a.gel) {
+        a.gel = 0;
+        g.classList.remove('gel');
+        const gl = g.querySelector('.agel');
+        if (gl) gl.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.15)' }], { duration: 300, fill: 'forwards' }).onfinish = () => gl.remove();
+        a.cells.forEach(i => pouf(...ctr(i), '#cfeeff', 4));
+        snd('tap');
+        return;
+      }
+      // cadenas : il faut d'abord faire partir la clé
+      if (a.cle >= 0 && !AR[a.cle].gone) {
+        const ky = S.querySelector(`[data-a="${a.cle}"] .akey`);
+        g.animate([{ opacity: 1 }, { opacity: 0.4 }, { opacity: 1 }], { duration: 300 });
+        if (ky) ky.animate([{ opacity: 1 }, { opacity: 0.2 }, { opacity: 1 }, { opacity: 0.2 }, { opacity: 1 }], { duration: 900 });
+        snd('key');
+        return;
+      }
+      const b = blk(k);
+      if (!b) {
+        a.gone = true;
+        a.cells.forEach(x2 => (own[x2] = -1));
+        lab();
+        showCombo();
+        snd('ok');
+        if (a.ouvre != null) {
+          const lk = S.querySelector(`[data-a="${a.ouvre}"] .alock`),
+            gf = S.querySelector(`[data-a="${a.ouvre}"]`);
+          if (lk) lk.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
+          if (gf) gf.classList.remove('lockd');
+          snd('open');
+        }
+        if (k == EGA) {
+          const eg = S.querySelector('.aegg');
+          if (AR.every(z => z.gone)) {
+            EGG(9);
+            if (eg) eg.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 1400, fill: 'forwards' });
+          } else if (eg) eg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 300, fill: 'forwards' });
+        }
+        const P = route(a),
+          dur = Math.max(340, P.tot * 55);
+        g.classList.add('go');
+        part(k, true, P.tot, dur).onfinish = () => g.remove();
+        const R = P.R,
+          [ex, ey] = R[R.length - 2];
+        setTimeout(() => id == RUN && pouf(ex, ey, a.c), dur * 0.75);
+        if (AR.every(z => z.gone)) {
           busy = 1;
           setTimeout(() => {
-            if (id == RUN) fail("plus aucune flèche ne peut s'envoler : mauvais ordre 🔁");
-          }, 500);
+            if (id == RUN) fin();
+          }, 700);
           return;
         }
-        const bo = AR.findIndex(q => q.bomb && !q.gone && q.cd <= 0);
-        if (bo >= 0) {
-          const bg = S.querySelector(`[data-a="${bo}"]`);
-          if (bg) bg.classList.add('boom');
-          try {
-            SFX('burn');
-          } catch (_) {}
-          busy = 1;
-          setTimeout(() => {
-            if (id == RUN) fail('une bombe a explosé 💣');
-          }, 700);
-        }
-      }, 260);
-      return;
-    }
-    err++;
-    lab();
-    busy = 1;
-    g.classList.add('bad');
-    const ob = own[ray(a.cells[0], a.d)[b - 1]],
-      og = S.querySelector(`[data-a="${ob}"]`);
-    setTimeout(() => {
-      if (og) {
-        og.classList.add('hitb');
-        setTimeout(() => og.classList.remove('hitb'), 350);
+        busy = 1;
+        setTimeout(() => {
+          busy = 0;
+          if (id == RUN) apres();
+        }, 260);
+        return;
       }
-    }, 180);
-    anim(k, b - 1 + 0.32, true, Math.max(380, (b + 1) * 90)).onfinish = () => {
-      busy = 0;
-      g.classList.remove('bad');
-      if (err >= p.err && id == RUN) fail(p.err > 1 ? `${p.err} flèches bloquées` : 'une flèche bloquée : pas le droit à l’erreur');
+      // bloquée : elle avance jusqu'à l'obstacle et revient
+      erreur();
+      busy = 1;
+      g.classList.add('bad');
+      snd('bad');
+      part(k, false, Math.max(0.3, b - 0.68), Math.max(380, (b + 1) * 90)).onfinish = () => {
+        busy = 0;
+        g.classList.remove('bad');
+        if (err >= p.err && id == RUN) fail(`${p.err} flèches bloquées : plus de cœurs 💔`);
+      };
     };
-  };
-  G.hint = () => {
-    if (id != RUN || busy) return false;
-    let best = -1;
-    for (let tr = 0; tr < 500 && best < 0; tr++) {
-      const o = [...own],
-        A = AR.map(a => ({ ...a, cells: [...a.cells] }));
-      let first = -1,
-        ok = true;
-      while (A.some(a => !a.gone)) {
-        const fr = A.map((a, k) => k).filter(k => !A[k].gone && rayO(o, A[k].cells[0], A[k].d).every(x => o[x] < 0));
-        if (!fr.length) {
-          ok = false;
-          break;
-        }
-        const bf = fr.filter(k => A[k].bomb).sort((x, y) => A[x].cd - A[y].cd),
-          k = bf.length && Math.random() < 0.7 ? bf[0] : fr[Math.floor(Math.random() * fr.length)];
-        if (first < 0) first = k;
-        A[k].gone = true;
-        A[k].cells.forEach(x => (o[x] = -1));
-        A.forEach(a => {
-          if (a.gone) return;
-          if (a.rot) FL(a);
-          if (a.bomb) a.cd--;
-        });
-        if (A.some(a => a.bomb && !a.gone && a.cd <= 0)) {
-          ok = false;
-          break;
-        }
+    G.hint = () => {
+      if (id != RUN || busy) return false;
+      let best = -1;
+      for (let tr = 0; tr < 500 && best < 0; tr++) {
+        const j = joue({ own, AR }, true);
+        if (j) best = j.ordre[0];
       }
-      if (ok) best = first;
-    }
-    if (best < 0) return 'Je ne trouve plus de solution sûre… le mauvais ordre a peut-être déjà été joué';
-    const g = S.querySelector(`[data-a="${best}"]`);
-    if (g) {
-      g.classList.add('ahint');
-      setTimeout(() => g.classList.remove('ahint'), 4000);
-    }
-    return true;
+      if (best < 0) return 'Je ne trouve plus de solution sûre… le mauvais ordre a peut-être déjà été joué';
+      const g = S.querySelector(`[data-a="${best}"]`);
+      if (g) {
+        g.classList.add('ahint');
+        setTimeout(() => g.classList.remove('ahint'), 4000);
+      }
+      return true;
+    };
+  }
+
+  // ---------- l'enchaînement des 3 niveaux ----------
+  const banniere = (q, suite) => {
+    const b = document.createElement('div');
+    b.className = 'aban';
+    b.innerHTML = `<div><small>Niveau ${niv + 1} / ${NIV.length}</small><b>${q.titre}</b>${q.nouveau ? `<p>Nouveau : ${q.nouveau}</p>` : ''}</div>`;
+    el.appendChild(b);
+    snd('perfect');
+    let fait = 0;
+    const go = () => {
+      if (fait || id != RUN) return;
+      fait = 1;
+      b.remove();
+      suite();
+    };
+    b.onclick = go;
+    setTimeout(go, q.nouveau ? 3200 : 2000);
   };
+  const lance = () =>
+    manche(NIV[niv], () => {
+      niv++;
+      if (niv >= NIV.length) {
+        snd('win');
+        win();
+      } else banniere(NIV[niv], lance);
+    });
+  banniere(NIV[0], lance);
 };
