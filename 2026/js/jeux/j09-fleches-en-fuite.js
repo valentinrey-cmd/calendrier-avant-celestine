@@ -17,7 +17,8 @@ GAMES.arrows = function (p, el, win, fail) {
     err = 0,
     combo = 0,
     tCombo = 0;
-  timer(p.time, () => fail(`le temps est écoulé ⏱️ (niveau ${niv + 1} sur ${NIV.length})`), id);
+  // un seul chrono, remis au temps du niveau au début de chaque niveau
+  const TM = timer(NIV[0].time, () => fail(`le temps est écoulé ⏱️ (niveau ${niv + 1} sur ${NIV.length})`), id);
   const snd = k => {
     try {
       SFX(k);
@@ -93,6 +94,7 @@ GAMES.arrows = function (p, el, win, fail) {
       const a = A[k];
       if (a.gone) return false;
       if (a.cle >= 0 && !A[a.cle].gone) return false;
+      if (a.gel > 0) return false;
       const t = trace(a.cells[0], a.d);
       return !t.boucle && t.cells.every(([x]) => o[x] == -1 || o[x] == k);
     };
@@ -105,6 +107,38 @@ GAMES.arrows = function (p, el, win, fail) {
       const own = Array(n * n).fill(-1),
         AR = [];
       Object.keys(SP).forEach(i => (own[i] = -2));
+      const pose = (h, d) => {
+        const ry = new Set(trace(h, d).cells.map(([x]) => x)),
+          L = q.min + Math.floor(Math.random() * (q.max - q.min + 1)),
+          body = [h];
+        let cu = h;
+        for (let k = 1; k < L; k++) {
+          const op = nb(cu).filter(x => own[x] == -1 && !body.includes(x) && !ry.has(x));
+          if (!op.length) break;
+          const nx = op[Math.floor(Math.random() * op.length)];
+          body.push(nx);
+          cu = nx;
+        }
+        AR.push({ d, d0: d, cells: body, c: COL[AR.length % COL.length], gone: false, rot: 0, rt: d, cle: -1 });
+        body.forEach(x => (own[x] = AR.length - 1));
+      };
+      // d'abord des flèches qui visent les portails et les miroirs : elles sont obligées de passer par eux
+      Object.keys(SP).forEach(i0 => {
+        const i = +i0;
+        let mis = 0;
+        shuffle([0, 1, 2, 3]).forEach(d => {
+          if (mis >= (q.vise || 2)) return;
+          const r = Math.floor(i / n) - DV[d][0],
+            c = (i % n) - DV[d][1];
+          if (!inb(r, c)) return;
+          const h = r * n + c;
+          if (own[h] != -1) return;
+          const tr = trace(h, d);
+          if (tr.boucle || !tr.cells.every(([x]) => own[x] == -1 && x != h) || tr.cells.length < 2) return;
+          pose(h, d);
+          mis++;
+        });
+      });
       for (let t = 0; t < 20000; t++) {
         const em = [];
         own.forEach((v, i) => {
@@ -150,9 +184,11 @@ GAMES.arrows = function (p, el, win, fail) {
         AR[fermee].cle = cle;
         AR[cle].ouvre = fermee;
       }
-      shuffle([...AR.keys()].filter(k => !AR[k].rot))
+      // glace : chaque flèche gelée a son propre niveau de gel, qui fond d'un cran à chaque flèche qui part
+      const [g1, g2] = q.gel || [1, 3];
+      shuffle([...AR.keys()].filter(k => !AR[k].rot && !AR[k].bomb))
         .slice(0, q.glace || 0)
-        .forEach(k => (AR[k].gel = 1));
+        .forEach(k => (AR[k].gel = g1 + Math.floor(Math.random() * (g2 - g1 + 1))));
       return { own, AR };
     }
     // vérifie qu'une partie est faisable (recherche au hasard) et règle le compte à rebours des bombes
@@ -175,6 +211,7 @@ GAMES.arrows = function (p, el, win, fail) {
         A.forEach(a => {
           if (a.gone) return;
           if (a.rot) FL(a);
+          if (a.gel > 0) a.gel--;
           if (cdOk && a.bomb) a.cd--;
         });
         if (cdOk && A.some(a => a.bomb && !a.gone && a.cd <= 0)) return null;
@@ -197,6 +234,7 @@ GAMES.arrows = function (p, el, win, fail) {
         a.bomb = 0;
         a.cle = -1;
         a.ouvre = undefined;
+        a.gel = 0;
       });
       bt = {};
     }
@@ -291,6 +329,7 @@ GAMES.arrows = function (p, el, win, fail) {
       for (const [x, d] of t.cells) if (own[x] >= 0 && own[x] != k) return d;
       return 0;
     };
+    const glaceOp = g => Math.min(1, 0.45 + g * 0.13);
     const tete = a =>
       `${a.rot ? '<circle class="rdisc" r=".44"/><path class="rarc" d="M.3 -.33 A.45 .45 0 0 1 .44 .1"/><path class="rarh" d="M.44 .22 L.33 .04 L.55 .05Z"/>' : ''}<path class="hd" d="${a.rot ? 'M0 -.3 L.24 .1 L-.24 .1Z' : 'M0 -.46 L.4 .06 L-.4 .06Z'}" transform="rotate(${a.d * 90})"/>`;
     const svg = AR.map((a, k) => {
@@ -305,7 +344,7 @@ GAMES.arrows = function (p, el, win, fail) {
             : a.ouvre != null
               ? `<g class="akey" transform="translate(${mx} ${my})"><circle r=".42" style="fill:${AR[a.ouvre].c}"/><text y=".03">🔑</text></g>`
               : '';
-      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel">${a.cells.map(i => `<rect x="${(i % n) + 0.08}" y="${Math.floor(i / n) + 0.08}" width=".84" height=".84" rx=".18"/>`).join('')}</g>` : ''}</g>`;
+      return `<g class="ag ${a.rot ? 'rotr' : ''} ${a.gel ? 'gel' : ''} ${a.cle >= 0 ? 'lockd' : ''}" data-a="${k}" style="--c:${a.c}"><path class="ab" d="${P.d}" stroke-dasharray="${P.da}" stroke-dashoffset="0"/><g class="ah" transform="translate(${hx} ${hy})">${tete(a)}</g>${badge}${a.gel ? `<g class="agel" style="opacity:${glaceOp(a.gel)}">${a.cells.map(i => `<rect x="${(i % n) + 0.08}" y="${Math.floor(i / n) + 0.08}" width=".84" height=".84" rx=".18"/>`).join('')}<g class="agn" transform="translate(${hx} ${hy})"><circle r=".36"/><text y=".03">${a.gel}</text></g></g>` : ''}</g>`;
     }).join('');
     const spec = Object.entries(SP)
       .map(([i, s]) => {
@@ -316,7 +355,7 @@ GAMES.arrows = function (p, el, win, fail) {
       })
       .join('');
     const leg = [
-      q.glace && `<span><i class="lg">❄️</i>flèche gelée : un 1er toucher casse la glace, un 2e la fait partir</span>`,
+      q.glace && `<span><i class="lg">❄️</i>flèche gelée : elle fond d’un cran à chaque flèche qui part, et ne peut partir qu’une fois dégelée</span>`,
       q.portails && `<span><i class="lp">🌀</i>portail : la flèche ressort par le portail de la même couleur et continue tout droit</span>`,
       q.miroirs && `<span><i class="lm">⟋</i>miroir : la flèche tourne d’un quart de tour en passant dessus</span>`,
       q.cadenas && `<span><i class="lk">🔒</i>cadenas : la flèche part seulement après la flèche 🔑 de sa couleur</span>`,
@@ -352,6 +391,18 @@ GAMES.arrows = function (p, el, win, fail) {
         hd.animate([{ transform: `rotate(${(a.rt - 1) * 90}deg)` }, { transform: `rotate(${a.rt * 90}deg)` }], { duration: 280, easing: 'ease-out' });
         hd.setAttribute('transform', `rotate(${a.d * 90})`);
       }
+      const gl = g.querySelector('.agel');
+      if (gl) {
+        if (a.gel > 0) {
+          gl.style.opacity = glaceOp(a.gel);
+          gl.querySelector('.agn text').textContent = a.gel;
+        } else {
+          // la glace fond : la flèche est libérée
+          g.classList.remove('gel');
+          gl.animate([{ opacity: glaceOp(1), transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.12)' }], { duration: 380, fill: 'forwards' }).onfinish = () => gl.remove();
+          a.cells.forEach(i => pouf(...ctr(i), '#cfeeff', 4));
+        }
+      }
       const bb = g.querySelector('.abomb text');
       if (bb) {
         bb.textContent = a.cd;
@@ -386,17 +437,21 @@ GAMES.arrows = function (p, el, win, fail) {
       ab.animate((aller ? [0, -smax] : [0, -smax, 0]).map(v => ({ strokeDashoffset: v })), o);
       return ah.animate(cleTete(a, smax, aller), o);
     };
+    const dit = t => {
+      const c = $('#acombo');
+      if (!c) return;
+      c.textContent = t;
+      c.classList.toggle('petit', t.length > 14);
+      c.classList.remove('on');
+      void c.offsetWidth;
+      c.classList.add('on');
+    };
     const showCombo = () => {
       const now = performance.now();
       combo = now - tCombo < 1600 ? combo + 1 : 1;
       tCombo = now;
       if (combo < 2) return;
-      const c = $('#acombo');
-      if (!c) return;
-      c.textContent = `COMBO ×${combo}${combo >= 4 ? ' 🔥' : ''}`;
-      c.classList.remove('on');
-      void c.offsetWidth;
-      c.classList.add('on');
+      dit(`COMBO ×${combo}${combo >= 4 ? ' 🔥' : ''}`);
       try {
         bkT(440 + combo * 90, 0.08, 'triangle', 0.05);
       } catch (_) {}
@@ -419,6 +474,7 @@ GAMES.arrows = function (p, el, win, fail) {
       AR.forEach((a, j) => {
         if (a.gone) return;
         if (a.rot) FL(a);
+        if (a.gel > 0) a.gel--;
         if (a.bomb) a.cd--;
         refresh(j);
       });
@@ -463,13 +519,10 @@ GAMES.arrows = function (p, el, win, fail) {
       if (k < 0) return;
       const a = AR[k],
         g = S.querySelector(`[data-a="${k}"]`);
-      // glace : le premier toucher la casse
-      if (a.gel) {
-        a.gel = 0;
-        g.classList.remove('gel');
-        const gl = g.querySelector('.agel');
-        if (gl) gl.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.15)' }], { duration: 300, fill: 'forwards' }).onfinish = () => gl.remove();
-        a.cells.forEach(i => pouf(...ctr(i), '#cfeeff', 4));
+      // glace : elle ne part pas tant qu'elle n'a pas fondu (un cran par flèche qui part)
+      if (a.gel > 0) {
+        g.animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }], { duration: 300 });
+        dit(`❄️ Encore ${a.gel} flèche${a.gel > 1 ? 's' : ''} avant le dégel`);
         snd('tap');
         return;
       }
@@ -552,29 +605,33 @@ GAMES.arrows = function (p, el, win, fail) {
   }
 
   // ---------- l'enchaînement des 3 niveaux ----------
-  const banniere = (q, suite) => {
+  // la grille s'affiche tout de suite, la bannière du niveau passe par-dessus ; le chrono du niveau démarre quand elle s'en va
+  const banniere = q => {
     const b = document.createElement('div');
     b.className = 'aban';
-    b.innerHTML = `<div><small>Niveau ${niv + 1} / ${NIV.length}</small><b>${q.titre}</b>${q.nouveau ? `<p>Nouveau : ${q.nouveau}</p>` : ''}</div>`;
+    b.innerHTML = `<div><small>Niveau ${niv + 1} / ${NIV.length} · ⏱️ ${q.time} s</small><b>${q.titre}</b>${q.nouveau ? `<p>Nouveau : ${q.nouveau}</p>` : ''}<p class="aok">Touche pour commencer</p></div>`;
     el.appendChild(b);
     snd('perfect');
+    TM.add(q.time - TM.left());
     let fait = 0;
     const go = () => {
       if (fait || id != RUN) return;
       fait = 1;
       b.remove();
-      suite();
+      TM.add(q.time - TM.left());
     };
     b.onclick = go;
-    setTimeout(go, q.nouveau ? 3200 : 2000);
+    setTimeout(go, q.nouveau ? 4500 : 2500);
   };
-  const lance = () =>
+  const lance = () => {
     manche(NIV[niv], () => {
       niv++;
       if (niv >= NIV.length) {
         snd('win');
         win();
-      } else banniere(NIV[niv], lance);
+      } else lance();
     });
-  banniere(NIV[0], lance);
+    banniere(NIV[niv]);
+  };
+  lance();
 };

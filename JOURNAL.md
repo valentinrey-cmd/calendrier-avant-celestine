@@ -3,6 +3,15 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 8 décembre 2026 · version 1796761515
+- **Flèches en fuite (jour 9), suite des réglages de Valentin :**
+  - **Un chrono par niveau :** 75 s, 110 s, puis 150 s. Il repart de zéro au début de chaque niveau.
+  - **La grille s'affiche tout de suite.** La bannière du niveau passe par-dessus (« Touche pour commencer »), au lieu d'un petit bout d'écran puis de la grille 5 s plus tard.
+  - **Glace à plusieurs niveaux :** chaque flèche gelée a son propre chiffre (de 1 à 6 selon le niveau). Il baisse d'un cran à chaque flèche qui part, et la flèche ne peut partir qu'une fois dégelée. Toucher une flèche gelée rappelle combien il en faut encore, sans compter d'erreur.
+  - **Portails et miroirs obligatoires :** avant de remplir la grille, des flèches sont posées exprès devant les portails et les miroirs, pour qu'elles doivent passer par eux. D'autres flèches viennent ensuite bloquer leur sortie. Au niveau 2, de 4 à 9 flèches passent par un portail.
+  - Le niveau 2 a maintenant 2 bombes.
+- Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js`, `2026/js/jours.js`, `2026/css/02-mini-jeux.css`, `2026/js/langue-anglais.js`, `2026/index.html`, `2026/version.json`.
+
 ## 8 décembre 2026 · version 1796760683
 - **Jeu du jour 9 « Flèches en fuite » refait en 3 niveaux à réussir à la suite** (5 minutes et 3 cœurs pour toute la partie). Chaque niveau a son thème et commence par une bannière « Nouveau : … » :
   1. **❄️ Le dégel** (8 × 8) : des flèches gelées. Un 1er toucher casse la glace, un 2e fait partir la flèche.

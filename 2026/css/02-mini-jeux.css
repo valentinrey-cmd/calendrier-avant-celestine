@@ -2607,14 +2607,32 @@ html.gl body {
   z-index: 5;
   display: grid;
   place-items: center;
-  background: #0a1d16e6;
+  background: #0a1d16d9;
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   border-radius: 16px;
   text-align: center;
   padding: 20px;
-  min-height: 260px;
   animation: abanin 0.45s ease-out backwards;
+}
+.aban .aok {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.ag .agn circle {
+  fill: #e8f7ff;
+  stroke: #5bb8ff;
+  stroke-width: 0.06;
+}
+.ag .agn text {
+  fill: #0b4a7a;
+  font: 900 0.42px system-ui;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.acombo.petit {
+  font-size: 1.1rem;
 }
 .aban small {
   display: block;
