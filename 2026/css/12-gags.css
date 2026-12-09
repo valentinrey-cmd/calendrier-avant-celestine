@@ -1176,74 +1176,7 @@
 .soltag.evger {
   background: #1f6fd1;
 }
-/* ❄️ tempête de neige : la neige sur les cases, la gerbe du coup de pelle, les flocons qui tombent fort */
-.day .evnz {
-  position: absolute;
-  inset: -2px;
-  z-index: 3;
-  border-radius: inherit;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 40% at 25% 12%, #fff 0 60%, transparent 62%),
-    radial-gradient(ellipse 55% 45% at 78% 18%, #fff 0 60%, transparent 62%),
-    radial-gradient(circle at 70% 80%, #ffffffaa 0 12%, transparent 13%),
-    radial-gradient(circle at 30% 70%, #ffffff88 0 9%, transparent 10%),
-    linear-gradient(180deg, #ffffff 0%, #eef7fd 45%, #cfe5f4 100%);
-  box-shadow:
-    inset 0 -8px 12px #8fbbe055,
-    inset 0 2px 0 #fff,
-    0 3px 8px #0003;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
-.evnz-b {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, #fff 0 1px, transparent 1.5px), radial-gradient(circle, #d4e9f7 0 1px, transparent 1.5px);
-  background-size:
-    13px 11px,
-    17px 19px;
-  background-position:
-    0 0,
-    6px 4px;
-  opacity: 0.8;
-}
-.evnz-p {
-  position: absolute;
-  left: 50%;
-  bottom: 8%;
-  transform: translateX(-50%);
-  color: #8fbbe0;
-  font-style: normal;
-  font-size: 1rem;
-}
-.evpouf {
-  position: absolute;
-  z-index: 4;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 4px #fff;
-  pointer-events: none;
-  animation: evpouf 0.65s ease-out forwards;
-}
-@keyframes evpouf {
-  to {
-    transform: translate(var(--dx), var(--dy)) scale(0.3);
-    opacity: 0;
-  }
-}
-/* le givre à gratter (canvas plein écran, ne prend pas le toucher) */
-#evgivre {
-  position: fixed;
-  inset: 0;
-  z-index: 14;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
+/* ❄️ tempête de neige : les flocons qui tombent fort sur le calendrier */
 #evflk {
   position: fixed;
   inset: 0;
@@ -1267,22 +1200,21 @@
 body.playing #evflk {
   display: none;
 }
-/* ⚡ panne de courant : le noir (canvas), les objets cachés, le chat, le tableau électrique */
-#evpanne {
+/* ⚡ panne de courant : escape game (js/evenements-panne.js), plein écran */
+#evp2 {
   position: fixed;
   inset: 0;
-  z-index: 15;
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
+  overflow: hidden;
 }
-#evpanne canvas.evnoir {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-#evpanne.flic canvas.evnoir {
+#evp2.flic .evp2-noir {
   animation: evflic 1.1s steps(1) backwards;
 }
 @keyframes evflic {
@@ -1305,94 +1237,152 @@ body.playing #evflk {
     opacity: 1;
   }
 }
-#evpanne.fin {
-  opacity: 0;
-  transition: opacity 0.8s;
+.evp2-hud {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 4px;
+  font: 700 0.85rem system-ui;
 }
-.evpo,
-.evp-chat {
+.evp2-bat {
+  position: relative;
+  width: 64px;
+  height: 18px;
+  border: 2px solid #ffe9a0;
+  border-radius: 4px;
+}
+.evp2-bat::after {
+  content: '';
   position: absolute;
-  transform: translate(-50%, -50%);
-  margin: 0 !important;
-  padding: 0 !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  min-height: 0 !important;
+  right: -6px;
+  top: 4px;
+  width: 4px;
+  height: 6px;
+  background: #ffe9a0;
+  border-radius: 0 2px 2px 0;
 }
-.evpo {
-  font-size: 2.3rem;
-  opacity: 0;
-  filter: drop-shadow(0 4px 6px #000a);
-}
-.evp-bougie {
+.evp2-bat i {
   position: absolute;
+  left: 2px;
+  top: 2px;
+  bottom: 2px;
+  max-width: calc(100% - 4px);
+  border-radius: 1px;
+  background: linear-gradient(90deg, #3fd77d, #b5e43f);
 }
-.evp-flamme {
+.evp2-bat.bas i {
+  background: #ff4d6a;
+}
+.evp2-inv {
+  flex: 1;
+  font-size: 1.1rem;
+}
+.evp2-but {
+  position: relative;
+  z-index: 3;
+  margin: 2px 12px 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1c1a26;
+  border: 1px solid #ffe9a040;
+  color: #ffe9a0;
+  font: 600 0.75rem system-ui;
+  text-align: center;
+}
+.evp2-zone {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.evp2-w {
   position: absolute;
-  left: 50%;
-  top: -14px;
-  width: 26px;
-  height: 26px;
-  margin-left: -13px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffe9a0 0, #ff9a3c88 40%, #0000 70%);
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 760px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.evp2-salle,
+.evp2-noir {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 760px;
+}
+#evp2.allume .evp2-noir {
   opacity: 0;
+  transition: opacity 1.2s;
 }
-.evp-bougie.allumee .evp-flamme {
-  opacity: 1;
-  animation: evflam 0.25s ease-in-out infinite alternate;
+.evp2-mon,
+.evp2-yeux {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150px;
+  height: 150px;
 }
-@keyframes evflam {
+.evp2-mon svg {
+  display: block;
+}
+.evp2-mon.marche svg {
+  animation: evp2pas 0.35s ease-in-out infinite alternate;
+}
+@keyframes evp2pas {
   to {
-    transform: scale(1.15, 0.9);
-    opacity: 0.8;
+    transform: translateY(-5px) rotate(2deg);
   }
 }
-.evp-tableau {
-  width: 58px;
-  height: 76px;
-  border-radius: 8px !important;
-  background: linear-gradient(160deg, #c9ccd3, #8a8f99) !important;
-  box-shadow:
-    inset 0 0 0 3px #6c717b,
-    0 6px 14px #000c !important;
-}
-.evp-tableau b {
-  display: block;
-  width: 34px;
-  height: 9px;
-  margin: 6px auto 0;
-  border-radius: 2px;
-  background: #3a3e46;
-}
-.evp-tableau span {
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  transform: translateX(-50%);
-  font-size: 0.95rem;
-  padding: 0 4px;
-  border-radius: 3px;
-  background: #ffd23f;
-}
-.evp-chat {
-  z-index: 2;
-  width: 40px;
-  height: 20px;
-  display: flex;
-  justify-content: space-between;
+.evp2-tete {
   transition:
-    left 0.9s ease-in-out,
-    top 0.9s ease-in-out;
+    transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.9s;
 }
-.evp-chat i {
-  width: 13px;
-  height: 9px;
+.evp2-mon.demasque .evp2-tete {
+  transform: translate(60px, -90px) rotate(30deg);
+  opacity: 0;
+}
+.evp2-val {
+  position: absolute;
+  left: 38px;
+  top: 4px;
+  width: 74px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.6s 0.3s,
+    transform 0.6s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.evp2-mon.demasque .evp2-val {
+  opacity: 1;
+  transform: scale(1);
+}
+.evp2-yeux {
+  pointer-events: none;
+}
+.evp2-yeux i {
+  position: absolute;
+  top: 40px;
+  width: 22px;
+  height: 14px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #fffbd0 0 18%, #e6ff4a 30%, #9acd32 70%);
-  box-shadow: 0 0 10px #d8ff5a;
+  background: radial-gradient(ellipse, #fffbd0 0 18%, #e6ff4a 34%, #9acd32 72%);
+  box-shadow: 0 0 14px #d8ff5a;
   animation: evchat 4s ease-in-out infinite;
+}
+.evp2-yeux i:first-child {
+  left: 47px;
+}
+.evp2-yeux i:last-child {
+  left: 81px;
+}
+.evp2-yeux.cache {
+  opacity: 0;
+  transition: opacity 0.6s;
 }
 @keyframes evchat {
   0%,
@@ -1404,69 +1394,203 @@ body.playing #evflk {
     transform: scaleY(0.1);
   }
 }
-.evp-hud {
+.evp2-h {
   position: absolute;
-  left: 50%;
-  top: calc(14px + env(safe-area-inset-top));
-  transform: translateX(-50%);
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+}
+.evp2-bul {
+  position: absolute;
+  max-width: 230px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #fff;
+  color: #2a1a3a;
+  font: 800 20px/1.3 system-ui;
+  box-shadow: 0 8px 20px #0008;
+  pointer-events: none;
+  z-index: 2;
+}
+.evp2-plante.secoue {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: evp2sec 0.5s ease-in-out;
+}
+@keyframes evp2sec {
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+.evp2-cle {
+  position: absolute;
+  left: 220px;
+  top: 360px;
+  font-size: 40px;
+  pointer-events: none;
+}
+.evp2-cle.tombe {
+  animation: evp2cle 1.2s ease-in forwards;
+}
+@keyframes evp2cle {
+  50% {
+    transform: translateY(220px) rotate(200deg);
+  }
+  100% {
+    transform: translate(230px, 330px) scale(0.3);
+    opacity: 0;
+  }
+}
+.evp2-talk {
+  position: absolute;
+  z-index: 4;
+  left: 10px;
+  right: 10px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   gap: 10px;
-  white-space: nowrap;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: #15131ee6;
-  border: 1px solid #ffe9a040;
-  color: #ffe9a0;
-  font: 600 0.8rem system-ui;
-  box-shadow: 0 4px 14px #000a;
-  pointer-events: none;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #1c2a22f0;
+  border: 1px solid #3fd77d66;
+  box-shadow: 0 8px 22px #000c;
+  animation: evic 0.35s ease-out backwards;
 }
-.evp-hud b {
-  color: #fff;
+.evp2-talk p {
+  margin: 0;
+  font: 600 0.85rem/1.35 system-ui;
+  color: #d8ffe4;
 }
-.evp-inv:not(:empty) {
-  padding-left: 8px;
-  border-left: 1px solid #ffe9a040;
-  font-size: 1rem;
+.evp2-av {
+  flex: none;
+  width: 44px;
+  height: 58px;
+  overflow: hidden;
 }
-.evp-tard {
+.evp2-av .cn-char,
+.evp2-av svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.evp2-pan {
   position: absolute;
-  right: 12px;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  margin: 0 !important;
-  padding: 6px 12px !important;
-  border-radius: 999px !important;
-  background: #15131ee6 !important;
-  border: 1px solid #ffffff30 !important;
-  color: #ccc !important;
-  font-size: 0.75rem !important;
-  box-shadow: none !important;
-}
-.evp-pan {
-  position: absolute;
+  z-index: 5;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(320px, 86vw);
-  padding: 14px;
-  border-radius: 16px;
-  background: linear-gradient(160deg, #d7dae0, #9da2ad);
-  box-shadow:
-    inset 0 0 0 4px #7a7f89,
-    0 14px 40px #000;
-  color: #23262d;
+  width: min(340px, 88vw);
+  padding: 16px;
+  border-radius: 18px;
+  background: #f4efe3;
+  color: #2a2430;
   text-align: center;
-  animation: evic 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  box-shadow: 0 20px 50px #000;
+  animation: evic 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
 }
-.evp-pan-h {
+.evp2-pan.non {
+  animation: evp2non 0.4s;
+}
+@keyframes evp2non {
+  20%,
+  60% {
+    transform: translate(calc(-50% - 10px), -50%);
+  }
+  40%,
+  80% {
+    transform: translate(calc(-50% + 10px), -50%);
+  }
+}
+.evp2-pan button {
+  margin: 6px 4px 0;
+}
+.evp2-postit {
+  margin: 0 auto 10px;
+  padding: 16px 14px;
+  background: #ffe066;
+  color: #4a3a10;
+  font: 1.05rem/1.6 'Comic Sans MS', 'Chalkboard SE', cursive;
+  transform: rotate(-2deg);
+  box-shadow: 0 6px 14px #0003;
+}
+.evp2-cadh,
+.evp2-tabh {
   margin-bottom: 10px;
-  padding: 4px;
-  border-radius: 6px;
-  background: #ffd23f;
+  padding: 5px;
+  border-radius: 8px;
+  background: #2a2430;
+  color: #ffd23f;
   font: 900 0.85rem system-ui;
   letter-spacing: 1px;
   text-transform: uppercase;
+}
+.evp2-mol {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.evp2-mol div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  border-radius: 12px;
+  background: linear-gradient(#c9a227, #8a6a10);
+}
+.evp2-mol b {
+  width: 52px;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: #1a1406;
+  color: #ffd76a;
+  font: 900 2rem ui-monospace, monospace;
+}
+.evp2-mol button {
+  margin: 0 !important;
+  padding: 2px 14px !important;
+  min-height: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font-size: 1.1rem !important;
+}
+.evp2-fus {
+  width: 70px;
+  height: 46px;
+  margin: 6px auto;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #3a3e46;
+  font-size: 1.8rem;
+}
+.evp2-fus.vide {
+  background: repeating-linear-gradient(45deg, #3a3e46 0 8px, #2a2d33 8px 16px);
+}
+.evp2-porte {
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px dashed #c8203a;
+  font: 0.95rem/1.4 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+.evp2-tir2 {
+  font-size: 2.4rem;
+  letter-spacing: 10px;
+}
+.evp2-tard {
+  margin: 0 !important;
 }
 .evp-dj {
   display: flex;
@@ -2037,4 +2161,339 @@ html.bebe #ttl::after {
 }
 .evadm-l button {
   margin: 0;
+}
+/* ❄️ « Déneige la voiture de Pépin » (js/evenements-neige.js) : plein écran, rien ne bouge derrière */
+#evng {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  background: #0b1730;
+  color: #fff;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+.evng-hud {
+  position: relative;
+  z-index: 3;
+  padding: calc(8px + env(safe-area-inset-top)) 10px 6px;
+  background: linear-gradient(#0b1730, #0b173000);
+}
+.evng-tt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.evng-tt b {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+.evng-tt button,
+.evp2-tard {
+  margin: 0 !important;
+  padding: 5px 12px !important;
+  font-size: 0.75rem !important;
+  border-radius: 999px !important;
+  background: #ffffff1f !important;
+  border: 1px solid #ffffff40 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.evng-ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.evng-ch span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ffffff1a;
+  font: 600 0.7rem system-ui;
+  white-space: nowrap;
+}
+.evng-ch span.ok {
+  background: #3fd77d40;
+  box-shadow: inset 0 0 0 1px #3fd77d;
+}
+.evng-zone {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.evng-w {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 760px;
+  transform-origin: 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.evng-w canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 760px;
+}
+.evng-int {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.evng-pep {
+  position: absolute;
+  left: 470px;
+  top: 330px;
+  width: 112px;
+  height: 150px;
+}
+.evng-pep .cn-char,
+.evng-pep svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.evng-pep.vu {
+  animation: evngpep 1.2s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+@keyframes evngpep {
+  to {
+    transform: rotate(4deg) translateY(-3px);
+  }
+}
+.evng-lock {
+  position: absolute;
+  width: 54px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.evng-lock i {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #ffffffee, #bfe4ffcc 45%, #8cc8f0cc);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 3px 8px #0004;
+}
+.evng-lock i::after {
+  content: '🔒';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  opacity: 0.6;
+}
+.evng-lock b {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: conic-gradient(#ff9a3c var(--p, 0deg), #0000 0);
+  -webkit-mask: radial-gradient(circle, #0000 58%, #000 60%);
+  mask: radial-gradient(circle, #0000 58%, #000 60%);
+}
+.evng-lock.chauffe::before {
+  content: '🔥';
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  transform: translateX(-50%);
+  font-size: 30px;
+}
+.evng-s {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0 !important;
+  padding: 6px !important;
+  min-height: 0 !important;
+  font-size: 40px;
+  line-height: 1;
+  background: radial-gradient(circle, #fff6 0, #fff0 70%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  animation: evngs 1s ease-in-out infinite alternate;
+}
+@keyframes evngs {
+  to {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+.evng-s.pris {
+  animation: evngpris 0.5s ease-in forwards;
+}
+@keyframes evngpris {
+  to {
+    transform: translate(-50%, -150%) scale(1.6);
+    opacity: 0;
+  }
+}
+.evng-bul {
+  position: absolute;
+  left: 470px;
+  top: 130px;
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: #fff;
+  color: #1f2a37;
+  font: 600 21px/1.35 system-ui;
+  box-shadow: 0 10px 26px #0007;
+  pointer-events: none;
+}
+.evng-bul::after {
+  content: '';
+  position: absolute;
+  left: 40px;
+  bottom: -16px;
+  border: 10px solid transparent;
+  border-top: 12px solid #fff;
+}
+.evng-w.vroum .evng-car,
+.evng-w.vroum .evng-int,
+.evng-w.vroum .evng-sn,
+.evng-w.vroum .evng-gv {
+  animation: evngvroum 0.09s linear infinite;
+}
+@keyframes evngvroum {
+  50% {
+    transform: translate(2px, -2px);
+  }
+}
+.evng-fum {
+  position: absolute;
+  pointer-events: none;
+}
+.evng-fum i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d8dde4;
+  opacity: 0;
+  animation: evngfum 1.6s ease-out infinite;
+}
+@keyframes evngfum {
+  0% {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-90px, -60px) scale(2.2);
+  }
+}
+.evng-ec {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: evpouf 0.6s ease-out forwards;
+}
+@keyframes evpouf {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+    opacity: 0;
+  }
+}
+.evng-tools {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+}
+.evng-tools button {
+  flex: 1;
+  max-width: 110px;
+  margin: 0 !important;
+  padding: 6px 4px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border-radius: 14px !important;
+  background: #ffffff14 !important;
+  border: 1px solid #ffffff30 !important;
+  color: #fff !important;
+  font: 700 0.72rem system-ui !important;
+  box-shadow: none !important;
+}
+.evng-tools button i {
+  font-style: normal;
+  font-size: 1.6rem;
+}
+.evng-tools button.on {
+  background: linear-gradient(160deg, #5fb6e6, #2a6f99) !important;
+  border-color: #bfe4ff !important;
+  box-shadow: 0 4px 14px #5fb6e666 !important;
+}
+.evng-flk {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.evng-flk i {
+  position: absolute;
+  top: -8%;
+  color: #fff;
+  font-style: normal;
+  opacity: 0.8;
+  animation: evflk linear infinite;
+}
+.evng-mot {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  width: min(300px, 82vw);
+  padding: 22px 20px 16px;
+  border-radius: 4px;
+  background: #fffdf3;
+  color: #4a2b2b;
+  text-align: center;
+  font: 1.15rem/1.5 'Comic Sans MS', 'Chalkboard SE', cursive;
+  box-shadow: 0 16px 40px #000a;
+  animation: evic 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.evng-mot button {
+  margin-top: 10px;
+}
+/* bouton flottant pour lancer / reprendre un mini-jeu d'événement */
+.evgo {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  z-index: 8;
+  transform: translateX(-50%);
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 22px #0008 !important;
+  animation: evgo 1.6s ease-in-out infinite;
+}
+@keyframes evgo {
+  50% {
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+body.playing .evgo,
+body.evjeu .evgo {
+  display: none;
 }

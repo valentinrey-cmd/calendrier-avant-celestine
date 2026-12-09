@@ -72,6 +72,8 @@ const FICHIERS = {
     'js/roue-casino.js',
     'js/boutique.js',
     'js/evenements.js',
+    'js/evenements-neige.js',
+    'js/evenements-panne.js',
     'js/playlist-voix.js',
     'js/aide-calendrier.js',
     'js/pickpocket.js',

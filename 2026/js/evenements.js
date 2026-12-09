@@ -2,14 +2,15 @@
    Validés par Valentin. Chaque événement : une annonce une fois (S.evVu), puis son effet.
    Pour essayer : menu triche (mode admin) → « 🎉 Événements spéciaux » (petit calendrier, gardé sur l'appareil dans
    avent_evt), ou dans la version de test &evt=<id> dans l'adresse (ex. 2026/?test&evt=neige).
-   neige    ven. 11 : tempête de neige, cases à déneiger (une case cache un cadeau), givre à gratter sur l'écran (S.evNz)
+   neige    ven. 11 : tempête de neige : mini-jeu « Déneige la voiture de Pépin » (js/evenements-neige.js, S.evNg)
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains ×2
    marche   mar. 15 : Marché de Noël dans la boutique (5 décos rares dans SHOP, marche: 1)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
    de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; prix doublés jusqu'au prochain achat : S.evDe.paye) (S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
-   panne    mar. 22, 21 h → minuit : panne de courant, lampe torche, objets cachés, tableau électrique (S.evPanne) */
+   panne    mar. 22, 21 h → minuit : panne de courant : escape game dans le bureau de Pépin avec un monstre
+            (js/evenements-panne.js, S.evPanne) */
 const EVTS = {
   neige: { j: 20261211 },
   casino: { j: 20261213 },
@@ -57,17 +58,18 @@ const evLibre = () =>
     $('#pop').innerHTML ||
     document.getElementById('smo') ||
     document.getElementById('vbo') ||
-    document.querySelector('.mysl,#v3z') ||
+    document.querySelector('.mysl,#v3z,#evng,#evp2') ||
     document.body.classList.contains('playing')
   );
 
 /* ----- annonces (une fois par événement) ----- */
-const EVIC = { neige: '❄️', casino: '🍸', vacances: '📧', marche: '🎄' };
+const EVIC = { neige: '❄️', casino: '🍸', vacances: '📧', marche: '🎄', panne: '⚡' };
 const EVANN = {
   neige: [
     'Tempête de neige !',
-    'Cette nuit, il a neigé sur le calendrier : toutes les cases sont sous la neige. <b>Touche une case pour la déneiger</b> : l’une d’elles cache un cadeau 🎁.<br>Et l’écran gèle petit à petit : <b>gratte le givre avec ton doigt</b> 🧊',
-    '❄️ Au boulot !'
+    'Cette nuit, il est tombé 40 cm de neige sur Lyon… et <b>Pépin est coincé dans sa voiture</b> ! Balai, pelle, grattoir, dégivrant : à toi de le libérer.<br>Il paraît que des choses se cachent sous la neige… 🎁',
+    '❄️ Aller libérer Pépin',
+    '!evNeigeJeu'
   ],
   casino: [
     'Happy Hour au casino',
@@ -80,6 +82,12 @@ const EVANN = {
     '<div class="evmail"><div class="evmail-h"><b>De :</b> Valentin<br><b>Objet :</b> Absent du bureau 🏖️</div>Bonjour,<br><br>Valentin est actuellement <b>absent</b> (vacances bien méritées) et reviendra demain.<br>Pour toute urgence, la boutique est tenue par le <b>brigadier Gérald</b>.<br><br><i>Attention : il ne connaît pas les prix.</i><br><br>Cordialement,<br>le répondeur</div>',
     '🛍️ Voir la boutique de Gérald',
     'shop'
+  ],
+  panne: [
+    'Panne de courant !',
+    'Tout le commissariat vient de plonger dans le noir. <b>Pépin est coincé dans l’ascenseur</b> et te guide au talkie-walkie.<br>Prends la lampe torche, trouve comment rallumer le courant… et méfie-toi de ce qui bouge dans le noir. 👀',
+    '🔦 Prendre la lampe',
+    '!evPanneJeu'
   ],
   marche: [
     'Le Marché de Noël est arrivé !',
@@ -97,18 +105,19 @@ function evAnnonces() {
   let n = 0;
   const essai = () => {
     if (!evt(id)) return (evAttend = 0);
-    if (!evLibre() || (EVANN[id][3] && view == EVANN[id][3])) return ++n < 200 ? setTimeout(essai, 3000) : (evAttend = 0);
+    const ou = EVANN[id][3];
+    if (!evLibre() || (ou && ou[0] != '!' && view == ou)) return ++n < 200 ? setTimeout(essai, 3000) : (evAttend = 0);
     S.evVu = [...(S.evVu || []), id + evJour()];
     save();
     evAttend = 0;
-    const [t, x, b, ou] = EVANN[id];
+    const [t, x, b] = EVANN[id];
     popup(
       evCarte(
         id,
         EVIC[id],
         t,
         id == 'vacances' ? x : `<p>${x}</p>`,
-        `<button onclick="${ou ? `go('${ou}')` : 'closePop()'}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}`
+        `<button onclick="${!ou ? 'closePop()' : ou[0] == '!' ? ou.slice(1) + '()' : `go('${ou}')`}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}`
       )
     );
     try {
@@ -119,91 +128,7 @@ function evAnnonces() {
   setTimeout(essai, 4500);
 }
 
-/* ----- ❄️ tempête de neige : les cases à déneiger ----- */
-function evNz() {
-  if (!S.evNz || S.evNz.k != evJour()) S.evNz = { k: evJour(), c: {}, b: 1 + Math.floor(Math.random() * 24), ok: 0 };
-  return S.evNz;
-}
-const evNzNiv = d => {
-  const v = evNz().c[d];
-  return v == null ? 3 : v;
-};
-function evNeigeCal() {
-  if (!evt('neige')) return;
-  document.querySelectorAll('main .cal .day').forEach((b, i) => {
-    const d = i + 1,
-      v = evNzNiv(d);
-    if (v > 0) b.insertAdjacentHTML('beforeend', `<span class="evnz" data-d="${d}" style="opacity:${v / 3}"><i class="evnz-b"></i><i class="evnz-p">❄</i></span>`);
-  });
-  const c = document.querySelector('main .cal');
-  if (c && !c.dataset.nz) {
-    c.dataset.nz = 1;
-    let px = 0,
-      py = 0,
-      dist = 0;
-    // à la souris : frotter la case en passant dessus
-    c.addEventListener('pointermove', e => {
-      if (e.pointerType != 'mouse') return;
-      dist += Math.hypot(e.clientX - px, e.clientY - py);
-      px = e.clientX;
-      py = e.clientY;
-      if (dist < 70) return;
-      dist = 0;
-      const b = e.target.closest('.day');
-      if (b) evNzPelle([...c.children].indexOf(b) + 1);
-    });
-  }
-}
-function evNzPelle(d) {
-  const z = evNz(),
-    v = evNzNiv(d);
-  if (v <= 0) return false;
-  z.c[d] = v - 1;
-  save();
-  const el = document.querySelector(`.evnz[data-d="${d}"]`);
-  try {
-    SFX('tap');
-  } catch (_) {}
-  if (el) {
-    // petite gerbe de neige qui s'envole du coup de pelle
-    const b = el.parentNode;
-    for (let q = 0; q < 7; q++) {
-      const f = document.createElement('i');
-      f.className = 'evpouf';
-      f.style.left = 20 + Math.random() * 60 + '%';
-      f.style.top = 20 + Math.random() * 50 + '%';
-      f.style.setProperty('--dx', (Math.random() - 0.5) * 70 + 'px');
-      f.style.setProperty('--dy', -20 - Math.random() * 45 + 'px');
-      b.appendChild(f);
-      setTimeout(() => f.remove(), 700);
-    }
-    el.style.opacity = (v - 1) / 3;
-    el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 220 });
-    if (v - 1 <= 0) setTimeout(() => el.remove(), 250);
-  }
-  if (v - 1 <= 0 && d == z.b && !z.ok) {
-    z.ok = 1;
-    save();
-    setTimeout(() => {
-      popup(
-        evCarte(
-          'neige',
-          '🎁',
-          'Un cadeau sous la neige !',
-          `<p>Sous la case ${d}, tu trouves un petit paquet bien au chaud.</p><div class="evgain">+30 ⭐</div>`,
-          '<button onclick="closePop()">Merci la neige ❄️</button>',
-          'Tempête de neige'
-        )
-      );
-      award(30, 'cadeau sous la neige');
-      confetti();
-    }, 300);
-    slog('🎁', `Tempête de neige : trouve le cadeau sous la case ${d}`);
-  }
-  return true;
-}
-// appelé au début de tapDay() : une case encore sous la neige se déneige au lieu de s'ouvrir
-const evNeigeTap = d => evt('neige') && evNzPelle(d);
+/* ----- ❄️ tempête de neige : flocons sur le calendrier (le mini-jeu est dans js/evenements-neige.js) ----- */
 function evFlocons() {
   let f = document.getElementById('evflk');
   if (!evt('neige')) return f && f.remove();
@@ -218,386 +143,10 @@ function evFlocons() {
   ).join('');
   document.body.appendChild(f);
 }
-/* le givre : l'écran gèle petit à petit (cristaux qui partent des bords), on le gratte au doigt ou à la souris ;
-   il repousse doucement. Écran gratté à 85 % une première fois : « pare-brise impeccable », +15 ⭐ (S.evNz.gv). */
-const EVG = { c: null, tex: null, n: 0, grille: new Set(), toast: 0 };
-function evGivreTex(w, h) {
-  const t = document.createElement('canvas');
-  t.width = w;
-  t.height = h;
-  const g = t.getContext('2d'),
-    m = Math.max(w, h),
-    d = g.createRadialGradient(w / 2, h / 2, m * 0.15, w / 2, h / 2, m * 0.75);
-  d.addColorStop(0, 'rgba(214,232,246,.30)');
-  d.addColorStop(0.6, 'rgba(226,240,250,.62)');
-  d.addColorStop(1, 'rgba(240,248,255,.9)');
-  g.fillStyle = d;
-  g.fillRect(0, 0, w, h);
-  // des fougères de givre qui poussent depuis les bords
-  const branche = (x, y, a, l, ep, n) => {
-    if (n <= 0 || l < 4) return;
-    const x2 = x + Math.cos(a) * l,
-      y2 = y + Math.sin(a) * l;
-    g.lineWidth = ep;
-    g.strokeStyle = `rgba(255,255,255,${0.25 + n * 0.1})`;
-    g.beginPath();
-    g.moveTo(x, y);
-    g.lineTo(x2, y2);
-    g.stroke();
-    for (let k = 1; k <= 3; k++) {
-      const px = x + Math.cos(a) * l * (k / 4),
-        py = y + Math.sin(a) * l * (k / 4);
-      branche(px, py, a + 0.9, l * 0.42, ep * 0.6, n - 1);
-      branche(px, py, a - 0.9, l * 0.42, ep * 0.6, n - 1);
-    }
-    branche(x2, y2, a + (Math.random() - 0.5) * 0.5, l * 0.75, ep * 0.8, n - 1);
-  };
-  g.lineCap = 'round';
-  const nb = Math.round((w + h) / 18);
-  for (let i = 0; i < nb; i++) {
-    const cote = i % 4,
-      x = cote == 0 ? 0 : cote == 1 ? w : Math.random() * w,
-      y = cote == 2 ? 0 : cote == 3 ? h : Math.random() * h,
-      a = Math.atan2(h / 2 - y, w / 2 - x) + (Math.random() - 0.5) * 1.2;
-    branche(x, y, a, 30 + Math.random() * 60, 1.6, 4);
-  }
-  // paillettes de glace
-  for (let i = 0; i < (w * h) / 260; i++) {
-    g.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.6})`;
-    g.fillRect(Math.random() * w, Math.random() * h, 0.6 + Math.random() * 1.2, 0.6 + Math.random() * 1.2);
-  }
-  return t;
-}
-function evGivre() {
-  let c = document.getElementById('evgivre');
-  if (!evt('neige')) return c && c.remove();
-  if (!c) {
-    c = document.createElement('canvas');
-    c.id = 'evgivre';
-    c.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(c);
-    EVG.c = c;
-    const taille = () => {
-      c.width = innerWidth;
-      c.height = innerHeight;
-      EVG.tex = evGivreTex(c.width, c.height);
-      c.getContext('2d').drawImage(EVG.tex, 0, 0);
-      EVG.grille.clear();
-    };
-    taille();
-    addEventListener('resize', taille);
-    const gratte = e => {
-      const p = e.touches ? e.touches[0] : e;
-      if (p) evGratte(p.clientX, p.clientY);
-    };
-    addEventListener('pointermove', gratte, { passive: true });
-    addEventListener('pointerdown', gratte, { passive: true });
-    addEventListener('touchmove', gratte, { passive: true });
-    // le givre repousse doucement
-    setInterval(() => {
-      if (!c.isConnected || c.hidden || document.hidden) return;
-      const g = c.getContext('2d');
-      g.globalAlpha = 0.045;
-      g.drawImage(EVG.tex, 0, 0);
-      g.globalAlpha = 1;
-      if (EVG.grille.size) EVG.grille.delete([...EVG.grille][Math.floor(Math.random() * EVG.grille.size)]);
-    }, 2500);
-    if (!EVG.toast) {
-      EVG.toast = 1;
-      setTimeout(() => toast('🧊 L’écran gèle ! Gratte le givre avec ton doigt.'), 1500);
-    }
-  }
-  c.hidden = document.body.classList.contains('playing') || !!document.querySelector('#storyo,#smo,#vbo,.mysl,#v3z');
-}
-function evGratte(x, y) {
-  const c = EVG.c;
-  if (!c || c.hidden || !c.isConnected) return;
-  const g = c.getContext('2d'),
-    r = 46,
-    d = g.createRadialGradient(x, y, r * 0.3, x, y, r);
-  d.addColorStop(0, 'rgba(0,0,0,.9)');
-  d.addColorStop(1, 'rgba(0,0,0,0)');
-  g.globalCompositeOperation = 'destination-out';
-  g.fillStyle = d;
-  g.beginPath();
-  g.arc(x, y, r, 0, 7);
-  g.fill();
-  g.globalCompositeOperation = 'source-over';
-  // on retient les zones grattées (grille de 60 px) pour le « pare-brise impeccable »
-  const k = Math.floor(x / 60) + ',' + Math.floor(y / 60);
-  EVG.grille.add(k);
-  const tot = Math.ceil(c.width / 60) * Math.ceil(c.height / 60),
-    z = evNz();
-  if (!z.gv && EVG.grille.size / tot > 0.85) {
-    z.gv = 1;
-    save();
-    award(15, 'pare-brise impeccable 🧊');
-    slog('🧊', 'Tempête de neige : a gratté tout le givre de l’écran');
-  }
-}
-
 /* ----- 🍸 casino : Happy Hour, gains ×2 ----- */
 const evCasinoX = () => (evt('casino') ? 2 : 1);
 const evCasinoBan = () =>
   evt('casino') ? evBandeau('casino', '🍸', 'Happy Hour · gains ×2', 'Aujourd’hui seulement : roulette, machine à sous et roue de la chance') : '';
-
-/* ----- ⚡ panne de courant (21 h → minuit) -----
-   Tout est noir. La lampe torche suit le doigt (le calque prend le toucher : elle suit bien sur iPad). Dans le noir :
-   une bougie (une fois allumée, elle éclaire son coin), des piles (lampe plus grande), le chat de Pépin (ses yeux
-   brillent ; touché 3 fois, il va s'asseoir à côté du tableau électrique) et le tableau électrique : 3 disjoncteurs à
-   relever (celui de la machine à café de Pépin saute tant que les autres ne sont pas relevés). « Plus tard » laisse
-   10 minutes de répit. Récompense : 40 ⭐ + 10 ⭐ par objet trouvé (bougie, piles, chat). */
-const EVP = { x: innerWidth / 2, y: innerHeight / 2, R: 105, bougie: 0, pile: 0, chat: 0, plusTard: 0, boucle: 0, ouvert: 0 };
-function evPanneMaj() {
-  const o = document.getElementById('evpanne'),
-    on = evt('panne') && S.evPanne != evJour() && evLibre() && Date.now() > EVP.plusTard;
-  if (!on) {
-    if (o && (!evt('panne') || S.evPanne == evJour())) o.remove();
-    else if (o) o.hidden = true;
-    return;
-  }
-  if (!o) evPanneCree();
-  else if (o.hidden) {
-    o.hidden = false;
-    evPanneBoucle();
-  }
-}
-function evPanneCree() {
-  const o = document.createElement('div');
-  o.id = 'evpanne';
-  o.className = 'flic';
-  o.innerHTML = `<canvas class="evnoir"></canvas><button class="evpo evp-bougie" data-k="bougie" aria-label="Bougie"><i class="evp-flamme"></i>🕯️</button><button class="evpo evp-pile" data-k="pile" aria-label="Piles">🔋</button><button class="evpo evp-tableau" data-k="tableau" aria-label="Tableau électrique"><b></b><b></b><b></b><span>⚡</span></button><button class="evp-chat" data-k="chat" aria-label="Chat"><i></i><i></i></button><div class="evp-hud"><b>⚡ Panne de courant</b><span class="evp-but">Trouve le tableau électrique</span><span class="evp-inv"></span></div><button class="evp-tard">Plus tard</button><div class="evp-pan" hidden></div>`;
-  document.body.appendChild(o);
-  // les objets sont cachés au hasard dans la pièce, pas trop près les uns des autres
-  const pos = [];
-  o.querySelectorAll('.evpo,.evp-chat').forEach(el => {
-    let x,
-      y,
-      k = 0;
-    do {
-      x = 10 + Math.random() * 78;
-      y = 22 + Math.random() * 54;
-    } while (++k < 60 && pos.some(([a, b]) => Math.hypot(((a - x) * innerWidth) / 100, ((b - y) * innerHeight) / 100) < 130));
-    pos.push([x, y]);
-    el.style.left = x + '%';
-    el.style.top = y + '%';
-  });
-  const c = o.querySelector('canvas'),
-    taille = () => {
-      c.width = innerWidth;
-      c.height = innerHeight;
-    };
-  taille();
-  addEventListener('resize', taille);
-  const bouge = e => {
-    EVP.x = e.clientX;
-    EVP.y = e.clientY;
-  };
-  o.addEventListener('pointermove', bouge);
-  o.addEventListener('pointerdown', bouge);
-  o.addEventListener('click', e => {
-    const b = e.target.closest('[data-k]');
-    if (b) evPanneObj(b.dataset.k, b);
-  });
-  o.querySelector('.evp-tard').onclick = e => {
-    e.stopPropagation();
-    EVP.plusTard = Date.now() + 10 * 60e3;
-    o.hidden = true;
-    toast('🕯️ D’accord… mais le courant ne reviendra pas tout seul !');
-  };
-  try {
-    SFX('bad');
-  } catch (_) {}
-  toast('⚡ Panne de courant ! Promène ta lampe torche 🔦 pour trouver le tableau électrique…');
-  if (!window.__evPanneLog) {
-    window.__evPanneLog = 1;
-    slog('⚡', 'Panne de courant : elle cherche le tableau électrique');
-  }
-  evPanneBoucle();
-}
-// le noir est redessiné ~30 fois par seconde tant que la panne est à l'écran (lampe, bougie qui vacille, yeux du chat)
-function evPanneBoucle() {
-  if (EVP.boucle) return;
-  EVP.boucle = 1;
-  let t0 = 0;
-  const f = t => {
-    const o = document.getElementById('evpanne');
-    if (!o || o.hidden || document.hidden) return (EVP.boucle = 0);
-    if (t - t0 > 30) {
-      t0 = t;
-      evPanneDessin(o, t);
-    }
-    requestAnimationFrame(f);
-  };
-  requestAnimationFrame(f);
-}
-function evPanneDessin(o, t) {
-  const c = o.querySelector('canvas'),
-    g = c.getContext('2d'),
-    w = c.width,
-    h = c.height,
-    lum = [],
-    trou = (x, y, r) => {
-      const d = g.createRadialGradient(x, y, r * 0.12, x, y, r);
-      d.addColorStop(0, 'rgba(0,0,0,1)');
-      d.addColorStop(0.55, 'rgba(0,0,0,.9)');
-      d.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = d;
-      g.beginPath();
-      g.arc(x, y, r, 0, 7);
-      g.fill();
-      lum.push([x, y, r]);
-    },
-    halo = (x, y, r, col) => {
-      const d = g.createRadialGradient(x, y, 0, x, y, r);
-      d.addColorStop(0, col);
-      d.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = d;
-      g.beginPath();
-      g.arc(x, y, r, 0, 7);
-      g.fill();
-    };
-  g.globalCompositeOperation = 'source-over';
-  g.clearRect(0, 0, w, h);
-  g.fillStyle = 'rgba(3,3,12,.97)';
-  g.fillRect(0, 0, w, h);
-  g.globalCompositeOperation = 'destination-out';
-  // la lampe tremble un tout petit peu, comme une vraie lampe de poche
-  const R = EVP.R * (EVP.pile ? 1.6 : 1) * (1 + Math.sin(t / 170) * 0.015);
-  trou(EVP.x, EVP.y, R);
-  let bx = 0,
-    by = 0;
-  if (EVP.bougie) {
-    const r = o.querySelector('.evp-bougie').getBoundingClientRect();
-    bx = r.left + r.width / 2;
-    by = r.top + r.height / 3;
-    trou(bx, by, 95 + Math.sin(t / 80) * 6 + Math.sin(t / 37) * 3);
-  }
-  if (EVP.ouvert) {
-    const r = o.querySelector('.evp-pan').getBoundingClientRect();
-    trou(r.left + r.width / 2, r.top + r.height / 2, Math.max(r.width, r.height) * 0.85);
-  }
-  g.globalCompositeOperation = 'source-over';
-  halo(EVP.x, EVP.y, R, 'rgba(255,224,160,.10)');
-  if (EVP.bougie) halo(bx, by, 110, 'rgba(255,150,60,.16)');
-  // les objets n'apparaissent que dans la lumière
-  o.querySelectorAll('.evpo').forEach(el => {
-    const r = el.getBoundingClientRect(),
-      x = r.left + r.width / 2,
-      y = r.top + r.height / 2,
-      v = Math.max(...lum.map(([lx, ly, lr]) => 1 - (Math.hypot(lx - x, ly - y) - lr * 0.3) / (lr * 0.55)));
-    el.style.opacity = Math.max(el.classList.contains('allumee') ? 1 : 0, Math.min(1, v));
-  });
-}
-function evPanneInv() {
-  const o = document.getElementById('evpanne');
-  if (o) o.querySelector('.evp-inv').textContent = (EVP.bougie ? '🕯️' : '') + (EVP.pile ? '🔋' : '') + (EVP.chat >= 3 ? '🐈‍⬛' : '');
-}
-function evPanneObj(k, el) {
-  const o = document.getElementById('evpanne');
-  if (k != 'chat' && +el.style.opacity < 0.35) return; // trop dans le noir pour le voir
-  try {
-    SFX('tap');
-  } catch (_) {}
-  if (k == 'bougie' && !EVP.bougie) {
-    EVP.bougie = 1;
-    el.classList.add('allumee');
-    toast('🕯️ Une bougie ! Elle éclaire un coin de la pièce.');
-  }
-  if (k == 'pile' && !EVP.pile) {
-    EVP.pile = 1;
-    el.remove();
-    toast('🔋 Des piles neuves : ta lampe éclaire beaucoup plus loin !');
-  }
-  if (k == 'chat') {
-    EVP.chat++;
-    const T = o.querySelector('.evp-tableau');
-    if (EVP.chat < 3) {
-      toast(EVP.chat == 1 ? '🐈‍⬛ Miaou ! (c’est le chat de Pépin…)' : '🐈‍⬛ Miaaaou ! Il a l’air de vouloir te montrer quelque chose…');
-      el.style.left = 10 + Math.random() * 78 + '%';
-      el.style.top = 22 + Math.random() * 54 + '%';
-    } else if (EVP.chat == 3) {
-      toast('🐈‍⬛ Le chat file s’asseoir à côté de quelque chose…');
-      el.style.left = `calc(${T.style.left} + 46px)`;
-      el.style.top = `calc(${T.style.top} + 20px)`;
-    } else toast('🐈‍⬛ Rrrr… rrrr… (il ronronne)');
-  }
-  if (k == 'tableau') evPanneTableau();
-  evPanneInv();
-}
-// le tableau électrique : 3 disjoncteurs ; celui de la machine à café saute tant que les deux autres ne sont pas relevés
-function evPanneTableau() {
-  const o = document.getElementById('evpanne'),
-    p = o.querySelector('.evp-pan');
-  EVP.ouvert = 1;
-  EVP.dj = EVP.dj || [0, 0, 0];
-  const D = [
-    ['💡', 'Lumières'],
-    ['🎄', 'Sapin'],
-    ['☕', 'Café de Pépin']
-  ];
-  const vue = () =>
-    (p.innerHTML = `<div class="evp-pan-h">⚡ Tableau électrique</div><div class="evp-dj">${D.map(
-      ([ic, n], i) =>
-        `<button class="evp-d ${EVP.dj[i] ? 'on' : ''}" data-d="${i}"><span class="evp-led"></span><span class="evp-lev"><i></i></span><small>${ic} ${n}</small></button>`
-    ).join('')}</div><p class="evp-pan-t">Relève les disjoncteurs</p>`);
-  vue();
-  p.hidden = false;
-  o.querySelector('.evp-but').textContent = 'Relève les 3 disjoncteurs';
-  p.onclick = e => {
-    e.stopPropagation();
-    const b = e.target.closest('.evp-d');
-    if (!b) return;
-    const i = +b.dataset.d;
-    EVP.dj[i] = EVP.dj[i] ? 0 : 1;
-    try {
-      SFX('tap');
-    } catch (_) {}
-    vue();
-    if (i == 2 && EVP.dj[2] && !(EVP.dj[0] && EVP.dj[1])) {
-      setTimeout(() => {
-        EVP.dj[2] = 0;
-        vue();
-        p.querySelector('.evp-pan-t').textContent = '💥 Ça disjoncte ! La machine à café de Pépin tire trop de courant… relève d’abord les autres.';
-        try {
-          SFX('bad');
-        } catch (_) {}
-      }, 450);
-      return;
-    }
-    if (EVP.dj.every(Boolean)) setTimeout(evLumiere, 400);
-  };
-}
-function evLumiere() {
-  if (S.evPanne == evJour()) return;
-  S.evPanne = evJour();
-  save();
-  const o = document.getElementById('evpanne');
-  if (o) {
-    o.classList.add('fin');
-    setTimeout(() => o.remove(), 900);
-  }
-  const bonus = (EVP.bougie ? 10 : 0) + (EVP.pile ? 10 : 0) + (EVP.chat >= 3 ? 10 : 0),
-    g = 40 + bonus;
-  setTimeout(() => {
-    popup(
-      evCarte(
-        'panne',
-        '💡',
-        'Et la lumière fut !',
-        `<p>Le courant est revenu dans tout le calendrier.${bonus ? ' Et tu as trouvé :' : ''}</p>${bonus ? `<p class="evp-fin">${EVP.bougie ? '<span>🕯️ la bougie</span>' : ''}${EVP.pile ? '<span>🔋 les piles</span>' : ''}${EVP.chat >= 3 ? '<span>🐈‍⬛ le chat de Pépin</span>' : ''}</p>` : ''}<div class="evgain">+${g} ⭐</div>`,
-        '<button onclick="closePop()">Merci ⚡</button>',
-        'Panne de courant'
-      )
-    );
-    award(g, 'lumière rallumée 💡');
-    confetti();
-    try {
-      SFX('win');
-    } catch (_) {}
-  }, 700);
-  slog('💡', `Panne de courant : lumière rallumée (+${g} ⭐, bougie ${EVP.bougie ? 'oui' : 'non'}, piles ${EVP.pile ? 'oui' : 'non'}, chat ${EVP.chat >= 3 ? 'oui' : 'non'})`);
-}
 
 /* ----- 🏖️ Valentin en vacances : le brigadier Gérald tient la boutique ----- */
 const EVGER = [
@@ -776,9 +325,8 @@ function evRender() {
   try {
     evDeco();
     evFlocons();
-    evGivre();
     evFlip();
-    evPanneMaj();
+    evBoutonJeu();
     evAnnonces();
     evDeOffre();
   } catch (_) {}
@@ -787,10 +335,26 @@ setInterval(() => {
   if (document.hidden) return;
   try {
     evFlip();
-    evPanneMaj();
-    evGivre();
+    evBoutonJeu();
   } catch (_) {}
 }, 1000);
+// le bouton flottant qui lance (ou reprend) le mini-jeu de l'événement du jour, tant qu'il n'est pas fini ;
+// à la première ouverture de la panne, le jeu se lance tout seul (après l'annonce)
+function evBoutonJeu() {
+  let b = document.getElementById('evgo');
+  const k = evNeigeAFaire() ? 'neige' : evPanneAFaire() ? 'panne' : '',
+    on = k && evLibre() && !document.getElementById('evng') && !document.getElementById('evp2');
+  if (!on) return b && b.remove();
+  if (b && b.dataset.k == k) return;
+  if (b) b.remove();
+  b = document.createElement('button');
+  b.id = 'evgo';
+  b.className = 'evgo';
+  b.dataset.k = k;
+  b.textContent = k == 'neige' ? '❄️ Libérer Pépin de sa voiture' : '🔦 Rallumer la lumière';
+  b.onclick = () => (k == 'neige' ? evNeigeJeu() : evPanneJeu());
+  document.body.appendChild(b);
+}
 
 /* ----- menu triche : petit calendrier des événements, et bouton pour en forcer un sur cet appareil ----- */
 const EVCAL = [
@@ -826,8 +390,8 @@ function evForce(id) {
   // remise à zéro de l'événement pour pouvoir le revoir (on ne supprime aucun champ, on le remet à vide)
   if (id) {
     S.evVu = (S.evVu || []).filter(k => !k.startsWith(id));
-    if (id == 'neige') S.evNz = null;
-    if (id == 'panne') S.evPanne = 0;
+    if (id == 'neige') S.evNg = 0;
+    if (id == 'panne') (S.evPanne = 0), (EVPJ = null);
     if (id == 'de') S.evDe = null;
     if (id == 'bebe' && S.story) S.story.bebe = 0;
     if (id == 'soldes') S.solVu = [];
