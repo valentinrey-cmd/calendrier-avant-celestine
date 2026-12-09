@@ -78,6 +78,18 @@ if node:
         r = subprocess.run([node, '--check', os.path.join(SITE, f)], capture_output=True, text=True)
         if r.returncode:
             erreurs.append(f'erreur de syntaxe dans {f} :\n' + r.stderr.strip()[:600])
+    # 5. tous les fichiers chargés ensemble (comme dans la page) : attrape aussi un nom en double déclaré sur une ligne
+    #    de suite (« const A = 1,\n  B = 2 »), que la recherche du point 3 ne voit pas. Un seul nom en double et le
+    #    navigateur refuse tout le fichier : plus rien ne marche derrière.
+    import tempfile
+    js = [x for x in listes['tete'] + listes['corps'] if x.endswith('.js')]
+    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
+        t.write('\n'.join('\n;// ' + f + '\n' + lire(f) for f in js))
+    r = subprocess.run([node, '--check', t.name], capture_output=True, text=True)
+    os.unlink(t.name)
+    if r.returncode:
+        m = re.search(r"SyntaxError: .*", r.stderr)
+        erreurs.append('fichiers chargés ensemble : ' + (m.group(0) if m else r.stderr.strip()[:300]))
 else:
     print('(node absent : syntaxe JS non vérifiée)')
 

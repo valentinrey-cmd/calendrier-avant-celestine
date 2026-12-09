@@ -7,9 +7,9 @@
    bloque). Un monstre poilu avance dans le noir vers Célestine : éclairé, il fige puis s'enfuit ; s'il arrive jusqu'à elle,
    il vole des piles. À la fin, la lumière revient : le monstre enlève sa tête… c'était Valentin déguisé.
    Récompense : 60 ⭐ (+20 si le monstre n'a jamais volé de piles). Fait : S.evPanne = jour. État en mémoire : EVPJ. */
-const PW = 900,
-  PH = 760,
-  PQ = 1.2;
+const EPW = 900,
+  EPH = 760,
+  EPQ = 1.2;
 let EVPJ = null;
 const evPanneAFaire = () => evt('panne') && S.evPanne != evJour();
 function evPanneNouv() {
@@ -21,8 +21,8 @@ function evPanneNouv() {
     n,
     l,
     bat: 100,
-    x: PW / 2,
-    y: PH / 2,
+    x: EPW / 2,
+    y: EPH / 2,
     pile1: 0,
     cle: 0,
     tiroir: 0,
@@ -36,7 +36,7 @@ function evPanneNouv() {
     pause: 0,
     dernier: Date.now(),
     m: { x: -80, y: 640, st: 'cache', t: 0, att: 11 },
-    pous: Array.from({ length: 34 }, () => [Math.random() * PW, Math.random() * PH, (Math.random() - 0.5) * 8, -2 - Math.random() * 6, 0.6 + Math.random() * 1.6]),
+    pous: Array.from({ length: 34 }, () => [Math.random() * EPW, Math.random() * EPH, (Math.random() - 0.5) * 8, -2 - Math.random() * 6, 0.6 + Math.random() * 1.6]),
     roues: [0, 0, 0]
   };
 }
@@ -48,8 +48,8 @@ function evPanneDecor(J) {
         `<g transform="translate(${322 + i * 38} 404)"><path d="M0 0 H24 V28 Q24 36 12 36 Q0 36 0 28 Z" fill="#f4f1ea"/><path d="M24 8 Q34 8 34 17 Q34 26 24 24" stroke="#f4f1ea" stroke-width="4" fill="none"/><ellipse cx="12" cy="2" rx="12" ry="3" fill="#5a3a22"/></g>`
     ).join(''),
     ang = J.h * 30;
-  return `<svg class="evp2-salle" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}"><defs><pattern id="evp2Pap" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#7f6f52"/><rect width="4" height="36" fill="#8d7c5d"/><circle cx="22" cy="18" r="3" fill="#8f7e5f"/></pattern><pattern id="evp2Par" width="120" height="30" patternUnits="userSpaceOnUse"><rect width="120" height="30" fill="#6b4a2e"/><path d="M0 29 H120 M60 0 V30" stroke="#5a3d25" stroke-width="2"/></pattern></defs>
-  <rect width="${PW}" height="570" fill="url(#evp2Pap)"/><rect y="560" width="${PW}" height="16" fill="#3e2a1a"/><rect y="576" width="${PW}" height="${PH - 576}" fill="url(#evp2Par)"/><ellipse cx="450" cy="690" rx="260" ry="46" fill="#8a2a33"/><ellipse cx="450" cy="690" rx="230" ry="36" fill="none" stroke="#d4a24a" stroke-width="3" stroke-dasharray="10 6"/>
+  return `<svg class="evp2-salle" viewBox="0 0 ${EPW} ${EPH}" width="${EPW}" height="${EPH}"><defs><pattern id="evp2Pap" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#7f6f52"/><rect width="4" height="36" fill="#8d7c5d"/><circle cx="22" cy="18" r="3" fill="#8f7e5f"/></pattern><pattern id="evp2Par" width="120" height="30" patternUnits="userSpaceOnUse"><rect width="120" height="30" fill="#6b4a2e"/><path d="M0 29 H120 M60 0 V30" stroke="#5a3d25" stroke-width="2"/></pattern></defs>
+  <rect width="${EPW}" height="570" fill="url(#evp2Pap)"/><rect y="560" width="${EPW}" height="16" fill="#3e2a1a"/><rect y="576" width="${EPW}" height="${EPH - 576}" fill="url(#evp2Par)"/><ellipse cx="450" cy="690" rx="260" ry="46" fill="#8a2a33"/><ellipse cx="450" cy="690" rx="230" ry="36" fill="none" stroke="#d4a24a" stroke-width="3" stroke-dasharray="10 6"/>
   <g><rect x="36" y="56" width="152" height="196" fill="#5a3a22"/><rect x="48" y="68" width="128" height="172" fill="#13244a"/><circle cx="140" cy="104" r="18" fill="#f4efd0"/><circle cx="133" cy="99" r="18" fill="#13244a"/>${Array.from({ length: 16 }, (_, i) => `<circle cx="${56 + ((i * 37) % 118)}" cy="${80 + ((i * 53) % 150)}" r="2" fill="#fff"/>`).join('')}<path d="M112 68 V240 M48 154 H176" stroke="#5a3a22" stroke-width="6"/><path d="M30 50 Q40 160 26 262 L60 262 Q66 150 58 50 Z M196 50 Q186 160 200 262 L166 262 Q160 150 168 50 Z" fill="#9a2a35"/></g>
   <g><circle cx="300" cy="120" r="46" fill="#3a2a1a"/><circle cx="300" cy="120" r="39" fill="#f6f1e2"/>${Array.from({ length: 12 }, (_, i) => `<rect x="298.5" y="84" width="3" height="${i % 3 ? 5 : 9}" fill="#333" transform="rotate(${i * 30} 300 120)"/>`).join('')}<rect x="297" y="96" width="6" height="26" rx="3" fill="#222" transform="rotate(${ang} 300 120)"/><rect x="298.5" y="86" width="3" height="36" rx="1.5" fill="#222"/><circle cx="300" cy="120" r="4" fill="#a3182c"/></g>
   <g><rect x="376" y="46" width="238" height="188" rx="6" fill="#5a3a22"/><rect x="386" y="56" width="218" height="168" fill="#b98a55"/><rect x="398" y="70" width="54" height="40" fill="#fff" transform="rotate(-5 425 90)"/><rect x="402" y="74" width="46" height="28" fill="#6a8fb0" transform="rotate(-5 425 90)"/><rect x="462" y="66" width="48" height="58" fill="#fff" transform="rotate(4 486 95)"/><rect x="466" y="70" width="40" height="40" fill="#b06a6a" transform="rotate(4 486 95)"/><path d="M425 90 L486 95 L440 170 L560 160" stroke="#c8203a" stroke-width="2" fill="none"/><rect x="410" y="150" width="60" height="44" fill="#e6e1d0" transform="rotate(-3 440 172)"/><g transform="rotate(5 555 172)"><rect x="522" y="140" width="66" height="62" fill="#ffe066"/><path d="M528 156 H580 M528 168 H572 M528 180 H578 M528 192 H560" stroke="#7a6420" stroke-width="2"/></g>${[
@@ -113,10 +113,10 @@ function evPanneJeu() {
   document.body.appendChild(o);
   document.body.classList.add('evjeu');
   const c = o.querySelector('.evp2-noir');
-  c.width = PW * PQ;
-  c.height = PH * PQ;
+  c.width = EPW * EPQ;
+  c.height = EPH * EPQ;
   J.g = c.getContext('2d');
-  J.g.setTransform(PQ, 0, 0, PQ, 0, 0);
+  J.g.setTransform(EPQ, 0, 0, EPQ, 0, 0);
   if (J.pile1) o.querySelector('.evp2-pile1').style.display = 'none';
   if (J.pad) o.querySelector('.evp2-cad').style.display = 'none';
   evPanneTaille();
@@ -160,11 +160,11 @@ function evPanneTaille() {
   // sur un téléphone en hauteur, la pièce serait toute petite : on zoome et la caméra suit la lampe (evPanneCam)
   const z = o.querySelector('.evp2-zone').getBoundingClientRect(),
     J = EVPJ,
-    k = Math.min(Math.max(z.width / PW, Math.min(z.height / PH, z.width / 560)), z.height / PH);
+    k = Math.min(Math.max(z.width / EPW, Math.min(z.height / EPH, z.width / 560)), z.height / EPH);
   J.k = k;
   J.zw = z.width;
-  J.oy = Math.max(0, (z.height - PH * k) / 2);
-  J.ox = PW * k <= z.width ? (z.width - PW * k) / 2 : Math.min(0, Math.max(z.width - PW * k, z.width / 2 - J.x * k));
+  J.oy = Math.max(0, (z.height - EPH * k) / 2);
+  J.ox = EPW * k <= z.width ? (z.width - EPW * k) / 2 : Math.min(0, Math.max(z.width - EPW * k, z.width / 2 - J.x * k));
   evPanneCam(1);
 }
 function evPanneQuitte(fini) {
@@ -201,8 +201,8 @@ function evPanneCam(net) {
   const J = EVPJ,
     w = document.querySelector('#evp2 .evp2-w');
   if (!w || !J.k) return;
-  if (PW * J.k > J.zw) {
-    const c = Math.min(0, Math.max(J.zw - PW * J.k, J.zw / 2 - J.x * J.k));
+  if (EPW * J.k > J.zw) {
+    const c = Math.min(0, Math.max(J.zw - EPW * J.k, J.zw / 2 - J.x * J.k));
     J.ox += (c - J.ox) * (net ? 1 : 0.06);
   }
   w.style.transform = `translate(${J.ox}px,${J.oy}px) scale(${J.k})`;
@@ -213,9 +213,9 @@ function evPanneNoir(t) {
     g = J.g;
   if (J.allume) return;
   g.globalCompositeOperation = 'source-over';
-  g.clearRect(0, 0, PW, PH);
+  g.clearRect(0, 0, EPW, EPH);
   g.fillStyle = 'rgba(2,2,10,.975)';
-  g.fillRect(0, 0, PW, PH);
+  g.fillRect(0, 0, EPW, EPH);
   g.globalCompositeOperation = 'destination-out';
   const trou = (x, y, r, f) => {
     const d = g.createRadialGradient(x, y, r * 0.1, x, y, r);
@@ -232,7 +232,7 @@ function evPanneNoir(t) {
   trou(112, 150, 70, 0.35); // un peu de lune par la fenêtre
   // le faisceau, de la lampe (en bas) jusqu'au cercle de lumière
   const hx = 450,
-    hy = PH + 20,
+    hy = EPH + 20,
     a = Math.atan2(J.y - hy, J.x - hx),
     px = Math.cos(a + Math.PI / 2) * R * 0.85,
     py = Math.sin(a + Math.PI / 2) * R * 0.85;
@@ -244,7 +244,7 @@ function evPanneNoir(t) {
   g.lineTo(hx + Math.cos(a + Math.PI / 2) * 12, hy + Math.sin(a + Math.PI / 2) * 12);
   g.fill();
   const mn = document.querySelector('#evp2 .evp2-main');
-  if (mn) mn.style.transform = `translate(${hx - 60}px,${PH - 150}px) rotate(${(a * 180) / Math.PI + 90}deg)`;
+  if (mn) mn.style.transform = `translate(${hx - 60}px,${EPH - 150}px) rotate(${(a * 180) / Math.PI + 90}deg)`;
   g.globalCompositeOperation = 'source-over';
   const h = g.createRadialGradient(J.x, J.y, 0, J.x, J.y, R);
   h.addColorStop(0, 'rgba(255,228,170,.12)');
@@ -255,8 +255,8 @@ function evPanneNoir(t) {
   g.fill();
   // la poussière qui flotte dans la lumière
   J.pous.forEach(p => {
-    p[0] = (p[0] + p[2] * 0.03 + PW) % PW;
-    p[1] = (p[1] + p[3] * 0.03 + PH) % PH;
+    p[0] = (p[0] + p[2] * 0.03 + EPW) % EPW;
+    p[1] = (p[1] + p[3] * 0.03 + EPH) % EPH;
     const d = Math.hypot(p[0] - J.x, p[1] - J.y);
     if (d < R) {
       g.fillStyle = `rgba(255,240,200,${0.55 * (1 - d / R)})`;
@@ -354,7 +354,7 @@ function evPanneBulle(t, ms) {
     m = EVPJ.m;
   if (!b) return;
   b.textContent = t;
-  b.style.left = Math.max(10, Math.min(PW - 230, m.x - 60)) + 'px';
+  b.style.left = Math.max(10, Math.min(EPW - 230, m.x - 60)) + 'px';
   b.style.top = Math.max(10, m.y - (EVPJ.fin ? 290 : 210)) + 'px';
   b.hidden = false;
   clearTimeout(EVPJ.bT);

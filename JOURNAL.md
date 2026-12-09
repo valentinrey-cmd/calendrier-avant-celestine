@@ -3,6 +3,11 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+## 9 décembre 2026 · version 1796809014
+- **Correction urgente : le calendrier n'affichait plus rien.** Le fichier de l'escape game (`js/evenements-panne.js`) déclarait un nom global `PH` (taille de la pièce) déjà utilisé par les dessins des photos du dossier (`PH` dans `js/enquete/suspects-pieces.js`) : le navigateur refusait le fichier et l'appli ne se lançait plus. Noms renommés `EPW`, `EPH`, `EPQ`.
+- `outils/verifier.py` vérifie maintenant aussi tous les fichiers JS chargés ensemble (point 5) : un nom en double déclaré sur une ligne de suite (« const A = 1,\n  B = 2 ») est désormais repéré avant de pousser.
+- Fichiers : `2026/js/evenements-panne.js`, `outils/verifier.py`, `2026/index.html`, `2026/version.json`.
+
 ## 9 décembre 2026 · version 1796808222
 - **Mini-jeux de la neige et de la panne : visuel et animations améliorés.**
   - Voiture de Pépin : ciel étoilé avec lune, cône de lumière du réverbère (neige sur sa tête), reflets sur la carrosserie et sur les vitres, jantes à rayons ; l'outil (🧹 ⛏️ 🪟 🔥) suit le doigt et frotte quand on appuie ; la neige vole en arc (mottes pour la pelle, copeaux de glace pour le grattoir) ; une zone finie fait jaillir des étoiles et sa pastille saute ; deux couches de flocons (petits au loin, gros et flous devant) ; finale : phares qui s'allument avec leur faisceau, gros « VROUM ! » / « VROOOUUUM !! » façon BD, la voiture tremble et fume, « POF », puis elle s'affaisse (calée).
