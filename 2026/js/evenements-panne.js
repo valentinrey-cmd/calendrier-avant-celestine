@@ -36,6 +36,7 @@ function evPanneNouv() {
     pause: 0,
     dernier: Date.now(),
     m: { x: -80, y: 640, st: 'cache', t: 0, att: 11 },
+    pous: Array.from({ length: 34 }, () => [Math.random() * PW, Math.random() * PH, (Math.random() - 0.5) * 8, -2 - Math.random() * 6, 0.6 + Math.random() * 1.6]),
     roues: [0, 0, 0]
   };
 }
@@ -78,7 +79,7 @@ function evPanneMonstre(l) {
       const x = 26 + (i * 98) / Math.max(1, l - 1);
       return `<path d="M${x} 112 Q${x + (i % 2 ? 6 : -6)} 126 ${x} 136" stroke="#4a2373" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="${x}" cy="137" rx="8" ry="4" fill="#3a1a5a"/>`;
     }).join('');
-  return `<svg viewBox="0 0 150 150" width="150" height="150">${pattes}<polygon points="${fur}" fill="#6b35a8"/><ellipse cx="75" cy="92" rx="34" ry="22" fill="#9a6bd0"/><g class="evp2-tete"><path d="M44 36 L36 8 L56 30 Z M106 36 L114 8 L94 30 Z" fill="#ffd76a"/><polygon points="${Array.from({ length: 24 }, (_, i) => {
+  return `<svg viewBox="0 0 150 150" width="150" height="150"><ellipse cx="75" cy="140" rx="62" ry="9" fill="#000" opacity=".35"/>${pattes}<polygon points="${fur}" fill="#6b35a8"/><ellipse cx="75" cy="92" rx="34" ry="22" fill="#9a6bd0"/><g class="evp2-tete"><path d="M44 36 L36 8 L56 30 Z M106 36 L114 8 L94 30 Z" fill="#ffd76a"/><polygon points="${Array.from({ length: 24 }, (_, i) => {
     const a = Math.PI + (i / 23) * Math.PI,
       r = i % 2 ? 46 : 52;
     return `${75 + Math.cos(a) * r},${62 + Math.sin(a) * r * 0.75}`;
@@ -93,7 +94,7 @@ function evPanneJeu() {
   const o = document.createElement('div');
   o.id = 'evp2';
   o.innerHTML = `<div class="evp2-hud"><b>⚡ Panne de courant</b><span class="evp2-bat"><i></i></span><span class="evp2-inv"></span><button class="evp2-tard">Plus tard</button></div><div class="evp2-but"></div>
-  <div class="evp2-zone"><div class="evp2-w">${evPanneDecor(J)}<div class="evp2-mon">${evPanneMonstre(J.l)}</div><canvas class="evp2-noir"></canvas><div class="evp2-yeux"><i></i><i></i></div>${[
+  <div class="evp2-zone"><div class="evp2-w">${evPanneDecor(J)}<div class="evp2-mon">${evPanneMonstre(J.l)}</div><div class="evp2-lum"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div><canvas class="evp2-noir"></canvas><div class="evp2-yeux"><i></i><i></i></div><div class="evp2-fx"></div><div class="evp2-main"><svg viewBox="0 0 120 200" width="120" height="200"><path d="M42 200 L46 120 Q60 108 74 120 L78 200 Z" fill="#a3182c"/><path d="M40 128 Q60 112 80 128 L80 140 Q60 128 40 140 Z" fill="#fff"/><ellipse cx="60" cy="104" rx="22" ry="20" fill="#f2c9a0"/><rect x="48" y="30" width="24" height="76" rx="6" fill="#3a3e46"/><rect x="44" y="14" width="32" height="24" rx="6" fill="#5a6070"/><ellipse cx="60" cy="15" rx="15" ry="5" fill="#fff6c8"/><rect x="56" y="56" width="8" height="14" rx="3" fill="#ffd23f"/></svg></div>${[
     ['horloge', 250, 70, 100, 100],
     ['postit', 376, 46, 238, 188],
     ['affiche', 636, 58, 104, 146],
@@ -127,7 +128,16 @@ function evPanneJeu() {
       J.y = (e.clientY - r.top) / J.k;
     };
   o.addEventListener('pointermove', bouge);
-  o.addEventListener('pointerdown', bouge);
+  o.addEventListener('pointerdown', e => {
+    bouge(e);
+    const fx = o.querySelector('.evp2-fx'),
+      r = document.createElement('i');
+    r.className = 'evp2-onde';
+    r.style.left = J.x + 'px';
+    r.style.top = J.y + 'px';
+    fx.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  });
   o.querySelectorAll('.evp2-h').forEach(b => (b.onclick = () => evPanneTouche(b.dataset.h)));
   o.querySelector('.evp2-tard').onclick = () => evPanneQuitte();
   evPanneHud();
@@ -220,6 +230,21 @@ function evPanneNoir(t) {
   const R = evPanneR() * (J.bat <= 0 && Math.sin(t / 60) > 0.6 ? 0.5 : 1) * (1 + Math.sin(t / 170) * 0.015);
   trou(J.x, J.y, R, 1);
   trou(112, 150, 70, 0.35); // un peu de lune par la fenêtre
+  // le faisceau, de la lampe (en bas) jusqu'au cercle de lumière
+  const hx = 450,
+    hy = PH + 20,
+    a = Math.atan2(J.y - hy, J.x - hx),
+    px = Math.cos(a + Math.PI / 2) * R * 0.85,
+    py = Math.sin(a + Math.PI / 2) * R * 0.85;
+  g.fillStyle = 'rgba(0,0,0,.32)';
+  g.beginPath();
+  g.moveTo(hx - Math.cos(a + Math.PI / 2) * 12, hy - Math.sin(a + Math.PI / 2) * 12);
+  g.lineTo(J.x - px, J.y - py);
+  g.lineTo(J.x + px, J.y + py);
+  g.lineTo(hx + Math.cos(a + Math.PI / 2) * 12, hy + Math.sin(a + Math.PI / 2) * 12);
+  g.fill();
+  const mn = document.querySelector('#evp2 .evp2-main');
+  if (mn) mn.style.transform = `translate(${hx - 60}px,${PH - 150}px) rotate(${(a * 180) / Math.PI + 90}deg)`;
   g.globalCompositeOperation = 'source-over';
   const h = g.createRadialGradient(J.x, J.y, 0, J.x, J.y, R);
   h.addColorStop(0, 'rgba(255,228,170,.12)');
@@ -228,6 +253,18 @@ function evPanneNoir(t) {
   g.beginPath();
   g.arc(J.x, J.y, R, 0, 7);
   g.fill();
+  // la poussière qui flotte dans la lumière
+  J.pous.forEach(p => {
+    p[0] = (p[0] + p[2] * 0.03 + PW) % PW;
+    p[1] = (p[1] + p[3] * 0.03 + PH) % PH;
+    const d = Math.hypot(p[0] - J.x, p[1] - J.y);
+    if (d < R) {
+      g.fillStyle = `rgba(255,240,200,${0.55 * (1 - d / R)})`;
+      g.beginPath();
+      g.arc(p[0], p[1], p[4], 0, 7);
+      g.fill();
+    }
+  });
 }
 // le monstre : il attend caché, avance dans le noir vers Célestine (en bas de l'écran), fige puis fuit si on l'éclaire
 const EVPCACHE = [
@@ -269,6 +306,8 @@ function evPanneMonstreMaj(dt) {
       J.bat = Math.max(0, J.bat - 35);
       J.vol++;
       evPanneBulle('Hihihi ! Tes piles ! 🔋', 1600);
+      el.classList.add('rit');
+      setTimeout(() => el.classList.remove('rit'), 900);
       evPanneTalk('Kshhh… Il t’a piqué tes piles ? Il fait toujours ça. Éclaire-le dès que tu vois ses yeux ! Kshhh.', 4500);
       try {
         SFX('bad');
@@ -280,6 +319,7 @@ function evPanneMonstreMaj(dt) {
     m.st = 'fuit';
     m.cible = EVPCACHE.slice().sort((a, b) => Math.hypot(b[0] - J.x, b[1] - J.y) - Math.hypot(a[0] - J.x, a[1] - J.y))[0];
     evPanneBulle('IIIIK ! LA LUMIÈRE !', 1100);
+    evPannePouf(m.x, m.y);
   } else if (m.st == 'fuit' && vers(m.cible[0], m.cible[1], 260)) {
     m.st = 'cache';
     m.t = 0;
@@ -293,13 +333,29 @@ function evPanneMonstreMaj(dt) {
   const a = Math.atan2(J.y - (m.y - 100), J.x - m.x);
   el.querySelectorAll('.evp2-pu').forEach(p => p.setAttribute('transform', `translate(${Math.cos(a) * 4} ${Math.sin(a) * 4})`));
 }
+function evPannePouf(x, y, ic) {
+  const fx = document.querySelector('#evp2 .evp2-fx');
+  if (!fx) return;
+  for (let i = 0; i < 10; i++) {
+    const f = document.createElement('i'),
+      a = (i / 10) * Math.PI * 2;
+    f.className = ic ? 'evp2-coeur' : 'evp2-pouf';
+    if (ic) f.textContent = ic;
+    f.style.left = x + 'px';
+    f.style.top = y - (ic ? 90 : 0) + 'px';
+    f.style.setProperty('--dx', Math.cos(a) * (ic ? 120 : 70) + 'px');
+    f.style.setProperty('--dy', Math.sin(a) * (ic ? 90 : 25) - (ic ? 40 : 10) + 'px');
+    fx.appendChild(f);
+    setTimeout(() => f.remove(), 1200);
+  }
+}
 function evPanneBulle(t, ms) {
   const b = document.querySelector('.evp2-bul'),
     m = EVPJ.m;
   if (!b) return;
   b.textContent = t;
   b.style.left = Math.max(10, Math.min(PW - 230, m.x - 60)) + 'px';
-  b.style.top = Math.max(10, m.y - 210) + 'px';
+  b.style.top = Math.max(10, m.y - (EVPJ.fin ? 290 : 210)) + 'px';
   b.hidden = false;
   clearTimeout(EVPJ.bT);
   EVPJ.bT = setTimeout(() => (b.hidden = true), ms || 1500);
@@ -428,7 +484,7 @@ function evPanneCadenas() {
     vue = () =>
       evPanneOuvre(
         `<div class="evp2-cadh">🔒 Cadenas à code</div><div class="evp2-mol">${J.roues
-          .map((v, i) => `<div><button onclick="evPanneRoue(${i},1)">▲</button><b>${v}</b><button onclick="evPanneRoue(${i},-1)">▼</button></div>`)
+          .map((v, i) => `<div><button onclick="evPanneRoue(${i},1)">▲</button><b class="${J.rTourne == i ? 'r' + J.rSens : ''}">${v}</b><button onclick="evPanneRoue(${i},-1)">▼</button></div>`)
           .join('')}</div><button onclick="evPanneCode()">Ouvrir</button><button class="alt" onclick="evPanneFerme()">Plus tard</button>`
       );
   J.vueCad = vue;
@@ -436,6 +492,8 @@ function evPanneCadenas() {
 }
 function evPanneRoue(i, d) {
   EVPJ.roues[i] = (EVPJ.roues[i] + d + 10) % 10;
+  EVPJ.rTourne = i;
+  EVPJ.rSens = d > 0 ? 'h' : 'b';
   try {
     SFX('tap');
   } catch (_) {}
@@ -514,6 +572,16 @@ function evPanneDj(i) {
       void p.offsetWidth;
       p.classList.add('non');
       toast('💥 Clac ! Tout redisjoncte. Mauvais ordre…');
+      const P = document.querySelector('.evp2-pan');
+      for (let k = 0; k < 14; k++) {
+        const f = document.createElement('i'),
+          a = Math.random() * 6.28;
+        f.className = 'evp2-etin';
+        f.style.setProperty('--dx', Math.cos(a) * (60 + Math.random() * 80) + 'px');
+        f.style.setProperty('--dy', Math.sin(a) * (60 + Math.random() * 80) + 'px');
+        P.appendChild(f);
+        setTimeout(() => f.remove(), 700);
+      }
       try {
         SFX('bad');
       } catch (_) {}
@@ -545,6 +613,7 @@ function evPanneLumiere() {
   setTimeout(() => evPanneBulle('BOUH !!! 👹', 1500), 900);
   setTimeout(() => {
     el.classList.add('demasque');
+    setTimeout(() => evPannePouf(m.x, m.y, '❤️'), 500);
     evPanneBulle('Surprise ! C’était moi 😘 Je voulais juste un câlin dans le noir…', 3600);
   }, 2600);
   setTimeout(() => evPanneTalk('Kshhh… L’ascenseur remarche ! Bravo Célestine ! …Attends, c’était qui le monstre ?! Kshhh.', 4000), 4200);

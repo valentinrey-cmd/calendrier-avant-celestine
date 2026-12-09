@@ -2392,17 +2392,157 @@ html.bebe #ttl::after {
     transform: translate(-90px, -60px) scale(2.2);
   }
 }
+.evng-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .evng-ec {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  margin: -6px 0 0 -6px;
   border-radius: 50%;
-  pointer-events: none;
-  animation: evpouf 0.6s ease-out forwards;
+  background: radial-gradient(circle at 35% 30%, #fff, #dbeaf6);
+  box-shadow: 0 2px 4px #0003;
+  animation: evngec 0.8s cubic-bezier(0.2, 0.6, 0.6, 1) forwards;
 }
-@keyframes evpouf {
+.evng-ec.pelle {
+  border-radius: 40% 55% 45% 60%;
+}
+.evng-ec.grattoir {
+  border-radius: 2px;
+  background: linear-gradient(135deg, #fff, #9fd8ff);
+}
+@keyframes evngec {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  45% {
+    transform: translate(calc(var(--dx) * 0.6), var(--dy)) rotate(calc(var(--r) * 0.5));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 140px)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+.evng-st {
+  position: absolute;
+  color: #fff6c2;
+  font-style: normal;
+  font-size: 30px;
+  text-shadow: 0 0 10px #ffd76a;
+  animation: evngst 1s ease-out forwards;
+}
+@keyframes evngst {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+  }
   to {
-    transform: translate(var(--dx), var(--dy)) scale(0.3);
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2);
+    opacity: 0;
+  }
+}
+.evng-ch span.pop {
+  animation: evngpop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes evngpop {
+  50% {
+    transform: scale(1.35);
+  }
+}
+/* l'outil sous le doigt, qui frotte quand on appuie */
+.evng-cur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -64px 0 0 -10px;
+  font-size: 64px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px #0006);
+}
+.evng-cur.actif {
+  animation: evngcur 0.18s ease-in-out infinite alternate;
+}
+@keyframes evngcur {
+  to {
+    margin-left: 0;
+    margin-top: -58px;
+  }
+}
+/* reflet sur les vitres (on le voit quand le givre est parti) */
+.evng-int::after {
+  content: '';
+  position: absolute;
+  left: 260px;
+  top: 340px;
+  width: 400px;
+  height: 90px;
+  background: linear-gradient(115deg, #0000 30%, #ffffff30 34%, #ffffff10 40%, #0000 42%, #0000 60%, #ffffff22 63%, #0000 67%);
+}
+/* phares et finale */
+.evng-phare {
+  position: absolute;
+  left: 805px;
+  top: 470px;
+  width: 260px;
+  height: 120px;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse at 0% 50%, #fffbe0, #fff6c8aa 35%, #fff6c800 75%);
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.evng-w.phares .evng-phare {
+  opacity: 1;
+}
+.evng-w.cale .evng-car,
+.evng-w.cale .evng-int,
+.evng-w.cale .evng-sn,
+.evng-w.cale .evng-gv {
+  transform: translateY(5px) rotate(0.4deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.evng-boum {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  font: 900 70px/1 Impact, 'Arial Black', system-ui;
+  color: #ffd23f;
+  -webkit-text-stroke: 4px #7a1424;
+  text-shadow: 6px 6px 0 #7a1424;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: evngboum 1.3s cubic-bezier(0.3, 1.8, 0.5, 1) forwards;
+}
+.evng-boum.v2 {
+  font-size: 84px;
+  color: #ff8a3c;
+}
+.evng-boum.p {
+  font-size: 90px;
+  color: #d8dde4;
+  -webkit-text-stroke: 4px #3a3e46;
+  text-shadow: 6px 6px 0 #3a3e46;
+  left: 20%;
+  top: 470px;
+}
+@keyframes evngboum {
+  0% {
+    transform: translateX(-50%) scale(0.2) rotate(-12deg);
+  }
+  25% {
+    transform: translateX(-50%) scale(1.15) rotate(-6deg);
+  }
+  80% {
+    transform: translateX(-50%) scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.1) rotate(-6deg);
     opacity: 0;
   }
 }
@@ -2448,11 +2588,24 @@ html.bebe #ttl::after {
 }
 .evng-flk i {
   position: absolute;
-  top: -8%;
-  color: #fff;
-  font-style: normal;
-  opacity: 0.8;
-  animation: evflk linear infinite;
+  top: -6%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.75;
+  animation: evngflk linear infinite;
+}
+.evng-flk.pres i {
+  width: 12px;
+  height: 12px;
+  opacity: 0.55;
+  filter: blur(2px);
+}
+@keyframes evngflk {
+  to {
+    transform: translate(-50px, 112vh);
+  }
 }
 .evng-mot {
   position: absolute;
@@ -2496,4 +2649,187 @@ html.bebe #ttl::after {
 body.playing .evgo,
 body.evjeu .evgo {
   display: none;
+}
+/* escape game : effets (onde au toucher, main qui tient la lampe, poussière, lumières de fin, monstre vivant) */
+.evp2-zone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, #0000 55%, #0009 100%);
+}
+.evp2-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.evp2-onde {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  border: 3px solid #ffe9a0;
+  animation: evp2onde 0.6s ease-out forwards;
+}
+@keyframes evp2onde {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.evp2-main {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 200px;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px #0009);
+}
+#evp2.allume .evp2-main {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.evp2-mon:not(.marche) svg {
+  transform-origin: 50% 100%;
+  animation: evp2souffle 1.6s ease-in-out infinite;
+}
+@keyframes evp2souffle {
+  50% {
+    transform: scale(1.04, 0.96);
+  }
+}
+.evp2-mon.rit svg {
+  animation: evp2rit 0.12s linear infinite;
+}
+@keyframes evp2rit {
+  50% {
+    transform: rotate(-6deg) translateY(-6px);
+  }
+}
+.evp2-pouf {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: #c9b8a0aa;
+  animation: evp2pouf 0.9s ease-out forwards;
+}
+@keyframes evp2pouf {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(2.4);
+    opacity: 0;
+  }
+}
+.evp2-coeur {
+  position: absolute;
+  font-style: normal;
+  font-size: 34px;
+  animation: evp2coeur 1.2s ease-out forwards;
+}
+@keyframes evp2coeur {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1);
+    opacity: 0;
+  }
+}
+/* les lumières qui se rallument une à une */
+.evp2-lum i {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.evp2-lum .l1 {
+  left: 520px;
+  top: 390px;
+  width: 220px;
+  height: 200px;
+  background: radial-gradient(ellipse at 50% 0%, #ffe6a0aa, #ffe6a000 70%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+}
+.evp2-lum .l2 {
+  left: 150px;
+  top: -40px;
+  width: 600px;
+  height: 500px;
+  background: radial-gradient(ellipse at 50% 0%, #fff3cf88, #fff3cf00 65%);
+}
+.evp2-lum .l3 {
+  left: 700px;
+  top: 330px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, #ff4d6a66, #ff4d6a00 70%);
+}
+#evp2.allume .evp2-lum i {
+  animation: evp2lum 0.9s steps(4) forwards;
+}
+#evp2.allume .evp2-lum .l2 {
+  animation-delay: 0.5s;
+}
+#evp2.allume .evp2-lum .l3 {
+  animation-delay: 1s;
+}
+@keyframes evp2lum {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.evp2-bat.bas {
+  animation: evp2bas 0.6s ease-in-out infinite alternate;
+}
+@keyframes evp2bas {
+  to {
+    opacity: 0.4;
+  }
+}
+.evp2-mol b.rh {
+  animation: evp2rh 0.22s ease-out;
+}
+.evp2-mol b.rb {
+  animation: evp2rb 0.22s ease-out;
+}
+@keyframes evp2rh {
+  from {
+    transform: translateY(14px);
+    opacity: 0.2;
+  }
+}
+@keyframes evp2rb {
+  from {
+    transform: translateY(-14px);
+    opacity: 0.2;
+  }
+}
+.evp2-etin {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff6a0;
+  box-shadow: 0 0 8px #ffb400;
+  animation: evp2etin 0.7s ease-out forwards;
+}
+@keyframes evp2etin {
+  to {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
 }

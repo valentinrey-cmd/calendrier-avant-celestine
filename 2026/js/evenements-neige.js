@@ -60,7 +60,7 @@ function evNeigeJeu() {
     NGSURP
   )
     .map(([k, s]) => `<button class="evng-s" data-s="${k}" style="left:${s.x + NGO[0]}px;top:${s.y + NGO[1]}px" hidden>${s.ic}</button>`)
-    .join('')}<div class="evng-bul" hidden></div><div class="evng-fum"></div></div></div>
+    .join('')}<div class="evng-phare"></div><div class="evng-fx"></div><div class="evng-cur" hidden></div><div class="evng-bul" hidden></div><div class="evng-fum"></div><div class="evng-boum" hidden></div></div></div>
   <div class="evng-tools">${[
     ['balai', '🧹', 'Balai'],
     ['pelle', '⛏️', 'Pelle'],
@@ -69,7 +69,7 @@ function evNeigeJeu() {
   ]
     .map(([k, ic, n]) => `<button data-o="${k}" class="${k == 'balai' ? 'on' : ''}"><i>${ic}</i>${n}</button>`)
     .join('')}</div>
-  <div class="evng-flk">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 29) % 100}%;animation-duration:${5 + ((i * 7) % 6)}s;animation-delay:${-((i * 13) % 9)}s;font-size:${0.5 + ((i * 5) % 8) / 10}rem">❄</i>`).join('')}</div>`;
+  <div class="evng-flk loin">${Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 29) % 100}%;animation-duration:${8 + ((i * 7) % 6)}s;animation-delay:${-((i * 13) % 11)}s"></i>`).join('')}</div><div class="evng-flk pres">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 41) % 100}%;animation-duration:${3.5 + ((i * 5) % 4)}s;animation-delay:${-((i * 7) % 5)}s"></i>`).join('')}</div>`;
   document.body.appendChild(o);
   document.body.classList.add('evjeu');
   const w = o.querySelector('.evng-w');
@@ -110,16 +110,30 @@ function evNeigeJeu() {
   );
   // gestes sur la scène
   let bas = 0;
+  const cur = o.querySelector('.evng-cur'),
+    place = e => {
+      const r = w.getBoundingClientRect();
+      cur.style.transform = `translate(${(e.clientX - r.left) / NG.k}px,${(e.clientY - r.top) / NG.k}px)`;
+      cur.textContent = { balai: '🧹', pelle: '⛏️', grattoir: '🪟', degivrant: '🔥' }[NG.outil];
+      cur.hidden = false;
+    };
   w.addEventListener('pointerdown', e => {
     if (e.target.closest('.evng-s')) return;
     bas = 1;
     w.setPointerCapture(e.pointerId);
+    place(e);
+    cur.classList.add('actif');
     ngGeste(e, 1);
   });
-  w.addEventListener('pointermove', e => bas && ngGeste(e, 0));
-  const leve = () => {
+  w.addEventListener('pointermove', e => {
+    if (e.pointerType == 'mouse' || bas) place(e);
+    if (bas) ngGeste(e, 0);
+  });
+  const leve = e => {
     bas = 0;
     NG.der = null;
+    cur.classList.remove('actif');
+    if (e.pointerType != 'mouse') cur.hidden = true;
     ngMesure();
   };
   w.addEventListener('pointerup', leve);
@@ -162,6 +176,32 @@ function ngFond(g) {
   ciel.addColorStop(1, '#3b5c88');
   g.fillStyle = ciel;
   g.fillRect(0, 0, NGW, NGH);
+  // étoiles et lune
+  for (let i = 0; i < 70; i++) {
+    g.fillStyle = `rgba(255,255,255,${0.3 + Math.random() * 0.6})`;
+    g.fillRect(Math.random() * NGW, Math.random() * 230, 1.6, 1.6);
+  }
+  const lu = g.createRadialGradient(140, 90, 10, 140, 90, 120);
+  lu.addColorStop(0, 'rgba(255,250,220,.35)');
+  lu.addColorStop(1, 'rgba(255,250,220,0)');
+  g.fillStyle = lu;
+  g.beginPath();
+  g.arc(140, 90, 120, 0, 7);
+  g.fill();
+  g.fillStyle = '#fbf6dc';
+  g.beginPath();
+  g.arc(140, 90, 34, 0, 7);
+  g.fill();
+  g.fillStyle = 'rgba(200,190,150,.35)';
+  [
+    [130, 80, 7],
+    [152, 100, 5],
+    [146, 76, 4]
+  ].forEach(([x, y, r]) => {
+    g.beginPath();
+    g.arc(x, y, r, 0, 7);
+    g.fill();
+  });
   // immeubles au loin
   g.fillStyle = '#16294a';
   [
@@ -192,6 +232,21 @@ function ngFond(g) {
   g.fillStyle = '#ffe9a6';
   g.beginPath();
   g.arc(795, 200, 9, 0, 7);
+  g.fill();
+  // cône de lumière du réverbère et un peu de neige sur sa tête
+  const co = g.createLinearGradient(0, 200, 0, 640);
+  co.addColorStop(0, 'rgba(255,230,160,.22)');
+  co.addColorStop(1, 'rgba(255,230,160,0)');
+  g.fillStyle = co;
+  g.beginPath();
+  g.moveTo(785, 205);
+  g.lineTo(805, 205);
+  g.lineTo(900, 640);
+  g.lineTo(640, 640);
+  g.fill();
+  g.fillStyle = '#fff';
+  g.beginPath();
+  g.ellipse(815, 184, 32, 7, 0, Math.PI, 0);
   g.fill();
   // sol de neige
   const sol = g.createLinearGradient(0, 600, 0, NGH);
@@ -239,6 +294,23 @@ function ngVoiture(g) {
   g.strokeStyle = '#cfd8df';
   g.lineWidth = 4;
   g.stroke(new Path2D('M340 215 L465 215 L465 292 L312 292 Z M480 215 L605 215 Q622 216 632 230 L675 292 L480 292 Z'));
+  // reflets de la carrosserie
+  g.save();
+  g.clip(corps);
+  const re = g.createLinearGradient(0, 300, 0, 340);
+  re.addColorStop(0, 'rgba(255,255,255,0)');
+  re.addColorStop(0.5, 'rgba(255,255,255,.35)');
+  re.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = re;
+  g.fillRect(140, 300, 740, 40);
+  g.fillStyle = 'rgba(255,255,255,.18)';
+  g.beginPath();
+  g.moveTo(360, 198);
+  g.lineTo(610, 198);
+  g.lineTo(600, 206);
+  g.lineTo(360, 206);
+  g.fill();
+  g.restore();
   // portières, poignée, bas de caisse
   g.strokeStyle = '#1d4d6e';
   g.lineWidth = 2.5;
@@ -284,10 +356,21 @@ function ngVoiture(g) {
     g.beginPath();
     g.arc(x, 458, 58, 0, 7);
     g.fill();
-    g.fillStyle = '#c9d0d6';
+    const ja = g.createRadialGradient(x - 6, 452, 2, x, 458, 28);
+    ja.addColorStop(0, '#f4f7f9');
+    ja.addColorStop(1, '#9aa5ae');
+    g.fillStyle = ja;
     g.beginPath();
-    g.arc(x, 458, 26, 0, 7);
+    g.arc(x, 458, 28, 0, 7);
     g.fill();
+    g.strokeStyle = '#7c8790';
+    g.lineWidth = 3;
+    for (let a = 0; a < 5; a++) {
+      g.beginPath();
+      g.moveTo(x, 458);
+      g.lineTo(x + Math.cos(a * 1.257) * 24, 458 + Math.sin(a * 1.257) * 24);
+      g.stroke();
+    }
     g.fillStyle = '#9aa3ab';
     g.beginPath();
     g.arc(x, 458, 9, 0, 7);
@@ -424,7 +507,7 @@ function ngGeste(e, debut) {
   g.restore();
   NG.der = [x, y];
   // petits éclats de neige
-  if (Math.random() < 0.5) ngEclat(vx, vy, o == 'grattoir' ? '#e6f4ff' : '#fff');
+  if (Math.random() < 0.6) ngEclat(vx, vy, o);
   if (!NG.son || Date.now() - NG.son > 260) {
     NG.son = Date.now();
     try {
@@ -432,20 +515,44 @@ function ngGeste(e, debut) {
     } catch (_) {}
   }
 }
-function ngEclat(x, y, c) {
-  const w = document.querySelector('#evng .evng-w');
-  if (!w) return;
-  for (let i = 0; i < 3; i++) {
-    const f = document.createElement('i');
-    f.className = 'evng-ec';
+function ngEclat(x, y, o) {
+  const fx = document.querySelector('#evng .evng-fx');
+  if (!fx || fx.childElementCount > 60) return;
+  const n = o == 'pelle' ? 4 : 3;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement('i'),
+      t = o == 'pelle' ? 16 + Math.random() * 14 : o == 'grattoir' ? 4 + Math.random() * 4 : 6 + Math.random() * 9;
+    f.className = 'evng-ec ' + o;
     f.style.left = x + 'px';
     f.style.top = y + 'px';
-    f.style.background = c;
-    f.style.setProperty('--dx', (Math.random() - 0.5) * 90 + 'px');
-    f.style.setProperty('--dy', -30 - Math.random() * 60 + 'px');
-    w.appendChild(f);
-    setTimeout(() => f.remove(), 600);
+    f.style.width = f.style.height = t + 'px';
+    f.style.setProperty('--dx', (Math.random() - 0.5) * (o == 'pelle' ? 260 : 150) + 'px');
+    f.style.setProperty('--dy', -40 - Math.random() * (o == 'pelle' ? 160 : 90) + 'px');
+    f.style.setProperty('--r', (Math.random() - 0.5) * 540 + 'deg');
+    fx.appendChild(f);
+    setTimeout(() => f.remove(), 800);
   }
+}
+// une zone finie : petite gerbe d'étoiles et la pastille qui saute
+function ngBravo(k) {
+  const fx = document.querySelector('#evng .evng-fx'),
+    c = { toit: [480, 160], capot: [780, 290], coffre: [215, 310], roues: [500, 510], vitres: [490, 255] }[k];
+  if (!fx || !c) return;
+  for (let i = 0; i < 12; i++) {
+    const f = document.createElement('i'),
+      a = (i / 12) * Math.PI * 2;
+    f.className = 'evng-st';
+    f.textContent = i % 2 ? '✦' : '✧';
+    f.style.left = c[0] + NGO[0] + 'px';
+    f.style.top = c[1] + NGO[1] + 'px';
+    f.style.setProperty('--dx', Math.cos(a) * 110 + 'px');
+    f.style.setProperty('--dy', Math.sin(a) * 80 + 'px');
+    fx.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }
+  try {
+    SFX('perfect');
+  } catch (_) {}
 }
 // rester appuyé sur la serrure avec le dégivrant
 function ngDegivre() {
@@ -539,8 +646,11 @@ function ngHud() {
   const h = document.querySelector('.evng-ch');
   if (!h) return;
   const ok = k => (NG.cov[k] ?? 1) <= NGCH.find(c => c[0] == k)[3];
+  NG.okAv = NG.okAv || {};
+  const neuf = NGCH.filter(([k]) => ok(k) && !NG.okAv[k]).map(([k]) => k);
+  neuf.forEach(k => ((NG.okAv[k] = 1), ngBravo(k)));
   h.innerHTML =
-    NGCH.map(([k, ic, n]) => `<span class="${ok(k) ? 'ok' : ''}">${ic} ${n} <b>${ok(k) ? '✓' : Math.round(100 - (NG.cov[k] ?? 1) * 100) + ' %'}</b></span>`).join('') +
+    NGCH.map(([k, ic, n]) => `<span class="${ok(k) ? 'ok' : ''}${neuf.includes(k) ? ' pop' : ''}">${ic} ${n} <b>${ok(k) ? '✓' : Math.round(100 - (NG.cov[k] ?? 1) * 100) + ' %'}</b></span>`).join('') +
     `<span class="${NG.serrure >= 1 ? 'ok' : ''}">🔒 Serrure <b>${NG.serrure >= 1 ? '✓' : Math.round(NG.serrure * 100) + ' %'}</b></span><span class="${NG.fait.cles ? 'ok' : ''}">🔑 Clés <b>${NG.fait.cles ? '✓' : '?'}</b></span>`;
   if (!NG.fin && NGCH.every(c => ok(c[0])) && NG.serrure >= 1 && NG.fait.cles) ngFinale();
 }
@@ -582,11 +692,21 @@ function ngFinale() {
   const o = document.getElementById('evng'),
     w = o.querySelector('.evng-w');
   document.querySelector('.evng-pep').classList.add('vu');
+  const boum = (t, c) => {
+    const b = o.querySelector('.evng-boum');
+    b.textContent = t;
+    b.className = 'evng-boum ' + c;
+    b.hidden = false;
+    clearTimeout(NG.boumT);
+    NG.boumT = setTimeout(() => (b.hidden = true), 1300);
+  };
   const seq = [
     [0, () => ngBulle('MERCI Célestine ! Tu es la meilleure détective de Lyon. En voiture !', 2600)],
-    [2700, () => (w.classList.add('vroum'), ngBulle('Vroum… vroum… VROUUUM…', 2200), ngFumee())],
-    [5000, () => (w.classList.remove('vroum'), ngBulle('*pof*', 1400))],
-    [6500, () => ngBulle('…Il a calé. Bon. J’irai au commissariat à pied. 🚶', 2600)],
+    [2400, () => w.classList.add('phares')],
+    [2900, () => (w.classList.add('vroum'), boum('VROUM !', 'v'), ngFumee())],
+    [4100, () => boum('VROOOUUUM !!', 'v2')],
+    [5300, () => (w.classList.remove('vroum'), w.classList.remove('phares'), w.classList.add('cale'), boum('POF', 'p'))],
+    [6600, () => ngBulle('…Il a calé. Bon. J’irai au commissariat à pied. 🚶', 2600)],
     [9300, ngGagne]
   ];
   seq.forEach(([t, f]) => setTimeout(() => NG.on && f(), t));
