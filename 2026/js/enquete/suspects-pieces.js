@@ -705,7 +705,7 @@ const PIECES = [
   },
   {
     id: 'p_kebab',
-    d: 11,
+    d: 10,
     ic: '🧾',
     src: 'Ticket de caisse',
     t: 'Le tacos de Reyrieux',
@@ -893,7 +893,7 @@ const PIECES = [
   },
   {
     id: 'a11',
-    a: 11,
+    a: 10,
     ic: '🗣️',
     src: 'Audition d’Edgar',
     t: 'Aveux · Edgar',
@@ -964,7 +964,7 @@ const AUD = {
     ok: ['p_resto2'],
     gain: 'a8'
   },
-  11: {
+  10: {
     who: 'edgar',
     ic: '🌯',
     n: 'Edgar',

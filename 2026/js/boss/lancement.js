@@ -102,11 +102,11 @@ function launchBoss(d, test) {
         } catch (_) {}
         let okm = false;
         try {
-          okm = YTM.boss('b' + d);
+          okm = YTM.boss(d == 10 ? 'b11' : 'b' + d);
         } catch (_) {}
         if (!okm) {
           try {
-            MUS.play({ 4: 'filature', 8: 'pluie', 11: 'enquete', 15: 'noir', 19: 'lyon', 22: 'filature' }[d] || 'enquete', 0.06);
+            MUS.play({ 4: 'filature', 8: 'pluie', 10: 'enquete', 15: 'noir', 19: 'lyon', 22: 'filature' }[d] || 'enquete', 0.06);
           } catch (_) {}
         }
         try {

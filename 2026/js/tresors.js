@@ -22,13 +22,13 @@ const VITRINE = [
   ['bracelet', '💗', 0],
   ['ongles', '💅', 4], // Noémie
   ['lunettes', '👓', 8], // Emma (le test de vue)
-  ['tacos', '🌯', 11], // Edgar
+  ['tacos', '🌯', 10], // Edgar
   ['tablette', '📱', 15], // Nora (les fiches de révision)
   ['blouse', '🥼', 19], // Sandrine (la pharmacie)
   ['figValentin', '🕺', 22], // Valentin (le métro)
   ['figCelestine', '💃', 'fin']
 ];
-const VITBOSS = { 4: 'Noémie', 8: 'Emma', 11: 'Edgar', 15: 'Nora', 19: 'Sandrine', 22: 'Valentin' };
+const VITBOSS = { 4: 'Noémie', 8: 'Emma', 10: 'Edgar', 15: 'Nora', 19: 'Sandrine', 22: 'Valentin' };
 function vitrineHTML() {
   const vus = S.v3Vus || [],
     fin = S.vbDone ? 'grav:1,s2:1,' : '';

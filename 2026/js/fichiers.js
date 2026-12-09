@@ -90,7 +90,7 @@ const FICHIERS = {
     'js/jeux/j06-air-hockey.js',
     'js/jeux/j08-bulles-indices.js',
     'js/boss/j08-emma-test-de-vue.js',
-    'js/boss/j11-edgar-tacos.js',
+    'js/boss/j10-edgar-tacos.js',
     'js/boss/j15-nora-fiches.js',
     'js/boss/j19-sandrine-comptoir.js',
     'js/boss/j22-valentin-metro.js',

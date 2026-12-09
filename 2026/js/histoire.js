@@ -153,12 +153,12 @@ Object.assign(STORY, {
       ['e', 'Je note sa déposition. À vous de voir ce qu’elle vaut. 🗂️', { fx: 'ein' }]
     ]
   },
-  b11: {
+  b10: {
     t: 'Audition · Edgar',
     sc: 'audit',
     p: 'edgar',
     l: [
-      ['n', 'Jour 11. Pépin relit un SMS de Valérie, la maman de Célestine.', { fx: 'ein' }],
+      ['n', 'Jour 10. Pépin relit un SMS de Valérie, la maman de Célestine.', { fx: 'ein' }],
       ['e', 'Vendredi soir, Edgar a pris 20 € dans votre porte-monnaie. Et votre sac a passé la nuit dans l’entrée, à Reyrieux.'],
       ['c', 'Mon frère ?! …Bon, les 20 €, ça lui ressemble. 🙄', { fx: 'cin' }],
       ['e', 'Je l’ai convoqué à 19 h. Il est arrivé à 20 h 15. Affamé.'],
@@ -175,7 +175,7 @@ Object.assign(STORY, {
       ['e', 'Célestine… derrière la broche. Il ne lâchera rien sinon.', { fx: 'shake' }]
     ]
   },
-  w11: {
+  w10: {
     t: 'Aveux · Edgar',
     sc: 'audit',
     p: 'edgar',
@@ -621,8 +621,8 @@ const STORD = [
   'b8',
   'w8',
   's9',
-  'b11',
-  'w11',
+  'b10',
+  'w10',
   'casino',
   'b15',
   'w15',

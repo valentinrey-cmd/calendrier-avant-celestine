@@ -87,7 +87,7 @@ const BASE='https://calendrier-celestine-default-rtdb.europe-west1.firebasedatab
 const ROOM=new URLSearchParams(location.search).get('room')||'c';
 const URL0=BASE+ROOM;
 const LEVELS=[[0,"Célesteenager"],[110,"Célestinhaler"],[270,"Célestinégalable"],[460,"Célestinestimable"],[680,"Célestinattendue"],[940,"Célestinachevable"],[1230,"Célestinoubliable"],[1540,"Célestinévitable"],[1900,"Célestinouïe"],[2300,"Célestinarrêtable"]];
-const BOSS={4:"💅 Noémie · l’audition aux vernis",8:"👁️ Emma · le test de vue",11:"🌯 Edgar · tacos express",15:"📚 Nora · les fiches de révision",19:"💊 Sandrine · le comptoir de la pharmacie",22:"🚇 Valentin · la course dans le métro"};
+const BOSS={4:"💅 Noémie · l’audition aux vernis",8:"👁️ Emma · le test de vue",10:"🌯 Edgar · tacos express",15:"📚 Nora · les fiches de révision",19:"💊 Sandrine · le comptoir de la pharmacie",22:"🚇 Valentin · la course dans le métro"};
 const LANG={fr:"🇫🇷 Français",en:"🇬🇧 English",br:"⠃⠗⠁⠊⠇⠇⠑ Braille"};
 const TITLES={1:"Memorizotto",2:"Colony Flow",3:"Mots mêlés pimentés",4:"Flappy Célestine",5:"La hutte de Panoramix",6:"Air hockey contre Valentin",7:"Zip",8:"Bulles d’indices",9:"Flèches en fuite",10:"Picross",11:"Simontagne",12:"Le sudokunnilingus",13:"Œil de lynx",14:"La tour de cadeaux",15:"Block blaster",16:"Notre mot fléché",17:"Libère la voiture",18:"Candy Noël",19:"2048",20:"Les 7 différences",21:"Relier les points",22:"Sauve Célestine",23:"Tu me connais par cœur ?",24:"Puzzle final"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);

@@ -2,7 +2,7 @@
 const ACHS = [
   { g: 'Boss', id: 'boss4', ic: '💅', n: 'Vernis craquelé', d: 'Fais craquer Noémie en audition (jour 4).', t: 'M' },
   { g: 'Boss', id: 'boss8', ic: '👁️', n: 'Dix dixièmes', d: 'Réussis le test de vue d’Emma (jour 8).', t: 'M' },
-  { g: 'Boss', id: 'boss11', ic: '🌯', n: 'Sauce fromagère', d: 'Sers 6 tacos parfaits à Edgar (jour 11).', t: 'M' },
+  { g: 'Boss', id: 'boss11', ic: '🌯', n: 'Sauce fromagère', d: 'Sers 6 tacos parfaits à Edgar (jour 10).', t: 'M' },
   { g: 'Boss', id: 'boss15', ic: '📚', n: 'Major de promo', d: 'Bats Nora à ses fiches de révision (jour 15).', t: 'M' },
   { g: 'Boss', id: 'boss19', ic: '💊', n: 'Rush du samedi', d: 'Tiens le comptoir de la pharmacie avec Sandrine (jour 19).', t: 'M' },
   { g: 'Boss', id: 'boss22', ic: '🚇', n: 'Correspondance', d: 'Rattrape Valentin dans le métro Bellecour (jour 22).', t: 'M' },

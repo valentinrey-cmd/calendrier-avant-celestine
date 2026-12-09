@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-09 · Le boss Edgar passe du 11 au 10 décembre (version 1796856244)
+
+- L'audition d'Edgar (tacos express) arrive maintenant le jour 10, après le Picross ; le jour 11 (Simontagne) n'a plus de boss.
+- Changé partout : `BRULES`, `BOSSD`, `bossCfg`, `BTAUNT` (boss.js), musique du boss (la chanson « b11 » du fichier mystère reste utilisée), scènes `b10`/`w10` (« Jour 10. »), `AUD` et la pièce du ticket de tacos (arrive le 10), aveu `a11` (lié au jour 10), vitrine (tacos gagnés au 10), succès « Sauce fromagère », suivi de Valentin. Fichier renommé `js/boss/j10-edgar-tacos.js`.
+- Fichiers : `2026/js/boss/boss.js`, `lancement.js`, `boss-final.js`, `j10-edgar-tacos.js`, `2026/js/histoire.js`, `2026/js/enquete/suspects-pieces.js`, `2026/js/tresors.js`, `2026/js/succes.js`, `2026/js/musiques-jeux.js`, `2026/js/fichiers.js`, `suivi/index.html`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-09 · Flèches en fuite sans chrono (version 1796810261)
 
 - Le jour 9 n'a plus de limite de temps : plus de chrono par niveau, plus de « ⏱️ … s » sur la bannière des niveaux, règle mise à jour (« sans limite de temps »). Les 3 cœurs restent.

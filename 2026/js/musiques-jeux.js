@@ -9650,7 +9650,7 @@ const nrm = t =>
 const MUSFOR = {
   b4: '👹 Combat mini-boss · Noémie (jour 4) · les ongles',
   b8: '👹 Combat mini-boss · Emma (jour 8) · le test de vue',
-  b11: '👹 Combat mini-boss · Edgar (jour 11) · tacos express',
+  b11: '👹 Combat mini-boss · Edgar (jour 10) · tacos express',
   b15: '👹 Combat mini-boss · Nora (jour 15) · les fiches de révision',
   b19: '👹 Combat mini-boss · Sandrine (jour 19) · le comptoir',
   b22: '👹 Combat mini-boss · Valentin (jour 22) · le métro Bellecour',

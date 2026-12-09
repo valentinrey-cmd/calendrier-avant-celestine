@@ -15,7 +15,7 @@ const BRULES = {
     '👓 Quand ses lunettes apparaissent sur la planche, attrape-les : vision nette pendant 5 secondes.',
     '🎯 Lis <b>18 planches</b> pour la faire craquer. 💡 L’indice donne une vie et une vision nette. Ensuite : elle passe aux aveux.'
   ],
-  11: [
+  10: [
     '🌯 Edgar a faim. Il ne parlera qu’avec un tacos dans la main… fait EXACTEMENT comme il l’aime.',
     '👆 Glisse le doigt pour déplacer la galette. La commande est en haut : attrape les ingrédients <b>dans l’ordre</b>.',
     '🙅 Un ingrédient qu’il n’a pas demandé, ou dans le mauvais ordre = 1 ❤️ en moins (<b>3 vies</b>). Esquive-les !',
@@ -44,7 +44,7 @@ const BRULES = {
     '🎯 Remplis la barre pour le rattraper avant son métro. 💡 L’indice te rapproche et donne une vie. Ensuite : sa déposition.'
   ]
 };
-const BOSSD = [4, 8, 11, 15, 19, 22];
+const BOSSD = [4, 8, 10, 15, 19, 22];
 function bossCfg(d) {
   const C = {
     4: {
@@ -55,7 +55,7 @@ function bossCfg(d) {
       p: { hp: 72, time: 160, lives: 6, sp: 0.62, atk: 1.7, ic: '💅', who: 'noemie', n: 'Noémie' }
     },
     8: { n: 'Emma', ic: '👁️', who: 'emma', g: 'bvue', p: { hp: 18, lives: 3, time: 120 } },
-    11: { n: 'Edgar', ic: '🌯', who: 'edgar', g: 'bkebab', p: { hp: 6, lives: 3, time: 140 } },
+    10: { n: 'Edgar', ic: '🌯', who: 'edgar', g: 'bkebab', p: { hp: 6, lives: 3, time: 140 } },
     15: { n: 'Nora', ic: '📚', who: 'nora', g: 'bfiches', p: { hp: 18, lives: 3, time: 100 } },
     19: { n: 'Sandrine', ic: '💊', who: 'sandrine', g: 'bcomptoir', p: { hp: 20, lives: 3, time: 120 } },
     22: { n: 'Valentin', ic: '🚇', who: 'valentin', g: 'bmetro', p: { lives: 5, time: 120, v: 235, rate: 0.018 } }
@@ -129,7 +129,7 @@ function bossKO(B, cb) {
 const BTAUNT = {
   4: '« Mes ongles sèchent, là. »',
   8: '« Tu devrais prendre rendez-vous, toi. »',
-  11: '« Je vais me commander un KEBAB, tiens. »',
+  10: '« Je vais me commander un KEBAB, tiens. »',
   15: '« Tu vas te planter au partiel, toi. »',
   19: '« Laisse, je vais servir moi-même. »',
   22: '« Bon, je l’ai raté, mon métro ! »'

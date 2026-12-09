@@ -249,7 +249,7 @@ function vMiss() {
 function vTry(b) {
   const m = vMiss();
   if (!m.length) {
-    const bl = [4, 8, 11, 15, 19, 22].filter(d => bossCfg(d) && !(S.boss || {})[d]);
+    const bl = BOSSD.filter(d => bossCfg(d) && !(S.boss || {})[d]);
     if (bl.length && !b.dataset.ok && !S.demOn) {
       b.dataset.ok = 1;
       b.textContent = '⚔️ Y aller quand même';
