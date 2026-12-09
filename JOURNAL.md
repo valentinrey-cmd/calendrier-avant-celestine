@@ -3,6 +3,11 @@
 > **Règle :** toute IA (Claude ou autre) qui modifie le site **ajoute une entrée tout en haut** de ce journal à chaque demande de Valentin : la date, ce qui a changé en français simple, le numéro de version et les fichiers touchés. Elle supprime aussi l'ancienne version de ce qui est modifié et range le code au bon endroit (voir les 3 règles d'or dans `CLAUDE.md`). Lis d'abord `CLAUDE.md`, qui contient la carte du code.
 
 ---
+
+## 2026-12-09 · Flèches en fuite sans chrono (version 1796810261)
+
+- Le jour 9 n'a plus de limite de temps : plus de chrono par niveau, plus de « ⏱️ … s » sur la bannière des niveaux, règle mise à jour (« sans limite de temps »). Les 3 cœurs restent.
+- Fichiers : `2026/js/jeux/j09-fleches-en-fuite.js`, `2026/js/jours.js`, `2026/index.html`, `2026/version.json`.
 ## 9 décembre 2026 · version 1796809014
 - **Correction urgente : le calendrier n'affichait plus rien.** Le fichier de l'escape game (`js/evenements-panne.js`) déclarait un nom global `PH` (taille de la pièce) déjà utilisé par les dessins des photos du dossier (`PH` dans `js/enquete/suspects-pieces.js`) : le navigateur refusait le fichier et l'appli ne se lançait plus. Noms renommés `EPW`, `EPH`, `EPQ`.
 - `outils/verifier.py` vérifie maintenant aussi tous les fichiers JS chargés ensemble (point 5) : un nom en double déclaré sur une ligne de suite (« const A = 1,\n  B = 2 ») est désormais repéré avant de pousser.

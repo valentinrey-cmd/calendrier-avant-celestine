@@ -17,8 +17,6 @@ GAMES.arrows = function (p, el, win, fail) {
     err = 0,
     combo = 0,
     tCombo = 0;
-  // un seul chrono, remis au temps du niveau au début de chaque niveau
-  const TM = timer(NIV[0].time, () => fail(`le temps est écoulé ⏱️ (niveau ${niv + 1} sur ${NIV.length})`), id);
   const snd = k => {
     try {
       SFX(k);
@@ -658,20 +656,18 @@ GAMES.arrows = function (p, el, win, fail) {
   }
 
   // ---------- l'enchaînement des 3 niveaux ----------
-  // la grille s'affiche tout de suite, la bannière du niveau passe par-dessus ; le chrono du niveau démarre quand elle s'en va
+  // la grille s'affiche tout de suite, la bannière du niveau passe par-dessus
   const banniere = q => {
     const b = document.createElement('div');
     b.className = 'aban';
-    b.innerHTML = `<div><small>Niveau ${niv + 1} / ${NIV.length} · ⏱️ ${q.time} s</small><b>${q.titre}</b>${q.nouveau ? `<p>Nouveau : ${q.nouveau}</p>` : ''}<p class="aok">Touche pour commencer</p></div>`;
+    b.innerHTML = `<div><small>Niveau ${niv + 1} / ${NIV.length}</small><b>${q.titre}</b>${q.nouveau ? `<p>Nouveau : ${q.nouveau}</p>` : ''}<p class="aok">Touche pour commencer</p></div>`;
     el.appendChild(b);
     snd('perfect');
-    TM.add(q.time - TM.left());
     let fait = 0;
     const go = () => {
       if (fait || id != RUN) return;
       fait = 1;
       b.remove();
-      TM.add(q.time - TM.left());
     };
     b.onclick = go;
     setTimeout(go, q.nouveau ? 4500 : 2500);

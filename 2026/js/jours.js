@@ -519,7 +519,6 @@ const DAYS = {
         {
           titre: '❄️ Le dégel',
           nouveau: 'les flèches gelées ❄️ : le chiffre dit combien de flèches doivent partir avant qu’elle dégèle',
-          time: 75,
           n: 8,
           min: 2,
           max: 5,
@@ -530,7 +529,6 @@ const DAYS = {
         {
           titre: '🌀 Les portails',
           nouveau: 'les portails 🌀 : une flèche qui entre dans un portail ressort par celui de la même couleur et continue tout droit',
-          time: 110,
           n: 10,
           min: 2,
           max: 5,
@@ -545,7 +543,6 @@ const DAYS = {
         {
           titre: '🪞 Les miroirs',
           nouveau: 'les miroirs 🪞 qui font tourner les flèches, et les cadenas 🔒 qui attendent leur clé 🔑',
-          time: 150,
           n: 11,
           min: 2,
           max: 5,
@@ -726,7 +723,7 @@ const RULES = {
     `Vise et tire des bulles : 3 bulles de la même couleur éclatent. Libère les ${p.clues} indices 🔎 coincés avant que les bulles touchent la ligne rouge. Le plafond descend tous les ${p.drop} tirs. ${Math.round(p.time / 60)} minutes.`,
   zip: p => `Trace un seul chemin qui passe par toutes les cases en reliant les numéros de 1 à ${p.k} dans l'ordre. ${p.time} secondes.`,
   arrows: p =>
-    `3 niveaux à réussir à la suite : ❄️ le dégel, 🌀 les portails, 🪞 les miroirs. Touche une flèche pour la faire sortir : son chemin doit être libre jusqu’au bord. ${p.err} cœurs pour toute la partie, et un chrono par niveau (${p.niv.map(q => q.time + ' s').join(', ')}).`,
+    `3 niveaux à réussir à la suite : ❄️ le dégel, 🌀 les portails, 🪞 les miroirs. Touche une flèche pour la faire sortir : son chemin doit être libre jusqu’au bord. ${p.err} cœurs pour toute la partie, sans limite de temps.`,
   picross: p => `Retrouve le dessin caché grâce aux nombres, puis valide ta grille. Chaque validation fausse te coûte un essai.`,
   simon: p => `Répète la mélodie des clochettes jusqu'à la manche ${p.goal}. Monte le son 🔔`,
   stack: p =>
