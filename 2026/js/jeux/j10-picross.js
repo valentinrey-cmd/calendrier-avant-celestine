@@ -134,11 +134,12 @@ GAMES.picross = function (p, el, win, fail) {
     {
       const X = el.querySelector('.pcx2'),
         cw = Math.max(...[...X.querySelectorAll('.cl')].map(e => e.scrollWidth)) + 2,
-        av = Math.min(430, el.clientWidth) - 12 - cw - 2 * W,
-        cs = Math.max(14, Math.floor(av / W));
+        av = Math.min(W > 20 ? 640 : 430, el.clientWidth) - 12 - cw - 2 * W,
+        cs = Math.max(W > 20 ? 11 : 14, Math.floor(av / W));
       X.style.gridTemplateColumns = `${cw}px repeat(${W},${cs}px)`;
       X.style.gridAutoRows = 'auto';
       X.style.setProperty('--cs', cs + 'px');
+      if (W > 20) X.classList.add('big'); // grilles 25×25 : plus serrées pour tenir sur un téléphone
       X.style.width = 'fit-content';
       if (done && !err) X.classList.add('won');
     }
@@ -287,10 +288,22 @@ const PCNOMS = {
   bracelet: 'le bracelet au cœur rose 💗',
   montagne: 'la montagne au soleil 🏔️',
   photo: 'un appareil photo 📷',
-  eiffel: 'la tour Eiffel 🗼'
+  eiffel: 'la tour Eiffel 🗼',
+  pizza: 'une part de pizza 🍕',
+  vernis: 'un vernis à ongles 💅',
+  lego: 'une brique de Lego 🧱',
+  gelule: 'une gélule 💊',
+  crepe: 'une crêpe dans la poêle 🥞',
+  volcan: 'le volcan de Tenerife 🌋',
+  ski: 'des skis ⛷️',
+  guitare: 'une guitare de rock 🎸',
+  metro: 'le métro de Lyon 🚇',
+  nessie: 'le monstre du Loch Ness 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  globe: 'notre tour du monde 🌍',
+  coeurcv: 'C ♥ V'
 };
 // du plus petit au plus grand
-const PCBON = ['sapin', 'cadeau', 'coeur', 'cloche', 'etoile', 'bonhomme', 'tasse', 'lunettes', 'pharmacie', 'avion', 'renne', 'chalet', 'bonnet', 'cadenas', 'chat', 'bague', 'bracelet', 'montagne', 'photo', 'eiffel'];
+const PCBON = ['sapin', 'cadeau', 'coeur', 'cloche', 'etoile', 'bonhomme', 'tasse', 'lunettes', 'pharmacie', 'avion', 'renne', 'chalet', 'bonnet', 'cadenas', 'chat', 'bague', 'bracelet', 'montagne', 'photo', 'eiffel', 'pizza', 'vernis', 'lego', 'gelule', 'crepe', 'volcan', 'ski', 'guitare', 'metro', 'nessie', 'globe', 'coeurcv'];
 const PCGAIN = 15;
 const pcFaits = () => PCBON.filter(k => (S.pcBon || {})[k]).length;
 function pcMini(k) {

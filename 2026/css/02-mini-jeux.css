@@ -3359,3 +3359,12 @@ canvas#fx {
   min-height: 0;
   fill: #eafff4;
 }
+.pcx2.big {
+  max-width: min(100%, 640px);
+  gap: 1px;
+  padding: 4px;
+}
+.pcx2.big .ct,
+.pcx2.big .cl {
+  font-size: 0.62rem;
+}

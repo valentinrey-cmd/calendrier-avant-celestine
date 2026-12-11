@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-11 · Picross : 12 niveaux bonus de plus, plus durs (version 1797006357)
+
+- 12 nouveaux niveaux (32 en tout), sur leurs souvenirs à eux deux, et plus grands : 20×20 (part de pizza, vernis à ongles, brique de Lego, gélule, crêpe dans la poêle) puis 25×25 (volcan de Tenerife, skis, guitare de rock, métro de Lyon, monstre du Loch Ness, notre tour du monde, cœur « C V »). Toutes vérifiées résolubles sans deviner.
+- Grilles 25×25 : cases plus serrées (classe `.big`) pour tenir sur un téléphone, et grille plus grande (jusqu'à 640 px) sur l'iPad.
+- Fichiers : `2026/js/jours.js` (`LVD.pics`), `2026/js/jeux/j10-picross.js` (`PCBON`, `PCNOMS`, taille des cases), `2026/css/02-mini-jeux.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-11 · Picross : 20 niveaux bonus (version 1797004605)
 
 - Une fois le jour 10 réussi, un bouton « 🧩 Niveaux bonus (x / 20) » ouvre une grille de 20 niveaux, du 10×10 au 20×20 : les 9 dessins déjà prêts mais jamais joués (sapin, cadeau, cœur, cloche, étoile, bonhomme, renne, chalet, bonnet) + 11 nouveaux (tasse, lunettes, croix de pharmacie, avion, cadenas, chat, bague, bracelet au cœur rose, montagne au soleil, appareil photo, tour Eiffel). Chaque grille a été vérifiée : elle se résout avec les nombres seuls, sans deviner.
