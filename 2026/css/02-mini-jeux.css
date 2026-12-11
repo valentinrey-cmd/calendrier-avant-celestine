@@ -3320,3 +3320,42 @@ canvas#fx {
     transform: scale(1.25);
   }
 }
+/* Picross : niveaux bonus (pcBonus() dans js/jeux/j10-picross.js) */
+.pcbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.pcbon button {
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  background: #0b1f18;
+  box-shadow: inset 0 0 0 2px #ffffff22;
+  color: #fff;
+}
+.pcbon button b {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.pcbon button small {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+.pcbon button.ok {
+  background: linear-gradient(160deg, #1f6b4a, #0f3d2b);
+  box-shadow: inset 0 0 0 2px #7dffbf88;
+}
+.pcbon svg {
+  width: 72%;
+  flex: 1;
+  min-height: 0;
+  fill: #eafff4;
+}

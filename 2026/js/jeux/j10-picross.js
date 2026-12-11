@@ -2,7 +2,8 @@ GAMES.picross = function (p, el, win, fail) {
   const id = RUN,
     RS = vTake('picross'),
     names = p.pics,
-    nm0 = RS && LVD.pics[RS.nm] ? RS.nm : names[Math.floor(Math.random() * names.length)],
+    BON = RS ? !!RS.b : !!(window.PCNIV && LVD.pics[window.PCNIV]), // niveau bonus choisi dans pcBonus()
+    nm0 = RS && LVD.pics[RS.nm] ? RS.nm : BON ? window.PCNIV : names[Math.floor(Math.random() * names.length)],
     PIC = LVD.pics[nm0],
     P = PIC.map(r => [...r].map(c => (c == '#' ? 1 : 0))),
     H = P.length,
@@ -28,6 +29,7 @@ GAMES.picross = function (p, el, win, fail) {
     mode = 1,
     done = false,
     pe = 0;
+  window.PCNIV = null;
   if (RS) {
     try {
       RS.st.forEach((row, r) =>
@@ -38,7 +40,7 @@ GAMES.picross = function (p, el, win, fail) {
       err = RS.err || 0;
     } catch (_) {}
   }
-  G = { P, st, save: () => ({ nm: nm0, st: st.map(r => [...r]), err }) };
+  G = { P, st, save: () => ({ nm: nm0, b: BON ? 1 : 0, st: st.map(r => [...r]), err }) };
   const LOSE = w => {
     done = true;
     fail(w, 1);
@@ -172,6 +174,7 @@ GAMES.picross = function (p, el, win, fail) {
       );
       draw();
       el.querySelector('.pcx2').classList.add('won');
+      if (BON) pcBonGagne(nm0);
       {
         const NM = {
           loupe: 'une loupe 🔍',
@@ -185,7 +188,8 @@ GAMES.picross = function (p, el, win, fail) {
           cloche: 'une cloche 🔔',
           etoile: 'une étoile ⭐',
           cadeau: 'un cadeau 🎁',
-          bonhomme: 'un bonhomme de neige ⛄'
+          bonhomme: 'un bonhomme de neige ⛄',
+          ...PCNOMS
         }[nm0];
         if (NM) {
           const t = document.createElement('p');
@@ -202,7 +206,7 @@ GAMES.picross = function (p, el, win, fail) {
     const bad =
       P.filter((_, r) => clue(st[r].map(v => (v == 1 ? 1 : 0))).join() != rc[r].join()).length +
       cc.filter((cl, c) => clue(st.map(row => (row[c] == 1 ? 1 : 0))).join() != cl.join()).length;
-    const r = hit();
+    const r = BON ? -1 : hit(); // niveau bonus : 3 validations fausses permises
     if (r == 0 || (r < 0 && err >= 3))
       return LOSE(
         r == 0
@@ -270,3 +274,59 @@ GAMES.picross = function (p, el, win, fail) {
     return true;
   };
 };
+
+/* ---------- Niveaux bonus (après avoir réussi le jour 10) ---------- */
+const PCNOMS = {
+  tasse: 'une tasse de café ☕',
+  lunettes: 'tes lunettes 👓',
+  pharmacie: 'une croix de pharmacie ⚕️',
+  avion: 'un avion ✈️',
+  cadenas: 'un cadenas 🔒',
+  chat: 'un chat 🐈‍⬛',
+  bague: 'une bague 💍',
+  bracelet: 'le bracelet au cœur rose 💗',
+  montagne: 'la montagne au soleil 🏔️',
+  photo: 'un appareil photo 📷',
+  eiffel: 'la tour Eiffel 🗼'
+};
+// du plus petit au plus grand
+const PCBON = ['sapin', 'cadeau', 'coeur', 'cloche', 'etoile', 'bonhomme', 'tasse', 'lunettes', 'pharmacie', 'avion', 'renne', 'chalet', 'bonnet', 'cadenas', 'chat', 'bague', 'bracelet', 'montagne', 'photo', 'eiffel'];
+const PCGAIN = 15;
+const pcFaits = () => PCBON.filter(k => (S.pcBon || {})[k]).length;
+function pcMini(k) {
+  const P = LVD.pics[k],
+    n = P.length;
+  let d = '';
+  P.forEach((r, y) => [...r].forEach((c, x) => c == '#' && (d += `M${x} ${y}h1v1h-1z`)));
+  return `<svg viewBox="0 0 ${n} ${n}"><path d="${d}"/></svg>`;
+}
+function pcBonus() {
+  const B = S.pcBon || {};
+  popup(`<h3>🧩 Picross · niveaux bonus</h3><p class="muted">${pcFaits()} / ${PCBON.length} réussis · +${PCGAIN} ⭐ la première fois</p><div class="pcbon">${PCBON.map((k, i) => {
+    const n = LVD.pics[k].length;
+    return `<button class="${B[k] ? 'ok' : ''}" onclick="pcBonJoue('${k}')">${B[k] ? pcMini(k) : `<b>${i + 1}</b>`}<small>${n}×${n}</small></button>`;
+  }).join('')}</div><button class="alt" onclick="closePop()">Fermer</button>`);
+}
+function pcBonJoue(k) {
+  closePop();
+  const sv = vLoad(10, 1);
+  if (sv && sv.nm != k) vDel(10, 1); // une autre grille d'entraînement en cours : on part sur le niveau choisi
+  window.PCNIV = k;
+  launch(10, 1);
+}
+function pcBonGagne(k) {
+  S.pcBon = S.pcBon || {};
+  const neuf = !S.pcBon[k];
+  S.pcBon[k] = 1;
+  if (neuf) award(PCGAIN, 'Picross bonus');
+  save();
+  window.PCMSG = `Niveau bonus réussi ! ${neuf ? `+${PCGAIN} ⭐` : '(déjà fait)'} · ${pcFaits()} / ${PCBON.length} 🧩`;
+  try {
+    slog('🧩', `Picross bonus « ${k} » réussi (${pcFaits()} / ${PCBON.length})`);
+  } catch (_) {}
+}
+function pcBonMsg() {
+  const m = window.PCMSG;
+  window.PCMSG = null;
+  return m;
+}

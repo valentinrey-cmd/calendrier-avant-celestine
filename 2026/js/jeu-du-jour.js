@@ -60,7 +60,7 @@ function startBox(d, msg) {
   $('#lives').textContent = st.done && !st.lost ? '' : 'Essais : ' + '❤️'.repeat(max - f) + '🖤'.repeat(f);
   let h = msg ? `<p style="font-size:1.1rem">${msg}</p>` : '';
   if (st.done && !st.lost)
-    h += `<p><span class="ribbon">✅ Réussi : ${st.score} ⭐</span></p>${bossBtn(d)}<button class="alt" onclick="launch(${d},1)">${vLoad(d, 1) ? '▶ Reprendre ma partie (entraînement)' : 'Rejouer pour le plaisir'}</button>`;
+    h += `<p><span class="ribbon">✅ Réussi : ${st.score} ⭐</span></p>${bossBtn(d)}${d == 10 ? `<button onclick="pcBonus()">🧩 Niveaux bonus (${pcFaits()} / ${PCBON.length})</button>` : ''}<button class="alt" onclick="launch(${d},1)">${vLoad(d, 1) ? '▶ Reprendre ma partie (entraînement)' : 'Rejouer pour le plaisir'}</button>`;
   else if (st.lost)
     h += `<p>Plus d'essais pour ce jeu… 😢</p>${S.inv.joker > 0 ? `<button onclick="useJoker(${d})">🃏 Utiliser un joker : un essai de plus (${S.inv.joker})</button>` : '<p class="muted">Un 🃏 Joker (fabriqué au labo) donne un essai de plus.</p>'}<button class="alt" onclick="launch(${d},1)">${st.lost && !st.late ? 'Retenter (+5 ⭐ si tu réussis)' : "S'entraîner"}</button>`;
   else {
@@ -369,7 +369,7 @@ function result(d, pr, ok, why) {
     }
     return startBox(
       d,
-      ok ? 'Bravo ! 🎉 (entraînement, sans points)' : `Raté : ${esc(why)}.<br><small class="muted"><i>${esc(pick(JK.lose))}</i></small>`
+      ok ? (window.PCMSG ? pcBonMsg() : 'Bravo ! 🎉 (entraînement, sans points)') : `Raté : ${esc(why)}.<br><small class="muted"><i>${esc(pick(JK.lose))}</i></small>`
     );
   }
   const st = (S.days[d] = S.days[d] || {});

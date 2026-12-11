@@ -79,6 +79,7 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 | Les chemins des images et des photos | `js/medias.js` |
 | Les 24 cases : nom du jeu, réglages, difficulté, règles, boutique, roue | `js/jours.js` (`DAYS`, `RULES`, `SHOP`…) |
 | Un mini-jeu précis | `js/jeux/jXX-nom.js` (XX = numéro du jour) |
+| Les niveaux bonus du Picross (jour 10, bouton « 🧩 Niveaux bonus » une fois le jour réussi) | Dessins dans `LVD.pics` (`js/jours.js`, chaque grille vérifiée résoluble ligne par ligne, sans deviner), liste et ordre dans `PCBON`, noms `PCNOMS`, menu `pcBonus()`, gain `PCGAIN` la 1re fois (`S.pcBon`) : tout en bas de `js/jeux/j10-picross.js` ; styles `.pcbon` dans `css/02-mini-jeux.css` |
 | Le moteur des niveaux de « Sauve Célestine » (jour 22) | `js/jeux/j22-sauve-celestine-moteur.js` |
 | Le déroulement d'un jeu (essais, chrono, victoire, échec, indices, sauvegarde de partie) | `js/jeu-du-jour.js` |
 | Les boss (liste, règles, PV, lancement, K.O.) | `js/boss/boss.js`, `js/boss/lancement.js` |

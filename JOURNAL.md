@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-11 · Picross : 20 niveaux bonus (version 1797004605)
+
+- Une fois le jour 10 réussi, un bouton « 🧩 Niveaux bonus (x / 20) » ouvre une grille de 20 niveaux, du 10×10 au 20×20 : les 9 dessins déjà prêts mais jamais joués (sapin, cadeau, cœur, cloche, étoile, bonhomme, renne, chalet, bonnet) + 11 nouveaux (tasse, lunettes, croix de pharmacie, avion, cadenas, chat, bague, bracelet au cœur rose, montagne au soleil, appareil photo, tour Eiffel). Chaque grille a été vérifiée : elle se résout avec les nombres seuls, sans deviner.
+- Un niveau réussi montre son dessin dans le menu ; +15 ⭐ la première fois (gardé dans `S.pcBon`). 3 validations fausses permises par niveau, comme le jeu du jour.
+- Fichiers : `2026/js/jours.js` (`LVD.pics`), `2026/js/jeux/j10-picross.js`, `2026/js/jeu-du-jour.js` (bouton, message de fin), `2026/css/02-mini-jeux.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-09 · Le boss Edgar passe du 11 au 10 décembre (version 1796856244)
 
 - L'audition d'Edgar (tacos express) arrive maintenant le jour 10, après le Picross ; le jour 11 (Simontagne) n'a plus de boss.
