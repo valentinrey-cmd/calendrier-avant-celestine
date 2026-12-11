@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-11 · Rejouer les auditions déjà réussies (version 1797015701)
+
+- Dans la case d'un boss déjà battu, nouveau bouton « 🔁 Rejouer l’audition de … (pour le plaisir, sans conséquence) ». Gagner ou perdre ne change rien à la partie : pas d'essai compté, pas de vidéo, pas d'aveu, pas de succès. Si elle perd, elle peut recommencer tout de suite. Ton suivi reçoit « rejoué pour le plaisir » et le résultat.
+- Fichiers : `2026/js/boss/boss.js` (`bossBtn`), `2026/js/boss/lancement.js` (`launchBoss(d, 2)`, `bossResult`, `bossRetry`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-11 · Picross : 12 niveaux bonus de plus, plus durs (version 1797006357)
 
 - 12 nouveaux niveaux (32 en tout), sur leurs souvenirs à eux deux, et plus grands : 20×20 (part de pizza, vernis à ongles, brique de Lego, gélule, crêpe dans la poêle) puis 25×25 (volcan de Tenerife, skis, guitare de rock, métro de Lyon, monstre du Loch Ness, notre tour du monde, cœur « C V »). Toutes vérifiées résolubles sans deviner.

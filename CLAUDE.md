@@ -82,7 +82,7 @@ Avant d'écrire du code, choisis l'endroit selon ce tableau. **Ne crée pas de n
 | Les niveaux bonus du Picross (jour 10, bouton « 🧩 Niveaux bonus » une fois le jour réussi) | 32 niveaux (10×10 à 25×25 ; les 25×25 ont des cases plus petites, classe `.big`, et une grille jusqu’à 640 px). Dessins dans `LVD.pics` (`js/jours.js`, chaque grille vérifiée résoluble ligne par ligne, sans deviner), liste et ordre dans `PCBON`, noms `PCNOMS`, menu `pcBonus()`, gain `PCGAIN` la 1re fois (`S.pcBon`) : tout en bas de `js/jeux/j10-picross.js` ; styles `.pcbon` dans `css/02-mini-jeux.css` |
 | Le moteur des niveaux de « Sauve Célestine » (jour 22) | `js/jeux/j22-sauve-celestine-moteur.js` |
 | Le déroulement d'un jeu (essais, chrono, victoire, échec, indices, sauvegarde de partie) | `js/jeu-du-jour.js` |
-| Les boss (liste, règles, PV, lancement, K.O.) | `js/boss/boss.js`, `js/boss/lancement.js` |
+| Les boss (liste, règles, PV, lancement, K.O.) | `js/boss/boss.js`, `js/boss/lancement.js`. Une audition déjà réussie se rejoue depuis sa case (bouton « 🔁 Rejouer l’audition » de `bossBtn()` → `launchBoss(d, 2)`) : pour le plaisir, rien ne change dans la partie (ni essais, ni vidéo, ni aveux, ni succès) |
 | Un boss précis | `js/boss/j04-noemie-combat.js`, `j08-emma-test-de-vue.js`, `j10-edgar-tacos.js`, `j15-nora-fiches.js`, `j19-sandrine-comptoir.js`, `j22-valentin-metro.js` |
 | Le boss final contre Valentin (4 parties, scènes, générique) | `js/boss/boss-final.js` |
 | L'histoire : scènes du lieutenant Pépin, prologue, rapports, épilogue | `js/histoire.js` (`STORY`, ordre dans `STORD`) |

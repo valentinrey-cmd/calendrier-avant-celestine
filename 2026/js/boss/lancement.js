@@ -23,6 +23,7 @@ function bossOffer(d) {
     `<h2>📨 Convocation au commissariat</h2><p class="center" style="font-size:3.4rem;margin:.2em 0">${B.ic}</p><p class="center"><b>${B.n}</b> est convoqué·e en audition. La réussir débloque une <b>🎬 vidéo mystère</b> de votre album.</p><p class="muted center" style="font-size:.85rem">C’est gratuit et tu peux le retenter autant de fois que tu veux. Tu pourras aussi l'affronter plus tard depuis cette case.</p><button onclick="closePop();launchBoss(${d})">🎙️ Commencer l’audition</button><button class="alt" onclick="closePop()">Plus tard</button>`
   );
 }
+// test : 1 = bouton du mode test, 2 = rejouer une audition déjà réussie (rien ne change dans la partie)
 function launchBoss(d, test) {
   const B = bossCfg(d);
   if (!B) return;
@@ -31,6 +32,11 @@ function launchBoss(d, test) {
   const n = S.bossTry[d] || 0;
   if (!test && (S.boss || {})[d]) return;
 
+  if (test == 2) {
+    try {
+      slog('🔁', `Boss jour ${d} · ${B.n} : rejoué pour le plaisir`);
+    } catch (_) {}
+  }
   if (!test) {
     S.bossTry[d] = n + 1;
     save();
@@ -70,7 +76,7 @@ function launchBoss(d, test) {
   try {
     $('#lives').textContent = '';
   } catch (_) {}
-  openGame(d, true, w => end(false, w, 1), `${B.ic} AUDITION · ${B.n}${test ? ' (test)' : ''}`);
+  openGame(d, true, w => end(false, w, 1), `${B.ic} AUDITION · ${B.n}${test == 2 ? ' (pour le plaisir)' : test ? ' (test)' : ''}`);
   if (B.quiet) {
     try {
       YTM.stopGame();
@@ -126,6 +132,18 @@ function bossResult(d, ok, why, test) {
   try {
     SFX(ok ? 'win' : 'lose');
   } catch (_) {}
+  if (test == 2) {
+    try {
+      slog(ok ? '🏆' : '💥', `Boss jour ${d} rejoué : ${ok ? 'gagné' : 'perdu'}`);
+    } catch (_) {}
+    if (ok) {
+      ding();
+      confetti();
+      return startBox(d, `Audition rejouée : ${esc(bossCfg(d).n)} a encore craqué ! 🎙️`);
+    }
+    startBox(d, `${esc(bossCfg(d).n)} n’a pas craqué cette fois : ${esc(why)}.`);
+    return bossRetry(d, why, 2);
+  }
   if (test && !ok) {
     startBox(d, `Boss raté (test) : ${esc(why)}.`);
     return bossRetry(d, why, 1);
@@ -162,7 +180,7 @@ function bossRetry(d, why, test) {
   if (!B) return;
   setTimeout(() => {
     popup(
-      `<div class="center" style="font-size:3rem">${B.ic}</div><h2 class="center">🤐 ${esc(B.n)} n’a pas craqué…</h2><p class="center">${esc(String(why || '').replace(/<[^>]+>/g, ''))}</p><p class="center muted">Tu peux le retenter tout de suite, c’est gratuit !</p><button onclick="closePop();launchBoss(${d},${test ? 1 : 0})">🔁 Recommencer l’audition</button><button class="alt" onclick="closePop()">Quitter</button>`
+      `<div class="center" style="font-size:3rem">${B.ic}</div><h2 class="center">🤐 ${esc(B.n)} n’a pas craqué…</h2><p class="center">${esc(String(why || '').replace(/<[^>]+>/g, ''))}</p><p class="center muted">Tu peux le retenter tout de suite, c’est gratuit !</p><button onclick="closePop();launchBoss(${d},${test || 0})">🔁 Recommencer l’audition</button><button class="alt" onclick="closePop()">Quitter</button>`
     );
   }, 500);
 }

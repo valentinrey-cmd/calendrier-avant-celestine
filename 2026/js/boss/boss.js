@@ -66,7 +66,7 @@ function bossBtn(d) {
   const B = bossCfg(d);
   if (!B) return '';
   if ((S.boss || {})[d])
-    return `<p><span class="ribbon">🎙️ Audition faite · 🎬 vidéo débloquée</span></p>${AUD[d] ? `<p><button class="alt" onclick="audGo(${d})">🗣️ Relire ${d == 22 ? 'sa déposition' : 'ses aveux'}</button></p>` : ''}`;
+    return `<p><span class="ribbon">🎙️ Audition faite · 🎬 vidéo débloquée</span></p><button class="bossb" onclick="launchBoss(${d},2)">🔁 Rejouer l’audition de ${esc(B.n)} <small>(pour le plaisir, sans conséquence)</small></button>${AUD[d] ? `<p><button class="alt" onclick="audGo(${d})">🗣️ Relire ${d == 22 ? 'sa déposition' : 'ses aveux'}</button></p>` : ''}`;
   return `<button class="bossb" onclick="launchBoss(${d})">🎙️ Auditionner : ${esc(B.n)} <small>(gratuit, autant de fois que tu veux)</small></button><p class="muted" style="font-size:.85rem;margin-top:0">Son audition débloque une 🎬 vidéo mystère de votre album.</p>`;
 }
 function bossDev(d) {
