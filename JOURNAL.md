@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-12 · Panne de courant : l'escape game refait en beaucoup mieux (version 1797115718)
+
+- Graphismes : bureau de Pépin redessiné (dégradés, lambris, parquet en perspective, rideaux, neige qui tombe derrière la fenêtre, plafonnier qui se balance, machine à café, sapin), nouveau monstre tout poilu (yeux qui clignent et suivent la lampe, pattes qui marchent), lumière de la lampe chaude avec rayon de lune, pièce qui remplit tout l'écran (la caméra suit la lampe sur téléphone).
+- Nouveautés : éclairs avec tonnerre qui illuminent la pièce, bouton 📸 Flash (fait fuir le monstre, coûte des piles), lampe UV 🟣 trouvée dans le tiroir qui révèle l'encre invisible (l'ordre des disjoncteurs, tiré au hasard à chaque partie, et 3 mots doux), 5 donuts de Pépin cachés dans le noir (pour le plaisir), le monstre accélère avec le temps et peut surgir de derrière le bureau, bords rouges + cœur qui bat quand il est tout près, sons (vent, tic-tac, pas, grognements, tonnerre), cadenas avec molettes, 5 étapes dans le bandeau, fin avec les lumières qui se rallument une à une et un bilan (temps, piles volées, donuts, mots doux). Récompense inchangée (60 ⭐, +20 sans pile volée).
+- Fichiers : `2026/js/evenements-panne.js`, `2026/css/12-gags.css` (anciens styles de la panne retirés), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-12 · Picross bonus : reprise des étoiles encore plus sûre (version 1797114298)
 
 - `pcRetire()` ne reprend QUE les 15 ⭐ de chaque niveau bonus payé par l'ancienne version (une seule fois par niveau, liste `S.pcRep`), même si un appareil pas encore à jour remarque un niveau déjà fait. Rien d'autre n'est touché : étoiles des jours, boss, casino, œufs… restent. Le suivi reçoit la liste exacte des niveaux repris.
