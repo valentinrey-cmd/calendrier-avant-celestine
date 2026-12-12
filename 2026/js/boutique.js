@@ -27,7 +27,8 @@ const soldes = () => (typeof EVF != 'undefined' && EVF ? EVF == 'soldes' : solDa
 // le goûter : en rupture jusqu'au 9 (Valentin a tout mangé), puis plus qu'un seul en stock le 10
 const gouterAchete = () => S.bons.some(b => b.id == 'gouter' && b.at >= new Date('2026-12-10T00:00:00+01:00').getTime());
 const gouterRupture = () => soldes() && (solDate() < 20261210 || gouterAchete());
-const bonDe = id => CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.extra.id == id ? SOLDES.extra : null);
+const bonDe = id =>
+  CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.extra.id == id ? SOLDES.extra : null) || (id == 'cadeau' && evCadeauDispo() ? EVCADEAU : null);
 const prix = x => {
   let p = (x.k == 'bon' && soldes() && SOLDES.bons[x.id] && SOLDES.bons[x.id].p) || x.p;
   // événements spéciaux (js/evenements.js) : Valentin en vacances (prix de Gérald), dé du destin (-30 % ou ×2)
@@ -128,7 +129,7 @@ function shopView() {
      ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · aujourd’hui seulement' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? `<div class="evchalet"><div class="evchalet-toit"></div><div class="evchalet-lum">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div>${evBandeau('marche', '🎄', 'Le chalet du Marché de Noël', '5 décorations, en vente aujourd’hui seulement. Une fois achetées, elles restent à toi.')}</div>` : ''}<div class="shop evmarche">${evMarcheItems().map(it).join('')}</div>`
      : ''
  }
- <h2>💌 Bons à échanger avec moi</h2><div class="shop">${(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons).map(b => it({ ...b, k: 'bon' })).join('')}</div>
+ <h2>💌 Bons à échanger avec moi</h2><div class="shop">${[...(evCadeauDispo() ? [EVCADEAU] : []), ...(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons)].map(b => it({ ...b, k: 'bon' })).join('')}</div>
  <h2>🛒 Articles spéciaux</h2><div class="shop"><div class="item"><div class="ic">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div><div class="tx"><b>Bon pour : Valentin ne part pas en Écosse</b><small>${soldes() ? `<span class="soltag solhaut">${SOLDES.ecosse.tag}</span>${SOLDES.ecosse.d}` : 'Offre exceptionnelle · paiement par carte'}</small></div><button class="sm" onclick="payEco()">${soldes() ? `<s>${SOLDES.ecosse.avant}</s> ${SOLDES.ecosse.prix}` : '9 999'} €</button></div><div class="item"><div class="ic">🧦</div><div class="tx"><b>Valentin qui ne laisse pas traîner ses vêtements sales par terre</b><small>999 999 ⭐ · épuisé depuis 2025</small></div><button class="alt sm" disabled>Épuisé</button></div>${unl() >= 1 ? `<div class="item"><div class="ic">🌙</div><div class="tx"><b>Une nuit sans que Valentin ne te demande de te mettre toute nue</b><small>Article introuvable</small></div><button class="alt sm" disabled>Introuvable</button></div>` : ''}<div class="item"><div class="ic">🕳️</div><div class="tx"><b>Rien</b><small>Vraiment rien. Garanti.</small></div><button class="sm" onclick="buyNothing()">0 ⭐</button></div></div>`;
 }
 const ecoPrix = () => (soldes() ? SOLDES.ecosse.prix : '9 999');

@@ -362,9 +362,8 @@ function evPanneJeu() {
     try {
       SFX('bad');
     } catch (_) {}
-    evPanneTalk('Kshhh… Célestine ? Ici Pépin. Je suis coincé dans l’ascenseur ! Le tableau électrique est dans mon bureau, sur le mur de droite. Kshhh…', 6500);
-    setTimeout(() => evPanneTalk('Kshhh… Ah, et… si tu vois des yeux qui brillent dans le noir, éclaire-les. Il déteste ça. Ton flash 📸 aussi, mais ça use les piles. Kshhh.', 7000), 7500);
-    setTimeout(() => evPanneTalk('Kshhh… Au fait, j’ai caché 5 donuts dans le bureau. Si tu les trouves… ne les mange pas. Kshhh.', 6000), 16500);
+    evPanneTalk('Kshhh… Célestine ? Ici Pépin. Je suis coincé dans l’ascenseur ! Il faut rallumer le courant… Débrouille-toi, je compte sur toi. Kshhh…', 6500);
+    setTimeout(() => evPanneTalk('Kshhh… Et… tu as entendu ce bruit, toi aussi ? Non ? Bon. Kshhh.', 5000), 8000);
     slog('⚡', 'Panne de courant : l’escape game commence');
   }
   J.t0 = performance.now();
@@ -417,10 +416,6 @@ function evPanneBoucle2(t) {
     if (J.tic > 1) {
       J.tic = 0;
       EPS.tic();
-    }
-    if (Date.now() - J.dernier > 40000) {
-      J.dernier = Date.now();
-      evPanneIndice();
     }
   }
   // la lampe suit le doigt en douceur (pas de saccades)
@@ -489,10 +484,6 @@ function evPanneUV() {
   EPS.uv();
   o.classList.toggle('uv', !!J.uvOn);
   o.querySelector('.evp2-buv').classList.toggle('on', !!J.uvOn);
-  if (J.uvOn && !J.ditUV) {
-    J.ditUV = 1;
-    evPanneTalk('Kshhh… La lampe UV ! L’ordre des disjoncteurs est écrit à l’encre invisible… sur le mur, près du tableau. Kshhh.', 6000);
-  }
 }
 function evPanneNoir(t) {
   const J = EVPJ,
@@ -570,7 +561,7 @@ function evPanneNoir(t) {
         J.uvVu.push(i);
         if (i == 0) {
           EPS.debloque();
-          toast('🟣 L’ordre des disjoncteurs apparaît sur le mur : ' + txt);
+          toast('🟣 Une écriture apparaît sur le mur : ' + txt);
           J.ordVu = 1;
           evPanneHud();
         } else {
@@ -676,7 +667,7 @@ function evPanneMonstreMaj(dt) {
       EPS.rire();
       el.classList.add('rit');
       setTimeout(() => el.classList.remove('rit'), 900);
-      evPanneTalk('Kshhh… Il t’a piqué tes piles ? Il fait toujours ça. Éclaire-le dès que tu vois ses yeux ! Kshhh.', 4500);
+      evPanneTalk('Kshhh… C’était quoi ce rire ?! Kshhh.', 3500);
       m.st = 'fuit';
       m.cible = EVPCACHE[Math.floor(Math.random() * 4)];
     }
@@ -772,25 +763,6 @@ function evPanneTalk(t, ms) {
   clearTimeout(EVPJ.tT);
   EVPJ.tT = setTimeout(() => (b.hidden = true), ms || 5000);
 }
-function evPanneIndice() {
-  const J = EVPJ;
-  evPanneTalk(
-    !J.pad && !J.postit
-      ? 'Kshhh… Le code du cadenas ? Je l’ai noté sur un post-it. Sur mon tableau en liège, je crois. Kshhh.'
-      : !J.pad
-        ? 'Kshhh… Les pattes du monstre ? Il faut l’éclairer en entier pour les compter. Un éclair ou ton flash peuvent aider. Kshhh.'
-        : !J.cle
-          ? 'Kshhh… La clé du tiroir ? Dans ma plante, voyons. Secoue-la un peu. Kshhh.'
-          : !J.tiroir
-            ? 'Kshhh… Le tiroir de mon bureau, à droite. Le fusible est dedans. Kshhh.'
-            : !J.insere
-              ? 'Kshhh… Remets le fusible dans le tableau électrique ! Kshhh.'
-              : !J.ordVu
-                ? 'Kshhh… Allume la lampe UV 🟣 et promène-la sur le mur, sous mon affiche. L’ordre est écrit là. Kshhh.'
-                : 'Kshhh… Tu as l’ordre ! Relève les disjoncteurs dans le tableau. Kshhh.',
-    7000
-  );
-}
 function evPanneHudBat() {
   const b = document.querySelector('.evp2-bat');
   if (b) {
@@ -807,23 +779,12 @@ function evPanneHud() {
   o.querySelector('.evp2-buv').hidden = !J.uv;
   const etapes = [J.pad, J.tiroir, J.insere, J.ordVu, J.dj.length == 3],
     fait = etapes.filter(Boolean).length;
-  o.querySelector('.evp2-but').innerHTML =
-    `<span class="evp2-et">${etapes.map(v => `<i class="${v ? 'ok' : ''}"></i>`).join('')}</span>` +
-    (!J.pad
-      ? '🔒 Ouvre le cadenas du tableau électrique (le code est caché quelque part…)'
-      : !J.tiroir
-        ? '🗄️ Il manque un fusible… le tiroir du bureau est fermé à clé'
-        : !J.insere
-          ? '🔌 Remets le fusible dans le tableau électrique'
-          : !J.ordVu
-            ? '🟣 Trouve l’ordre des disjoncteurs (encre invisible…)'
-            : '🎚️ Relève les disjoncteurs dans le bon ordre') +
-    `<small>${fait}/5</small>`;
+  o.querySelector('.evp2-but').innerHTML = `<span class="evp2-et">${etapes.map(v => `<i class="${v ? 'ok' : ''}"></i>`).join('')}</span>${fait == 5 ? '💡 Et la lumière fut…' : '⚡ Rallume le courant du commissariat'}<small>${fait}/5</small>`;
 }
 const EVPMOT = {
-  horloge: J => `🕰️ L’horloge s’est arrêtée pile à ${J.h} h. (Le tic-tac vient d’ailleurs… 😨)`,
+  horloge: () => '🕰️ L’horloge est arrêtée… mais on entend quand même un tic-tac quelque part. 😨',
   affiche: () => '🏆 « Employé du mois : Pépin. » Il était le seul candidat.',
-  tasses: J => `☕ Tu comptes ${J.n} tasses de café sur le bureau. Pépin a un problème.`,
+  tasses: () => '☕ Du café froid. Beaucoup de café froid. Pépin a un problème.',
   cafe: () => '☕ Pas de courant, pas de café. C’est le drame. 😭',
   fenetre: () => '❄️ Il neige dehors, et il y a de l’orage. Même le monstre ne sortirait pas par ce temps.',
   lampe: () => '💡 La lampe de bureau ne marche pas. Sans courant, logique.',
@@ -900,7 +861,7 @@ function evPanneTouche(k) {
     setTimeout(() => {
       evPanneHud();
       evPanneOuvre(
-        `<div class="evp2-tir2"><span>🔌</span><span>🔋</span><span>🟣</span><span>🍬</span></div><p>Dans le tiroir : <b>un fusible</b>, <b>des piles neuves</b> (ta lampe se recharge), <b>une lampe UV</b> (bouton 🟣 en bas) et… 12 sachets de sucre.</p><button onclick="evPanneFerme()">Je prends tout</button>`
+        `<div class="evp2-tir2"><span>🔌</span><span>🔋</span><span>🟣</span><span>🍬</span></div><p>Dans le tiroir : <b>un fusible</b>, <b>des piles neuves</b> (ta lampe se recharge), <b>une drôle de lampe violette</b> et… 12 sachets de sucre.</p><button onclick="evPanneFerme()">Je prends tout</button>`
       );
     }, 1900);
     return;
@@ -1000,7 +961,7 @@ function evPanneCode() {
   toast('🔒 Raté… le cadenas ne bouge pas.');
   if (!J.rate) {
     J.rate = 1;
-    evPanneTalk('Kshhh… Faux ! Moi aussi je me trompe tout le temps. C’est pour ça que je l’ai noté sur un post-it. Kshhh.', 5000);
+    evPanneTalk('Kshhh… Ce cadenas… je n’ai jamais retenu le code non plus. Kshhh.', 4500);
   }
 }
 // le tableau électrique : le fusible, puis les 3 disjoncteurs dans l'ordre écrit à l'encre invisible
@@ -1008,14 +969,14 @@ function evPanneTableau2() {
   const J = EVPJ;
   if (!J.insere && !J.fusible && !J.ditFus) {
     J.ditFus = 1;
-    evPanneTalk('Kshhh… Il manque un fusible ?! Ils sont dans mon tiroir. Fermé à clé. La clé est dans ma plante. C’est logique, non ? Kshhh.', 7500);
+    evPanneTalk('Kshhh… Il manque un fusible ? Mais où est-ce que je range mes fusibles, moi… Kshhh.', 5000);
   }
   if (!J.insere)
     return evPanneOuvre(
       `<div class="evp2-tab"><div class="evp2-tabh">⚡ Tableau électrique</div><div class="evp2-fusi"><span class="evp2-fus">🔌</span><span class="evp2-fus">🔌</span><span class="evp2-fus vide">${J.fusible ? '' : '?'}</span><span class="evp2-fus">🔌</span></div><p>${J.fusible ? 'Le fusible va juste là, dans l’emplacement vide.' : 'Un emplacement de fusible est <b>vide</b>…'}</p>${J.fusible ? '<button onclick="evPanneInsere()">Mettre le fusible 🔌</button>' : ''}<button class="alt" onclick="evPanneFerme()">Fermer</button></div>`
     );
   evPanneOuvre(
-    `<div class="evp2-tab"><div class="evp2-tabh">⚡ Tableau électrique</div><div class="evp2-porte">L’ordre ? Écrit à l’encre invisible, sur le mur, pour que le monstre ne le voie pas. Malin, hein ? — P.${J.ordVu ? `<br><b>${EVPUV[0][3]}</b>` : ''}</div><div class="evp-dj">${EVPDJ.map(
+    `<div class="evp2-tab"><div class="evp2-tabh">⚡ Tableau électrique</div><div class="evp2-porte">L’ordre ? Je l’ai écrit là où le monstre ne pourra jamais le lire. Malin, hein ? — P.${J.ordVu ? `<br><b>${EVPUV[0][3]}</b>` : ''}</div><div class="evp-dj">${EVPDJ.map(
       ([ic, n], i) =>
         `<button class="evp-d ${J.dj.includes(i) ? 'on' : ''}" onclick="evPanneDj(${i})"><span class="evp-led"></span><span class="evp-lev"><i></i></span><small>${ic} ${n}</small></button>`
     ).join('')}</div><button class="alt" onclick="evPanneFerme()">Fermer</button></div>`
@@ -1029,7 +990,6 @@ function evPanneInsere() {
   } catch (_) {}
   evPanneHud();
   evPanneTableau2();
-  if (!EVPJ.ordVu) setTimeout(() => evPanneTalk('Kshhh… Le fusible est en place ! Maintenant l’ordre des disjoncteurs… prends la lampe UV 🟣 et cherche sur le mur. Kshhh.', 6000), 600);
 }
 function evPanneDj(i) {
   const J = EVPJ;
@@ -1045,7 +1005,7 @@ function evPanneDj(i) {
       p.classList.remove('non');
       void p.offsetWidth;
       p.classList.add('non');
-      toast(J.ordVu ? '💥 Clac ! Tout redisjoncte. Mauvais ordre…' : '💥 Clac ! Tout redisjoncte. Il faut trouver l’ordre (lampe UV 🟣)…');
+      toast('💥 Clac ! Tout redisjoncte. Mauvais ordre…');
       for (let k = 0; k < 16; k++) {
         const f = document.createElement('i'),
           a = Math.random() * 6.28;

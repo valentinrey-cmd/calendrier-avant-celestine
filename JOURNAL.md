@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Panne sans aide, calendrier dans le noir, cadeau de Noël le 18 (version 1797117878)
+
+- Panne de courant : plus aucune aide. Pépin ne dit plus où chercher ni quoi faire (seulement de l'ambiance), plus d'indices automatiques, le bandeau ne donne plus de consigne (juste la progression), l'horloge et les tasses ne donnent plus les chiffres (il faut regarder et compter), la porte du tableau ne dit plus « encre invisible ».
+- Pendant la panne (22 déc., 21 h → minuit), tant que le courant n'est pas rallumé, tout le calendrier est noir (on ne peut rien faire d'autre) avec seulement le bouton « 🔦 Rallumer la lumière ».
+- Nouvel événement le vendredi 18 décembre (jour sans événement) : « Un colis est arrivé au commissariat ! » ; le cadeau de Noël de Valentin apparaît dans la boutique comme bon à 400 ⭐ et y reste ensuite.
+- Fichiers : `2026/js/evenements-panne.js`, `2026/js/evenements.js`, `2026/js/boutique.js`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-13 · Nouvelles décos du Marché de Noël + panne plus fluide (version 1797117188)
 
 - Marché de Noël (15 déc.) : les 5 anciennes décos (village, sapin, traîneau, aurore, guirlande) sont supprimées (code, styles, traductions). À la place, 5 décos qui ont du sens pour eux, moins chères (25 à 60 ⭐) et qui réagissent au toucher : 🌿 branche de gui (bisou compté), 🐈 le chat du commissariat qui dort sur les onglets (ronronne ou boude), 🧦 nos chaussettes brodées C et V (un petit mot de Valentin par jour), 🔮 boule à neige avec notre photo (on la secoue), 🕯️ Lyon illuminé pour la Fête des Lumières (Fourvière qui change de couleur, tour métallique, Vieux Lyon, lumignons). Aucune ne donne d'étoiles.

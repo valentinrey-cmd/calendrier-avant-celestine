@@ -9,6 +9,7 @@
    de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; prix doublés jusqu'au prochain achat : S.evDe.paye) (S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
+   cadeau   ven. 18 : le cadeau de Noël de Valentin arrive dans la boutique (bon EVCADEAU, 400 ⭐, reste ensuite)
    panne    mar. 22, 21 h → minuit : panne de courant : escape game dans le bureau de Pépin avec un monstre
             (js/evenements-panne.js, S.evPanne) */
 const EVTS = {
@@ -16,6 +17,7 @@ const EVTS = {
   casino: { j: 20261213 },
   marche: { j: 20261215 },
   vacances: { j: 20261217 },
+  cadeau: { j: 20261218 },
   de: { j: 20261219 },
   bebe: { j: 20261221 },
   panne: { j: 20261222, h: [21, 24] }
@@ -39,6 +41,7 @@ const evJour = () => today().join('-');
 const EVTH = {
   neige: ['#0d3b66', '#5fb6e6', '#e8f6ff'],
   casino: ['#3a1260', '#c27a1e', '#ffe3a3'],
+  cadeau: ['#7a1022', '#d4a24a', '#fff3d6'],
   vacances: ['#0b4f7c', '#2bb5d6', '#fff1c2'],
   marche: ['#123d2e', '#a3182c', '#ffe3a3'],
   de: ['#1d1450', '#4a7dff', '#e3e9ff'],
@@ -63,8 +66,14 @@ const evLibre = () =>
   );
 
 /* ----- annonces (une fois par événement) ----- */
-const EVIC = { neige: '❄️', casino: '🍸', vacances: '📧', marche: '🎄', panne: '⚡' };
+const EVIC = { neige: '❄️', casino: '🍸', vacances: '📧', marche: '🎄', panne: '⚡', cadeau: '🎁' };
 const EVANN = {
+  cadeau: [
+    'Un colis est arrivé au commissariat !',
+    'Le facteur a déposé un gros paquet au nom de <b>Célestine</b>, avec un nœud rouge et une étiquette : « Ne pas ouvrir avant Noël. Signé : V. ♥ »<br>Il est maintenant dans la boutique : <b>ton cadeau de Noël</b>, à échanger contre 400 ⭐.',
+    '🎁 Aller le voir',
+    'shop'
+  ],
   neige: [
     'Tempête de neige !',
     'Cette nuit, il est tombé 40 cm de neige sur Lyon… et <b>Pépin est coincé dans sa voiture</b> ! Balai, pelle, grattoir, dégivrant : à toi de le libérer.<br>Il paraît que des choses se cachent sous la neige… 🎁',
@@ -117,7 +126,8 @@ function evAnnonces() {
         EVIC[id],
         t,
         id == 'vacances' ? x : `<p>${x}</p>`,
-        `<button onclick="${!ou ? 'closePop()' : ou[0] == '!' ? ou.slice(1) + '()' : `go('${ou}')`}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}`
+        `<button onclick="${!ou ? 'closePop()' : ou[0] == '!' ? ou.slice(1) + '()' : `go('${ou}')`}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}`,
+        id == 'cadeau' ? 'Événement spécial · une livraison pour toi' : ''
       )
     );
     try {
@@ -143,6 +153,9 @@ function evFlocons() {
   ).join('');
   document.body.appendChild(f);
 }
+/* ----- 🎁 le cadeau de Noël de Valentin : un bon de la boutique (400 ⭐), en vente à partir du vendredi 18 (annonce ce jour-là) ----- */
+const EVCADEAU = { id: 'cadeau', ic: '🎁', n: 'Ton cadeau de Noël (de la part de Valentin)', p: 400 };
+const evCadeauDispo = () => (EVF ? EVF == 'cadeau' : solDate() >= EVTS.cadeau.j);
 /* ----- 🍸 casino : Happy Hour, gains doublés mais bonus plafonné à EVCASMAX ⭐ pour la journée
    (sinon, en misant tout sur rouge/noir avec gains ×2, on gagnerait à coup sûr : ça casserait l'économie du jeu).
    evCasinoBonus(g) = le bonus à ajouter à un gain g (le double, dans la limite de ce qui reste), compté dans S.evCas. ----- */
@@ -453,6 +466,7 @@ function mcTouche(id, e) {
 /* ----- à chaque affichage (appelé par render()) et toutes les secondes pour la panne et l'écran à l'envers ----- */
 function evRender() {
   try {
+    evNoir();
     evDeco();
     evFlocons();
     evFlip();
@@ -465,9 +479,21 @@ setInterval(() => {
   if (document.hidden) return;
   try {
     evFlip();
+    evNoir();
     evBoutonJeu();
   } catch (_) {}
 }, 1000);
+// ⚡ pendant la panne (pas encore réparée), tout le calendrier est dans le noir : il faut rallumer pour jouer
+function evNoir() {
+  const on = evPanneAFaire();
+  let n = document.getElementById('evnoir');
+  if (!on) return n && n.remove();
+  if (n) return;
+  n = document.createElement('div');
+  n.id = 'evnoir';
+  n.innerHTML = '<div class="evnoir-t"><b>⚡</b><span>Plus de courant au commissariat…</span></div>';
+  document.body.appendChild(n);
+}
 // le bouton flottant qui lance (ou reprend) le mini-jeu de l'événement du jour, tant qu'il n'est pas fini ;
 // à la première ouverture de la panne, le jeu se lance tout seul (après l'annonce)
 function evBoutonJeu() {
@@ -495,6 +521,7 @@ const EVCAL = [
   [13, 'casino', '🍸', 'Happy Hour au casino'],
   [15, 'marche', '🎄', 'Marché de Noël'],
   [17, 'vacances', '🏖️', 'Valentin en vacances'],
+  [18, 'cadeau', '🎁', 'Le cadeau de Noël arrive dans la boutique'],
   [19, 'de', '🎲', 'Dé du destin'],
   [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
   [22, 'panne', '⚡', 'Panne de courant (21 h → minuit)']
