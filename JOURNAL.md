@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-12 · Picross bonus : plus d'étoiles, et celles gagnées sont reprises (version 1797114194)
+
+- Les niveaux bonus du Picross ne rapportent plus rien (« pour le plaisir » dans le menu et à la fin d'un niveau).
+- Les étoiles déjà gagnées avec eux sont reprises une seule fois au démarrage de l'appli (`pcRetire()`) : 15 ⭐ par niveau marqué par l'ancienne version (`S.pcBon[k] = 1`, passé à 2). D'après le suivi, Célestine en avait réussi 16 (sapin → bague) : −240 ⭐. Le suivi reçoit une ligne « Étoiles des niveaux bonus du Picross reprises ».
+- Fichiers : `2026/js/jeux/j10-picross.js`, `2026/js/demarrage.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-11 · Rejouer les auditions déjà réussies (version 1797015701)
 
 - Dans la case d'un boss déjà battu, nouveau bouton « 🔁 Rejouer l’audition de … (pour le plaisir, sans conséquence) ». Gagner ou perdre ne change rien à la partie : pas d'essai compté, pas de vidéo, pas d'aveu, pas de succès. Si elle perd, elle peut recommencer tout de suite. Ton suivi reçoit « rejoué pour le plaisir » et le résultat.

@@ -304,7 +304,6 @@ const PCNOMS = {
 };
 // du plus petit au plus grand
 const PCBON = ['sapin', 'cadeau', 'coeur', 'cloche', 'etoile', 'bonhomme', 'tasse', 'lunettes', 'pharmacie', 'avion', 'renne', 'chalet', 'bonnet', 'cadenas', 'chat', 'bague', 'bracelet', 'montagne', 'photo', 'eiffel', 'pizza', 'vernis', 'lego', 'gelule', 'crepe', 'volcan', 'ski', 'guitare', 'metro', 'nessie', 'globe', 'coeurcv'];
-const PCGAIN = 15;
 const pcFaits = () => PCBON.filter(k => (S.pcBon || {})[k]).length;
 function pcMini(k) {
   const P = LVD.pics[k],
@@ -315,7 +314,7 @@ function pcMini(k) {
 }
 function pcBonus() {
   const B = S.pcBon || {};
-  popup(`<h3>🧩 Picross · niveaux bonus</h3><p class="muted">${pcFaits()} / ${PCBON.length} réussis · +${PCGAIN} ⭐ la première fois</p><div class="pcbon">${PCBON.map((k, i) => {
+  popup(`<h3>🧩 Picross · niveaux bonus</h3><p class="muted">${pcFaits()} / ${PCBON.length} réussis · pour le plaisir</p><div class="pcbon">${PCBON.map((k, i) => {
     const n = LVD.pics[k].length;
     return `<button class="${B[k] ? 'ok' : ''}" onclick="pcBonJoue('${k}')">${B[k] ? pcMini(k) : `<b>${i + 1}</b>`}<small>${n}×${n}</small></button>`;
   }).join('')}</div><button class="alt" onclick="closePop()">Fermer</button>`);
@@ -329,15 +328,28 @@ function pcBonJoue(k) {
 }
 function pcBonGagne(k) {
   S.pcBon = S.pcBon || {};
-  const neuf = !S.pcBon[k];
-  S.pcBon[k] = 1;
-  if (neuf) award(PCGAIN, 'Picross bonus');
+  S.pcBon[k] = 2; // 2 = réussi sans étoiles (1 = ancienne version qui donnait 15 ⭐, repris par pcRetire())
   save();
-  window.PCMSG = `Niveau bonus réussi ! ${neuf ? `+${PCGAIN} ⭐` : '(déjà fait)'} · ${pcFaits()} / ${PCBON.length} 🧩`;
+  window.PCMSG = `Niveau bonus réussi ! 🎉 · ${pcFaits()} / ${PCBON.length} 🧩`;
   try {
     slog('🧩', `Picross bonus « ${k} » réussi (${pcFaits()} / ${PCBON.length})`);
   } catch (_) {}
 }
+// Les niveaux bonus sont pour le plaisir : reprend les 15 ⭐ données par l'ancienne version pour chaque niveau marqué 1
+function pcRetire() {
+  const B = S.pcBon || {},
+    ks = Object.keys(B).filter(k => B[k] === 1);
+  if (!ks.length) return;
+  const n = 15 * ks.length;
+  ks.forEach(k => (B[k] = 2));
+  S.pts = Math.max(0, (S.pts || 0) - n);
+  S.earned = Math.max(0, (S.earned || 0) - n);
+  save();
+  try {
+    slog('🧩', `Étoiles des niveaux bonus du Picross reprises : −${n} ⭐ (${ks.length} niveaux)`);
+  } catch (_) {}
+}
+
 function pcBonMsg() {
   const m = window.PCMSG;
   window.PCMSG = null;
