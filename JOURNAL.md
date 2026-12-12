@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-13 · Nouvelles décos du Marché de Noël + panne plus fluide (version 1797117188)
+
+- Marché de Noël (15 déc.) : les 5 anciennes décos (village, sapin, traîneau, aurore, guirlande) sont supprimées (code, styles, traductions). À la place, 5 décos qui ont du sens pour eux, moins chères (25 à 60 ⭐) et qui réagissent au toucher : 🌿 branche de gui (bisou compté), 🐈 le chat du commissariat qui dort sur les onglets (ronronne ou boude), 🧦 nos chaussettes brodées C et V (un petit mot de Valentin par jour), 🔮 boule à neige avec notre photo (on la secoue), 🕯️ Lyon illuminé pour la Fête des Lumières (Fourvière qui change de couleur, tour métallique, Vieux Lyon, lumignons). Aucune ne donne d'étoiles.
+- Panne de courant : beaucoup plus fluide (image du noir plus légère, plus d'animations dans le grand décor, éclair sans calque de fusion, lampe qui suit le doigt en douceur) ; vraies animations : le tiroir s'ouvre et les objets sautent dehors, l'anse du cadenas se lève puis le cadenas tombe du tableau, les piles du classeur s'envolent ; tiroir fermé = il se coince et cliquette.
+- Fichiers : `2026/js/evenements.js`, `2026/js/evenements-panne.js`, `2026/js/jours.js` (`SHOP`), `2026/js/boutique.js`, `2026/js/langue-anglais.js`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-13 · Happy Hour du casino : bonus plafonné à 100 ⭐ (version 1797116423)
 
 - Avec des gains ×2 sans limite, miser sur rouge/noir rapportait à coup sûr (l'économie du jeu explosait). Maintenant les gains sont toujours doublés, mais le bonus total de la journée est plafonné à 100 ⭐ (`EVCASMAX`, compté dans `S.evCas`). Une fois les 100 ⭐ de bonus atteints, le casino redevient normal ; le bandeau montre le bonus restant, l'annonce le dit.

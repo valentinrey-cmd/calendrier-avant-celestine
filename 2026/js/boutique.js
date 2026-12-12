@@ -125,7 +125,7 @@ function shopView() {
  ${typeof evBoutiqueBan == 'function' ? evBoutiqueBan() : ''}
  ${
    typeof evMarcheItems == 'function' && evMarcheItems().length
-     ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · aujourd’hui seulement' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? `<div class="evchalet"><div class="evchalet-toit"></div><div class="evchalet-lum">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div>${evBandeau('marche', '🎄', 'Le chalet du Marché de Noël', '3 décorations rares, en vente aujourd’hui seulement. Une fois achetées, elles restent à toi.')}</div>` : ''}<div class="shop evmarche">${evMarcheItems().map(it).join('')}</div>`
+     ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · aujourd’hui seulement' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? `<div class="evchalet"><div class="evchalet-toit"></div><div class="evchalet-lum">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div>${evBandeau('marche', '🎄', 'Le chalet du Marché de Noël', '5 décorations, en vente aujourd’hui seulement. Une fois achetées, elles restent à toi.')}</div>` : ''}<div class="shop evmarche">${evMarcheItems().map(it).join('')}</div>`
      : ''
  }
  <h2>💌 Bons à échanger avec moi</h2><div class="shop">${(soldes() ? [SOLDES.extra, ...CONTENU.bons] : CONTENU.bons).map(b => it({ ...b, k: 'bon' })).join('')}</div>

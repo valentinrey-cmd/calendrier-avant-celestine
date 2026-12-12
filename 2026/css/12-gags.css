@@ -1352,8 +1352,13 @@ body.playing #evflk {
   border-radius: 50% 50% 45% 45%;
   background: hsl(calc(var(--k) * 67), 90%, 62%);
   box-shadow: 0 0 7px hsl(calc(var(--k) * 67), 90%, 62%);
-  animation: dkgui 1.6s ease-in-out infinite;
+  animation: evchlum 1.6s ease-in-out infinite;
   animation-delay: calc(var(--k) * -0.37s);
+}
+@keyframes evchlum {
+  50% {
+    opacity: 0.35;
+  }
 }
 .evchalet .evban {
   margin-top: 0;
@@ -1375,242 +1380,6 @@ body.playing #evflk {
   font: 800 0.62rem system-ui;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-}
-/* 🎄 décos du Marché de Noël (dessinées par evDeco() dans js/evenements.js) ; cachées pendant les jeux */
-#dk-village,
-#dk-sapin,
-#dk-traineau,
-#dk-aurore,
-#dk-guirlande {
-  position: fixed;
-  pointer-events: none;
-  display: none;
-}
-html.dk-village #dk-village,
-html.dk-sapin #dk-sapin,
-html.dk-traineau #dk-traineau,
-html.dk-aurore #dk-aurore {
-  display: block;
-}
-html.dk-guirlande #dk-guirlande {
-  display: flex;
-}
-body.playing #dk-village,
-body.playing #dk-sapin,
-body.playing #dk-traineau,
-body.playing #dk-aurore,
-body.playing #dk-guirlande {
-  display: none !important;
-}
-/* village : une bande de maisons enneigées juste au-dessus des onglets */
-#dk-village {
-  left: 0;
-  right: 0;
-  bottom: calc(60px + env(safe-area-inset-bottom));
-  height: 58px;
-  z-index: 5;
-  white-space: nowrap;
-  overflow: hidden;
-  filter: drop-shadow(0 -2px 6px #0005);
-}
-#dk-village svg {
-  display: inline-block;
-  height: 58px;
-  width: auto;
-}
-html.dk-village #app::after {
-  content: '';
-  display: block;
-  height: 58px;
-}
-#dk-village .dkf {
-  fill: #ffd86a;
-  animation: dkf 5s ease-in-out infinite;
-}
-@keyframes dkf {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  45% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-#dk-village .dklp {
-  animation: dkgui 3s ease-in-out infinite;
-}
-#dk-village .dkfum circle {
-  fill: #ffffff;
-  opacity: 0;
-  animation: dkfum 4s ease-out infinite;
-  animation-delay: inherit;
-}
-#dk-village .dkfum circle:nth-child(2) {
-  animation-delay: -1.3s;
-}
-#dk-village .dkfum circle:nth-child(3) {
-  animation-delay: -2.6s;
-}
-@keyframes dkfum {
-  0% {
-    opacity: 0.5;
-    transform: translateY(6px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(6px, -10px);
-  }
-}
-/* grand sapin illuminé, dans le coin en bas à droite */
-#dk-sapin {
-  right: 4px;
-  bottom: calc(62px + env(safe-area-inset-bottom));
-  width: 74px;
-  opacity: 0.96;
-  z-index: 5;
-  filter: drop-shadow(0 6px 10px #0007);
-}
-html.dk-village #dk-sapin {
-  bottom: calc(100px + env(safe-area-inset-bottom));
-}
-#dk-sapin svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-#dk-sapin .dkb {
-  animation: dkb 2.4s ease-in-out infinite;
-}
-@keyframes dkb {
-  50% {
-    opacity: 0.45;
-  }
-}
-#dk-sapin .dkst {
-  transform-origin: 60px 14px;
-  animation: dkst 3s ease-in-out infinite;
-}
-@keyframes dkst {
-  50% {
-    transform: scale(1.12);
-    opacity: 0.85;
-  }
-}
-/* traîneau doré qui traverse le ciel avec sa traînée d'étoiles */
-#dk-traineau {
-  left: 0;
-  top: 13vh;
-  width: 230px;
-  z-index: 2;
-  filter: drop-shadow(0 0 6px #ffd76a99);
-  animation: dktrn 34s linear infinite;
-}
-#dk-traineau svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-#dk-traineau .dkpa {
-  transform-box: fill-box;
-  transform-origin: top;
-  animation: dkpa 0.5s ease-in-out infinite alternate;
-}
-@keyframes dkpa {
-  to {
-    transform: rotate(18deg);
-  }
-}
-#dk-traineau .dktr {
-  animation: dkgui 0.9s ease-in-out infinite;
-}
-@keyframes dktrn {
-  0% {
-    transform: translate(105vw, 0);
-  }
-  10% {
-    transform: translate(50vw, -3vh);
-  }
-  22% {
-    transform: translate(-250px, -8vh);
-  }
-  100% {
-    transform: translate(-250px, -8vh);
-  }
-}
-/* aurore boréale : quatre voiles striés qui ondulent */
-#dk-aurore {
-  inset: 0 0 auto;
-  height: 60vh;
-  z-index: 0;
-  overflow: hidden;
-}
-#dk-aurore i {
-  position: absolute;
-  left: -25%;
-  width: 150%;
-  height: 46%;
-  border-radius: 50%;
-  opacity: 0.3;
-  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 6px, #0006 6px 11px, #000 11px 14px);
-  mask-image: repeating-linear-gradient(90deg, #000 0 6px, #0006 6px 11px, #000 11px 14px);
-  animation: dkaur 10s ease-in-out infinite alternate;
-}
-#dk-aurore i:nth-child(1) {
-  top: -4%;
-  background: linear-gradient(180deg, #0000, #3dffb0 55%, #0000);
-}
-#dk-aurore i:nth-child(2) {
-  top: 8%;
-  background: linear-gradient(180deg, #0000, #ff7ad0 55%, #0000);
-  animation-duration: 13s;
-  animation-delay: -4s;
-}
-#dk-aurore i:nth-child(3) {
-  top: 18%;
-  background: linear-gradient(180deg, #0000, #7ad7ff 55%, #0000);
-  animation-duration: 16s;
-  animation-delay: -7s;
-}
-#dk-aurore i:nth-child(4) {
-  top: 2%;
-  background: linear-gradient(180deg, #0000, #b48cff 55%, #0000);
-  animation-duration: 19s;
-  animation-delay: -11s;
-}
-@keyframes dkaur {
-  from {
-    transform: translateX(-8%) skewX(-14deg) scaleY(0.8);
-    opacity: 0.14;
-  }
-  to {
-    transform: translateX(8%) skewX(14deg) scaleY(1.25);
-    opacity: 0.4;
-  }
-}
-/* guirlande d'ampoules suspendue en haut de l'écran */
-#dk-guirlande {
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 34px;
-  z-index: 7;
-  overflow: hidden;
-}
-#dk-guirlande svg {
-  flex: none;
-  width: 40px;
-  height: 34px;
-}
-#dk-guirlande .dkg {
-  animation: dkgui 2s ease-in-out infinite;
-}
-@keyframes dkgui {
-  50% {
-    opacity: 0.35;
-  }
 }
 /* 👶 mode bébé : Pépin junior dans la scène, et un biberon dans le titre */
 .vb-cut.fils .st-elf {
@@ -2354,29 +2123,6 @@ body.evjeu .evgo {
   opacity: 0;
   transition: opacity 1.4s;
 }
-.evp2-flocons {
-  animation: evp2neige 7s linear infinite;
-}
-@keyframes evp2neige {
-  from {
-    transform: translateY(-40px);
-  }
-  to {
-    transform: translateY(200px);
-  }
-}
-.evp2-plafo {
-  transform-origin: 450px 0;
-  animation: evp2bal 5s ease-in-out infinite alternate;
-}
-@keyframes evp2bal {
-  from {
-    transform: rotate(-3deg);
-  }
-  to {
-    transform: rotate(3deg);
-  }
-}
 #evp2.allume .evp2-ampoule {
   fill: #fff8d0;
   animation: evp2amp 1s steps(1) backwards;
@@ -2420,32 +2166,6 @@ body.evjeu .evgo {
 }
 #evp2.allume .evp2-lampe path:last-of-type {
   stroke: #fff6c8;
-}
-/* éclair : l'image clignote en bleu froid */
-#evp2.orage .evp2-zone::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: #cfe0ff;
-  mix-blend-mode: soft-light;
-  animation: evp2orage 0.9s steps(1) forwards;
-}
-@keyframes evp2orage {
-  0% {
-    opacity: 0.6;
-  }
-  15% {
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.8;
-  }
-  45%,
-  100% {
-    opacity: 0;
-  }
 }
 /* le monstre */
 .evp2-mon,
@@ -3140,4 +2860,331 @@ body.evjeu .evgo {
 }
 #evp2.allume .evp2-outils {
   display: none;
+}
+
+/* 🎄 décos du Marché de Noël (dessinées par evDeco() dans js/evenements.js, réactions dans mcTouche()) ; cachées pendant les jeux */
+.mc {
+  position: fixed;
+  z-index: 6;
+  display: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html.mcgui #mcgui,
+html.mcchat #mcchat,
+html.mcchaus #mcchaus,
+html.mcglobe #mcglobe,
+html.mclyon #mclyon {
+  display: block;
+}
+body.playing .mc,
+body.evjeu .mc {
+  display: none !important;
+}
+/* 🌿 le gui, en haut au milieu */
+#mcgui {
+  left: 6px;
+  top: calc(env(safe-area-inset-top) + 48px);
+  width: 46px;
+  height: 66px;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 4px 6px #0006);
+}
+#mcgui.mc-bal,
+#mcchaus.mc-bal {
+  animation: mcbal 0.9s ease-out;
+}
+@keyframes mcbal {
+  20% {
+    transform: rotate(9deg);
+  }
+  45% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+/* 🧦 les chaussettes, en haut à droite */
+#mcchaus {
+  right: 6px;
+  top: calc(env(safe-area-inset-top) + 48px);
+  width: 78px;
+  height: 66px;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 4px 6px #0006);
+}
+/* 🐈 le chat, sur les onglets à gauche */
+#mcchat {
+  left: 8px;
+  bottom: calc(env(safe-area-inset-bottom) + 54px);
+  width: 92px;
+  height: 54px;
+  z-index: 7;
+}
+#mcchat .mc-co {
+  transform-origin: 55px 60px;
+  animation: mcsouf 3.2s ease-in-out infinite;
+}
+@keyframes mcsouf {
+  50% {
+    transform: scale(1.03, 1.06);
+  }
+}
+#mcchat .mc-z text {
+  animation: mcz 3s ease-in-out infinite;
+}
+#mcchat .mc-z text:last-child {
+  animation-delay: -1.5s;
+}
+@keyframes mcz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -8px);
+  }
+}
+#mcchat .mc-q {
+  transform-origin: 20px 52px;
+}
+#mcchat.mc-ron .mc-q {
+  animation: mcq 0.4s ease-in-out 4 alternate;
+}
+@keyframes mcq {
+  to {
+    transform: rotate(-18deg);
+  }
+}
+#mcchat.mc-ron .mc-tete {
+  animation: mcron 0.12s linear 12;
+}
+@keyframes mcron {
+  50% {
+    transform: translateY(0.8px);
+  }
+}
+#mcchat.mc-boude .mc-tete {
+  transform-origin: 84px 40px;
+  animation: mcboude 1.6s ease-out;
+}
+@keyframes mcboude {
+  20%,
+  80% {
+    transform: rotate(-14deg) translateX(-3px);
+  }
+}
+/* 🔮 la boule à neige, en bas à droite */
+#mcglobe {
+  right: 8px;
+  bottom: calc(env(safe-area-inset-bottom) + 60px);
+  width: 72px;
+  height: 86px;
+  z-index: 7;
+  filter: drop-shadow(0 6px 10px #0007);
+}
+#mcglobe .mc-fl {
+  transform: translateY(70px);
+  opacity: 0;
+}
+#mcglobe.mc-sec svg {
+  animation: mcsec 0.55s ease-in-out;
+}
+@keyframes mcsec {
+  20% {
+    transform: rotate(-12deg) translateX(-4px);
+  }
+  45% {
+    transform: rotate(10deg) translateX(4px);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+#mcglobe.mc-sec .mc-fl {
+  animation: mcfl 2.6s ease-in forwards;
+}
+@keyframes mcfl {
+  0% {
+    opacity: 1;
+    transform: translateY(-30px) rotate(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(28px) rotate(8deg);
+  }
+}
+/* 🕯️ Lyon illuminé, en bas, derrière le chat et la boule à neige */
+#mclyon {
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 52px);
+  height: 92px;
+  z-index: 4;
+  pointer-events: none;
+}
+html.mclyon #app {
+  padding-bottom: 96px;
+}
+#mclyon .mc-lum {
+  animation: mclum 2.4s ease-in-out infinite;
+}
+@keyframes mclum {
+  50% {
+    opacity: 0.55;
+  }
+}
+#mclyon .mc-p {
+  opacity: 0;
+  animation: mcproj 9s linear infinite;
+}
+#mclyon .mc-p2 {
+  animation-delay: -3s;
+}
+#mclyon .mc-p3 {
+  animation-delay: -6s;
+}
+@keyframes mcproj {
+  0%,
+  33% {
+    opacity: 0.6;
+  }
+  40%,
+  93% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+/* les petites pluies d'émojis (bisous, cœurs) et le mot de la chaussette */
+.mc-pl {
+  position: fixed;
+  z-index: 30;
+  font-style: normal;
+  font-size: 22px;
+  pointer-events: none;
+  animation: mcpl 1.5s ease-out backwards;
+}
+@keyframes mcpl {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2);
+    opacity: 0;
+  }
+}
+.mc-mot {
+  margin: 4px 0 12px;
+  padding: 18px 16px 14px;
+  border-radius: 14px;
+  background: linear-gradient(#fffdf3, #f6ecd2);
+  color: #4a2a14;
+  box-shadow: inset 0 0 0 2px #e3c14a55;
+  text-align: center;
+}
+.mc-motic {
+  font-size: 2.2rem;
+}
+.mc-motx {
+  margin: 6px 0 8px;
+  font: 700 1.1rem/1.45 Georgia, serif;
+}
+.mc-motsg {
+  margin: 0;
+  font: italic 0.9rem Georgia, serif;
+  color: #a3182c;
+}
+/* tiroir qui s'ouvre, cadenas qui tombe, objets qui sautent */
+.evp2-tir {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.evp2-tir.ouvre {
+  transform: translateY(12px) scale(1.16);
+}
+.evp2-tirb {
+  opacity: 0;
+}
+.evp2-tir.ouvre .evp2-tirb {
+  opacity: 1;
+}
+.evp2-tir.coince {
+  animation: evp2coince 0.4s;
+}
+@keyframes evp2coince {
+  25%,
+  75% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+.evp2-cad {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.evp2-cad.tombe {
+  animation: evp2cadt 0.85s cubic-bezier(0.5, 0, 0.8, 0.6) forwards;
+}
+@keyframes evp2cadt {
+  15% {
+    transform: rotate(-25deg);
+  }
+  100% {
+    transform: translateY(330px) rotate(70deg);
+    opacity: 0;
+  }
+}
+.evp2-cadv path {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.evp2-cadv.ouvert path {
+  transform: translateY(-16px);
+}
+.evp2-vole {
+  position: absolute;
+  z-index: 4;
+  margin: -20px 0 0 -20px;
+  font-size: 38px;
+  font-style: normal;
+  line-height: 1;
+  animation: evp2vole 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  opacity: 0;
+}
+@keyframes evp2vole {
+  0% {
+    transform: translate(0, 10px) scale(0.3);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--dx), -110px) scale(1.5);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--dx) * 1.4), -300px) scale(0.6);
+    opacity: 0;
+  }
+}
+.evp2-peur,
+.evp2-noir {
+  will-change: opacity;
 }

@@ -16,7 +16,7 @@
    Récompense : 60 ⭐ (+20 si le monstre n'a jamais volé de piles), inchangée. Fait : S.evPanne = jour. État en mémoire : EVPJ. */
 const EPW = 900,
   EPH = 760,
-  EPQ = 1.2;
+  EPQ = 0.7; // le noir est flou : une image de travail plus petite suffit (beaucoup plus fluide sur iPad)
 let EVPJ = null;
 const evPanneAFaire = () => evt('panne') && S.evPanne != evJour();
 // donuts cachés : [x, y] dans la pièce
@@ -178,6 +178,9 @@ const EPS = (() => {
     clac: () => (souffle(0.1, 0.45, 1800, 2, 0.002), ton(140, 0.15, 0.2, 'square', 60)),
     etincelle: () => [0, 0.05, 0.11, 0.16].forEach(t => souffle(0.05, 0.3, 5000, 3, 0.002, t, 'highpass')),
     miam: () => (ton(660, 0.08, 0.1, 'triangle'), ton(880, 0.12, 0.1, 'triangle', 0, 0.08)),
+    tiroir: () => (souffle(0.45, 0.22, 900, 0.8, 0.05), ton(180, 0.12, 0.08, 'square', 120, 0.38)),
+    cliquetis: () => [0, 0.07, 0.15, 0.22].forEach(t => souffle(0.05, 0.25, 3000, 5, 0.002, t, 'bandpass')),
+    vole: () => ton(520, 0.35, 0.08, 'sine', 1400),
     debloque: () => [523, 659, 784].forEach((f, i) => ton(f, 0.25, 0.12, 'triangle', 0, i * 0.09)),
     lumiere: () => [262, 330, 392, 523, 659].forEach((f, i) => ton(f, 0.6, 0.1, 'triangle', 0, i * 0.12)),
     glouglou: () => [0, 0.1, 0.2, 0.32, 0.45].forEach(t => ton(300 + Math.random() * 200, 0.08, 0.06, 'sine', 150, t))
@@ -224,7 +227,7 @@ function evPanneDecor(J) {
   <rect y="424" width="${EPW}" height="10" fill="#7a5030"/><rect y="560" width="${EPW}" height="16" fill="#2e1d10"/>
   <rect y="576" width="${EPW}" height="${EPH - 576}" fill="url(#evpSol)"/>${planches}${[600, 640, 690].map(y => `<path d="M0 ${y} H900" stroke="#4a301b" stroke-width="1.5" opacity=".5"/>`).join('')}
   <ellipse cx="450" cy="672" rx="300" ry="62" fill="url(#evpTapis)"/><ellipse cx="450" cy="672" rx="270" ry="50" fill="none" stroke="#e0b25a" stroke-width="3" stroke-dasharray="12 7"/><ellipse cx="450" cy="672" rx="150" ry="26" fill="none" stroke="#e0b25a" stroke-width="2" opacity=".6"/>
-  <g><rect x="28" y="44" width="176" height="232" rx="4" fill="#3b2614"/><rect x="40" y="56" width="152" height="204" fill="url(#evpCiel)"/><circle cx="148" cy="98" r="20" fill="url(#evpLune)"/><circle cx="140" cy="93" r="19" fill="#0d1838" opacity=".85"/>${Array.from({ length: 18 }, (_, i) => `<circle cx="${48 + ((i * 37) % 140)}" cy="${66 + ((i * 53) % 170)}" r="${i % 4 ? 1.3 : 2}" fill="#fff" opacity="${0.5 + (i % 3) * 0.2}"/>`).join('')}<path d="M40 228 Q80 214 120 226 Q160 216 192 224 V260 H40 Z" fill="#dfe8f5"/><path d="M60 228 L66 190 L72 228 Z M150 226 L158 182 L166 226 Z" fill="#14233f"/><g class="evp2-flocons">${Array.from({ length: 22 }, (_, i) => `<circle cx="${44 + ((i * 41) % 146)}" cy="${(i * 67) % 200}" r="${1.2 + (i % 3) * 0.6}" fill="#fff"/>`).join('')}</g><path d="M116 56 V260 M40 156 H192" stroke="#3b2614" stroke-width="7"/><rect x="22" y="268" width="188" height="12" rx="3" fill="#5a3a22"/><path d="M18 36 Q40 160 22 290 L64 290 Q74 150 60 36 Z M214 36 Q192 160 210 290 L168 290 Q158 150 172 36 Z" fill="url(#evpRideau)"/><rect x="10" y="30" width="212" height="9" rx="4" fill="#c9a227"/></g>
+  <g><rect x="28" y="44" width="176" height="232" rx="4" fill="#3b2614"/><rect x="40" y="56" width="152" height="204" fill="url(#evpCiel)"/><circle cx="148" cy="98" r="20" fill="url(#evpLune)"/><circle cx="140" cy="93" r="19" fill="#0d1838" opacity=".85"/>${Array.from({ length: 18 }, (_, i) => `<circle cx="${48 + ((i * 37) % 140)}" cy="${66 + ((i * 53) % 170)}" r="${i % 4 ? 1.3 : 2}" fill="#fff" opacity="${0.5 + (i % 3) * 0.2}"/>`).join('')}<path d="M40 228 Q80 214 120 226 Q160 216 192 224 V260 H40 Z" fill="#dfe8f5"/><path d="M60 228 L66 190 L72 228 Z M150 226 L158 182 L166 226 Z" fill="#14233f"/><g>${Array.from({ length: 22 }, (_, i) => `<circle cx="${44 + ((i * 41) % 146)}" cy="${(i * 67) % 200}" r="${1.2 + (i % 3) * 0.6}" fill="#fff"/>`).join('')}</g><path d="M116 56 V260 M40 156 H192" stroke="#3b2614" stroke-width="7"/><rect x="22" y="268" width="188" height="12" rx="3" fill="#5a3a22"/><path d="M18 36 Q40 160 22 290 L64 290 Q74 150 60 36 Z M214 36 Q192 160 210 290 L168 290 Q158 150 172 36 Z" fill="url(#evpRideau)"/><rect x="10" y="30" width="212" height="9" rx="4" fill="#c9a227"/></g>
   <g><circle cx="300" cy="122" r="50" fill="#2e1d10"/><circle cx="300" cy="122" r="44" fill="#6b4527"/><circle cx="300" cy="122" r="38" fill="#fbf5e4"/>${Array.from({ length: 12 }, (_, i) => `<rect x="298.5" y="87" width="3" height="${i % 3 ? 5 : 9}" fill="#333" transform="rotate(${i * 30} 300 122)"/>`).join('')}<text x="300" y="148" font-size="7" font-weight="800" fill="#7a6a5a" text-anchor="middle" font-family="Georgia">PÉPIN &amp; FILS</text><rect x="297" y="98" width="6" height="26" rx="3" fill="#222" transform="rotate(${ang} 300 122)"/><rect x="298.5" y="88" width="3" height="36" rx="1.5" fill="#222"/><circle cx="300" cy="122" r="4" fill="#a3182c"/><path d="M276 96 Q300 84 324 96" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/></g>
   <g><rect x="372" y="42" width="246" height="196" rx="6" fill="#4a2e18"/><rect x="382" y="52" width="226" height="176" fill="#c29660"/>${Array.from({ length: 40 }, (_, i) => `<circle cx="${386 + ((i * 47) % 218)}" cy="${56 + ((i * 29) % 168)}" r="1.4" fill="#8a6234" opacity=".6"/>`).join('')}<g transform="rotate(-5 425 90)"><rect x="396" y="66" width="58" height="46" fill="#fff"/><rect x="400" y="70" width="50" height="32" fill="#6a8fb0"/><circle cx="414" cy="82" r="6" fill="#f2c9a0"/><path d="M406 102 Q414 88 422 102" fill="#2a3a5a"/></g><g transform="rotate(4 486 95)"><rect x="460" y="62" width="52" height="62" fill="#fff"/><rect x="464" y="66" width="44" height="44" fill="#b06a6a"/><text x="486" y="120" font-size="6" text-anchor="middle" fill="#333">SUSPECT ?</text></g><path d="M425 72 L486 66 L440 156 L555 142" stroke="#c8203a" stroke-width="2" fill="none"/><g transform="rotate(-3 440 172)"><rect x="408" y="150" width="64" height="46" fill="#e6e1d0"/><path d="M414 160 H466 M414 168 H460 M414 176 H464 M414 184 H450" stroke="#999" stroke-width="1.5"/></g><g transform="rotate(5 555 172)"><rect x="520" y="138" width="70" height="66" fill="#ffe066"/><path d="M520 138 H590 V146 H520 Z" fill="#f2cf4a"/><path d="M528 158 H580 M528 170 H572 M528 182 H578 M528 194 H560" stroke="#7a6420" stroke-width="2"/></g>${[
     [425, 70],
@@ -236,10 +239,10 @@ function evPanneDecor(J) {
     .join('')}</g>
   <g><rect x="634" y="56" width="108" height="150" fill="#f3e6c4"/><rect x="634" y="56" width="108" height="24" fill="#a3182c"/><text x="688" y="73" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">EMPLOYÉ DU MOIS</text><circle cx="688" cy="128" r="32" fill="#2a8f4a"/><circle cx="688" cy="134" r="23" fill="#f2c9a0"/><path d="M664 122 L688 92 L712 122 Z" fill="#2a8f4a"/><circle cx="688" cy="92" r="5" fill="#fff"/><circle cx="680" cy="130" r="3" fill="#222"/><circle cx="696" cy="130" r="3" fill="#222"/><path d="M680 142 Q688 148 696 142" stroke="#222" stroke-width="2" fill="none"/><text x="688" y="182" font-size="12" font-weight="800" fill="#3a2a1a" text-anchor="middle">PÉPIN</text><text x="688" y="197" font-size="8.5" fill="#6a5a4a" text-anchor="middle">(seul candidat)</text><path d="M634 56 L742 206 M742 56 L634 206" stroke="#000" opacity=".04" stroke-width="40"/></g>
   <g class="evp2-boite"><rect x="752" y="112" width="126" height="196" rx="8" fill="#5a5f67"/><rect x="756" y="116" width="118" height="188" rx="7" fill="url(#evpMetal)"/><rect x="764" y="124" width="102" height="172" rx="4" fill="none" stroke="#5a5f67" stroke-width="2"/><path d="M800 150 L790 176 H804 L794 204 L820 168 H806 L816 150 Z" fill="#ffd23f" stroke="#222" stroke-width="2"/><text x="815" y="236" font-size="12" font-weight="900" fill="#333" text-anchor="middle">DANGER</text><text x="815" y="252" font-size="8" font-weight="700" fill="#444" text-anchor="middle">HAUTE TENSION</text><path d="M770 280 H860" stroke="#5a5f67" stroke-width="2" stroke-dasharray="4 4"/><g class="evp2-cad"><path d="M856 196 Q856 176 868 176 Q880 176 880 196" stroke="#666" stroke-width="5" fill="none"/><rect x="849" y="194" width="38" height="34" rx="6" fill="#c9a227"/><rect x="849" y="194" width="38" height="8" rx="4" fill="#e3c14a"/><circle cx="868" cy="211" r="4" fill="#5a4a10"/><rect x="866.5" y="211" width="3" height="8" fill="#5a4a10"/></g><path d="M815 308 V330 Q815 340 805 340 H760" stroke="#222" stroke-width="5" fill="none"/></g>
-  <g class="evp2-plafo"><path d="M450 0 V58" stroke="#222" stroke-width="3"/><path d="M412 92 Q450 48 488 92 Z" fill="#3c3f46"/><ellipse cx="450" cy="92" rx="38" ry="7" fill="#22252b"/><ellipse class="evp2-ampoule" cx="450" cy="94" rx="12" ry="7" fill="#5c5a4c"/></g>
+  <g><path d="M450 0 V58" stroke="#222" stroke-width="3"/><path d="M412 92 Q450 48 488 92 Z" fill="#3c3f46"/><ellipse cx="450" cy="92" rx="38" ry="7" fill="#22252b"/><ellipse class="evp2-ampoule" cx="450" cy="94" rx="12" ry="7" fill="#5c5a4c"/></g>
   <g><rect x="34" y="316" width="122" height="256" rx="4" fill="url(#evpVert)"/>${[0, 1, 2].map(i => `<rect x="44" y="${328 + i * 80}" width="102" height="72" rx="3" fill="#6f8271" stroke="#4a5a4c" stroke-width="2"/><rect x="78" y="${356 + i * 80}" width="34" height="10" rx="4" fill="#d7ddd7"/><rect x="84" y="${340 + i * 80}" width="22" height="9" fill="#f3efe0"/>`).join('')}<g class="evp2-pile1"><rect x="70" y="291" width="44" height="24" rx="5" fill="#2a2a2a"/><rect x="70" y="291" width="18" height="24" rx="5" fill="#c9a227"/><rect x="114" y="297" width="5" height="12" rx="1" fill="#aaa"/><text x="98" y="307" font-size="9" font-weight="900" fill="#fff" text-anchor="middle">+</text></g></g>
   <g class="evp2-plante"><path d="M226 470 Q160 400 186 322 Q214 390 226 450 Q230 360 272 312 Q264 400 236 462 Q296 418 316 374 Q296 452 240 476 Z" fill="#2f7a3f"/><path d="M226 470 Q196 420 210 364 M236 462 Q252 398 266 344 M240 470 Q280 440 300 396" stroke="#1f5a2c" stroke-width="3" fill="none"/><path d="M200 380 Q186 350 196 330 M262 340 Q272 326 268 314" stroke="#4aa35c" stroke-width="2" fill="none"/><path d="M190 470 H272 L262 572 H200 Z" fill="url(#evpPot)"/><rect x="184" y="462" width="94" height="17" rx="5" fill="#d27a4f"/><path d="M206 500 H256" stroke="#fff" stroke-width="2" opacity=".2"/></g>
-  <g><ellipse cx="490" cy="572" rx="230" ry="10" fill="#000" opacity=".35"/><rect x="282" y="436" width="416" height="26" rx="5" fill="url(#evpBois)"/><rect x="282" y="436" width="416" height="5" rx="2" fill="#a06a3c"/><rect x="296" y="462" width="388" height="104" fill="url(#evpBoisF)"/><rect x="306" y="472" width="230" height="84" rx="3" fill="none" stroke="#4a2e18" stroke-width="2" opacity=".6"/><rect x="556" y="476" width="114" height="52" rx="4" fill="#7a4e2c" class="evp2-tir" stroke="#4a2e18" stroke-width="2"/><rect x="596" y="496" width="34" height="7" rx="3" fill="#c9a227"/><circle cx="613" cy="512" r="3.5" fill="#2a1a0a"/><rect x="304" y="566" width="20" height="10" fill="#2e1d10"/><rect x="656" y="566" width="20" height="10" fill="#2e1d10"/>${tasses}<g transform="rotate(-4 500 420)"><rect x="466" y="410" width="58" height="30" fill="#e8e3d3"/><rect x="470" y="404" width="58" height="30" fill="#f4f0e3"/><path d="M476 412 H520 M476 418 H514 M476 424 H518" stroke="#aaa" stroke-width="1.2"/></g><g class="evp2-lampe"><ellipse cx="630" cy="438" rx="22" ry="5" fill="#2a5a3a"/><path d="M630 436 V398" stroke="#2a5a3a" stroke-width="5"/><path d="M606 402 H654 L642 372 H618 Z" fill="#2f7a4c"/><path d="M618 372 H642" stroke="#4aa35c" stroke-width="2"/></g><g transform="translate(560 420)"><circle r="12" fill="#e28aa8"/><circle r="4" fill="#7a4e2c"/></g></g>
+  <g><ellipse cx="490" cy="572" rx="230" ry="10" fill="#000" opacity=".35"/><rect x="282" y="436" width="416" height="26" rx="5" fill="url(#evpBois)"/><rect x="282" y="436" width="416" height="5" rx="2" fill="#a06a3c"/><rect x="296" y="462" width="388" height="104" fill="url(#evpBoisF)"/><rect x="306" y="472" width="230" height="84" rx="3" fill="none" stroke="#4a2e18" stroke-width="2" opacity=".6"/><rect x="556" y="476" width="114" height="52" rx="4" fill="#1a0f06"/><g class="evp2-tir"><rect x="556" y="476" width="114" height="52" rx="4" fill="#7a4e2c" stroke="#4a2e18" stroke-width="2"/><rect x="560" y="470" width="106" height="8" fill="#3a2412" class="evp2-tirb"/><rect x="596" y="496" width="34" height="7" rx="3" fill="#c9a227"/><circle cx="613" cy="512" r="3.5" fill="#2a1a0a"/></g><rect x="304" y="566" width="20" height="10" fill="#2e1d10"/><rect x="656" y="566" width="20" height="10" fill="#2e1d10"/>${tasses}<g transform="rotate(-4 500 420)"><rect x="466" y="410" width="58" height="30" fill="#e8e3d3"/><rect x="470" y="404" width="58" height="30" fill="#f4f0e3"/><path d="M476 412 H520 M476 418 H514 M476 424 H518" stroke="#aaa" stroke-width="1.2"/></g><g class="evp2-lampe"><ellipse cx="630" cy="438" rx="22" ry="5" fill="#2a5a3a"/><path d="M630 436 V398" stroke="#2a5a3a" stroke-width="5"/><path d="M606 402 H654 L642 372 H618 Z" fill="#2f7a4c"/><path d="M618 372 H642" stroke="#4aa35c" stroke-width="2"/></g><g transform="translate(560 420)"><circle r="12" fill="#e28aa8"/><circle r="4" fill="#7a4e2c"/></g></g>
   <g><rect x="708" y="456" width="120" height="110" fill="url(#evpBoisF)"/><rect x="708" y="456" width="120" height="8" fill="#8a5a33"/><rect x="722" y="350" width="92" height="108" rx="8" fill="#26272d"/><rect x="722" y="350" width="92" height="14" rx="7" fill="#3a3b43"/><rect x="732" y="368" width="72" height="30" rx="4" fill="#a3182c"/><text x="768" y="389" font-size="12" font-weight="900" fill="#fff" text-anchor="middle">PÉPIN</text><rect x="750" y="410" width="36" height="10" rx="2" fill="#111"/><g class="evp2-vap" opacity="0"><path d="M762 416 Q756 400 764 388 Q772 376 764 362" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M774 416 Q780 400 772 386" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/></g><path d="M756 428 H780 V452 Q780 456 776 456 H760 Q756 456 756 452 Z" fill="#f4f1ea"/><circle class="evp2-ledcafe" cx="800" cy="412" r="4" fill="#3a1010"/></g>
   <g class="evp2-sapin"><path d="M864 404 L838 452 H852 L828 500 H846 L822 548 H906 L882 500 H900 L876 452 H890 Z" fill="#1f6a3a"/><rect x="856" y="548" width="16" height="22" fill="#6b4527"/><path d="M864 396 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1 z" fill="#ffd23f"/><g class="evp2-guir">${[
     [848, 446],
@@ -317,6 +320,7 @@ function evPanneJeu() {
   J.g.setTransform(EPQ, 0, 0, EPQ, 0, 0);
   if (J.pile1) o.querySelector('.evp2-pile1').style.display = 'none';
   if (J.pad) o.querySelector('.evp2-cad').style.display = 'none';
+  if (J.tiroir) o.querySelector('.evp2-tir').classList.add('ouvre');
   J.don.forEach(i => o.querySelector(`.evp2-don[data-d="${i}"]`).remove());
   EVPUV[0][3] = J.ord.map(i => EVPDJ[i][0]).join(' → ');
   evPanneTaille();
@@ -324,8 +328,9 @@ function evPanneJeu() {
   const w = o.querySelector('.evp2-w'),
     bouge = e => {
       const r = w.getBoundingClientRect();
-      J.x = Math.max(0, Math.min(EPW, (e.clientX - r.left) / J.k));
-      J.y = Math.max(0, Math.min(EPH, (e.clientY - r.top) / J.k));
+      J.tx = Math.max(0, Math.min(EPW, (e.clientX - r.left) / J.k));
+      J.ty = Math.max(0, Math.min(EPH, (e.clientY - r.top) / J.k));
+      if (e.type == 'pointerdown' && e.pointerType != 'mouse') (J.x = J.tx), (J.y = J.ty);
     };
   o.addEventListener('pointermove', bouge);
   o.addEventListener('pointerdown', e => {
@@ -418,6 +423,12 @@ function evPanneBoucle2(t) {
       evPanneIndice();
     }
   }
+  // la lampe suit le doigt en douceur (pas de saccades)
+  if (J.tx != null) {
+    const f = Math.min(1, dt * 16);
+    J.x += (J.tx - J.x) * f;
+    J.y += (J.ty - J.y) * f;
+  }
   J.flash = Math.max(0, J.flash - dt * 2.2);
   J.eclair = Math.max(0, J.eclair - dt * 1.6);
   evPanneNoir(t);
@@ -444,11 +455,6 @@ function evPanneEclair() {
   J.eclair = 1;
   J.tremble = 18;
   EPS.tonnerre();
-  if (o) {
-    o.classList.remove('orage');
-    void o.offsetWidth;
-    o.classList.add('orage');
-  }
   if (J.m.st == 'approche') {
     J.m.st = 'fige';
     J.m.t = 0;
@@ -723,6 +729,23 @@ function evPannePouf(x, y, ic) {
     setTimeout(() => f.remove(), 1300);
   }
 }
+// des objets qui sautent d'un endroit de la pièce (tiroir, classeur) et filent vers le haut
+function evPanneVole(ics, x, y) {
+  const fx = document.querySelector('#evp2 .evp2-fx');
+  if (!fx) return;
+  EPS.vole();
+  ics.forEach((ic, i) => {
+    const f = document.createElement('i');
+    f.className = 'evp2-vole';
+    f.textContent = ic;
+    f.style.left = x + 'px';
+    f.style.top = y + 'px';
+    f.style.setProperty('--dx', (i - (ics.length - 1) / 2) * 70 + 'px');
+    f.style.animationDelay = i * 0.09 + 's';
+    fx.appendChild(f);
+    setTimeout(() => f.remove(), 1500 + i * 90);
+  });
+}
 function evPanneBulle(t, ms) {
   const b = document.querySelector('.evp2-bul'),
     m = EVPJ.m;
@@ -805,7 +828,7 @@ const EVPMOT = {
   fenetre: () => '❄️ Il neige dehors, et il y a de l’orage. Même le monstre ne sortirait pas par ce temps.',
   lampe: () => '💡 La lampe de bureau ne marche pas. Sans courant, logique.',
   sapin: () => '🎄 Le sapin de Pépin. Ses guirlandes sont éteintes, il a l’air triste.',
-  plafo: () => '💡 Le plafonnier se balance doucement… alors qu’il n’y a pas de vent. 👀'
+  plafo: () => '💡 Le plafonnier est éteint… et il grésille tout seul. 👀'
 };
 function evPanneTouche(k) {
   const J = EVPJ,
@@ -828,6 +851,7 @@ function evPanneTouche(k) {
       J.bat = Math.min(100, J.bat + 50);
       o.querySelector('.evp2-pile1').style.display = 'none';
       EPS.debloque();
+      evPanneVole(['🔋'], 94, 300);
       return toast('🔋 Des piles sur le classeur ! Ta lampe repart de plus belle.');
     }
     return toast('🗂️ Des dossiers : « Affaire du bracelet », « Affaire du donut disparu », « Affaire du donut disparu (2) »…');
@@ -849,17 +873,37 @@ function evPanneTouche(k) {
     return toast('🔑 Une petite clé tombe de la plante ! Tu la ramasses.');
   }
   if (k == 'tiroir') {
-    if (!J.cle) return toast('🔒 Le tiroir du bureau est fermé à clé.');
+    const t = o.querySelector('.evp2-tir');
+    if (!J.cle) {
+      t.classList.remove('coince');
+      void t.getBoundingClientRect();
+      t.classList.add('coince');
+      EPS.cliquetis();
+      return toast('🔒 Le tiroir du bureau est fermé à clé.');
+    }
     if (J.tiroir) return toast('🗄️ Le tiroir est vide. Enfin… 12 sachets de sucre.');
     J.tiroir = 1;
     J.fusible = 1;
     J.uv = 1;
     J.bat = Math.min(100, J.bat + 50);
-    EPS.debloque();
-    evPanneHud();
-    return evPanneOuvre(
-      `<div class="evp2-tir2"><span>🔌</span><span>🔋</span><span>🟣</span><span>🍬</span></div><p>Dans le tiroir : <b>un fusible</b>, <b>des piles neuves</b> (ta lampe se recharge), <b>une lampe UV</b> (bouton 🟣 en bas) et… 12 sachets de sucre.</p><button onclick="evPanneFerme()">Je prends tout</button>`
-    );
+    J.pause = 1;
+    EPS.cliquetis();
+    // la clé tourne, le tiroir glisse vers elle, et ce qu'il y a dedans saute dehors
+    setTimeout(() => {
+      t.classList.add('ouvre');
+      EPS.tiroir();
+    }, 250);
+    setTimeout(() => {
+      evPanneVole(['🔌', '🔋', '🟣', '🍬'], 613, 470);
+      EPS.debloque();
+    }, 800);
+    setTimeout(() => {
+      evPanneHud();
+      evPanneOuvre(
+        `<div class="evp2-tir2"><span>🔌</span><span>🔋</span><span>🟣</span><span>🍬</span></div><p>Dans le tiroir : <b>un fusible</b>, <b>des piles neuves</b> (ta lampe se recharge), <b>une lampe UV</b> (bouton 🟣 en bas) et… 12 sachets de sucre.</p><button onclick="evPanneFerme()">Je prends tout</button>`
+      );
+    }, 1900);
+    return;
   }
   if (k == 'boite') return J.pad ? evPanneTableau2() : evPanneCadenas();
 }
@@ -925,13 +969,27 @@ function evPanneCode() {
   const J = EVPJ;
   if (J.roues[0] == J.h && J.roues[1] == J.n && J.roues[2] == J.l) {
     J.pad = 1;
-    document.querySelector('.evp2-cad').style.display = 'none';
+    // l'anse se lève dans la fenêtre, puis le cadenas tombe du tableau électrique
+    const v = document.querySelector('.evp2-cadv');
+    if (v) v.classList.add('ouvert');
     EPS.clac();
     try {
       SFX('perfect');
     } catch (_) {}
-    evPanneHud();
-    evPanneTableau2();
+    setTimeout(() => {
+      evPanneFerme();
+      J.pause = 1;
+      const c = document.querySelector('.evp2-cad');
+      if (c) c.classList.add('tombe');
+      EPS.cliquetis();
+    }, 750);
+    setTimeout(() => {
+      const c = document.querySelector('.evp2-cad');
+      if (c) c.style.display = 'none';
+      EPS.clac();
+      evPanneHud();
+      evPanneTableau2();
+    }, 1600);
     return;
   }
   const p = document.querySelector('.evp2-pan');

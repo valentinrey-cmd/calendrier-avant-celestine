@@ -1,5 +1,10 @@
 // Traductions anglaises (paramètre « Langue : English »). Clé = texte français exact.
 window.TRADUCTIONS_EN = {
+  'Branche de gui': 'Mistletoe branch',
+  'Le chat du commissariat': 'The police station cat',
+  'Nos chaussettes brodées': 'Our embroidered stockings',
+  'Boule à neige « C ♥ V »': "“C ♥ V” snow globe",
+  'Fête des Lumières à Lyon': 'Lyon Festival of Lights',
   'Relie les points': 'Connect the dots',
   'Relie tous les points dans l’ordre pour révéler le dessin. C’est la version adulte : plus de 300 points, zoome à deux doigts !':
     "Connect all the dots in order to reveal the picture. It's the adult version: over 300 dots, pinch to zoom!",
@@ -189,9 +194,6 @@ window.TRADUCTIONS_EN = {
   'Le chat de Pépin te vole 15 ⭐…': "Pépin's cat steals 15 ⭐…",
   'Les prix de la boutique sont doublés jusqu’à ton prochain achat…': 'Shop prices are doubled until your next purchase…',
   'L’écran est à l’envers pendant 5 minutes…': 'The screen is upside down for 5 minutes…',
-  'Aurore boréale': 'Northern lights',
-  'Village de Noël': 'Christmas village',
-  'Grand sapin illuminé': 'Big lit-up Christmas tree',
   'Et la lumière fut !': 'And then there was light!',
   '❄️ Déneige la voiture de Pépin': "❄️ Dig out Pépin's car",
   '❄️ Libérer Pépin de sa voiture': '❄️ Free Pépin from his car',
@@ -204,8 +206,6 @@ window.TRADUCTIONS_EN = {
   'Pelle': 'Shovel',
   'Grattoir': 'Scraper',
   'Dégivrant': 'De-icer',
-  'Guirlande lumineuse': 'String lights',
-  'Traîneau du Père Noël': "Santa's sleigh",
   '🎄 Le chalet du Marché de Noël': '🎄 The Christmas Market chalet',
   'Imprévu au commissariat': 'Unexpected event at the station',
   'SOLDES': 'SALE',
