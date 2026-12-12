@@ -117,9 +117,10 @@ function tapDay(d) {
   award(PTS.open + (D.bonus || 0), D.bonus ? 'cadeau du jour 🎁' : 'case ouverte');
   ding();
   calView();
-  openAnim(d, () =>
+  openAnim(d, () => {
+    if (typeof mcPizza == 'function') mcPizza(); // 🍕 déco du Marché de Noël « La pluie de pizzas »
     popup(
       `<h2>Jour ${d}</h2>${D.ev ? `<div class="ribbon">${D.ev} Événement spécial</div>` : ''}<div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p>Nouveau morceau de l'image découvert !<br><b>${esc(D.t)}</b></p><button onclick="go('day',${d})">Jouer au jeu du jour</button><button class="alt" onclick="closePop()">Plus tard</button>`
-    )
-  );
+    );
+  });
 }

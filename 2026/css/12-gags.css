@@ -2862,252 +2862,6 @@ body.evjeu .evgo {
   display: none;
 }
 
-/* 🎄 décos du Marché de Noël (dessinées par evDeco() dans js/evenements.js, réactions dans mcTouche()) ; cachées pendant les jeux */
-.mc {
-  position: fixed;
-  z-index: 6;
-  display: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.mc svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-html.mcgui #mcgui,
-html.mcchat #mcchat,
-html.mcchaus #mcchaus,
-html.mcglobe #mcglobe,
-html.mclyon #mclyon {
-  display: block;
-}
-body.playing .mc,
-body.evjeu .mc {
-  display: none !important;
-}
-/* 🌿 le gui, en haut au milieu */
-#mcgui {
-  left: 6px;
-  top: calc(env(safe-area-inset-top) + 48px);
-  width: 46px;
-  height: 66px;
-  transform-origin: 50% 0;
-  filter: drop-shadow(0 4px 6px #0006);
-}
-#mcgui.mc-bal,
-#mcchaus.mc-bal {
-  animation: mcbal 0.9s ease-out;
-}
-@keyframes mcbal {
-  20% {
-    transform: rotate(9deg);
-  }
-  45% {
-    transform: rotate(-7deg);
-  }
-  70% {
-    transform: rotate(4deg);
-  }
-}
-/* 🧦 les chaussettes, en haut à droite */
-#mcchaus {
-  right: 6px;
-  top: calc(env(safe-area-inset-top) + 48px);
-  width: 78px;
-  height: 66px;
-  transform-origin: 50% 0;
-  filter: drop-shadow(0 4px 6px #0006);
-}
-/* 🐈 le chat, sur les onglets à gauche */
-#mcchat {
-  left: 8px;
-  bottom: calc(env(safe-area-inset-bottom) + 54px);
-  width: 92px;
-  height: 54px;
-  z-index: 7;
-}
-#mcchat .mc-co {
-  transform-origin: 55px 60px;
-  animation: mcsouf 3.2s ease-in-out infinite;
-}
-@keyframes mcsouf {
-  50% {
-    transform: scale(1.03, 1.06);
-  }
-}
-#mcchat .mc-z text {
-  animation: mcz 3s ease-in-out infinite;
-}
-#mcchat .mc-z text:last-child {
-  animation-delay: -1.5s;
-}
-@keyframes mcz {
-  0% {
-    opacity: 0;
-    transform: translate(0, 6px);
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(6px, -8px);
-  }
-}
-#mcchat .mc-q {
-  transform-origin: 20px 52px;
-}
-#mcchat.mc-ron .mc-q {
-  animation: mcq 0.4s ease-in-out 4 alternate;
-}
-@keyframes mcq {
-  to {
-    transform: rotate(-18deg);
-  }
-}
-#mcchat.mc-ron .mc-tete {
-  animation: mcron 0.12s linear 12;
-}
-@keyframes mcron {
-  50% {
-    transform: translateY(0.8px);
-  }
-}
-#mcchat.mc-boude .mc-tete {
-  transform-origin: 84px 40px;
-  animation: mcboude 1.6s ease-out;
-}
-@keyframes mcboude {
-  20%,
-  80% {
-    transform: rotate(-14deg) translateX(-3px);
-  }
-}
-/* 🔮 la boule à neige, en bas à droite */
-#mcglobe {
-  right: 8px;
-  bottom: calc(env(safe-area-inset-bottom) + 60px);
-  width: 72px;
-  height: 86px;
-  z-index: 7;
-  filter: drop-shadow(0 6px 10px #0007);
-}
-#mcglobe .mc-fl {
-  transform: translateY(70px);
-  opacity: 0;
-}
-#mcglobe.mc-sec svg {
-  animation: mcsec 0.55s ease-in-out;
-}
-@keyframes mcsec {
-  20% {
-    transform: rotate(-12deg) translateX(-4px);
-  }
-  45% {
-    transform: rotate(10deg) translateX(4px);
-  }
-  70% {
-    transform: rotate(-6deg);
-  }
-}
-#mcglobe.mc-sec .mc-fl {
-  animation: mcfl 2.6s ease-in forwards;
-}
-@keyframes mcfl {
-  0% {
-    opacity: 1;
-    transform: translateY(-30px) rotate(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(28px) rotate(8deg);
-  }
-}
-/* 🕯️ Lyon illuminé, en bas, derrière le chat et la boule à neige */
-#mclyon {
-  left: 0;
-  right: 0;
-  bottom: calc(env(safe-area-inset-bottom) + 52px);
-  height: 92px;
-  z-index: 4;
-  pointer-events: none;
-}
-html.mclyon #app {
-  padding-bottom: 96px;
-}
-#mclyon .mc-lum {
-  animation: mclum 2.4s ease-in-out infinite;
-}
-@keyframes mclum {
-  50% {
-    opacity: 0.55;
-  }
-}
-#mclyon .mc-p {
-  opacity: 0;
-  animation: mcproj 9s linear infinite;
-}
-#mclyon .mc-p2 {
-  animation-delay: -3s;
-}
-#mclyon .mc-p3 {
-  animation-delay: -6s;
-}
-@keyframes mcproj {
-  0%,
-  33% {
-    opacity: 0.6;
-  }
-  40%,
-  93% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0.6;
-  }
-}
-/* les petites pluies d'émojis (bisous, cœurs) et le mot de la chaussette */
-.mc-pl {
-  position: fixed;
-  z-index: 30;
-  font-style: normal;
-  font-size: 22px;
-  pointer-events: none;
-  animation: mcpl 1.5s ease-out backwards;
-}
-@keyframes mcpl {
-  from {
-    transform: translate(-50%, -50%) scale(0.4);
-    opacity: 1;
-  }
-  to {
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2);
-    opacity: 0;
-  }
-}
-.mc-mot {
-  margin: 4px 0 12px;
-  padding: 18px 16px 14px;
-  border-radius: 14px;
-  background: linear-gradient(#fffdf3, #f6ecd2);
-  color: #4a2a14;
-  box-shadow: inset 0 0 0 2px #e3c14a55;
-  text-align: center;
-}
-.mc-motic {
-  font-size: 2.2rem;
-}
-.mc-motx {
-  margin: 6px 0 8px;
-  font: 700 1.1rem/1.45 Georgia, serif;
-}
-.mc-motsg {
-  margin: 0;
-  font: italic 0.9rem Georgia, serif;
-  color: #a3182c;
-}
 /* tiroir qui s'ouvre, cadenas qui tombe, objets qui sautent */
 .evp2-tir {
   transform-box: fill-box;
@@ -3224,4 +2978,393 @@ html.mclyon #app {
   50% {
     opacity: 1;
   }
+}
+/* 🎄 décos-souvenirs du Marché de Noël (evDeco() dans js/evenements.js) ; chacune a sa place, toutes compatibles */
+.mc {
+  position: fixed;
+  display: none;
+}
+html.mcten #mcten,
+html.mcchaus #mcchaus {
+  display: block;
+}
+body.playing .mc,
+body.evjeu .mc {
+  display: none !important;
+}
+/* 🌋 Tenerife : le fond */
+#mcten {
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#mcten svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html.mcten body::after {
+  display: none;
+}
+html.mcten body {
+  background: #0d1240;
+}
+html.mcten #top,
+html.mcten #tabs {
+  background: #1a1440cc;
+}
+html.mcten .panel {
+  background: linear-gradient(150deg, #ffffff22, #ff8a4a14);
+  border-color: #ffc46a44;
+}
+#mcten .mt-et {
+  animation: mtet 4s ease-in-out infinite alternate;
+}
+#mcten .mt-et2 {
+  animation-delay: -2s;
+}
+@keyframes mtet {
+  to {
+    opacity: 0.35;
+  }
+}
+#mcten .mt-fil {
+  animation: mtfil 9s linear infinite;
+}
+@keyframes mtfil {
+  0%,
+  92% {
+    opacity: 0;
+    transform: none;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-60px, 42px);
+  }
+}
+#mcten .mt-nu {
+  animation: mtnu 40s ease-in-out infinite alternate;
+}
+@keyframes mtnu {
+  to {
+    transform: translateX(-40px);
+  }
+}
+#mcten .mt-para {
+  animation: mtpara 38s linear infinite;
+}
+@keyframes mtpara {
+  0% {
+    transform: translate(-40px, 300px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(200px, 250px) rotate(4deg);
+  }
+  100% {
+    transform: translate(440px, 330px) rotate(-4deg);
+  }
+}
+/* 🌋 Tenerife : les cases (roche volcanique, mer turquoise, tampons des activités) */
+html.mcten .day.lock {
+  background:
+    radial-gradient(circle at 30% 70%, #ff6a2a33 0 8%, transparent 9%),
+    linear-gradient(115deg, transparent 46%, #ff7a2a88 48%, #ffb04a66 49%, transparent 51%),
+    linear-gradient(160deg, #3a2a34, #1e141c);
+  border-color: #5a3a3a;
+}
+html.mcten .day.ok {
+  background:
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 9px, #ffffff1c 10px 12px),
+    linear-gradient(170deg, #3fd0e0, #1a8aa8 60%, #0d5a7a);
+  border-color: #bdf3ff;
+}
+html.mcten .day.done::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mt) center / 70% no-repeat, #fff3e2;
+  box-shadow: 0 0 0 2px #c2507a, 0 2px 4px #0005;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+/* 🪴 la plante qui grimpe autour de la grille */
+html.mcplante .cal {
+  position: relative;
+  margin-left: 14px;
+}
+.mc-pl {
+  position: absolute;
+  inset: -8px -2px -4px -12px;
+  pointer-events: none;
+  z-index: 1;
+}
+html:not(.mcplante) .mc-pl {
+  display: none;
+}
+.mc-tg {
+  position: absolute;
+  background: linear-gradient(90deg, #2f6e3a, #4aa35c);
+  border-radius: 3px;
+  transition: height 1s, width 1s;
+}
+.mc-tg1 {
+  left: 0;
+  bottom: 0;
+  width: 4px;
+}
+.mc-tg2 {
+  left: 0;
+  top: 0;
+  height: 4px;
+}
+.mc-f {
+  position: absolute;
+  width: 16px;
+  height: 9px;
+  margin: -4px 0 0 -2px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #7fc46a, #2f7a3f);
+  transform: rotate(var(--r));
+  transform-origin: 0 50%;
+  animation: mcfeuille 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes mcfeuille {
+  from {
+    transform: rotate(var(--r)) scale(0);
+  }
+}
+.mc-bour,
+.mc-fleur {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: radial-gradient(#ffe066 0 30%, #ff8fb8 34%);
+}
+.mc-fleur {
+  width: 26px;
+  height: 26px;
+  margin: -12px 0 0 -12px;
+  background:
+    radial-gradient(#ffd23f 0 22%, transparent 24%),
+    radial-gradient(circle at 50% 12%, #ff7aa8 0 24%, transparent 26%),
+    radial-gradient(circle at 88% 40%, #ff7aa8 0 24%, transparent 26%),
+    radial-gradient(circle at 74% 86%, #ff7aa8 0 24%, transparent 26%),
+    radial-gradient(circle at 26% 86%, #ff7aa8 0 24%, transparent 26%),
+    radial-gradient(circle at 12% 40%, #ff7aa8 0 24%, transparent 26%);
+}
+.mc-pot {
+  position: absolute;
+  left: -10px;
+  bottom: -14px;
+  width: 24px;
+  height: 20px;
+  border-radius: 3px 3px 8px 8px;
+  background: linear-gradient(90deg, #d27a4f, #9a4a2a);
+  box-shadow: 0 -3px 0 #e08a5f;
+}
+/* 🧦 les chaussettes, en haut à droite */
+#mcchaus {
+  right: 6px;
+  top: calc(env(safe-area-inset-top) + 48px);
+  z-index: 6;
+  width: 72px;
+  height: 62px;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 4px 6px #0006);
+}
+#mcchaus svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#mcchaus.mc-bal {
+  animation: mcbal 0.9s ease-out;
+}
+@keyframes mcbal {
+  20% {
+    transform: rotate(9deg);
+  }
+  45% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+/* 🍕 la pluie de pizzas */
+.mc-pz {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mc-pz i {
+  position: absolute;
+  top: -120px;
+  width: 90px;
+  height: 90px;
+  transform: scale(var(--s));
+  animation: mcpz var(--t) cubic-bezier(0.5, 0, 0.9, 0.6) var(--d) backwards;
+  opacity: 0;
+}
+.mc-pz svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes mcpz {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(var(--s));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(calc(100vh + 160px)) rotate(var(--r)) scale(var(--s));
+  }
+}
+.mc-pz b {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 70vmin;
+  height: 70vmin;
+  margin: -35vmin 0 0 -35vmin;
+  opacity: 0;
+  animation: mcsplat 2s cubic-bezier(0.5, 0, 0.6, 1.4) 1.2s backwards;
+}
+.mc-pz em {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  font: 900 13vmin/1 system-ui;
+  font-style: normal;
+  color: #fff;
+  -webkit-text-stroke: 3px #b0302a;
+  text-shadow: 0 6px 0 #7a1a12;
+}
+@keyframes mcsplat {
+  0% {
+    opacity: 1;
+    transform: translateY(-120vh) rotate(-200deg) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1.08, 0.92);
+  }
+  38% {
+    transform: scale(0.97, 1.03);
+  }
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+/* 👨 Paris avec « Mario » : la moustache du titre et les faux SMS */
+h1.calh .mc-mo {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 3.2em;
+  margin-left: -1.6em;
+  transform-origin: 50% 30%;
+  animation: mcmo 3s ease-in-out infinite;
+  pointer-events: none;
+}
+h1.calh {
+  position: relative;
+}
+.mc-mo svg {
+  display: block;
+  width: 100%;
+}
+@keyframes mcmo {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  90% {
+    transform: rotate(-6deg) scaleY(1.2);
+  }
+  95% {
+    transform: rotate(6deg);
+  }
+}
+.mc-sms {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 10px);
+  z-index: 26;
+  width: min(92vw, 380px);
+  margin-left: max(-46vw, -190px);
+  padding: 10px 12px 12px;
+  border-radius: 18px;
+  background: #f6f6f8f2;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #1a1a1e;
+  box-shadow: 0 10px 30px #0006;
+  animation: mcsms 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  font: 500 0.9rem/1.35 system-ui;
+}
+.mc-sms.part {
+  transform: translateY(-140%);
+  transition: transform 0.35s ease-in;
+  animation: none !important;
+}
+@keyframes mcsms {
+  from {
+    transform: translateY(-140%);
+  }
+}
+.mc-smsh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.mc-smsh small {
+  margin-left: auto;
+  color: #8a8a90;
+}
+.mc-smsav {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #3fd77d;
+}
+.mc-sms p {
+  margin: 6px 0 8px;
+}
+.mc-smsr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-smsr button {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: #007aff;
+  color: #fff;
+  border: 0;
 }

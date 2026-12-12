@@ -1,10 +1,10 @@
 // Traductions anglaises (paramètre « Langue : English »). Clé = texte français exact.
 window.TRADUCTIONS_EN = {
-  'Branche de gui': 'Mistletoe branch',
-  'Le chat du commissariat': 'The police station cat',
+  'Tenerife': 'Tenerife',
+  'La plante du premier message': 'The plant from our first message',
+  'La pluie de pizzas (nos 1 an)': 'Pizza rain (our 1st anniversary)',
+  'Paris avec « Mario »': 'Paris with “Mario”',
   'Nos chaussettes brodées': 'Our embroidered stockings',
-  'Boule à neige « C ♥ V »': "“C ♥ V” snow globe",
-  'Fête des Lumières à Lyon': 'Lyon Festival of Lights',
   'Relie les points': 'Connect the dots',
   'Relie tous les points dans l’ordre pour révéler le dessin. C’est la version adulte : plus de 300 points, zoome à deux doigts !':
     "Connect all the dots in order to reveal the picture. It's the adult version: over 300 dots, pinch to zoom!",

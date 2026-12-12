@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-13 · Marché de Noël : 5 décos-souvenirs choisies par Valentin (version 1797118999)
+
+- Les décos d'avant (gui, chat, boule à neige, Lyon, petits mots des chaussettes) sont supprimées. Les 5 nouvelles (50 à 100 ⭐, sans étoiles) ont chacune leur place, pour pouvoir toutes les activer ensemble :
+  - 🌋 Tenerife (100 ⭐) : fond coucher de soleil sur le Teide au-dessus de la mer de nuages, ciel étoilé avec étoiles filantes, parapente qui passe ; cases en roche volcanique (lave dans les fissures), case du jour en mer turquoise, tampons des activités du voyage (plage, tortues, Teide, étoiles, Siam Park, canyoning, Anaga, Santiago, Masca, parapente) sur les cases ouvertes.
+  - 🪴 La plante du premier message (75 ⭐) : grimpe autour de la grille, 2 feuilles par jour réussi, une fleur le 24.
+  - 🧦 Nos chaussettes brodées (50 ⭐) : en haut à droite, sans les petits mots.
+  - 🍕 La pluie de pizzas des 1 an (75 ⭐) : quand une case s'ouvre, il pleut des pizzas et une géante fait « SPLAT ! ».
+  - 👨 Paris avec « Mario » (60 ⭐) : le titre devient « Calendrier de Mario » avec une moustache, et 2 fois par jour au plus un faux SMS de la maman de Valentin (« Alors, c'est bien Paris avec Mario ? ») avec des réponses drôles.
+- Fichiers : `2026/js/evenements.js`, `2026/js/calendrier.js` (pluie de pizzas à l'ouverture), `2026/js/jours.js` (`SHOP`), `2026/js/langue-anglais.js`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-13 · Panne sans aide, calendrier dans le noir, cadeau de Noël le 18 (version 1797117878)
 
 - Panne de courant : plus aucune aide. Pépin ne dit plus où chercher ni quoi faire (seulement de l'ambiance), plus d'indices automatiques, le bandeau ne donne plus de consigne (juste la progression), l'horloge et les tasses ne donnent plus les chiffres (il faut regarder et compter), la porte du tableau ne dit plus « encre invisible ».

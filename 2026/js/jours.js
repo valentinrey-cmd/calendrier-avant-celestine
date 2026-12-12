@@ -1294,11 +1294,11 @@ const SHOP = [
   },
   { id: 'jeton', ic: '🎟️', n: 'Jeton de casino', d: 'Une mise gratuite de 10 ⭐ au casino.', p: 0, k: 'inv' },
   // Marché de Noël (événement du 15 décembre, js/evenements.js) : en vente ce jour-là seulement, puis gardées
-  { id: 'mcgui', ic: '🌿', n: 'Branche de gui', d: 'Une branche de gui pend en haut de ton calendrier. Touche-la : sous le gui, c’est bisou obligatoire (et je compte).', p: 25, k: 'own', marche: 1 },
-  { id: 'mcchat', ic: '🐈', n: 'Le chat du commissariat', d: 'Il fait la sieste sur tes onglets avec son bonnet de Noël. Caresse-le : il ronronne… ou il boude.', p: 35, k: 'own', marche: 1 },
-  { id: 'mcchaus', ic: '🧦', n: 'Nos chaussettes brodées', d: 'Deux chaussettes « Célestine » et « Valentin » accrochées en haut de l’écran. Chaque jour, il y a un petit mot de moi dedans.', p: 40, k: 'own', marche: 1 },
-  { id: 'mcglobe', ic: '🔮', n: 'Boule à neige « C ♥ V »', d: 'Notre photo dans une boule à neige, posée dans le coin. Secoue-la pour faire tomber la neige sur nous.', p: 50, k: 'own', marche: 1 },
-  { id: 'mclyon', ic: '🕯️', n: 'Fête des Lumières à Lyon', d: 'Fourvière, la tour métallique et les quais en bas de ton écran, illuminés comme le 8 décembre, avec des lumignons aux fenêtres.', p: 60, k: 'own', marche: 1 }
+  { id: 'mcten', ic: '🌋', n: 'Tenerife', d: 'Ton calendrier part à Tenerife : coucher de soleil sur le Teide au-dessus de la mer de nuages, ciel étoilé, un parapente qui passe… et les cases en roche volcanique, en mer turquoise et tamponnées de nos activités.', p: 100, k: 'own', marche: 1 },
+  { id: 'mcplante', ic: '🪴', n: 'La plante du premier message', d: 'Grâce à elle, tu es tombée sous mon charme. Elle grimpe autour de ton calendrier : deux feuilles de plus à chaque jour réussi… et une fleur le 24.', p: 75, k: 'own', marche: 1 },
+  { id: 'mcchaus', ic: '🧦', n: 'Nos chaussettes brodées', d: 'Deux chaussettes « C » et « V » accrochées en haut de ton écran, côte à côte.', p: 50, k: 'own', marche: 1 },
+  { id: 'mcpizza', ic: '🍕', n: 'La pluie de pizzas (nos 1 an)', d: 'Un an déjà… et nos propres pizzas ! Chaque fois que tu ouvres une case, il pleut des pizzas sur ton calendrier.', p: 75, k: 'own', marche: 1 },
+  { id: 'mcmario', ic: '👨', n: 'Paris avec « Mario »', d: 'Pour mes parents, je suis parti à Paris avec mon pote Mario. Ton calendrier devient le calendrier de Mario (moustache comprise)… et ma mère t’écrit de temps en temps.', p: 60, k: 'own', marche: 1 }
 ];
 const WHEEL = [2, 5, 8, 10, 15, 25, 'hint', 'joker', 's15', 's30', 'gem'];
 const wLab = w => (typeof w == 'number' ? w + '⭐' : { hint: '💡', joker: '🃏', s15: '15🔩', s30: '30🔩', gem: '💎' }[w]);
