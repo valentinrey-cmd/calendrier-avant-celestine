@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-12 · Picross bonus : reprise des étoiles encore plus sûre (version 1797114298)
+
+- `pcRetire()` ne reprend QUE les 15 ⭐ de chaque niveau bonus payé par l'ancienne version (une seule fois par niveau, liste `S.pcRep`), même si un appareil pas encore à jour remarque un niveau déjà fait. Rien d'autre n'est touché : étoiles des jours, boss, casino, œufs… restent. Le suivi reçoit la liste exacte des niveaux repris.
+- Fichiers : `2026/js/jeux/j10-picross.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-12 · Picross bonus : plus d'étoiles, et celles gagnées sont reprises (version 1797114194)
 
 - Les niveaux bonus du Picross ne rapportent plus rien (« pour le plaisir » dans le menu et à la fin d'un niveau).

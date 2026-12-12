@@ -335,18 +335,22 @@ function pcBonGagne(k) {
     slog('🧩', `Picross bonus « ${k} » réussi (${pcFaits()} / ${PCBON.length})`);
   } catch (_) {}
 }
-// Les niveaux bonus sont pour le plaisir : reprend les 15 ⭐ données par l'ancienne version pour chaque niveau marqué 1
+// Les niveaux bonus sont pour le plaisir : reprend les étoiles données par l'ancienne version, et seulement celles-là.
+// L'ancienne version marquait un niveau 1 et donnait 15 ⭐ la 1re fois seulement : 15 ⭐ par niveau, jamais deux fois
+// (S.pcRep = niveaux déjà repris, au cas où un appareil pas encore à jour remettrait un 1 sur un niveau déjà fait).
 function pcRetire() {
   const B = S.pcBon || {},
-    ks = Object.keys(B).filter(k => B[k] === 1);
+    R = (S.pcRep = S.pcRep || {}),
+    ks = Object.keys(B).filter(k => B[k] === 1 && !R[k]);
+  Object.keys(B).forEach(k => B[k] === 1 && (B[k] = 2));
   if (!ks.length) return;
   const n = 15 * ks.length;
-  ks.forEach(k => (B[k] = 2));
+  ks.forEach(k => (R[k] = 1));
   S.pts = Math.max(0, (S.pts || 0) - n);
   S.earned = Math.max(0, (S.earned || 0) - n);
   save();
   try {
-    slog('🧩', `Étoiles des niveaux bonus du Picross reprises : −${n} ⭐ (${ks.length} niveaux)`);
+    slog('🧩', `Étoiles des niveaux bonus du Picross reprises : −${n} ⭐ (${ks.length} niveaux : ${ks.join(', ')})`);
   } catch (_) {}
 }
 
