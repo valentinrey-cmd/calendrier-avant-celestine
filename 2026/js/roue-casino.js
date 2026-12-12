@@ -20,10 +20,11 @@ function spin() {
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(
     () => {
-      const r = WHEEL[k];
+      const r = WHEEL[k],
+        bo = typeof r == 'number' && typeof evCasinoBonus == 'function' ? evCasinoBonus(r) : 0; // Happy Hour
       if (r === Math.min(...WHEEL.filter(v => typeof v == 'number')))
         setTimeout(() => toast('La roue a été truquée par Valentin. Toutes nos excuses. (Non.)'), 1800);
-      if (typeof r == 'number') award(r * (typeof evCasinoX == 'function' ? evCasinoX() : 1), 'roue de la chance');
+      if (typeof r == 'number') award(r + bo, 'roue de la chance');
       else if (r == 's15' || r == 's30') {
         S.scr += +r.slice(1);
         save();
@@ -39,7 +40,7 @@ function spin() {
         toast(r == 'hint' ? '+1 💡 Indice' : '+1 🃏 Joker');
       }
       $('#spin').outerHTML =
-        `<p><b>${typeof r == 'number' ? '+' + r * (typeof evCasinoX == 'function' ? evCasinoX() : 1) + ' ⭐' : r == 'hint' ? 'Un indice 💡' : r == 'joker' ? 'Un joker 🃏' : r == 'gem' ? 'Une gemme 💎 !' : '+' + r.slice(1) + ' 🔩'}</b></p><button onclick="go('cal')">Super !</button>`;
+        `<p><b>${typeof r == 'number' ? '+' + (r + bo) + ' ⭐' : r == 'hint' ? 'Un indice 💡' : r == 'joker' ? 'Un joker 🃏' : r == 'gem' ? 'Une gemme 💎 !' : '+' + r.slice(1) + ' 🔩'}</b></p><button onclick="go('cal')">Super !</button>`;
     },
     rm ? 300 : 3400
   );
@@ -180,7 +181,8 @@ function cTake() {
   return b;
 }
 function cWin(b, m, label) {
-  const g = Math.round(b * m * (typeof evCasinoX == 'function' ? evCasinoX() : 1)); // Happy Hour : gains ×2
+  let g = Math.round(b * m);
+  if (g > 0 && typeof evCasinoBonus == 'function') g += evCasinoBonus(g); // Happy Hour : gain doublé, dans la limite du bonus du jour
   cBusy = false;
   if (g > 0) {
     S.pts += g;

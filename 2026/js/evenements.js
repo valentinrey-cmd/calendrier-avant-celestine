@@ -3,7 +3,7 @@
    Pour essayer : menu triche (mode admin) → « 🎉 Événements spéciaux » (petit calendrier, gardé sur l'appareil dans
    avent_evt), ou dans la version de test &evt=<id> dans l'adresse (ex. 2026/?test&evt=neige).
    neige    ven. 11 : tempête de neige : mini-jeu « Déneige la voiture de Pépin » (js/evenements-neige.js, S.evNg)
-   casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains ×2
+   casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains doublés jusqu'à 100 ⭐ de bonus
    marche   mar. 15 : Marché de Noël dans la boutique (5 décos rares dans SHOP, marche: 1)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
    de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; prix doublés jusqu'au prochain achat : S.evDe.paye) (S.evDe)
@@ -73,7 +73,7 @@ const EVANN = {
   ],
   casino: [
     'Happy Hour au casino',
-    'Aujourd’hui seulement, le casino ouvre en avant-première : <b>tous les gains sont doublés</b>, à la roulette, à la machine à sous et à la roue de la chance. 🎰',
+    'Aujourd’hui seulement, le casino ouvre en avant-première : <b>tes gains sont doublés</b> à la roulette, à la machine à sous et à la roue de la chance, jusqu’à <b>100 ⭐ de bonus</b> sur la journée. 🎰',
     '🎰 J’y vais !',
     'casino'
   ],
@@ -143,10 +143,32 @@ function evFlocons() {
   ).join('');
   document.body.appendChild(f);
 }
-/* ----- 🍸 casino : Happy Hour, gains ×2 ----- */
-const evCasinoX = () => (evt('casino') ? 2 : 1);
+/* ----- 🍸 casino : Happy Hour, gains doublés mais bonus plafonné à EVCASMAX ⭐ pour la journée
+   (sinon, en misant tout sur rouge/noir avec gains ×2, on gagnerait à coup sûr : ça casserait l'économie du jeu).
+   evCasinoBonus(g) = le bonus à ajouter à un gain g (le double, dans la limite de ce qui reste), compté dans S.evCas. ----- */
+const EVCASMAX = 100;
+function evCasinoReste() {
+  if (!evt('casino')) return 0;
+  if (!S.evCas || S.evCas.j != evJour()) S.evCas = { j: evJour(), b: 0 };
+  return Math.max(0, EVCASMAX - S.evCas.b);
+}
+function evCasinoBonus(g) {
+  const x = Math.min(Math.max(0, g), evCasinoReste());
+  if (x > 0) {
+    S.evCas.b += x;
+    save();
+  }
+  return x;
+}
 const evCasinoBan = () =>
-  evt('casino') ? evBandeau('casino', '🍸', 'Happy Hour · gains ×2', 'Aujourd’hui seulement : roulette, machine à sous et roue de la chance') : '';
+  evt('casino')
+    ? evBandeau(
+        'casino',
+        '🍸',
+        evCasinoReste() ? `Happy Hour · gains doublés · encore ${evCasinoReste()} ⭐ de bonus` : 'Happy Hour · bonus épuisé 🍸',
+        `Aujourd’hui seulement : tes gains sont doublés à la roulette, à la machine à sous et à la roue de la chance, jusqu’à ${EVCASMAX} ⭐ de bonus en tout`
+      )
+    : '';
 
 /* ----- 🏖️ Valentin en vacances : le brigadier Gérald tient la boutique ----- */
 const EVGER = [

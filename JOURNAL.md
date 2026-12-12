@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-13 · Happy Hour du casino : bonus plafonné à 100 ⭐ (version 1797116423)
+
+- Avec des gains ×2 sans limite, miser sur rouge/noir rapportait à coup sûr (l'économie du jeu explosait). Maintenant les gains sont toujours doublés, mais le bonus total de la journée est plafonné à 100 ⭐ (`EVCASMAX`, compté dans `S.evCas`). Une fois les 100 ⭐ de bonus atteints, le casino redevient normal ; le bandeau montre le bonus restant, l'annonce le dit.
+- `evCasinoX()` supprimé, remplacé par `evCasinoBonus()` / `evCasinoReste()`.
+- Fichiers : `2026/js/evenements.js`, `2026/js/roue-casino.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-12 · Panne de courant : l'escape game refait en beaucoup mieux (version 1797115718)
 
 - Graphismes : bureau de Pépin redessiné (dégradés, lambris, parquet en perspective, rideaux, neige qui tombe derrière la fenêtre, plafonnier qui se balance, machine à café, sapin), nouveau monstre tout poilu (yeux qui clignent et suivent la lampe, pattes qui marchent), lumière de la lampe chaude avec rayon de lune, pièce qui remplit tout l'écran (la caméra suit la lampe sur téléphone).
