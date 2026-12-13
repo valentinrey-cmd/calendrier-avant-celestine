@@ -82,7 +82,7 @@ function rcRun(c) {
       else if (view == 'lab') labView();
       else if (view == 'shop') shopView();
     } catch (_) {}
-    syncReq('cmd/' + c.k + '/done', 'PUT', { at: Date.now(), res, taps: taps || 0 });
+    if (!c.local) syncReq('cmd/' + c.k + '/done', 'PUT', { at: Date.now(), res, taps: taps || 0 }); // local = attaque du dé du destin
     RCbusy = false;
   };
   const ov = document.createElement('div');

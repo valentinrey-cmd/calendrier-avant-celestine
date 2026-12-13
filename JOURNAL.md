@@ -4,6 +4,36 @@
 
 ---
 
+## 2026-12-13 · Dé du destin à 20 faces : 10 bonus, 10 malus (version 1797165738)
+
+- Le dé du 19 a maintenant 20 faces. Avant de lancer, Célestine voit la liste complète (bonus en vert, pièges en rouge). Elle n'a qu'un lancer : la lumière saute de ligne en ligne, ralentit, puis s'arrête sur la face tirée.
+- 🍀 Bonus :
+  - pack Picross : 10 nouveaux niveaux bonus dans la case du 10 (dé, chaussette, flocon, pingouin, couronne, papillon, tortue, parapente, fourmi, escargot), tous vérifiés résolubles sans deviner ;
+  - pack Colony Flow : 10 nouveaux niveaux de fourmis dans la case du 2, du plus facile au plus dur (un cœur, le chocolat chaud, le cadeau, la pizza, le bonhomme de neige, le chat, la tour Eiffel, le Teide, la couronne de l'Avent, la fourmi), tous vérifiés résolubles ;
+  - boutique -30 % jusqu'au prochain achat ;
+  - un bon gratuit au choix ;
+  - points ×3 ;
+  - jackpot +100 ⭐ ;
+  - +10 💎 ;
+  - labo en turbo (tout ce qui tourne est fini, réparations gratuites dans la journée) ;
+  - 5 tours de roue gratuits ;
+  - bon « J'ai raison ».
+- 💀 Malus :
+  - boutique +30 % jusqu'au prochain achat ;
+  - amende -50 ⭐ (on ne descend jamais sous 0) ;
+  - boutique inversée (le prochain bon acheté devient « Célestine doit à Valentin : … ») ;
+  - boutique cadenassée (code à 4 chiffres, un chiffre caché en tout petit dans chacun des onglets Calendrier, Labo, Album et Trésors, avec 1 à 4 points en dessous pour l'ordre) ;
+  - pickpocket enragé (3 attaques dans la journée, sans passer par le suivi) ;
+  - étoiles gagnées divisées par 2 ;
+  - « Valentin doit te sucer les pieds » (bandeau jusqu'à « C'est fait », visible dans le suivi) ;
+  - kazoo (« Vive le vent » au kazoo toute la journée) ;
+  - Valentin prend le contrôle 1 h (titre, têtes qui flottent, blagues nulles) ;
+  - retour à l'envoyeur (le dernier bon repart, remboursé à moitié ; sans bon, c'est le prochain acheté ce jour-là).
+- Supprimé : les 6 anciennes faces, le dé à points et l'écran à l'envers (`evFlip`, `EVPIP`, `evPips`), ainsi que leurs styles et traductions.
+- Fichiers : `2026/js/evenements.js`, `2026/js/boutique.js`, `2026/js/tresors.js`, `2026/js/labo.js`, `2026/js/roue-casino.js`, `2026/js/calendrier.js`, `2026/js/pickpocket.js`, `2026/js/musique.js`, `2026/js/jeu-du-jour.js`, `2026/js/jeux/j10-picross.js`, `2026/js/jeux/j02-colony-flow.js`, `2026/js/jours.js`, `2026/js/langue-anglais.js`, `2026/css/12-gags.css`, `2026/css/02-mini-jeux.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Dé du destin : -30 % / +30 % jusqu'au prochain achat (version 1797153314)
 
 - Correction de la version précédente, à la demande de Valentin :

@@ -3368,3 +3368,7 @@ canvas#fx {
 .pcx2.big .cl {
   font-size: 0.62rem;
 }
+/* les packs gagnés au dé du destin (Picross et Colony Flow) : un titre au-dessus de leurs niveaux */
+.pcde {
+  margin: 14px 0 6px;
+}

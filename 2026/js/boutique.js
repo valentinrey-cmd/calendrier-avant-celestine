@@ -86,6 +86,7 @@ setInterval(() => {
   if (v && ++solTic % 3 == 0) v.textContent = Math.max(4, Math.min(23, +v.textContent + Math.round(Math.random() * 4 - 2)));
 }, 1000);
 function shopView() {
+  if (feat(1) && typeof evCadOn == 'function' && evCadOn()) return (app.innerHTML = evCadEcran()); // dé du destin : boutique cadenassée
   if (!feat(1)) {
     app.innerHTML = `<h1>Boutique</h1><div class="panel center"><p style="font-size:2.5rem;margin:0">🔒</p><p>La boutique ouvre avec la case du 1er décembre.</p></div>`;
     return;
@@ -231,11 +232,16 @@ function buyOk(id) {
     S[id] = true;
     snowCount();
   } else {
-    S.bons.push({ id, ic: x.ic, n: x.n, used: false, at: Date.now() });
+    // dé du destin, boutique inversée : c'est elle qui doit le bon à Valentin
+    const inv = typeof evInverse == 'function' && evInverse();
+    S.bons.push({ id, ic: x.ic, n: inv ? 'Célestine doit à Valentin : ' + x.n : x.n, used: false, at: Date.now(), ...(inv ? { inv: 1 } : {}) });
     confetti();
   }
-  // dé du destin (js/evenements.js) : le -30 % ou le +30 % s'arrête après ce premier achat d'un bon
-  if (x.k == 'bon' && typeof evDeF == 'function' && evDeF() && [1, 4].includes(evDeF().f) && !S.evDe.paye) S.evDe.paye = 1;
+  // dé du destin (js/evenements.js) : le -30 %, le +30 % et la boutique inversée s'arrêtent après ce premier achat d'un bon ;
+  // retour à l'envoyeur en attente (elle n'avait pas de bon) : c'est celui-ci qui repart
+  const dd = x.k == 'bon' && typeof evDeF == 'function' && evDeF();
+  if (dd && !dd.paye) dd.paye = 1;
+  if (dd && dd.ret) evRetour();
   // vaisselle pendant les soldes : 2 achetés = le 3e offert
   let offert = 0;
   if (so && id == 'vaisselle') {

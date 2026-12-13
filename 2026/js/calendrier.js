@@ -39,7 +39,7 @@ function calView() {
   app.innerHTML = `<h1 class="calh">Calendrier de l'Avent<button class="infob" onclick="calHelp()" aria-label="Les règles">i</button></h1>${S.vbDone ? '<div class="fintw"><span class="fintg">🏆 TERMINÉ</span></div>' : ''}
  <div class="panel"><div class="row" style="justify-content:space-between;margin:0"><span>📅 ${n}/24 cases</span><span>✅ ${dn} jeux réussis</span><span>🔥 ${flames()} flamme${flames() > 1 ? 's' : ''}</span></div><div class="bar"><i style="width:${(n / 24) * 100}%"></i></div>
  ${u == 0 ? `<p class="center muted" style="margin:4px 0">Les cases s'ouvrent à partir du 1er décembre, à minuit. Patience… 🎅</p>` : ''}</div>${finHTML()}${(S.story || {}).pro ? `<p class="center" style="margin:4px 0 10px"><button class="alt sm" onclick="enqOpen()">🕵️ Carnet d’enquête · ${CLUES.filter(clueOn).length}/${CLUES.length} indices</button></p>` : ''}
- ${feat(7) ? (wheelEnd() ? `<div class="row"><button disabled>🎡 La roue est terminée : joyeux Noël 🎄</button></div>` : `<div class="row"><button onclick="wheel()" ${S.wheel == dayKey() ? 'disabled' : ''}>🎡 Roue de la chance${S.wheel == dayKey() ? ' : reviens demain' : ''}</button></div>`) : ''}
+ ${feat(7) ? (wheelEnd() ? `<div class="row"><button disabled>🎡 La roue est terminée : joyeux Noël 🎄</button></div>` : `<div class="row"><button onclick="wheel()" ${S.wheel == dayKey() && !(S.roueBonus > 0) ? 'disabled' : ''}>🎡 Roue de la chance${S.roueBonus > 0 ? ` · ${S.roueBonus} tour${S.roueBonus > 1 ? 's' : ''} gratuit${S.roueBonus > 1 ? 's' : ''} 🎲` : S.wheel == dayKey() ? ' : reviens demain' : ''}</button></div>`) : ''}
  <div class="cal">${Array.from({ length: 24 }, (_, i) => {
    const d = i + 1,
      o = S.opened.includes(d),

@@ -304,7 +304,10 @@ const PCNOMS = {
 };
 // du plus petit au plus grand
 const PCBON = ['sapin', 'cadeau', 'coeur', 'cloche', 'etoile', 'bonhomme', 'tasse', 'lunettes', 'pharmacie', 'avion', 'renne', 'chalet', 'bonnet', 'cadenas', 'chat', 'bague', 'bracelet', 'montagne', 'photo', 'eiffel', 'pizza', 'vernis', 'lego', 'gelule', 'crepe', 'volcan', 'ski', 'guitare', 'metro', 'nessie', 'globe', 'coeurcv'];
-const pcFaits = () => PCBON.filter(k => (S.pcBon || {})[k]).length;
+// le pack gagné au dé du destin (js/evenements.js : S.deGain.picross) : 10 niveaux de plus
+const PCDE = ['de', 'chaussette', 'flocon', 'pingouin', 'couronne', 'papillon', 'tortue', 'parapente', 'fourmi', 'escargot'];
+const pcListe = () => PCBON.concat(S.deGain && S.deGain.picross ? PCDE : []);
+const pcFaits = () => pcListe().filter(k => (S.pcBon || {})[k]).length;
 function pcMini(k) {
   const P = LVD.pics[k],
     n = P.length;
@@ -314,10 +317,15 @@ function pcMini(k) {
 }
 function pcBonus() {
   const B = S.pcBon || {};
-  popup(`<h3>🧩 Picross · niveaux bonus</h3><p class="muted">${pcFaits()} / ${PCBON.length} réussis · pour le plaisir</p><div class="pcbon">${PCBON.map((k, i) => {
+  const bt = (k, i) => {
     const n = LVD.pics[k].length;
     return `<button class="${B[k] ? 'ok' : ''}" onclick="pcBonJoue('${k}')">${B[k] ? pcMini(k) : `<b>${i + 1}</b>`}<small>${n}×${n}</small></button>`;
-  }).join('')}</div><button class="alt" onclick="closePop()">Fermer</button>`);
+  };
+  popup(
+    `<h3>🧩 Picross · niveaux bonus</h3><p class="muted">${pcFaits()} / ${pcListe().length} réussis · pour le plaisir</p><div class="pcbon">${PCBON.map(bt).join('')}</div>${
+      S.deGain && S.deGain.picross ? `<h4 class="pcde">🎲 Pack du dé du destin</h4><div class="pcbon">${PCDE.map((k, i) => bt(k, PCBON.length + i)).join('')}</div>` : ''
+    }<button class="alt" onclick="closePop()">Fermer</button>`
+  );
 }
 function pcBonJoue(k) {
   closePop();
@@ -330,9 +338,9 @@ function pcBonGagne(k) {
   S.pcBon = S.pcBon || {};
   S.pcBon[k] = 2; // 2 = réussi sans étoiles (1 = ancienne version qui donnait 15 ⭐, repris par pcRetire())
   save();
-  window.PCMSG = `Niveau bonus réussi ! 🎉 · ${pcFaits()} / ${PCBON.length} 🧩`;
+  window.PCMSG = `Niveau bonus réussi ! 🎉 · ${pcFaits()} / ${pcListe().length} 🧩`;
   try {
-    slog('🧩', `Picross bonus « ${k} » réussi (${pcFaits()} / ${PCBON.length})`);
+    slog('🧩', `Picross bonus « ${k} » réussi (${pcFaits()} / ${pcListe().length})`);
   } catch (_) {}
 }
 // Les niveaux bonus sont pour le plaisir : reprend les étoiles données par l'ancienne version, et seulement celles-là.

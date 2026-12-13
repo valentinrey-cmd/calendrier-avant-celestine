@@ -451,13 +451,16 @@ GAMES.colony = function (p, el, win, fail) {
     };
     return { N, NQ, ORD, access, init, clone, free, need, opts, take, round, advance, solve, play };
   }
+  // niveau du pack du dé du destin choisi dans cfBonus() (en bas de ce fichier)
+  const BON = window.CFNIV && CFBON[window.CFNIV] ? window.CFNIV : null;
+  window.CFNIV = null;
   const fi =
       window.CFP != null
         ? window.CFP
         : document.querySelector('#gwin .gwh small')
           ? (window.__cfr = (window.__cfr == null ? (S.days[window.CURD] || {}).fails || 0 : window.__cfr) + 1) % PZ.length
           : ((S.days[window.CURD] || {}).fails || 0) % PZ.length,
-    pz = PZ[fi],
+    pz = BON ? CFBON[BON] : PZ[fi],
     NS = p.slots || 3,
     E = CEng(pz.r, pz.q, NS),
     N = E.N,
@@ -643,7 +646,9 @@ GAMES.colony = function (p, el, win, fail) {
       // le dessin terminé se dévoile en entier, comme une nouvelle image de la collection
       rv = performance.now();
       setTimeout(() => {
-        if (id == RUN) win();
+        if (id != RUN) return;
+        if (BON) cfBonGagne(BON);
+        win();
       }, 2100);
     }
   };
@@ -1147,3 +1152,429 @@ GAMES.colony = function (p, el, win, fail) {
     return take(pl[0], 1) || "Impossible pour l'instant";
   };
 };
+
+/* ----- 🐜 le pack du dé du destin (js/evenements.js : S.deGain.colony) : 10 niveaux de plus, en entraînement, sans étoiles.
+   Réussis dans S.cfBon. Le menu s'ouvre depuis la case du jour 2 (bouton de jeu-du-jour.js). ----- */
+const CFBON = {
+  coeur: {
+    r: [
+      'pppppppppppppppppppppppppppp',
+      'pppppppppppppppppppppppppppp',
+      'pppppppppppppppppppppppppppp',
+      'pppypppppppppppppppppppppppp',
+      'pppppppppppppppppwppwpppyppp',
+      'ppppppprrrrrpppprrrrrppppppp',
+      'pppppprrrrrrrpprrrrrrrpppppp',
+      'ppppprrrrrrrrrrrrrrrrrrppppp',
+      'pppprrrwwwrrrrrrrrrrrrrrpppp',
+      'pppprrrwwwrrrrrrrrrrrrrrpppp',
+      'pppprrrwwwrrrrrrrrrrrrrrpppp',
+      'pppprrrrrrrrrrrrrrrrrrrrpppp',
+      'pppprrrrrrrrrrrrrrrrrrrrpppp',
+      'ppppprrrrrrrrrrrrrrrrrrppppp',
+      'pppppprrrrrrrrrrrrrrrrpppppp',
+      'wpppppprrrrrrrrrrrrrrpwppppp',
+      'pppppppprrrrrrrrrrrrpppppppp',
+      'ppppppppwrrrrrrrrrrrpppppppp',
+      'pppppppwprrrrrrrrrrppppppppp',
+      'ppwppppppprrrrrrrrpppppppppp',
+      'ppypppppppprrrrrrppppppppppp',
+      'ppppppppppprrrrrrppppppppppp',
+      'pppppppppppprrrrpppppppppypp',
+      'ppppppppppppprrppppppppppppp',
+      'pppppppppppppppppppppppppppp',
+      'pppppppppppppppppppppppppppp',
+      'pppppppppppppppppppppppppppp',
+      'pppppppppppppppppppppppppppp'
+    ],
+    q: [
+      [{ c: 'p', n: 27, lb: 1 }, { c: 'r', n: 11 }, { c: 'p', n: 23 }, { c: 'p', n: 14 }, { c: 'r', n: 37 }, { c: 'r', n: 34 }, { c: 'p', n: 33, lb: 1 }, { c: 'r', n: 25 }, { c: 'w', n: 16, lb: 1 }, { c: 'r', n: 16 }],
+      [{ c: 'r', n: 31 }, { c: 'p', n: 18, lb: 1 }, { c: 'r', n: 15 }, { c: 'p', n: 12, lb: 1 }, { c: 'p', n: 25 }, { c: 'p', n: 13 }, { c: 'p', n: 23, lb: 1 }, { c: 'p', n: 12 }, { c: 'r', n: 21, lb: 1 }, { c: 'y', n: 4 }],
+      [{ c: 'r', n: 12 }, { c: 'p', n: 9 }, { c: 'p', n: 11 }, { c: 'p', n: 11 }, { c: 'r', n: 21 }, { c: 'p', n: 14, lb: 1 }, { c: 'p', n: 15 }, { c: 'p', n: 25 }, { c: 'p', n: 18 }, { c: 'p', n: 16 }],
+      [{ c: 'p', n: 16 }, { c: 'p', n: 24 }, { c: 'p', n: 16, lb: 1 }, { c: 'p', n: 24 }, { c: 'p', n: 30, lb: 1 }, { c: 'p', n: 15 }, { c: 'p', n: 29 }, { c: 'p', n: 31 }, { c: 'p', n: 20, lb: 1 }, { c: 'r', n: 17 }]
+    ],
+    h: []
+  },
+  tasse: {
+    r: [
+      'nnnnnnnnnnnnnnnnnnnnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnnnnnnwnn',
+      'nnwnnnnnnwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnnnwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnnnwnnnwnwnwnnnnnnnnnn',
+      'nnnnnnnnwwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnnnwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnnnwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnnnwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnwnwnnnwnnnwnnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnwnnnnnnnnnn',
+      'wnnwnnoooooooooooooonnnnnnnn',
+      'nnnnnnoooooooooooooonnnnnnnn',
+      'nnnnnnrrrrrrrrrrrrrrrrrnnnnn',
+      'nnnnnnrrrrrrrrrrrrrrrrrrnnnn',
+      'nnnnnnrrrrrrrrrrrrrrnnrrrnnn',
+      'nnnnnnrrrrrrwwrrrrrnnnnrrnnn',
+      'nnnnnnrrrrrwwwwrrrrnnnnrrnnn',
+      'nnnnnnrrrrrwwwwrrrrrnnrrrnnn',
+      'nnnnnnrrrrrrwwrrrrrrrrrrnnnn',
+      'nnnnnnrrrrrrrrrrrrrrrrrnnnnn',
+      'nnnnnnrrrrrrrrrrrrrrnnnnnnnn',
+      'nnnnnnrrrrrrrrrrrrrrnnnnnnnn',
+      'nnnnnnrrrrrrrrrrrrrrnnnnnnnn',
+      'nnnnwwwwwwwwwwwwwwwwwwnnnnnn',
+      'nnnnwwwwwwwwwwwwwwwwwwnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnnnnnnnnn'
+    ],
+    q: [
+      [{ c: 'w', n: 30, lb: 1 }, { c: 'n', n: 7 }, { c: 'r', n: 25 }, { c: 'n', n: 20 }, { c: 'n', n: 16 }, { c: 'n', n: 9 }, { c: 'r', n: 18 }, { c: 'r', n: 29 }, { c: 'n', n: 26 }],
+      [{ c: 'w', n: 12 }, { c: 'r', n: 31 }, { c: 'n', n: 11 }, { c: 'r', n: 10 }, { c: 'n', n: 32 }, { c: 'n', n: 22 }, { c: 'n', n: 16, lb: 1 }, { c: 'n', n: 28 }, { c: 'r', n: 21 }],
+      [{ c: 'r', n: 10 }, { c: 'n', n: 18 }, { c: 'n', n: 18 }, { c: 'n', n: 34 }, { c: 'w', n: 22 }, { c: 'n', n: 20 }, { c: 'n', n: 31 }, { c: 'n', n: 26 }, { c: 'n', n: 37 }],
+      [{ c: 'o', n: 28 }, { c: 'n', n: 23 }, { c: 'n', n: 33 }, { c: 'n', n: 27 }, { c: 'n', n: 31, lb: 1 }, { c: 'n', n: 27 }, { c: 'w', n: 16 }, { c: 'r', n: 20 }]
+    ],
+    h: []
+  },
+  cadeau: {
+    r: [
+      'bwbbbbbbbbwbbbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbbbbbbbbbbbbwb',
+      'bbbbbbbbbyyybbbbyyybbwbbbbbb',
+      'bbbbbbbyyyyyyyyyyyyyybbbbbbb',
+      'bbbbbbbyyyyyyrryyyyyybbbbbbb',
+      'bbbbbbbyyyyyrrrryyyyybbbbwbb',
+      'bbbbbbbyyyyyrrrryyyyybbbbbbb',
+      'bbbgggggyyyyrrrryyyygggggbbb',
+      'bbbgggggggggrrrrgggggggggbbb',
+      'bbbrrrrrrrrrrrrrrrrrrrrrrbbb',
+      'bbbgggggggggrrrrgggggggggbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbwbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbggggggggrrrrggggggggbbbb',
+      'bbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+    ],
+    q: [
+      [{ c: 'g', n: 19, lb: 1 }, { c: 'g', n: 8 }, { c: 'g', n: 24 }, { c: 'g', n: 27 }, { c: 'r', n: 20 }, { c: 'b', n: 21 }, { c: 'g', n: 36 }, { c: 'b', n: 20 }, { c: 'b', n: 15 }],
+      [{ c: 'r', n: 32 }, { c: 'b', n: 32 }, { c: 'g', n: 23, lb: 1 }, { c: 'g', n: 21 }, { c: 'w', n: 6 }, { c: 'b', n: 17 }, { c: 'r', n: 15 }, { c: 'b', n: 14 }, { c: 'b', n: 29 }],
+      [{ c: 'b', n: 24 }, { c: 'b', n: 20 }, { c: 'b', n: 28 }, { c: 'g', n: 22 }, { c: 'g', n: 14, lb: 1 }, { c: 'b', n: 27 }, { c: 'r', n: 14 }, { c: 'b', n: 13 }, { c: 'g', n: 25 }],
+      [{ c: 'b', n: 31 }, { c: 'y', n: 29 }, { c: 'r', n: 19 }, { c: 'b', n: 28 }, { c: 'y', n: 31 }, { c: 'g', n: 24 }, { c: 'g', n: 27, lb: 1 }, { c: 'b', n: 29 }]
+    ],
+    h: []
+  },
+  pizza: {
+    r: [
+      'kkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+      'kkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+      'kkkkkkkkkkooooooookkkkkkkkkk',
+      'kkkkkkkkooooooooooookkkkkkkk',
+      'kkkkkkkooooyyyyyyooookkkkkkk',
+      'kkkkkooooyyyyyyyyyyooookkkkk',
+      'kkkkkooyyyyyyyyyrryyyookkkkk',
+      'kkkkooyyyyyyyyyrrrryyyookkkk',
+      'kkkoooyyrryyyyyrrrryyyoookkk',
+      'kkkooyyrrrryyyyyrryyyyyookkk',
+      'kkoooyyrrrryyyyyyyyyggyoookk',
+      'kkooyyyyrryyyggyyyyyyyyyookk',
+      'kkooyyyyyyyyyyyyyyyyyyyyookk',
+      'kkooyyggyyyyyyyyyyyyyyyyookk',
+      'kkooyyyyyyyyyyyyyyrryyyyookk',
+      'kkooyyyyyyyrryyyyrrrryyyookk',
+      'kkooyyyyyyrrrryyyrrrryyyookk',
+      'kkoooyyyyyrrrryyyyrryyyoookk',
+      'kkkooyyyyyyrryyyyyyyyyyookkk',
+      'kkkoooyyyrryyyyyyyyyyyoookkk',
+      'kkkkooyyrrrryyyyyrryyyookkkk',
+      'kkkkkooyrrrrggyyrrrryookkkkk',
+      'kkkkkoooorryyyyyrrrroookkkkk',
+      'kkkkkkkooooyyyyyyrrookkkkkkk',
+      'kkkkkkkkooooooooooookkkkkkkk',
+      'kkkkkkkkkkooooooookkkkkkkkkk',
+      'kkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+      'kkkkkkkkkkkkkkkkkkkkkkkkkkkk'
+    ],
+    q: [
+      [{ c: 'k', n: 10 }, { c: 'k', n: 18 }, { c: 'o', n: 34 }, { c: 'r', n: 27, lb: 1 }, { c: 'o', n: 10 }, { c: 'y', n: 25 }, { c: 'r', n: 14, lb: 1 }, { c: 'y', n: 33 }, { c: 'k', n: 23 }, { c: 'k', n: 22 }],
+      [{ c: 'k', n: 12, lb: 1 }, { c: 'o', n: 14 }, { c: 'y', n: 22 }, { c: 'y', n: 7 }, { c: 'y', n: 30 }, { c: 'k', n: 18, lb: 1 }, { c: 'o', n: 13 }, { c: 'y', n: 32 }, { c: 'k', n: 13, lb: 1 }, { c: 'r', n: 18 }],
+      [{ c: 'r', n: 13 }, { c: 'o', n: 33 }, { c: 'k', n: 37 }, { c: 'o', n: 13 }, { c: 'k', n: 13 }, { c: 'k', n: 19 }, { c: 'k', n: 33 }, { c: 'y', n: 7 }, { c: 'o', n: 10 }, { c: 'k', n: 33 }],
+      [{ c: 'g', n: 8 }, { c: 'k', n: 34 }, { c: 'y', n: 20 }, { c: 'y', n: 30 }, { c: 'y', n: 23, lb: 1 }, { c: 'k', n: 9 }, { c: 'y', n: 10 }, { c: 'o', n: 14 }, { c: 'k', n: 30 }]
+    ],
+    h: []
+  },
+  bonhomme: {
+    r: [
+      'bbbbbbbbbbbbbbbbbbbbbbbbbbbw',
+      'bbbbbbbbwbbkkkkkkbbbbbbbbbbw',
+      'bbwbbbbbbbbkkkkkkbbbbbbbbbbb',
+      'bbbbbbbbbbbkkkkkkbbbbbbbbbbb',
+      'bbbbbbbbbbbkkkkkkbbbbbbbbbbb',
+      'bbbbbbbbbbbrrrrrrbbbbwbbbbbb',
+      'bbbbbbbbbkkkkkkkkkkbbbbbbbbb',
+      'bbbbbbbbbkkkkkkkkkkbbbbbbbbb',
+      'bbbbbbbbbbwwwwwwwwbbbbbbbbbb',
+      'bbbbbbbbbbwwwwwwwwbbbbbwbbbb',
+      'bbbbbbbbbwwkkwwkkwwbbbbbbbbb',
+      'bbbbbbbbbwwkkwwkkwwbbbbbbbbb',
+      'bbbbbbbbbwwwwwoowwwbbbbbbbbb',
+      'bbbbbbbbbwwwwwoooowbbbbbbbbb',
+      'bbbbbbbbbbwwwwwwwwbbbbbbbbbb',
+      'bbbbbbbbbbwwwwwwwwbbbbbbbbbb',
+      'bbbbbbbbbrrrrrrrrrrbbbbbbwbb',
+      'bbbbbbbbwrrrrrrrrrrwbbbbbbbb',
+      'bwbbbbbbwwwwwwwrrwwwbbbbbbbb',
+      'bbbbbbwwwwwwwkkrrwwwwbbbbbbb',
+      'bbbbbbbwwwwwwkkrrwwwwbbbbbbb',
+      'bbbbbbbwwwwwwwwrrwwwwbbbbbbb',
+      'bbbbbbbwwwwwwkkwwwwwwbbbbbbb',
+      'wwwwwwwwwwwwwkkwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww'
+    ],
+    q: [
+      [{ c: 'w', n: 30 }, { c: 'b', n: 7 }, { c: 'b', n: 17, lb: 1 }, { c: 'b', n: 15 }, { c: 'b', n: 25 }, { c: 'b', n: 10 }, { c: 'o', n: 6 }, { c: 'b', n: 8 }, { c: 'b', n: 34 }, { c: 'b', n: 29 }],
+      [{ c: 'b', n: 36, lb: 1 }, { c: 'b', n: 14 }, { c: 'b', n: 21 }, { c: 'w', n: 10 }, { c: 'k', n: 29 }, { c: 'w', n: 31 }, { c: 'b', n: 25 }, { c: 'b', n: 30 }, { c: 'k', n: 31 }],
+      [{ c: 'b', n: 34 }, { c: 'w', n: 14, lb: 1 }, { c: 'w', n: 27 }, { c: 'b', n: 10, lb: 1 }, { c: 'w', n: 27 }, { c: 'b', n: 9, lb: 1 }, { c: 'b', n: 34 }, { c: 'w', n: 27 }, { c: 'w', n: 21 }],
+      [{ c: 'w', n: 10, lb: 1 }, { c: 'w', n: 28 }, { c: 'b', n: 17 }, { c: 'w', n: 16 }, { c: 'r', n: 34 }, { c: 'b', n: 20 }, { c: 'b', n: 28 }, { c: 'w', n: 9, lb: 1 }, { c: 'w', n: 11 }]
+    ],
+    h: []
+  },
+  chat: {
+    r: [
+      'kkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+      'kkkkkkkkokkkwwkkkkwokkkkkkkk',
+      'kwkkkkkkookkkkkkkkookkkkkkkk',
+      'kkkkkkkkoookkkkkkoookkkkkkkk',
+      'kkkkkkkkoooooooooooookkkkkkk',
+      'kkkkkkkooooooooooooookkkkkkk',
+      'kkkkkkkooooooooooooookkkkkkk',
+      'kkwwkkkooooooooooooookkkkkkk',
+      'kkkkkkkoooyyooooyyoookkkkkkk',
+      'kkkkkkkooyykyooyykyookkkkkkk',
+      'kkkkkkkooyykyooyykyookkkkkkk',
+      'kkkwkkkoooyyooooyyoookkkkkkk',
+      'kkkkkkkooooooooooooookkkkkkk',
+      'kkkkkkkkooooorroooookkkkkkkk',
+      'kkkkkkkkooooooooooookkkkkkkk',
+      'kkkkkkkooooooooooooookkkkkkk',
+      'kkkkkkooooooooooooooookkkkkk',
+      'kkwkkkooooooooooooooookkkkkk',
+      'kkkkkooowwwwwwwwwwwwoookkkwk',
+      'kkkkkooooooooooooooooookkkkk',
+      'kkkkkooooooooooooooooookkkkk',
+      'kkkkkooooooooooooooooookkkkk',
+      'kkkkkkooooooooooooooookkkkkk',
+      'kkkkkkooooooooooooooookkkkkk',
+      'wwwwwwwoooooooooooooowwwwwww',
+      'wwwwwwwwoooooooooooowwwwwwww',
+      'wwwwwwwwwwwoooooowwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww'
+    ],
+    q: [
+      [{ c: 'y', n: 20 }, { c: 'o', n: 15 }, { c: 'w', n: 29 }, { c: 'o', n: 28 }, { c: 'o', n: 17 }, { c: 'k', n: 28 }, { c: 'r', n: 2 }, { c: 'o', n: 16 }, { c: 'o', n: 17 }, { c: 'k', n: 35 }],
+      [{ c: 'o', n: 31, lb: 1 }, { c: 'o', n: 10 }, { c: 'k', n: 7 }, { c: 'w', n: 16 }, { c: 'o', n: 10, lb: 1 }, { c: 'o', n: 13 }, { c: 'k', n: 10 }, { c: 'k', n: 20 }, { c: 'k', n: 29 }, { c: 'k', n: 28 }],
+      [{ c: 'o', n: 15 }, { c: 'k', n: 13 }, { c: 'k', n: 32, lb: 1 }, { c: 'k', n: 14 }, { c: 'o', n: 30, lb: 1 }, { c: 'k', n: 10 }, { c: 'o', n: 16, lb: 1 }, { c: 'k', n: 13 }, { c: 'k', n: 16 }, { c: 'k', n: 24 }],
+      [{ c: 'k', n: 8 }, { c: 'w', n: 29, lb: 1 }, { c: 'o', n: 34 }, { c: 'k', n: 16 }, { c: 'k', n: 21 }, { c: 'k', n: 32 }, { c: 'o', n: 32 }, { c: 'w', n: 27 }, { c: 'o', n: 21 }]
+    ],
+    h: []
+  },
+  eiffel: {
+    r: [
+      'nnnnnnnwnnnnnnnnnnnnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnwnnnnnnn',
+      'nnnnnwnnnnnnnyynnnnnnnnnnnnn',
+      'nnnnnwnnnnnnnyynnnnnnnyyynnn',
+      'nnnnnnnnnnnnyyyynnnnnnyyynnn',
+      'nnnnnnnnnnnnyyyynnnnnnyyynnn',
+      'nnnnnnnnnnnnyyyynnnnnnnwnnnn',
+      'nnnnnnnnnnnnyyyynnnnnnnnwnnw',
+      'nnnnnnnnnnnnyyyynnnwnnnnnnnn',
+      'nnnnnnnnnnnyyyyyynnnnnnnnnnn',
+      'nnnnnnnnnnnyyyyyynnnnnnnnnnn',
+      'nnnnnnnnnnnyyyyyynnnnnnwnnnn',
+      'nnnnnwnnnnyyyyyyyynnnnnnnnnn',
+      'nnnnnnnnnnyyyyyyyynnnnnnnnnn',
+      'wnnnnnnnnnyyyyyyyynnnnnnnnnn',
+      'nnnnnnnnnnyyyyyyyynnnnnnnnnn',
+      'nnnnnnnnnnyyyyyyyynnnnnnnwnn',
+      'nnnnnnnnnyyyyyyyyyynnnnnnnnn',
+      'nnnwnnnnnyyyynnyyyynnnnnnnnn',
+      'nnnnnnnnyyyyyyyyyyyynnnnnnnn',
+      'nnnnnnnnyyyyyyyyyyyynnnnnnnn',
+      'nnnnnnnnyyyynnnnyyyynnnnnnnn',
+      'nnnnnnnnyyynnnnnnyyynnnnnnnn',
+      'nnnnnnnyyyynnnnnnyyyynnnnnnn',
+      'nnnnnnnyyynnnnnnnnyyynnnnnnn',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww'
+    ],
+    q: [
+      [{ c: 'y', n: 18 }, { c: 'n', n: 15 }, { c: 'w', n: 20 }, { c: 'n', n: 35 }, { c: 'y', n: 13 }, { c: 'y', n: 18 }, { c: 'w', n: 25, lb: 1 }, { c: 'n', n: 32 }],
+      [{ c: 'n', n: 31 }, { c: 'y', n: 15, lb: 1 }, { c: 'y', n: 35 }, { c: 'n', n: 35 }, { c: 'n', n: 35, lb: 1 }, { c: 'n', n: 19 }, { c: 'n', n: 32, lb: 1 }, { c: 'n', n: 28 }],
+      [{ c: 'n', n: 15 }, { c: 'n', n: 25 }, { c: 'w', n: 17, lb: 1 }, { c: 'w', n: 35 }, { c: 'n', n: 21 }, { c: 'n', n: 35 }, { c: 'n', n: 17 }],
+      [{ c: 'n', n: 35 }, { c: 'n', n: 18, lb: 1 }, { c: 'y', n: 28 }, { c: 'y', n: 34, lb: 1 }, { c: 'n', n: 36 }, { c: 'n', n: 31, lb: 1 }, { c: 'n', n: 31 }]
+    ],
+    h: []
+  },
+  teide: {
+    r: [
+      'pppppppppppppppppppppppppppp',
+      'pppppppppppppppppppppppppppp',
+      'ppppppppppppppppppppppwppppp',
+      'pppppppppppppppppppppppppppp',
+      'ppppwppppppwwwwwwppppppppppp',
+      'ppppppppppwwwwwwwwpppppppppp',
+      'pppppppppwwkkwwkkwwppppppppp',
+      'pppppppppkkkkkkkkkkppppppppp',
+      'pppppppppkkkkkkkkkkyyypppppp',
+      'ppppppppkkkkkkkkkkkkyyyppppp',
+      'ooooooookkkkkkkkkkkkyyyooooo',
+      'oooooookkkkkkkkkkkkkkyyooooo',
+      'oooooookkkkkkkkkkkkkkyyooooo',
+      'ooooookkkkkkkkkkkkkkkkoooooo',
+      'ooooookkkkkkkkkkkkkkkkoooooo',
+      'oooookkkkkkkkkkkkkkkkkkooooo',
+      'pppppkkkkkkkkkkkkkkkkkkppppp',
+      'ppppkkkkkkkkkkkkkkkkkkkkpppp',
+      'ppppkkkkkkkkkkkkkkkkkkkkpppp',
+      'pppkkkkkkkkkkkkkkkkkkkkkkppp',
+      'pppkkkkkkkkkkkkkkkkkkkkkkppp',
+      'wwwkkwwwwkkwwwwkkwwwwkkwwwwp',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+      'wwwwwwwwwwwwwwwwwwwwwwwwwwww'
+    ],
+    q: [
+      [{ c: 'k', n: 19 }, { c: 'k', n: 15, lb: 1 }, { c: 'w', n: 30 }, { c: 'o', n: 35 }, { c: 'p', n: 9 }, { c: 'k', n: 11 }, { c: 'p', n: 28, lb: 1 }, { c: 'p', n: 16 }, { c: 'k', n: 32 }],
+      [{ c: 'k', n: 20 }, { c: 'k', n: 14 }, { c: 'k', n: 14 }, { c: 'p', n: 27 }, { c: 'w', n: 27 }, { c: 'p', n: 36 }, { c: 'p', n: 10 }, { c: 'p', n: 17 }, { c: 'k', n: 12 }],
+      [{ c: 'w', n: 20 }, { c: 'w', n: 33 }, { c: 'k', n: 24 }, { c: 'k', n: 25 }, { c: 'p', n: 32, lb: 1 }, { c: 'k', n: 13 }, { c: 'w', n: 15 }, { c: 'w', n: 29 }, { c: 'p', n: 18 }],
+      [{ c: 'y', n: 13, lb: 1 }, { c: 'k', n: 37 }, { c: 'p', n: 12 }, { c: 'w', n: 27 }, { c: 'o', n: 36 }, { c: 'p', n: 22 }, { c: 'p', n: 28, lb: 1 }, { c: 'w', n: 28 }]
+    ],
+    h: []
+  },
+  avent: {
+    r: [
+      'nnnnnnnnnnnnnnnnnnnnwnnnnnnn',
+      'nnnnnnwnnnnnnnnnnnnnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnnnnnnnnn',
+      'nnwnnnnnnnnyynnnyynnnnnnnnnn',
+      'nnnnnnnnnnnyynnnyynnnnnnnnnn',
+      'nnnnnnyynnnyynnnyynnnyynnnnn',
+      'nnnnnnyynnnyynnnyynnnyynnnnn',
+      'nnnnnnyynnnppnnnwwnnnyynnnnn',
+      'nnnnnnyynnnppnnnwwnnnyynnnnn',
+      'nnnnnnwwnnnppnnnwwnnnwwnnnnn',
+      'nnnnnnwwnnnppnnnwwnnnwwnnnnn',
+      'nnnnnnwwnnnppnwnwwnnnwwnnnnn',
+      'nnnnnnwwnnnppnnnwwnnnwwnnnnn',
+      'nnnnnnwwnnnppnnnwwnnnwwnnnnn',
+      'nnnnnnwwnnnppnwnwwnnnwwnnnnn',
+      'nnnnnnwwnggppgggwwgnnwwnnnnn',
+      'nnnnnnwwgggppgggwwgggwwnnnnn',
+      'nnnnggwwgggppgggwwgggwwgnnnn',
+      'nnngggggggnnnnnnnngggggggnnn',
+      'nnggggggnnnnnnnnnnnnggggggnn',
+      'nngggrrnnnnnnnnnnnnrrgggggnn',
+      'nngggrrgnnnnrrnnnnnrrgggggnn',
+      'nnngggggggnnrrnnnngggggggnnn',
+      'nnnnggggggggggggggggggggnnnn',
+      'nnnnnnggggggggggggggggnnnnnn',
+      'nnnnnnnnnggggggggggnnnnnnnnn',
+      'nnnnnnnnnnnnnnnnnnnnnnnnnnnn'
+    ],
+    q: [
+      [{ c: 'r', n: 12 }, { c: 'n', n: 32 }, { c: 'n', n: 17 }, { c: 'n', n: 12, lb: 1 }, { c: 'n', n: 31 }, { c: 'y', n: 32 }, { c: 'n', n: 7 }, { c: 'g', n: 19 }, { c: 'n', n: 23 }],
+      [{ c: 'n', n: 22 }, { c: 'n', n: 12, lb: 1 }, { c: 'n', n: 35 }, { c: 'n', n: 18 }, { c: 'g', n: 18 }, { c: 'n', n: 22, lb: 1 }, { c: 'n', n: 11 }, { c: 'n', n: 13, lb: 1 }, { c: 'n', n: 34 }],
+      [{ c: 'w', n: 27, lb: 1 }, { c: 'n', n: 30 }, { c: 'n', n: 29, lb: 1 }, { c: 'n', n: 18 }, { c: 'n', n: 23 }, { c: 'n', n: 29 }, { c: 'g', n: 20 }, { c: 'n', n: 8 }, { c: 'n', n: 29 }],
+      [{ c: 'g', n: 17 }, { c: 'g', n: 21 }, { c: 'w', n: 36 }, { c: 'n', n: 14, lb: 1 }, { c: 'n', n: 22 }, { c: 'p', n: 22 }, { c: 'n', n: 34, lb: 1 }, { c: 'g', n: 35 }]
+    ],
+    h: []
+  },
+  fourmi: {
+    r: [
+      'yyyyyyyyyyyyyyyyyyyyyyyyyyyy',
+      'yyyyyyyyyyyyyyyyyyyyyyyyyyyy',
+      'yyyyyyyyyyyyyyyyyyyyyyyyyyyy',
+      'ykyyyyykyyyyyyyyyyyyyyyyyyyy',
+      'ykyyyykkyyykyyyykyyyyyyyyyyy',
+      'yykyyykkyyykyyykkyyyyyyyyyyy',
+      'yykyyykkyyykyyykyyyyyyyyyyyy',
+      'yyykyykykyykyykyyrrrrryyyyyy',
+      'yyykrrkykkykykkrrrrrrrrryyyy',
+      'yyyrrrrrykrkrkyrrrrrrrrrryyy',
+      'yyrrwrrrrrrrrrrrrrrrrrrrryyy',
+      'yyrrrrrrrrrrrrrrrrrrrrrrryyy',
+      'yyrrrrrrrrrrrrrrrrrrrrrrryyy',
+      'yyyrrrrrykrkrkyrrrrrrrrrryyy',
+      'yyyyrrrrkkgkgkkrrrrrrrrryyyy',
+      'yyyyggggkggkggkggrrrrrggyyyy',
+      'yygggggkgggkgggkggggggggggyy',
+      'ggggggkkgggkgggkkggggggggggg',
+      'ggggggkggggkggggkggggggggggg',
+      'gggggggggggggggggggggggggggg',
+      'ggggggggggggggggggggggggyyyy',
+      'gggggggggggggggggggyyyyygggg',
+      'ggggggggggggggyyyyyggggggggg',
+      'ggggggggggyyyygggggggggggggg',
+      'gggggyyyyygggggggggggggggggg',
+      'yyyyyggggggggggggggggggggggg',
+      'gggggggggggggggggggggggggggg',
+      'gggggggggggggggggggggggggggg'
+    ],
+    q: [
+      [{ c: 'g', n: 12 }, { c: 'y', n: 27 }, { c: 'g', n: 23 }, { c: 'y', n: 12 }, { c: 'y', n: 26 }, { c: 'y', n: 35 }, { c: 'r', n: 17, lb: 1 }, { c: 'g', n: 7 }, { c: 'g', n: 21 }, { c: 'g', n: 34 }],
+      [{ c: 'r', n: 18, lb: 1 }, { c: 'g', n: 25 }, { c: 'y', n: 12 }, { c: 'k', n: 10 }, { c: 'g', n: 12 }, { c: 'r', n: 10 }, { c: 'y', n: 11 }, { c: 'g', n: 16 }, { c: 'y', n: 7 }, { c: 'r', n: 26 }],
+      [{ c: 'w', n: 1 }, { c: 'r', n: 10 }, { c: 'g', n: 30 }, { c: 'g', n: 7 }, { c: 'y', n: 12 }, { c: 'g', n: 31 }, { c: 'y', n: 27, lb: 1 }, { c: 'y', n: 14 }, { c: 'y', n: 10 }, { c: 'r', n: 31 }],
+      [{ c: 'k', n: 28 }, { c: 'y', n: 12 }, { c: 'k', n: 17 }, { c: 'g', n: 32 }, { c: 'r', n: 24 }, { c: 'g', n: 24 }, { c: 'y', n: 17, lb: 1 }, { c: 'y', n: 31 }, { c: 'y', n: 32 }, { c: 'g', n: 33 }]
+    ],
+    h: []
+  }
+};
+const CFNOMS = { coeur: 'Un cœur', tasse: 'Le chocolat chaud', cadeau: 'Le cadeau', pizza: 'La pizza', bonhomme: 'Le bonhomme de neige', chat: 'Le chat', teide: 'Le Teide', eiffel: 'La tour Eiffel', avent: 'La couronne de l’Avent', fourmi: 'La fourmi' };
+const cfFaits = () => Object.keys(CFBON).filter(k => (S.cfBon || {})[k]).length;
+function cfMini(k) {
+  const P = CFBON[k].r,
+    C = { r: '#ef3b4f', o: '#ff9a1f', y: '#ffd83a', g: '#3cc35a', b: '#3f8cff', p: '#b05cff', w: '#f3f6fa', k: '#2a2a35', n: '#2b3d8f' };
+  let d = '';
+  P.forEach((r, y) => [...r].forEach((c, x) => C[c] && (d += `<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${C[c]}"/>`)));
+  return `<svg viewBox="0 0 28 28">${d}</svg>`;
+}
+function cfBonus() {
+  const B = S.cfBon || {};
+  popup(
+    `<h3>🐜 Colony Flow · pack du dé du destin</h3><p class="muted">${cfFaits()} / ${Object.keys(CFBON).length} réussis · pour le plaisir, du plus facile au plus dur</p><div class="pcbon">${Object.keys(CFBON)
+      .map((k, i) => `<button class="${B[k] ? 'ok' : ''}" onclick="cfBonJoue('${k}')">${B[k] ? cfMini(k) : `<b>${i + 1}</b>`}<small>${B[k] ? CFNOMS[k] : '???'}</small></button>`)
+      .join('')}</div><button class="alt" onclick="closePop()">Fermer</button>`
+  );
+}
+function cfBonJoue(k) {
+  closePop();
+  window.CFNIV = k;
+  launch(2, 1);
+}
+function cfBonGagne(k) {
+  S.cfBon = S.cfBon || {};
+  S.cfBon[k] = 1;
+  save();
+  window.PCMSG = `Niveau bonus réussi : ${CFNOMS[k]} ! 🎉 · ${cfFaits()} / ${Object.keys(CFBON).length} 🐜`;
+  try {
+    slog('🐜', `Colony Flow bonus « ${k} » réussi (${cfFaits()} / ${Object.keys(CFBON).length})`);
+  } catch (_) {}
+}

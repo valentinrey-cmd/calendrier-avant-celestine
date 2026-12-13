@@ -1,6 +1,6 @@
 /* ---------- Roue de la chance ---------- */
 function wheel() {
-  if (!feat(7) || wheelEnd() || S.wheel == dayKey()) return;
+  if (!feat(7) || wheelEnd() || (S.wheel == dayKey() && !(S.roueBonus > 0))) return; // S.roueBonus : tours gratuits du dé du destin
   const n = WHEEL.length,
     cols = ['#7a1f33', '#d9b45f', '#1c5240', '#b0456e'];
   const bg = `conic-gradient(${WHEEL.map((_, i) => `${cols[i % 4]} ${(i * 360) / n}deg ${((i + 1) * 360) / n}deg`).join(',')})`;
@@ -12,6 +12,7 @@ function spin() {
   const n = WHEEL.length,
     k = Math.floor(Math.random() * n),
     w = $('#wh');
+  if (S.wheel == dayKey() && S.roueBonus > 0) S.roueBonus--; // un tour gratuit du dé du destin
   S.wheel = dayKey();
   save();
   EV('wheel');

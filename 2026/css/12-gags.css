@@ -1210,87 +1210,107 @@ body.playing #evflk {
     transform: scaleY(0.1);
   }
 }
-/* 🎲 le dé du destin : un vrai dé à points qui roule, puis le résultat */
-.evde {
-  width: 92px;
-  height: 92px;
-  margin: 14px auto 10px;
-  padding: 10px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #ffffff, #e6e9f2);
-  box-shadow:
-    inset 0 -6px 0 #c9cfdd,
-    inset 0 2px 0 #fff,
-    0 10px 20px #1d145040;
-  transition: box-shadow 0.3s;
+/* 🎲 le dé du destin : un dé à 20 faces qui roule, la liste des 20 faces (bonus en vert, pièges en rouge), puis le résultat */
+.evd20 {
+  width: 84px;
+  height: 84px;
+  margin: 10px auto 8px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background:
+    linear-gradient(150deg, transparent 49%, #ffffff55 50%, transparent 51%),
+    linear-gradient(30deg, transparent 49%, #00000022 50%, transparent 51%),
+    linear-gradient(160deg, #6f8dff, #3a2fa8 60%, #241a70);
+  color: #fff;
+  font: 900 1.9rem/1 system-ui;
+  text-shadow: 0 2px 0 #0006;
 }
-.evde.roule {
-  animation: evroule 0.35s linear infinite;
+.evd20.roule {
+  animation: evroule 0.32s linear infinite;
 }
 @keyframes evroule {
   25% {
-    transform: rotate(14deg) translateY(-6px);
+    transform: rotate(16deg) translateY(-6px);
   }
   75% {
-    transform: rotate(-14deg) translateY(-3px);
+    transform: rotate(-16deg) translateY(-3px);
   }
 }
-.evde.eok {
-  box-shadow:
-    inset 0 -6px 0 #c9cfdd,
-    0 0 0 4px #3fd77d,
-    0 10px 24px #3fd77d66;
+.evd20.eok {
+  background: linear-gradient(160deg, #6fe39a, #1f9a52 60%, #0f5c30);
 }
-.evde.piege {
-  box-shadow:
-    inset 0 -6px 0 #c9cfdd,
-    0 0 0 4px #ff4d6a,
-    0 10px 24px #ff4d6a66;
+.evd20.piege {
+  background: linear-gradient(160deg, #ff8197, #c8203a 60%, #7a1022);
 }
-.evdf {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-  place-items: center;
+.evdls {
+  max-height: 42vh;
+  overflow-y: auto;
+  margin: 4px -4px 10px;
+  padding: 0 4px;
+  text-align: left;
+  -webkit-overflow-scrolling: touch;
 }
-.evdf i {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
+.evdls h4 {
+  margin: 10px 0 5px;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
-.evdf i.on {
-  background: radial-gradient(circle at 35% 35%, #4a4f63, #14162a);
-  box-shadow: inset 0 1px 1px #0008;
+.evdls h4.eok {
+  color: #1f9a52;
 }
-.evdel {
+.evdls h4.pg {
+  color: #c8203a;
+}
+.evdl {
   display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin: 4px 0 10px;
-}
-.evdel span {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 4px;
+  padding: 5px 9px;
   border-radius: 10px;
-  font-size: 1.1rem;
-  background: #3fd77d26;
-  box-shadow: inset 0 0 0 1.5px #3fd77d88;
+  background: #3fd77d1a;
+  box-shadow: inset 0 0 0 1.5px #3fd77d55;
   transition:
-    transform 0.25s,
-    opacity 0.25s;
+    transform 0.15s,
+    opacity 0.25s,
+    background 0.15s;
 }
-.evdel span.pg {
-  background: #ff4d6a1f;
-  box-shadow: inset 0 0 0 1.5px #ff4d6a88;
+.evdl.pg {
+  background: #ff4d6a14;
+  box-shadow: inset 0 0 0 1.5px #ff4d6a55;
 }
-.evdel span.sel {
-  transform: scale(1.25);
+.evdl > span {
+  font-size: 1.25rem;
+  width: 1.6em;
+  text-align: center;
 }
-.evdel:has(.sel) span:not(.sel) {
+.evdl b {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+.evdl small {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  opacity: 0.75;
+}
+.evdl.lum {
+  transform: scale(1.03);
+  background: #ffd23f55;
+  box-shadow: inset 0 0 0 2px #ffb000;
+}
+.evdls:has(.sel) .evdl:not(.sel) {
   opacity: 0.35;
+}
+.evdl.sel {
+  transform: scale(1.04);
+  box-shadow: inset 0 0 0 2.5px #3fd77d;
+}
+.evdl.pg.sel {
+  box-shadow: inset 0 0 0 2.5px #ff4d6a;
 }
 .evres {
   display: flex;
@@ -1325,6 +1345,139 @@ body.playing #evflk {
 .evres b {
   display: block;
   line-height: 1.3;
+}
+.evres em {
+  display: block;
+  font-size: 0.82rem;
+  font-style: normal;
+  opacity: 0.8;
+}
+/* 🎟️ le bon offert par le dé : la liste des bons au choix */
+.evbons {
+  display: grid;
+  gap: 6px;
+  max-height: 55vh;
+  overflow-y: auto;
+  margin: 8px 0 10px;
+  text-align: left;
+}
+.evbons button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  text-align: left;
+}
+.evbons button span {
+  font-size: 1.3rem;
+}
+/* 🔐 la boutique cadenassée : l'écran du cadenas et les chiffres cachés dans les onglets */
+.evcad-cad {
+  font-size: 3.4rem;
+  line-height: 1;
+  margin: 6px 0;
+}
+.evcad.non {
+  animation: evcadnon 0.4s;
+}
+@keyframes evcadnon {
+  25% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+.evcad-in {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.evcad-in input {
+  width: 46px;
+  height: 56px;
+  text-align: center;
+  font: 900 1.6rem/1 system-ui;
+  border-radius: 12px;
+}
+.evcad-d {
+  position: absolute;
+  z-index: 3;
+  font: 700 11px/1 Georgia, serif;
+  font-style: normal;
+  opacity: 0.32;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+.evcad-d small {
+  display: block;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+.evcad-d.vu {
+  opacity: 1;
+  transform: scale(2.2);
+  color: #ffd23f;
+}
+/* 🦶 le bandeau des pieds, tant qu'elle n'a pas dit « c'est fait » */
+#evpieds {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #ff4d6a33, #ffb00022);
+  box-shadow: inset 0 0 0 1.5px #ff4d6a88;
+}
+#evpieds span {
+  font-size: 1.6rem;
+}
+#evpieds b {
+  flex: 1;
+  line-height: 1.25;
+}
+#evpieds button {
+  margin: 0;
+}
+/* 🤡 Valentin prend le contrôle : sa tête qui flotte, son titre */
+#evvalf {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+#evvalf img {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px #ffd23f;
+  left: calc(var(--i) * 16% + 2%);
+  top: 100%;
+  animation: evvalmonte calc(9s + var(--i) * 1.3s) linear infinite;
+  animation-delay: calc(var(--i) * -2.1s);
+}
+@keyframes evvalmonte {
+  from {
+    transform: translateY(0) rotate(-20deg);
+  }
+  to {
+    transform: translateY(-115vh) rotate(380deg);
+  }
+}
+.evvalt {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+  color: #ffd23f;
 }
 /* 🎄 le chalet du Marché de Noël (toit en bois enneigé, guirlande) et ses articles « édition limitée » */
 .evchalet {

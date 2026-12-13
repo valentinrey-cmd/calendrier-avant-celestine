@@ -137,6 +137,8 @@ function mState(M) {
   if (m.job) return m.job.end <= t ? 'done' : 'run';
   return 'idle';
 }
+// dé du destin, labo en turbo (js/evenements.js) : réparations gratuites aujourd'hui
+const repCost = M => (typeof evTurbo == 'function' && evTurbo() ? 0 : M.cost);
 const rtime = (M, it) => Math.round((it == 'conv' ? CONV.t : RCP[it].t) * MN);
 const crate = () => [5, 5, 7, 10][LBM('conv').lv || 1];
 const jetVal = () => [10, 10, 25, 50][Math.max(1, LBM('jeton').lv || 1)];
@@ -254,7 +256,7 @@ function mCard(M) {
   let b = '';
   const strike = s == 'idle' && M.id != 'secret' && [...(dayKey() + M.id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 9 == 0;
   if (s == 'broken')
-    b = `<button class="sm" onclick="event.stopPropagation();repair('${M.id}')" ${S.scr < M.cost ? 'disabled' : ''}>${M.cost ? `🔧 ${M.cost} 🔩` : M.id == 'secret' ? (puzOk() ? '📜 Insérer la fiche' : '🧩 Fiche manquante') : 'Allumer'}</button>`;
+    b = `<button class="sm" onclick="event.stopPropagation();repair('${M.id}')" ${S.scr < repCost(M) ? 'disabled' : ''}>${repCost(M) ? `🔧 ${repCost(M)} 🔩` : M.id == 'secret' ? (puzOk() ? '📜 Insérer la fiche' : '🧩 Fiche manquante') : 'Allumer'}</button>`;
   else if (s == 'done') b = `<button class="sm glow" onclick="event.stopPropagation();collect('${M.id}')">Récupérer</button>`;
   else if (s == 'idle' && !allMade(M))
     b = `<button class="sm" onclick="event.stopPropagation();mOpen('${M.id}')">${M.conv ? 'Convertir' : 'Produire'}</button>`;
@@ -284,7 +286,7 @@ function mPanel(id) {
       ? `<div class="msec"><div class="mbig">📜</div><p>Le fax attend ton formulaire d’accusation. Glisse-le dedans !</p><button class="big" onclick="repair('secret')">📜 Faxer le formulaire</button></div>`
       : `<div class="msec"><div class="mbig">🧩</div><p>Le fax ne peut rien envoyer : le formulaire d’accusation a été broyé par Gérald.</p><p class="muted">Recolle les 24 morceaux dans l’onglet Puzzle.</p><button class="big" onclick="closePop();curM=null;go('puz')">🧩 Aller au puzzle</button></div>`;
   else if (s == 'broken')
-    h += `<div class="msec"><div class="mbig">🔧</div><p>Cette machine est hors service.${M.rep ? `<br>Réparation : <b>${M.rep} h</b>` : ''}</p><button class="big" ${S.scr < M.cost ? 'disabled' : ''} onclick="repair('${id}')">${M.cost ? `Réparer · ${M.cost} 🔩` : 'Allumer la machine'}</button>${S.scr < M.cost ? `<p class="why">Il te manque ${M.cost - S.scr} 🔩</p>` : ''}</div>`;
+    h += `<div class="msec"><div class="mbig">🔧</div><p>Cette machine est hors service.${M.rep ? `<br>Réparation : <b>${M.rep} h</b>` : ''}</p><button class="big" ${S.scr < repCost(M) ? 'disabled' : ''} onclick="repair('${id}')">${M.cost ? (repCost(M) ? `Réparer · ${repCost(M)} 🔩` : 'Réparer · gratuit aujourd’hui 🔧') : 'Allumer la machine'}</button>${S.scr < repCost(M) ? `<p class="why">Il te manque ${repCost(M) - S.scr} 🔩</p>` : ''}</div>`;
   else if (s == 'rep' || s == 'run') {
     const g = gemCost(sp[1] - t);
     h += `<div class="msec"><p class="mlbl">${s == 'rep' ? '🔧 Réparation en cours' : `Fabrication : <b>${itm(m.job.it).ic} ${esc(itm(m.job.it).n)}</b>`}</p><p class="muted" style="margin:-4px 0 6px;font-size:.85rem"><i>${esc(pick(JK.lab))}</i></p><div class="mtime cd" data-e="${sp[1]}">${fmtT(sp[1] - t)}</div>${bar(sp[0], sp[1])}
@@ -376,7 +378,7 @@ function labRefresh() {
 function repair(id) {
   const M = MOF(id),
     m = LBM(id);
-  if (m.lv || S.scr < M.cost || mState(M) == 'lock') return;
+  if (m.lv || S.scr < repCost(M) || mState(M) == 'lock') return;
   if (id == 'secret' && !puzOk()) {
     try {
       SFX('bad');
@@ -384,7 +386,7 @@ function repair(id) {
     toast('📜 Il manque le formulaire : recolle les 24 morceaux dans l’onglet 🧩 Puzzle');
     return;
   }
-  S.scr -= M.cost;
+  S.scr -= repCost(M);
   m.lv = 1;
   m.repS = Date.now();
   m.rep = Date.now() + M.rep * HR;

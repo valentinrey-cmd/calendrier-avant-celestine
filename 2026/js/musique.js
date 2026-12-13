@@ -138,6 +138,13 @@ const MUS = (() => {
       o2: 1,
       n: 'A3:.75 C#4:.25 E4:.5 F#4:.5 E4:1 R:.5 A3:.5 C#4:.75 E4:.25 A4:.5 G#4:.5 F#4:.5 E4:1.5 R:.5 E4:.5 F#4:.75 E4:.25 D4:.5 C#4:.5 B3:1 E4:1 A3:.75 C#4:.25 E4:.5 A4:.5 B4:1 C#5:.5 R:.5 D5:.5 C#5:.5 B4:.5 G#4:.5 A4:.5 B4:.5 A4:1.5 E5:.5 A5:1 R:1'
     },
+    // le kazoo du dé du destin (js/evenements.js, evKazoo()) : « Vive le vent » (air traditionnel), son nasillard qui tremble (kz)
+    kazoo: {
+      bpm: 132,
+      w: 'sawtooth',
+      kz: 1,
+      n: 'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4 R:2'
+    },
     rest: {
       bpm: 132,
       w: 'triangle',
@@ -233,7 +240,21 @@ const MUS = (() => {
           g.gain.setValueAtTime(0.0001, tt);
           g.gain.exponentialRampToValueAtTime(0.5, tt + 0.02);
           g.gain.exponentialRampToValueAtTime(0.0001, tt + Math.max(0.08, dur * 0.92));
-          o.connect(g).connect(out);
+          if (sg.kz) {
+            // kazoo : un filtre nasillard et une note qui tremble
+            const bp = A.createBiquadFilter(),
+              l = A.createOscillator(),
+              lg = A.createGain();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1150;
+            bp.Q.value = 1.3;
+            l.frequency.value = 6.5;
+            lg.gain.value = f * 0.03;
+            l.connect(lg).connect(o.frequency);
+            l.start(tt);
+            l.stop(tt + dur + 0.05);
+            o.connect(g).connect(bp).connect(out);
+          } else o.connect(g).connect(out);
           o.start(tt);
           o.stop(tt + dur + 0.05);
           if (sg.o2) {
@@ -279,7 +300,8 @@ const MUS = (() => {
     play,
     stop,
     day: d => play(BY[d] || 'enquete'),
-    fond: () => (typeof S != 'undefined' && S.vbDone ? 'fete' : 'noir'), // la musique du calendrier : festive une fois le jeu fini
+    // la musique du calendrier : festive une fois le jeu fini, au kazoo le jour où le dé du destin l'a décidé
+    fond: () => (typeof evKazoo == 'function' && evKazoo() ? 'kazoo' : typeof S != 'undefined' && S.vbDone ? 'fete' : 'noir'),
     get cur() {
       return cur;
     },

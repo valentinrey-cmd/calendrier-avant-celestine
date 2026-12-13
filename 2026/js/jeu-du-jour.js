@@ -59,8 +59,15 @@ function startBox(d, msg) {
   $('#tmr').textContent = '';
   $('#lives').textContent = st.done && !st.lost ? '' : 'Essais : ' + '❤️'.repeat(max - f) + '🖤'.repeat(f);
   let h = msg ? `<p style="font-size:1.1rem">${msg}</p>` : '';
+  // packs de niveaux du dé du destin (js/evenements.js) : visibles même si le jour n'est pas encore réussi
+  const pack =
+    d == 2 && S.deGain && S.deGain.colony
+      ? `<button onclick="cfBonus()">🐜 Pack du dé : niveaux bonus (${cfFaits()} / ${Object.keys(CFBON).length})</button>`
+      : d == 10 && S.deGain && S.deGain.picross && !(st.done && !st.lost)
+        ? `<button onclick="pcBonus()">🧩 Niveaux bonus (${pcFaits()} / ${pcListe().length})</button>`
+        : '';
   if (st.done && !st.lost)
-    h += `<p><span class="ribbon">✅ Réussi : ${st.score} ⭐</span></p>${bossBtn(d)}${d == 10 ? `<button onclick="pcBonus()">🧩 Niveaux bonus (${pcFaits()} / ${PCBON.length})</button>` : ''}<button class="alt" onclick="launch(${d},1)">${vLoad(d, 1) ? '▶ Reprendre ma partie (entraînement)' : 'Rejouer pour le plaisir'}</button>`;
+    h += `<p><span class="ribbon">✅ Réussi : ${st.score} ⭐</span></p>${bossBtn(d)}${d == 10 ? `<button onclick="pcBonus()">🧩 Niveaux bonus (${pcFaits()} / ${pcListe().length})</button>` : ''}${pack}<button class="alt" onclick="launch(${d},1)">${vLoad(d, 1) ? '▶ Reprendre ma partie (entraînement)' : 'Rejouer pour le plaisir'}</button>`;
   else if (st.lost)
     h += `<p>Plus d'essais pour ce jeu… 😢</p>${S.inv.joker > 0 ? `<button onclick="useJoker(${d})">🃏 Utiliser un joker : un essai de plus (${S.inv.joker})</button>` : '<p class="muted">Un 🃏 Joker (fabriqué au labo) donne un essai de plus.</p>'}<button class="alt" onclick="launch(${d},1)">${st.lost && !st.late ? 'Retenter (+5 ⭐ si tu réussis)' : "S'entraîner"}</button>`;
   else {
@@ -73,6 +80,7 @@ function startBox(d, msg) {
   }
   // boss ouvert à distance par Valentin (suivi) même si le mini-jeu n'est pas réussi
   if (!(st.done && !st.lost) && (S.bossOk || {})[d]) h += bossBtn(d);
+  if (!(st.done && !st.lost)) h += pack;
   $('#gmsg').innerHTML = h + bossDev(d);
 }
 let lockY = 0;
