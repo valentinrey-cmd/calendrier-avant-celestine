@@ -2,7 +2,7 @@
 window.TRADUCTIONS_EN = {
   'Tenerife': 'Tenerife',
   'La plante du premier message': 'The plant from our first message',
-  'La pluie de pizzas (nos 1 an)': 'Pizza rain (our 1st anniversary)',
+  'Notre pizza des 1 an': 'Our 1st-anniversary pizza',
   'Paris avec « Mario »': 'Paris with “Mario”',
   'Nos chaussettes brodées': 'Our embroidered stockings',
   'Relie les points': 'Connect the dots',

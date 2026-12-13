@@ -1511,7 +1511,7 @@ const SHOP = [
   { id: 'mcten', ic: '🌋', n: 'Tenerife', d: 'Ton calendrier part à Tenerife : coucher de soleil sur le Teide au-dessus de la mer de nuages, ciel étoilé, un parapente qui passe… et les cases en roche volcanique, en mer turquoise et tamponnées de nos activités.', p: 100, k: 'own', marche: 1 },
   { id: 'mcplante', ic: '🪴', n: 'La plante du premier message', d: 'Grâce à elle, tu es tombée sous mon charme. Elle grimpe autour de ton calendrier : deux feuilles de plus à chaque jour réussi… et une fleur le 24.', p: 75, k: 'own', marche: 1 },
   { id: 'mcchaus', ic: '🧦', n: 'Nos chaussettes brodées', d: 'Deux chaussettes « C » et « V » accrochées en haut de ton écran, côte à côte.', p: 50, k: 'own', marche: 1 },
-  { id: 'mcpizza', ic: '🍕', n: 'La pluie de pizzas (nos 1 an)', d: 'Un an déjà… et nos propres pizzas ! Chaque fois que tu ouvres une case, il pleut des pizzas sur ton calendrier.', p: 75, k: 'own', marche: 1 },
+  { id: 'mcpizza', ic: '🍕', n: 'Notre pizza des 1 an', d: 'Un an déjà… et nos propres pizzas ! Chaque fois que tu ouvres une case, on prépare ensemble une étape de notre pizza des 1 an, de la pâte jusqu’au toast.', p: 75, k: 'own', marche: 1 },
   { id: 'mcmario', ic: '👨', n: 'Paris avec « Mario »', d: 'Pour mes parents, je suis parti à Paris avec mon pote Mario. Ton calendrier devient le calendrier de Mario (béret et moustache compris). Touche le titre : il parle, avec l’accent.', p: 60, k: 'own', marche: 1 }
 ];
 const WHEEL = [2, 5, 8, 10, 15, 25, 'hint', 'joker', 's15', 's30', 'gem'];

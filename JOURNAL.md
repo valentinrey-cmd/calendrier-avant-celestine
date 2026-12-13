@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-13 · « Notre pizza des 1 an » remplace la pluie de pizzas (version 1797170299)
+
+- La bibliothèque des 7 spectacles (pluie, tornade, roue…) est supprimée. À la place, à chaque case ouverte, une petite scène d'environ 7 s s'affiche au milieu de l'écran assombri, dans un cadre « notre cuisine » : carrelage crème, plan de travail en bois, planche farinée. On y prépare notre pizza des 1 an, une étape par case et dans l'ordre :
+  1. la pâte (le rouleau l'étale, nuages de farine) ;
+  2. la sauce tomate (la louche tourne en spirale) ;
+  3. la mozzarella (les morceaux tombent et s'écrasent) ;
+  4. un cœur de pepperoni, plus le basilic ;
+  5. au four (four à pizza en briques, flammes ; la pizza ressort dorée et fumante) ;
+  6. la première part (elle se soulève avec ses fils de fromage) ;
+  7. le toast des 1 an (deux parts trinquent, des cœurs s'envolent, « Buon anniversario, amore ❤️ »).
+- Ensuite, on recommence. La légende du cadre est en lettres foncées sur fond crème, donc bien lisible. Tout va lentement, et un toucher ferme la scène. L'étape suivante est gardée dans `S.mcPzE`. L'aperçu du menu triche fait défiler les étapes sans rien enregistrer.
+- L'article de la boutique s'appelle maintenant « Notre pizza des 1 an », avec une nouvelle description.
+- Fichiers : `2026/js/evenements.js` (`MCPZD`, `MCPZE`, `MCPZSC`, `mcPizzaEtat`, `mcCouche`, `mcAnim`, `mcPizza`), `2026/css/12-gags.css` (`.mc-pz…`), `2026/js/jours.js`, `2026/js/calendrier.js`, `2026/js/admin.js`, `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · La pluie de pizzas devient une bibliothèque de 7 spectacles (version 1797169934)
 
 - Déco « La pluie de pizzas (nos 1 an) » refaite entièrement. L'ancienne pluie et la pizza « SPLAT ! » sont supprimées, avec leur code et leurs styles. À chaque case ouverte, un spectacle est tiré au hasard, jamais deux fois le même de suite :

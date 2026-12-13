@@ -43,7 +43,7 @@ function demGo() {
   }, 350);
 }
 // triche : revoir l'ouverture des cases. Sur cet appareil seulement (avent_casesanim, hors de la sauvegarde) : les 24 cases
-// redeviennent fermées à l'écran et chaque toucher rejoue l'animation d'ouverture (et la pluie de pizzas), sans rien changer
+// redeviennent fermées à l'écran et chaque toucher rejoue l'animation d'ouverture (et la pizza des 1 an), sans rien changer
 // à la partie (ni case ouverte, ni étoiles, ni suivi). Utilisé par calView() et tapDay() (js/calendrier.js).
 const casesAnim = () => {
   try {

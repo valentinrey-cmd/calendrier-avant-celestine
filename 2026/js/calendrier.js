@@ -90,7 +90,7 @@ function tapDay(d) {
     SFX('open');
     const D = DAYS[d];
     return openAnim(d, () => {
-      if (typeof mcPizza == 'function') mcPizza();
+      if (typeof mcPizza == 'function') mcPizza(1);
       popup(
         `<h2>Jour ${d}</h2><p class="muted">🎬 Aperçu de l’ouverture (rien n’a changé dans la partie)</p><div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p><b>${esc(D.t)}</b></p><button onclick="closePop()">Fermer</button>`
       );
@@ -130,7 +130,7 @@ function tapDay(d) {
   ding();
   calView();
   openAnim(d, () => {
-    if (typeof mcPizza == 'function') mcPizza(); // 🍕 déco du Marché de Noël « La pluie de pizzas »
+    if (typeof mcPizza == 'function') mcPizza(); // 🍕 déco du Marché de Noël « Notre pizza des 1 an »
     popup(
       `<h2>Jour ${d}</h2>${D.ev ? `<div class="ribbon">${D.ev} Événement spécial</div>` : ''}<div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p>Nouveau morceau de l'image découvert !<br><b>${esc(D.t)}</b></p><button onclick="go('day',${d})">Jouer au jeu du jour</button><button class="alt" onclick="closePop()">Plus tard</button>`
     );
