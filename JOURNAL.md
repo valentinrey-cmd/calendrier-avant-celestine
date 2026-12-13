@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-13 · Pizza des 1 an : confettis en garniture, prix baissé à 50 ⭐ (version 1797171291)
+
+- Avec la déco, les confettis de victoire deviennent de la garniture qui retombe (pepperoni, basilic, fromage râpé, olives) et un petit nuage de farine qui flotte puis s'efface. Chaque garniture est dessinée une seule fois.
+- Le prix passe de 75 à 50 ⭐, comme demandé : c'est une petite déco. La description de la boutique parle maintenant des confettis.
+- Fichiers : `2026/js/neige-confettis.js` (`CFPZ`, `confetti()`, `loop()`), `2026/js/jours.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Pizza des 1 an : la roue devient notre pizza, les flammes deviennent le four (version 1797171142)
 
 - La scène de la pizza qui s'affichait à chaque case est supprimée, avec son code, ses styles et ses appels dans le calendrier. La déco transforme maintenant ce qui existe déjà :
