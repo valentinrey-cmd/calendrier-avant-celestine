@@ -2,10 +2,13 @@
 function wheel() {
   if (!feat(7) || wheelEnd() || (S.wheel == dayKey() && !(S.roueBonus > 0))) return; // S.roueBonus : tours gratuits du dé du destin
   const n = WHEEL.length,
+    pz = typeof mcOn == 'function' && mcOn('mcpizza'), // 🍕 déco « Notre pizza des 1 an » : la roue est une pizza (js/evenements.js)
     cols = ['#7a1f33', '#d9b45f', '#1c5240', '#b0456e'];
   const bg = `conic-gradient(${WHEEL.map((_, i) => `${cols[i % 4]} ${(i * 360) / n}deg ${((i + 1) * 360) / n}deg`).join(',')})`;
   popup(
-    `<h2>Roue de la chance</h2><div class="pin"></div><div class="wheel" id="wh" style="background:${bg}">${WHEEL.map((w, i) => `<span style="transform:rotate(${(i * 360) / n + 360 / n / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><button id="spin" onclick="spin()">Tourner !</button>`
+    `<h2>Roue de la chance</h2>${
+      pz ? `<div class="pin mcpz">${MCROULETTE}</div><div class="wheel mcpz" id="wh">${mcRouePizza(n)}` : `<div class="pin"></div><div class="wheel" id="wh" style="background:${bg}">`
+    }${WHEEL.map((w, i) => `<span style="transform:rotate(${(i * 360) / n + 360 / n / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><button id="spin" onclick="spin()">Tourner !</button>`
   );
 }
 function spin() {
@@ -21,6 +24,7 @@ function spin() {
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(
     () => {
+      if (typeof mcRoueGagne == 'function') mcRoueGagne(k); // 🍕 la part gagnée se soulève (si la roue est une pizza)
       const r = WHEEL[k],
         bo = typeof r == 'number' && typeof evCasinoBonus == 'function' ? evCasinoBonus(r) : 0; // Happy Hour
       if (r === Math.min(...WHEEL.filter(v => typeof v == 'number')))

@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-13 · Pizza des 1 an : la roue devient notre pizza, les flammes deviennent le four (version 1797171142)
+
+- La scène de la pizza qui s'affichait à chaque case est supprimée, avec son code, ses styles et ses appels dans le calendrier. La déco transforme maintenant ce qui existe déjà :
+  - **La roue de la chance devient notre pizza.** Chaque case de la roue est une part avec sa garniture : pepperoni, champignons, olives, basilic, jambon-ananas. Les gains sont écrits sur des étiquettes foncées lisibles. L'aiguille devient une roulette à pizza. Quand la roue s'arrête, la part gagnée se soulève de la pizza.
+  - **Les flammes deviennent le four à pizza.** À la place de « 🔥 n flammes », un petit four en briques affiche sa température : 60 °C + 30 °C par jour d'affilée, jusqu'à 450 °C, et ses flammes grandissent avec la série. Sans série, on lit « Four éteint ». Un toucher dit combien de jours d'affilée.
+- Description de l'article mise à jour dans la boutique. Attention : la classe `pz` était déjà prise par les pièces du puzzle, donc la roue utilise `mcpz`.
+- Fichiers : `2026/js/evenements.js` (`mcRouePizza`, `MCROULETTE`, `mcRoueGagne`, `mcFour`), `2026/js/roue-casino.js` (`wheel`, `spin`), `2026/js/calendrier.js` (`calView`, `tapDay`), `2026/js/admin.js`, `2026/js/jours.js`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · « Notre pizza des 1 an » remplace la pluie de pizzas (version 1797170299)
 
 - La bibliothèque des 7 spectacles (pluie, tornade, roue…) est supprimée. À la place, à chaque case ouverte, une petite scène d'environ 7 s s'affiche au milieu de l'écran assombri, dans un cadre « notre cuisine » : carrelage crème, plan de travail en bois, planche farinée. On y prépare notre pizza des 1 an, une étape par case et dans l'ordre :

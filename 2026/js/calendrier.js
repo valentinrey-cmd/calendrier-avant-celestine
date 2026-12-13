@@ -37,7 +37,7 @@ function calView() {
     n = S.opened.length,
     dn = Object.values(S.days).filter(x => x.done && !x.lost).length;
   app.innerHTML = `<h1 class="calh">Calendrier de l'Avent<button class="infob" onclick="calHelp()" aria-label="Les règles">i</button></h1>${S.vbDone ? '<div class="fintw"><span class="fintg">🏆 TERMINÉ</span></div>' : ''}
- <div class="panel"><div class="row" style="justify-content:space-between;margin:0"><span>📅 ${n}/24 cases</span><span>✅ ${dn} jeux réussis</span><span>🔥 ${flames()} flamme${flames() > 1 ? 's' : ''}</span></div><div class="bar"><i style="width:${(n / 24) * 100}%"></i></div>
+ <div class="panel"><div class="row" style="justify-content:space-between;margin:0"><span>📅 ${n}/24 cases</span><span>✅ ${dn} jeux réussis</span><span>${typeof mcOn == 'function' && mcOn('mcpizza') ? mcFour(flames()) : `🔥 ${flames()} flamme${flames() > 1 ? 's' : ''}`}</span></div><div class="bar"><i style="width:${(n / 24) * 100}%"></i></div>
  ${u == 0 ? `<p class="center muted" style="margin:4px 0">Les cases s'ouvrent à partir du 1er décembre, à minuit. Patience… 🎅</p>` : ''}</div>${finHTML()}${(S.story || {}).pro ? `<p class="center" style="margin:4px 0 10px"><button class="alt sm" onclick="enqOpen()">🕵️ Carnet d’enquête · ${CLUES.filter(clueOn).length}/${CLUES.length} indices</button></p>` : ''}
  ${feat(7) ? (wheelEnd() ? `<div class="row"><button disabled>🎡 La roue est terminée : joyeux Noël 🎄</button></div>` : `<div class="row"><button onclick="wheel()" ${S.wheel == dayKey() && !(S.roueBonus > 0) ? 'disabled' : ''}>🎡 Roue de la chance${S.roueBonus > 0 ? ` · ${S.roueBonus} tour${S.roueBonus > 1 ? 's' : ''} gratuit${S.roueBonus > 1 ? 's' : ''} 🎲` : S.wheel == dayKey() ? ' : reviens demain' : ''}</button></div>`) : ''}
  <div class="cal">${Array.from({ length: 24 }, (_, i) => {
@@ -90,7 +90,6 @@ function tapDay(d) {
     SFX('open');
     const D = DAYS[d];
     return openAnim(d, () => {
-      if (typeof mcPizza == 'function') mcPizza(1);
       popup(
         `<h2>Jour ${d}</h2><p class="muted">🎬 Aperçu de l’ouverture (rien n’a changé dans la partie)</p><div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p><b>${esc(D.t)}</b></p><button onclick="closePop()">Fermer</button>`
       );
@@ -130,7 +129,6 @@ function tapDay(d) {
   ding();
   calView();
   openAnim(d, () => {
-    if (typeof mcPizza == 'function') mcPizza(); // 🍕 déco du Marché de Noël « Notre pizza des 1 an »
     popup(
       `<h2>Jour ${d}</h2>${D.ev ? `<div class="ribbon">${D.ev} Événement spécial</div>` : ''}<div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p>Nouveau morceau de l'image découvert !<br><b>${esc(D.t)}</b></p><button onclick="go('day',${d})">Jouer au jeu du jour</button><button class="alt" onclick="closePop()">Plus tard</button>`
     );
