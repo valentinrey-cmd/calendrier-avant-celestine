@@ -3067,33 +3067,6 @@ html.mcten .panel {
     transform: translate(440px, 330px) rotate(-4deg);
   }
 }
-/* 🌋 Tenerife : les cases (roche volcanique, mer turquoise, tampons des activités) */
-html.mcten .day.lock {
-  background:
-    radial-gradient(circle at 30% 70%, #ff6a2a33 0 8%, transparent 9%),
-    linear-gradient(115deg, transparent 46%, #ff7a2a88 48%, #ffb04a66 49%, transparent 51%),
-    linear-gradient(160deg, #3a2a34, #1e141c);
-  border-color: #5a3a3a;
-}
-html.mcten .day.ok {
-  background:
-    repeating-radial-gradient(circle at 50% 120%, transparent 0 9px, #ffffff1c 10px 12px),
-    linear-gradient(170deg, #3fd0e0, #1a8aa8 60%, #0d5a7a);
-  border-color: #bdf3ff;
-}
-html.mcten .day.done::after {
-  content: '';
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 30%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--mt) center / 70% no-repeat, #fff3e2;
-  box-shadow: 0 0 0 2px #c2507a, 0 2px 4px #0005;
-  transform: rotate(-12deg);
-  pointer-events: none;
-}
 /* 🪴 la plante qui grimpe autour de la grille */
 html.mcplante .cal {
   position: relative;
@@ -3108,68 +3081,10 @@ html.mcplante .cal {
 html:not(.mcplante) .mc-pl {
   display: none;
 }
-.mc-tg {
-  position: absolute;
-  background: linear-gradient(90deg, #2f6e3a, #4aa35c);
-  border-radius: 3px;
-  transition: height 1s, width 1s;
-}
-.mc-tg1 {
-  left: 0;
-  bottom: 0;
-  width: 4px;
-}
-.mc-tg2 {
-  left: 0;
-  top: 0;
-  height: 4px;
-}
-.mc-f {
-  position: absolute;
-  width: 16px;
-  height: 9px;
-  margin: -4px 0 0 -2px;
-  border-radius: 0 100% 0 100%;
-  background: linear-gradient(135deg, #7fc46a, #2f7a3f);
-  transform: rotate(var(--r));
-  transform-origin: 0 50%;
-  animation: mcfeuille 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
-}
 @keyframes mcfeuille {
   from {
     transform: rotate(var(--r)) scale(0);
   }
-}
-.mc-bour,
-.mc-fleur {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  background: radial-gradient(#ffe066 0 30%, #ff8fb8 34%);
-}
-.mc-fleur {
-  width: 26px;
-  height: 26px;
-  margin: -12px 0 0 -12px;
-  background:
-    radial-gradient(#ffd23f 0 22%, transparent 24%),
-    radial-gradient(circle at 50% 12%, #ff7aa8 0 24%, transparent 26%),
-    radial-gradient(circle at 88% 40%, #ff7aa8 0 24%, transparent 26%),
-    radial-gradient(circle at 74% 86%, #ff7aa8 0 24%, transparent 26%),
-    radial-gradient(circle at 26% 86%, #ff7aa8 0 24%, transparent 26%),
-    radial-gradient(circle at 12% 40%, #ff7aa8 0 24%, transparent 26%);
-}
-.mc-pot {
-  position: absolute;
-  left: -10px;
-  bottom: -14px;
-  width: 24px;
-  height: 20px;
-  border-radius: 3px 3px 8px 8px;
-  background: linear-gradient(90deg, #d27a4f, #9a4a2a);
-  box-shadow: 0 -3px 0 #e08a5f;
 }
 /* 🧦 les chaussettes, en haut à droite */
 #mcchaus {
@@ -3249,6 +3164,7 @@ html:not(.mcplante) .mc-pl {
   top: 50%;
   transform: translate(-50%, -50%) rotate(-10deg);
   font: 900 13vmin/1 system-ui;
+  white-space: nowrap;
   font-style: normal;
   color: #fff;
   -webkit-text-stroke: 3px #b0302a;
@@ -3276,23 +3192,6 @@ html:not(.mcplante) .mc-pl {
   }
 }
 /* 👨 Paris avec « Mario » : la moustache du titre et les faux SMS */
-h1.calh .mc-mo {
-  position: absolute;
-  left: 50%;
-  top: 70%;
-  width: 3.2em;
-  margin-left: -1.6em;
-  transform-origin: 50% 30%;
-  animation: mcmo 3s ease-in-out infinite;
-  pointer-events: none;
-}
-h1.calh {
-  position: relative;
-}
-.mc-mo svg {
-  display: block;
-  width: 100%;
-}
 @keyframes mcmo {
   0%,
   86%,
@@ -3367,4 +3266,150 @@ h1.calh {
   background: #007aff;
   color: #fff;
   border: 0;
+}
+/* 🌋 Tenerife : les cases (roche volcanique fissurée de lave, mer turquoise du jour, timbres des activités) */
+html.mcten .day.lock {
+  background:
+    radial-gradient(ellipse at 52% 100%, #ff6a2a55, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='2.2'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8 100 L22 82 L18 70 L34 58 L30 44 L46 36 L52 22 L66 14 M34 58 L48 64 L60 60 M46 36 L40 26' stroke='%23ff5a1a' stroke-width='6' filter='url(%23b)' opacity='.7'/%3E%3Cpath d='M8 100 L22 82 L18 70 L34 58 L30 44 L46 36 L52 22 L66 14 M34 58 L48 64 L60 60 M46 36 L40 26' stroke='%23ffb04a' stroke-width='1.8'/%3E%3Cpath d='M8 100 L22 82 L18 70 L34 58 L30 44 L46 36' stroke='%23fff2b0' stroke-width='.6'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    radial-gradient(circle at 70% 25%, #ffffff10 0 14%, transparent 15%),
+    radial-gradient(circle at 25% 75%, #00000030 0 18%, transparent 19%),
+    linear-gradient(160deg, #46323a, #241820 60%, #160e14);
+  border: 2px solid #4a2a2a;
+  box-shadow: inset 0 -8px 16px #ff5a2a2a, inset 0 2px 0 #ffffff14;
+}
+html.mcten .day.ok {
+  background:
+    linear-gradient(100deg, transparent 30%, #ffffff55 31%, transparent 33%, transparent 60%, #ffffff40 61%, transparent 62.5%) 0 18% / 100% 30% no-repeat,
+    radial-gradient(ellipse at 50% 0, #fff6c855 0 25%, transparent 50%),
+    repeating-radial-gradient(ellipse at 50% 130%, transparent 0 8px, #ffffff22 9px 11px),
+    linear-gradient(175deg, #5ae0ee, #1aa0be 55%, #0a5a80);
+  border-color: #dafbff;
+  box-shadow: 0 0 16px #3fd0e066;
+}
+html.mcten .day.done::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 34%;
+  aspect-ratio: 0.86;
+  background: var(--mt) center 40% / 66% no-repeat, linear-gradient(#fff8ea, #ffe9cc);
+  box-shadow: inset 0 0 0 2px #c2507a, inset 0 0 0 3.5px #fff8ea, inset 0 0 0 4.5px #c2507a55;
+  -webkit-mask: radial-gradient(circle at 0 0, transparent 2px, #000 2.5px) -3px -3px / 6px 6px, linear-gradient(#000 0 0) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat;
+  mask: radial-gradient(circle at 0 0, transparent 2px, #000 2.5px) -3px -3px / 6px 6px, linear-gradient(#000 0 0) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat;
+  filter: drop-shadow(0 1px 2px #0006);
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+html.mcten .day.done {
+  background:
+    radial-gradient(ellipse at 80% 20%, #fff6d066, transparent 40%),
+    linear-gradient(172deg, transparent 54%, #ffffffcc 55%, #e8fbff 57%, transparent 60%),
+    linear-gradient(172deg, #2ab8cc 0 55%, transparent 55%),
+    radial-gradient(circle at 30% 80%, #00000014 0 1px, transparent 2px) 0 0 / 7px 7px,
+    linear-gradient(#f2cf8e, #d9a65c);
+  border-color: #fff1d0;
+}
+/* 🪴 la plante : tige, feuilles en cœur, pot en terre cuite, bouton puis fleur */
+.mc-tg {
+  position: absolute;
+  border-radius: 4px;
+  transition: height 1s, width 1s;
+}
+.mc-tg1 {
+  left: -1px;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(90deg, #2a5a2e, #5aa84a 60%, #2f6e3a);
+}
+.mc-tg2 {
+  left: 0;
+  top: -1px;
+  height: 5px;
+  background: linear-gradient(#5aa84a, #2a5a2e);
+}
+.mc-f {
+  position: absolute;
+  width: 22px;
+  height: 15px;
+  margin: -7px 0 0 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2026%2018%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%239ad47a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232f7a3f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M0%209%20C5%200%2015%20-1%2022%204%20Q27%209%2022%2014%20C15%2019%205%2018%200%209Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M1%209%20Q12%208%2024%209%27%20stroke%3D%27%23e8ffd8%27%20stroke-width%3D%27.9%27%20fill%3D%27none%27%20opacity%3D%27.8%27/%3E%3Cpath%20d%3D%27M8%209%20L12%205%20M14%209%20L17%205%20M8%209%20L12%2013%20M14%209%20L17%2013%27%20stroke%3D%27%23e8ffd8%27%20stroke-width%3D%27.5%27%20opacity%3D%27.6%27/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(var(--r));
+  transform-origin: 0 50%;
+  animation: mcfeuille 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+.mc-f.cl {
+  width: 17px;
+  height: 12px;
+  margin-top: -6px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2026%2018%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c8e87a%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%235aa84a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232a6a34%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M0%209%20C5%200%2015%20-1%2022%204%20Q27%209%2022%2014%20C15%2019%205%2018%200%209Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M1%209%20Q12%208%2024%209%27%20stroke%3D%27%23f4ffe0%27%20stroke-width%3D%27.9%27%20fill%3D%27none%27/%3E%3C/svg%3E");
+}
+.mc-bour {
+  position: absolute;
+  width: 14px;
+  height: 18px;
+  margin: -16px 0 0 -7px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2020%27%3E%3Cpath%20d%3D%27M8%202%20Q14%208%2011%2014%20Q8%2018%205%2014%20Q2%208%208%202Z%27%20fill%3D%27%23ff8fb8%27/%3E%3Cpath%20d%3D%27M8%202%20Q6%208%207%2015%27%20stroke%3D%27%23e0457f%27%20stroke-width%3D%271%27%20fill%3D%27none%27/%3E%3Cpath%20d%3D%27M4%2013%20Q8%2020%2012%2013%20Q8%2016%204%2013Z%27%20fill%3D%27%234aa35c%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mc-fleur {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27f%27%20cx%3D%27.5%27%20cy%3D%27.5%27%20r%3D%27.5%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff0f6%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%23ff8fb8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e0457f%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%279%27%20rx%3D%277%27%20ry%3D%2710%27%20fill%3D%27url%28%23f%29%27%20transform%3D%27rotate%280%2020%2020%29%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%279%27%20rx%3D%277%27%20ry%3D%2710%27%20fill%3D%27url%28%23f%29%27%20transform%3D%27rotate%2872%2020%2020%29%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%279%27%20rx%3D%277%27%20ry%3D%2710%27%20fill%3D%27url%28%23f%29%27%20transform%3D%27rotate%28144%2020%2020%29%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%279%27%20rx%3D%277%27%20ry%3D%2710%27%20fill%3D%27url%28%23f%29%27%20transform%3D%27rotate%28216%2020%2020%29%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%279%27%20rx%3D%277%27%20ry%3D%2710%27%20fill%3D%27url%28%23f%29%27%20transform%3D%27rotate%28288%2020%2020%29%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%23ffd23f%27/%3E%3Ccircle%20cx%3D%2723.2%27%20cy%3D%2720.0%27%20r%3D%27.9%27%20fill%3D%27%23c97a10%27/%3E%3Ccircle%20cx%3D%2721.159544814325354%27%20cy%3D%2722.982525075095126%27%20r%3D%27.9%27%20fill%3D%27%23c97a10%27/%3E%3Ccircle%20cx%3D%2717.640340110268014%27%20cy%3D%2722.161482177763684%27%20r%3D%27.9%27%20fill%3D%27%23c97a10%27/%3E%3Ccircle%20cx%3D%2717.13037306773073%27%20cy%3D%2718.58393458145647%27%20r%3D%27.9%27%20fill%3D%27%23c97a10%27/%3E%3Ccircle%20cx%3D%2720.27999674700623%27%20cy%3D%2716.81227325172531%27%20r%3D%27.9%27%20fill%3D%27%23c97a10%27/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: mcfleur 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes mcfleur {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+.mc-pot {
+  position: absolute;
+  left: -17px;
+  bottom: -22px;
+  width: 36px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2036%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27p%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23a8502c%27/%3E%3Cstop%20offset%3D%27.4%27%20stop-color%3D%27%23e08a5a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238a3c20%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%2734%27%20rx%3D%2714%27%20ry%3D%272%27%20fill%3D%27%23000%27%20opacity%3D%27.3%27/%3E%3Cpath%20d%3D%27M7%2012%20H33%20L30%2034%20H10Z%27%20fill%3D%27url%28%23p%29%27/%3E%3Crect%20x%3D%274%27%20y%3D%276%27%20width%3D%2732%27%20height%3D%278%27%20rx%3D%272%27%20fill%3D%27%23c86a40%27/%3E%3Crect%20x%3D%274%27%20y%3D%276%27%20width%3D%2732%27%20height%3D%273%27%20rx%3D%271.5%27%20fill%3D%27%23e89a6a%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%277%27%20rx%3D%2714%27%20ry%3D%272.2%27%20fill%3D%27%233a2414%27/%3E%3Crect%20x%3D%2713%27%20y%3D%2718%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%20fill%3D%27%23fdf6e6%27/%3E%3Cpath%20d%3D%27M20%2025%20c-3%20-2%20-4%20-5%20-1.5%20-5.5%20c1%20-.2%201.5%20.6%201.5%201%20c0%20-.4%20.5%20-1.2%201.5%20-1%20c2.5%20.5%201.5%203.5%20-1.5%205.5z%27%20fill%3D%27%23e8405a%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* 🍕 la tache de sauce derrière la pizza géante */
+.mc-pz b svg.mc-sauce {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+}
+/* 👨 le titre de Mario : béret, moustache à guidon, petite tour Eiffel */
+h1.calh .mc-mt {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+.mc-mt i {
+  position: absolute;
+  pointer-events: none;
+}
+.mc-mt svg {
+  display: block;
+  width: 100%;
+}
+.mc-be {
+  left: 75%;
+  top: -0.12em;
+  width: 1.3em;
+  transform: rotate(-14deg);
+}
+.mc-to {
+  left: -0.8em;
+  bottom: 0.08em;
+  width: 0.55em;
+}
+.mc-mo {
+  left: 86%;
+  top: 74%;
+  width: 2.6em;
+  margin-left: -1.3em;
+  transform-origin: 50% 30%;
+  animation: mcmo 3s ease-in-out infinite;
 }

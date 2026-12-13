@@ -312,13 +312,46 @@ const EVMAR = ['mcten', 'mcplante', 'mcchaus', 'mcpizza', 'mcmario'];
 const evMarcheItems = () => SHOP.filter(x => x.marche && (evt('marche') || S.own.includes(x.id)));
 const mcOn = id => S.own.includes(id) && S[id] !== false;
 // 🌋 Tenerife : le décor de fond (une seule fois, en couche fixe derrière tout)
-const MCTEN = `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="mtC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1240"/><stop offset=".38" stop-color="#3a2a78"/><stop offset=".6" stop-color="#c2507a"/><stop offset=".74" stop-color="#ff8a4a"/><stop offset=".82" stop-color="#ffc46a"/></linearGradient><linearGradient id="mtT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a4a"/><stop offset="1" stop-color="#2a1430"/></linearGradient><radialGradient id="mtS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c2"/><stop offset=".4" stop-color="#ffc46a"/><stop offset="1" stop-color="#ff8a4a" stop-opacity="0"/></radialGradient><linearGradient id="mtM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a0b4"/><stop offset="1" stop-color="#a8648a"/></linearGradient></defs>
-<rect width="400" height="800" fill="url(#mtC)"/><g class="mt-et">${Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 67) % 400}" cy="${(i * 113) % 380}" r="${i % 7 ? 0.9 : 1.6}" fill="#fff" opacity="${0.4 + (i % 4) * 0.15}"/>`).join('')}</g><g class="mt-et mt-et2">${Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 89 + 30) % 400}" cy="${(i * 71 + 20) % 340}" r="1.1" fill="#fff"/>`).join('')}</g><path class="mt-fil" d="M300 80 L250 115" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0"/>
-<circle cx="285" cy="610" r="70" fill="url(#mtS)"/><path d="M40 640 L170 520 Q200 492 230 520 L360 640 Z" fill="url(#mtT)"/><path d="M182 528 Q200 506 218 528 L226 540 Q200 532 174 540 Z" fill="#fff3e6" opacity=".85"/><path d="M196 506 Q200 498 204 506" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>
-<g class="mt-nu"><path d="M-60 640 Q-20 612 30 628 Q70 604 120 624 Q170 600 220 622 Q270 602 320 624 Q370 606 420 626 Q460 610 500 630 V700 H-60 Z" fill="url(#mtM)"/><path d="M-60 664 Q0 640 60 656 Q120 636 180 654 Q240 634 300 652 Q360 636 420 654 Q470 640 520 656 V720 H-60 Z" fill="#8a4a76"/></g>
-<rect y="690" width="400" height="110" fill="#6a3a62"/>
-<g class="mt-para"><path d="M-20 0 Q0 -16 20 0" fill="#ff5a7a" stroke="#c2304a" stroke-width="1.2"/><path d="M-18 1 L-2 18 M18 1 L2 18 M-6 -4 L-1 18 M6 -4 L1 18" stroke="#3a2a4a" stroke-width=".6"/><circle cx="0" cy="20" r="2.6" fill="#3a2a4a"/></g>
+const MCTEN = (() => {
+  // un nuage tout rond : des boules avec le dessus éclairé (rose) et le dessous dans l'ombre (violet)
+  const nuage = (x, y, s, c1, c2) =>
+      `<g transform="translate(${x} ${y}) scale(${s})">${[
+        [-46, 6, 20],
+        [-22, -6, 26],
+        [6, -12, 30],
+        [34, -4, 24],
+        [56, 6, 18],
+        [-6, 8, 26],
+        [26, 10, 22]
+      ]
+        .map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${c2}"/><circle cx="${a - r * 0.12}" cy="${b - r * 0.16}" r="${r * 0.86}" fill="${c1}"/>`)
+        .join('')}</g>`,
+    etoiles = Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 67 + 13) % 400}" cy="${(i * 113 + 7) % 360}" r="${i % 9 ? 0.8 : 1.7}" fill="#fff" opacity="${0.35 + (i % 4) * 0.17}"/>`).join(''),
+    scin = Array.from({ length: 14 }, (_, i) => `<path d="M${(i * 97 + 40) % 400} ${(i * 61 + 30) % 300} m-4 0 h8 m-4 -4 v8" stroke="#fff" stroke-width=".9" opacity=".8"/>`).join('');
+  return `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"><defs>
+<linearGradient id="mtC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f36"/><stop offset=".32" stop-color="#2c2470"/><stop offset=".52" stop-color="#8a3c8a"/><stop offset=".64" stop-color="#e2607a"/><stop offset=".72" stop-color="#ff9a52"/><stop offset=".78" stop-color="#ffd27a"/></linearGradient>
+<radialGradient id="mtS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".18" stop-color="#ffe7a0"/><stop offset=".45" stop-color="#ffb060" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="mtL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2607a"/><stop offset=".45" stop-color="#9a4070"/><stop offset=".55" stop-color="#5a2a58"/><stop offset="1" stop-color="#3a1a44"/></linearGradient>
+<linearGradient id="mtV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a3a"/><stop offset="1" stop-color="#140818"/></linearGradient>
+<linearGradient id="mtP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".25" stop-color="#ffd23f"/><stop offset=".5" stop-color="#ff5a7a"/><stop offset=".75" stop-color="#3fd0e0"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient>
+</defs>
+<rect width="400" height="800" fill="url(#mtC)"/><g class="mt-et">${etoiles}</g><g class="mt-et mt-et2">${scin}</g><path class="mt-fil" d="M320 70 L262 108" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0"/>
+<circle cx="292" cy="596" r="120" fill="url(#mtS)"/><circle cx="292" cy="600" r="17" fill="#fff6d0"/>
+${[0, 1, 2, 3, 4, 5].map(i => `<path d="M292 600 L${292 + Math.cos(-0.4 - i * 0.48) * 260} ${600 + Math.sin(-0.4 - i * 0.48) * 260}" stroke="#ffe2a0" stroke-width="10" opacity=".06"/>`).join('')}
+<path d="M-20 632 Q30 600 70 612 Q100 604 120 620 L120 650 H-20Z" fill="#6a3a6a" opacity=".55"/>
+<path d="M60 640 L176 506 Q186 494 196 496 L206 494 Q214 492 222 502 L262 548 Q282 552 300 572 L362 640 Z" fill="url(#mtL)"/>
+<path d="M176 506 Q186 494 196 496 L206 494 Q214 492 222 502 L230 512 Q214 504 206 510 Q196 502 186 510 Q180 508 172 512Z" fill="#fff4ea" opacity=".9"/>
+<path d="M186 512 L174 540 M200 510 L196 548 M214 512 L222 538" stroke="#fff4ea" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>
+<path d="M262 548 Q282 552 300 572 L292 566 Q280 556 266 556Z" fill="#fff4ea" opacity=".5"/>
+<g class="mt-nu">${nuage(30, 632, 1.1, '#f6b4c4', '#b8709a')}${nuage(170, 640, 1.3, '#ffc2c8', '#c27a9a')}${nuage(330, 628, 1.15, '#ffd0c0', '#c2809a')}${nuage(470, 636, 1.2, '#f6b4c4', '#b8709a')}</g>
+<g class="mt-nu mt-nu2">${nuage(-10, 676, 1.45, '#e09ab4', '#9a5a86')}${nuage(140, 684, 1.6, '#e8a6b8', '#a2628c')}${nuage(300, 676, 1.5, '#e09ab4', '#9a5a86')}${nuage(450, 684, 1.5, '#e8a6b8', '#a2628c')}</g>
+<rect y="700" width="400" height="100" fill="#8a4a7a"/>
+<path d="M-10 800 L-10 724 Q40 708 90 716 Q140 700 190 712 L230 722 Q300 708 410 730 V800Z" fill="url(#mtV)"/>
+<g fill="#140818"><path d="M42 718 l3 -26 l3 26z M47 718 l2 -18 l2 18z M38 718 l2 -14 l2 14z"/><path d="M352 726 l3 -30 l3 30z M358 726 l2 -20 l2 20z"/></g>
+<g transform="translate(206 708)"><ellipse cx="0" cy="8" rx="16" ry="3" fill="#0a0410" opacity=".7"/><circle cx="-6" cy="-9" r="3.4" fill="#140818"/><path d="M-10 6 Q-10 -6 -6 -5 Q-2 -6 -2 6Z" fill="#140818"/><path d="M-8.5 -11 Q-4 -15 -2 -9 Q-1 -4 -2 0" stroke="#140818" stroke-width="2.4" fill="none"/><circle cx="5" cy="-10" r="3.6" fill="#140818"/><path d="M1 6 Q1 -7 5 -6 Q9 -7 9 6Z" fill="#140818"/><path d="M-3 -2 Q0 -4 2 -2" stroke="#140818" stroke-width="2.2" fill="none"/><path class="mt-coeur" d="M0 -22 c-2 -3 -6 -1 -4 2 l4 4 l4 -4 c2 -3 -2 -5 -4 -2z" fill="#ff5a7a"/></g>
+<g class="mt-para"><path d="M-24 0 Q0 -18 24 0 Q0 -8 -24 0Z" fill="url(#mtP)"/><path d="M-24 0 Q0 -18 24 0" stroke="#7a2040" stroke-width="1" fill="none"/>${[-16, -8, 0, 8, 16].map(x => `<path d="M${x} ${-Math.sqrt(Math.max(0, 1 - (x / 24) ** 2)) * 9 - 1} L${x * 0.08} 20" stroke="#2a1430" stroke-width=".45"/>`).join('')}<circle cx="0" cy="21" r="2.4" fill="#2a1430"/><path d="M-2 23 L0 28 L2 23" stroke="#2a1430" stroke-width="1.4" fill="none"/></g>
 </svg>`;
+})();
 // petits tampons des activités du voyage (sur les cases ouvertes) : plage, tortue, Teide, étoiles, Siam Park, canyoning, Anaga, Santiago, Masca, parapente
 const MTIC = [
   `<path d="M2 22 Q12 14 22 22 V30 H2Z" fill="#f2d28a"/><path d="M2 20 Q7 16 12 20 T22 20" stroke="#2bb5c8" stroke-width="3" fill="none"/><circle cx="22" cy="8" r="5" fill="#ffb347"/>`,
@@ -352,7 +385,7 @@ function mcPlante(cal) {
         [x, y] = pt(t),
         cote = i % 2 ? 1 : -1,
         r = t < 0.5 ? (cote > 0 ? 40 : 140) : cote > 0 ? 130 : 230;
-      return `<i class="mc-f" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${(i % 6) * 0.08}s"></i>`;
+      return `<i class="mc-f${i % 3 ? '' : ' cl'}" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${(i % 6) * 0.08}s"></i>`;
     }).join(''),
     [bx, by] = pt(f * 0.999);
   p.innerHTML = `<span class="mc-tg mc-tg1" style="height:${Math.min(1, f * 2) * 100}%"></span><span class="mc-tg mc-tg2" style="width:${Math.max(0, f * 2 - 1) * 100}%"></span>${feuilles}${
@@ -360,22 +393,27 @@ function mcPlante(cal) {
   }<span class="mc-pot"></span>`;
 }
 // 🧦 nos chaussettes brodées
-const mcChaus = (x, c1, c2, l, r) =>
-  `<g transform="translate(${x} 0) rotate(${r} 18 6)"><rect x="14" y="0" width="8" height="9" rx="1.5" fill="#c9a227"/><path d="M6 14 H30 V48 Q30 54 36 58 Q42 62 40 70 Q38 76 28 74 L12 66 Q4 62 6 52 Z" fill="${c1}"/><path d="M6 14 H30 V48 Q30 54 36 58 Q42 62 40 70 Q38 76 28 74 L12 66 Q4 62 6 52 Z" fill="url(#mcTr)"/><path d="M28 74 Q38 76 40 70 Q41 64 36 60 Q30 66 28 74Z" fill="${c2}"/><rect x="3" y="8" width="30" height="13" rx="6" fill="#fdfbf5"/><text x="18" y="18.5" font-size="10" font-weight="900" fill="${c1}" text-anchor="middle" font-family="Georgia">${l}</text><path d="M14 36 c0 -3 4 -3 4 0 c0 -3 4 -3 4 0 c0 3 -4 6 -4 6 c0 0 -4 -3 -4 -6z" fill="#fdfbf5" opacity=".9"/></g>`;
-const MCCHAUS = `<svg viewBox="0 0 96 82"><defs><pattern id="mcTr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="none"/><rect width="3" height="8" fill="#fff" opacity=".12"/></pattern></defs><path d="M0 4 Q48 14 96 4" stroke="#8a6a3a" stroke-width="1.4" fill="none"/>${mcChaus(6, '#c8203a', '#2f7a3f', 'C', -4)}${mcChaus(50, '#2f7a3f', '#c8203a', 'V', 5)}</svg>`;
+const mcChaus = (x, c1, c2, c3, l, r) =>
+  `<g transform="translate(${x} 0) rotate(${r} 18 6)"><path d="M18 0 V10" stroke="#c9a227" stroke-width="1.6"/><path d="M14 2 Q18 -2 22 2 L21 8 H15Z" fill="#e3c14a"/><path d="M6 16 H30 V48 Q30 55 37 59 Q44 63 42 71 Q40 78 29 76 L12 68 Q3 64 5 52 Z" fill="${c1}"/><path d="M6 16 H30 V48 Q30 55 37 59 Q44 63 42 71 Q40 78 29 76 L12 68 Q3 64 5 52 Z" fill="url(#mcK)"/><path d="M29 76 Q40 78 42 71 Q43 64 37 60 Q30 67 29 76Z" fill="${c2}"/><path d="M5 54 Q3 64 12 68 L15 69 Q8 63 9 54Z" fill="${c2}"/><path d="M6 34 H30 M6 40 H30" stroke="${c3}" stroke-width="2.4"/><path d="M18 46 l0 -7 M15 44 l6 -3 M21 44 l-6 -3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><rect x="2" y="8" width="32" height="13" rx="6.5" fill="#fffdf8"/>${[5, 10, 15, 20, 25, 30].map(c => `<circle cx="${c}" cy="${8 + (c % 2)}" r="2.6" fill="#fffdf8"/><circle cx="${c}" cy="${21 - (c % 2)}" r="2.4" fill="#f1ece2"/>`).join('')}<text x="18" y="18.4" font-size="10" font-weight="900" fill="${c1}" text-anchor="middle" font-family="Georgia">${l}</text><circle cx="36" cy="14" r="3.6" fill="#ffd23f"/><circle cx="35" cy="13" r="1.2" fill="#fff6c8"/><path d="M34 15.5 H38" stroke="#a07a10" stroke-width=".8"/></g>`;
+const MCCHAUS = `<svg viewBox="0 0 100 84"><defs><pattern id="mcK" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0 L3 4 L6 0" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/><path d="M0 1 L3 5 L6 1" stroke="#fff" stroke-opacity=".12" stroke-width=".7" fill="none"/></pattern></defs><path d="M0 2 Q50 12 100 2" stroke="#8a6a3a" stroke-width="1.6" fill="none"/>${mcChaus(6, '#c8203a', '#2f7a3f', '#fff2c4', 'C', -5)}${mcChaus(52, '#2f7a3f', '#c8203a', '#fff2c4', 'V', 6)}</svg>`;
 // 🍕 une pizza (garnitures au hasard)
-const mcPizzaSvg = k =>
-  `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#d9903a"/><circle cx="50" cy="50" r="42" fill="#e8b04a"/><circle cx="50" cy="50" r="38" fill="#d8402a"/><path d="M20 40 Q35 30 50 38 Q66 28 80 42 Q86 58 74 72 Q56 84 38 76 Q18 66 20 40Z" fill="#fff2b8" opacity=".9"/>${Array.from({ length: 7 }, (_, i) => {
-    const a = i * 0.9 + k,
-      r = 12 + ((i * 7) % 22),
-      x = 50 + Math.cos(a) * r,
-      y = 50 + Math.sin(a) * r;
-    return k % 3 == 0
-      ? `<circle cx="${x}" cy="${y}" r="6" fill="#b0302a"/><circle cx="${x - 1.5}" cy="${y - 1.5}" r="1.6" fill="#d8605a"/>`
-      : k % 3 == 1
-        ? `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.6" fill="#2a2a2a" transform="rotate(${i * 40} ${x} ${y})"/>`
-        : `<path d="M${x} ${y} q4 -6 8 0 q-4 6 -8 0z" fill="#3a8a3a"/>`;
-  }).join('')}</svg>`;
+const mcPizzaSvg = k => {
+  const g = ['pep', 'oli', 'bas'][k % 3],
+    pts = Array.from({ length: 8 }, (_, i) => {
+      const a = i * 0.83 + k * 0.7,
+        r = 10 + ((i * 7 + k * 3) % 24);
+      return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r, i];
+    });
+  return `<svg viewBox="0 0 100 100"><defs><radialGradient id="mpC${k}" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#e8a24a"/><stop offset=".9" stop-color="#c97a2a"/><stop offset="1" stop-color="#8a4a1a"/></radialGradient></defs><circle cx="50" cy="52" r="48" fill="#000" opacity=".18"/><circle cx="50" cy="50" r="48" fill="url(#mpC${k})"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<circle cx="${50 + Math.cos(i * 0.7) * 44}" cy="${50 + Math.sin(i * 0.7) * 44}" r="1.6" fill="#6a3a12" opacity=".5"/>`).join('')}<circle cx="50" cy="50" r="39" fill="#c23a22"/><path d="M18 46 Q22 26 42 22 Q60 16 74 28 Q88 40 82 58 Q76 78 54 82 Q30 84 20 68 Q14 58 18 46Z" fill="#ffe6a0"/><path d="M26 44 Q32 32 46 30 M60 30 Q74 36 76 50" stroke="#fff6d0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>${pts
+    .map(([x, y, i]) =>
+      g == 'pep'
+        ? `<circle cx="${x}" cy="${y}" r="6.4" fill="#9a221a"/><circle cx="${x}" cy="${y}" r="5.2" fill="#c0352a"/><circle cx="${x - 2}" cy="${y - 2}" r="1.5" fill="#ff8a7a" opacity=".8"/>`
+        : g == 'oli'
+          ? `<circle cx="${x}" cy="${y}" r="3.8" fill="#1e1e22"/><circle cx="${x}" cy="${y}" r="1.4" fill="#ffe6a0"/><circle cx="${x - 1.4}" cy="${y - 1.4}" r=".7" fill="#888"/>`
+          : `<path d="M${x - 6} ${y} Q${x} ${y - 6} ${x + 6} ${y} Q${x} ${y + 5} ${x - 6} ${y}Z" fill="#2f8a3a" transform="rotate(${i * 47} ${x} ${y})"/><path d="M${x - 5} ${y} H${x + 5}" stroke="#7acb6a" stroke-width=".8" transform="rotate(${i * 47} ${x} ${y})"/>`
+    )
+    .join('')}</svg>`;
+};
 function mcPizza() {
   if (!mcOn('mcpizza') || document.querySelector('.mc-pz')) return;
   const L = document.createElement('div');
@@ -387,7 +425,12 @@ function mcPizza() {
       { length: 18 },
       (_, i) =>
         `<i style="left:${(i * 37 + 7) % 96}%;--d:${(i % 6) * 0.13}s;--s:${0.55 + ((i * 7) % 5) * 0.14};--r:${(i % 2 ? 1 : -1) * (200 + i * 30)}deg;--t:${1.3 + (i % 4) * 0.22}s">${mcPizzaSvg(i)}</i>`
-    ).join('') + `<b>${mcPizzaSvg(0)}<em>SPLAT !</em></b>`;
+    ).join('') +
+    `<b><svg class="mc-sauce" viewBox="0 0 100 100">${Array.from({ length: 11 }, (_, i) => {
+      const a = (i / 11) * 6.28,
+        r = 42 + (i % 3) * 6;
+      return `<ellipse cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" rx="${4 + (i % 3) * 2}" ry="${3 + (i % 2) * 2}" fill="#c23a22" transform="rotate(${(a * 180) / Math.PI} ${50 + Math.cos(a) * r} ${50 + Math.sin(a) * r})"/>`;
+    }).join('')}</svg>${mcPizzaSvg(0)}<em>SPLAT !</em></b>`;
   document.body.appendChild(L);
   try {
     SFX('drop');
@@ -408,15 +451,20 @@ const MCSMS = [
   ['Vous avez fait quoi avec Mario aujourd’hui ?', ['Tour Eiffel, bisous… euh, BISON', 'Musée, très viril', 'Mario a acheté une robe. Pour sa sœur.']],
   ['Mario fête Noël avec qui cette année ?', ['Avec nous, comme d’hab', 'Mario est très demandé', 'On en reparle 😬']]
 ];
+const MCMOUST = `<svg viewBox="0 0 140 40"><defs><linearGradient id="mmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#2a1608"/></linearGradient></defs><path d="M70 12 C58 0 40 2 30 12 C22 20 14 22 8 16 C4 12 6 6 11 7 C6 2 -2 8 2 18 C8 32 32 34 46 28 C56 24 64 18 70 15 C76 18 84 24 94 28 C108 34 132 32 138 18 C142 8 134 2 129 7 C134 6 136 12 132 16 C126 22 118 20 110 12 C100 2 82 0 70 12Z" fill="url(#mmG)"/><path d="M40 12 Q52 8 64 14 M100 12 Q88 8 76 14" stroke="#8a6a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+const MCBERET = `<svg viewBox="0 0 60 30"><ellipse cx="30" cy="20" rx="28" ry="9" fill="#2a2a3a"/><path d="M3 18 Q8 4 30 4 Q52 4 57 18 Q40 12 30 12 Q20 12 3 18Z" fill="#3a3a52"/><path d="M28 4 Q30 -3 33 4" stroke="#2a2a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 14 Q22 8 34 9" stroke="#5a5a7a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const MCTOUR = `<svg viewBox="0 0 30 60"><path d="M15 0 V6 M13 6 H17 L18 20 H12Z M11 20 H19 L22 34 H8Z M7 34 H23 L28 58 H20 Q15 44 10 58 H2Z" fill="#c9a227" stroke="#8a6a10" stroke-width=".8"/><path d="M9 40 H21 M12 26 H18" stroke="#8a6a10" stroke-width=".8"/></svg>`;
 function mcMarioTitre() {
   const h = document.querySelector('#app h1.calh');
   if (!h) return;
   const on = mcOn('mcmario');
-  if (on == !!h.querySelector('.mc-mo')) return;
+  if (on == !!h.querySelector('.mc-mt')) return;
   const t = h.firstChild;
   if (on && t && t.nodeType == 3) {
-    t.textContent = 'Calendrier de Mario';
-    h.insertAdjacentHTML('afterbegin', '<span class="mc-mo" aria-hidden="true"><svg viewBox="0 0 120 34"><path d="M60 10 C48 -2 30 2 20 12 C12 20 4 22 0 18 C4 30 22 34 38 28 C48 24 56 18 60 14 C64 18 72 24 82 28 C98 34 116 30 120 18 C116 22 108 20 100 12 C90 2 72 -2 60 10Z" fill="#3a2414"/></svg></span>');
+    const sp = document.createElement('span');
+    sp.className = 'mc-mt';
+    sp.innerHTML = `<i class="mc-be" aria-hidden="true">${MCBERET}</i>Calendrier de Mario<i class="mc-to" aria-hidden="true">${MCTOUR}</i><i class="mc-mo" aria-hidden="true">${MCMOUST}</i>`;
+    h.replaceChild(sp, t);
   }
 }
 function mcMarioSms() {

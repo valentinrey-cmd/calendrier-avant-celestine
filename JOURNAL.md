@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-12-13 · Marché de Noël : graphismes des 5 décos refaits (version 1797146185)
+
+- 🌋 Tenerife : Teide en relief (côté soleil / côté ombre, coulées de neige), soleil couchant avec rayons, vraie mer de nuages en boules (dessus rose, dessous violet), parapente à caissons, colline au premier plan avec nous deux qui regardons le coucher de soleil (petit cœur). Cases fermées en roche noire avec une vraie fissure de lave qui brille ; cases réussies = plage (sable doré, écume, mer turquoise) ; tampons devenus de vrais timbres dentelés.
+- 🪴 Plante : feuilles dessinées (nervures, deux verts), pot en terre cuite avec rebord, terre et étiquette cœur, bouton de fleur puis vraie fleur rose qui s'ouvre le 24.
+- 🧦 Chaussettes : tricot en mailles, revers en laine bouclée, rayures, flocon brodé, grelots dorés.
+- 🍕 Pizzas : croûte dorée, fromage fondu, pepperoni brillants, olives, basilic ; tache de sauce derrière la pizza géante, « SPLAT ! » sur une ligne.
+- 👨 Mario : béret sur « Mario », moustache à guidon (dégradé, reflets), petite tour Eiffel dorée.
+- Fichiers : `2026/js/evenements.js` (`MCTEN`, `mcChaus`/`MCCHAUS`, `mcPizzaSvg`, `mcPizza`, `MCMOUST`, `MCBERET`, `MCTOUR`, `mcMarioTitre`, `mcPlante`), `2026/css/12-gags.css`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Marché de Noël : 5 décos-souvenirs choisies par Valentin (version 1797118999)
 
 - Les décos d'avant (gui, chat, boule à neige, Lyon, petits mots des chaussettes) sont supprimées. Les 5 nouvelles (50 à 100 ⭐, sans étoiles) ont chacune leur place, pour pouvoir toutes les activer ensemble :
