@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Panne de courant : plus d'étoiles (version 1797146454)
+
+- L'escape game de la panne (jeu des fusibles, le 22) ne donne plus d'étoiles : avant, c'était 60 ⭐, plus 20 si le monstre n'avait volé aucune pile. Le bilan de fin (temps, piles volées, donuts, mots doux) reste, sans le « +… ⭐ ».
+- Fichiers : `2026/js/evenements-panne.js` (`evPanneLumiere`), `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Marché de Noël : graphismes des 5 décos refaits (version 1797146185)
 
 - 🌋 Tenerife : Teide en relief (côté soleil / côté ombre, coulées de neige), soleil couchant avec rayons, vraie mer de nuages en boules (dessus rose, dessous violet), parapente à caissons, colline au premier plan avec nous deux qui regardons le coucher de soleil (petit cœur). Cases fermées en roche noire avec une vraie fissure de lave qui brille ; cases réussies = plage (sable doré, écume, mer turquoise) ; tampons devenus de vrais timbres dentelés.

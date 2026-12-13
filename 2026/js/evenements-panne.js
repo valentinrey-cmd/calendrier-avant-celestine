@@ -13,7 +13,7 @@
    (EVPDON) et 3 mots d'amour à l'encre invisible (EVPUV). À la fin, les lumières se rallument une à une, le monstre
    enlève sa tête… c'était Valentin déguisé.
    Sons synthétisés : EPS (vent, horloge, tonnerre, pas, grognement, cœur, flash, UV), coupés si le son est désactivé.
-   Récompense : 60 ⭐ (+20 si le monstre n'a jamais volé de piles), inchangée. Fait : S.evPanne = jour. État en mémoire : EVPJ. */
+   Pas d'étoiles : c'est pour le plaisir. Fait : S.evPanne = jour. État en mémoire : EVPJ. */
 const EPW = 900,
   EPH = 760,
   EPQ = 0.7; // le noir est flou : une image de travail plus petite suffit (beaucoup plus fluide sur iPad)
@@ -1062,8 +1062,7 @@ function evPanneLumiere() {
   setTimeout(() => {
     S.evPanne = evJour();
     save();
-    const g = 60 + (J.vol ? 0 : 20),
-      mn = Math.floor(J.duree / 60),
+    const mn = Math.floor(J.duree / 60),
       sc = Math.round(J.duree % 60);
     evPanneQuitte(1);
     popup(
@@ -1071,14 +1070,13 @@ function evPanneLumiere() {
         'panne',
         '💡',
         'Et la lumière fut !',
-        `<p>Tu as rallumé tout le commissariat et démasqué le monstre${J.vol ? '' : ', <b>sans te faire voler une seule pile</b>'}.</p><div class="evp2-bilan"><span>⏱️ <b>${mn} min ${String(sc).padStart(2, '0')}</b><small>dans le noir</small></span><span>🔋 <b>${J.vol}</b><small>piles volées</small></span><span>🍩 <b>${J.don.length}/${EVPDON.length}</b><small>donuts</small></span><span>💜 <b>${Math.max(0, J.uvVu.filter(i => i).length)}/${EVPUV.length - 1}</b><small>mots doux</small></span></div><div class="evgain">+${g} ⭐</div>`,
+        `<p>Tu as rallumé tout le commissariat et démasqué le monstre${J.vol ? '' : ', <b>sans te faire voler une seule pile</b>'}.</p><div class="evp2-bilan"><span>⏱️ <b>${mn} min ${String(sc).padStart(2, '0')}</b><small>dans le noir</small></span><span>🔋 <b>${J.vol}</b><small>piles volées</small></span><span>🍩 <b>${J.don.length}/${EVPDON.length}</b><small>donuts</small></span><span>💜 <b>${Math.max(0, J.uvVu.filter(i => i).length)}/${EVPUV.length - 1}</b><small>mots doux</small></span></div>`,
         '<button onclick="closePop()">Quelle soirée ⚡</button>',
         'Panne de courant'
       )
     );
-    award(g, 'panne réparée 💡');
     confetti();
-    slog('💡', `Panne de courant : lumière rallumée, monstre démasqué (+${g} ⭐, piles volées : ${J.vol}, donuts : ${J.don.length}/5, mots doux : ${J.uvVu.filter(i => i).length}/3, ${mn} min)`);
+    slog('💡', `Panne de courant : lumière rallumée, monstre démasqué (sans étoiles, piles volées : ${J.vol}, donuts : ${J.don.length}/5, mots doux : ${J.uvVu.filter(i => i).length}/3, ${mn} min)`);
     EVPJ = null;
   }, 8200);
 }
