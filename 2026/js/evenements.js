@@ -730,10 +730,20 @@ function mcMarioVoix(t) {
     if (it) u.voice = it;
     u.rate = 0.92;
     u.pitch = 0.85;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    // Safari (iPad / iPhone) : un speak() juste après cancel() reste muet ; on ne coupe que s'il parle déjà, et on attend un peu
+    if (speechSynthesis.speaking || speechSynthesis.pending) {
+      speechSynthesis.cancel();
+      setTimeout(() => speechSynthesis.speak(u), 150);
+    } else speechSynthesis.speak(u);
   } catch (_) {}
 }
+// Safari charge ses voix en retard : on les demande dès le début pour que la voix italienne soit prête au premier toucher
+try {
+  if (window.speechSynthesis) {
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+  }
+} catch (_) {}
 function mcMarioParle(e) {
   e.stopPropagation();
   const sp = e.currentTarget;

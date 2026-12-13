@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Voix de Mario sur iPad (version 1797169364)
+
+- Sur iPad / iPhone (Safari et appli de l'écran d'accueil), un bug connu de Safari rend la voix muette quand on coupe la phrase précédente juste avant d'en dire une nouvelle. Maintenant, on ne coupe que si Mario parle encore, et on attend un instant avant la phrase suivante. Les voix de l'appareil sont aussi chargées dès le lancement, pour que la voix italienne soit prête au premier toucher.
+- Fichiers : `2026/js/evenements.js` (`mcMarioVoix`), `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Voix de Mario sur Android, et « Mes décorations » dans les Trésors (version 1797169147)
 
 - Voix de Mario : dans l'appli Android, on n'entendait rien, parce que la WebView d'Android n'a pas de synthèse vocale. L'appli parle maintenant elle-même avec la voix italienne d'Android (pont `AventAndroid.parle`, TextToSpeech dans `MainActivity.java`). Il faut la nouvelle APK, refaite automatiquement après ce push. Sur iPad / iPhone et dans un navigateur, ça ne change pas.
