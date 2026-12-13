@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-13 · Dé du destin : -50 % et +40 % (version 1797152163)
+
+- Face bonus 🛍️ : la boutique passe de -30 % à **-50 %** (toujours toute la journée du 19).
+- Face piège 💸 : les prix ne sont plus doublés mais **augmentent de 40 %** (toujours jusqu'au prochain achat).
+- Textes du dé, bandeaux et traduction anglaise mis à jour.
+- Fichiers : `2026/js/evenements.js` (`EVDE`, `evDePrix`, bandeaux), `2026/js/boutique.js` (commentaires), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Labo : les machines avaient disparu (version 1797146634)
 
 - Bug : depuis les décos du Marché de Noël, le style des décos (classe `.mc`, cachée par défaut) avait le même nom que les machines du labo. Résultat : toutes les machines du labo étaient invisibles. Les décos utilisent maintenant leur propre classe `.mcdeco`, et les machines réapparaissent.

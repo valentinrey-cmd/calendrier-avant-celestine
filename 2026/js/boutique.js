@@ -31,7 +31,7 @@ const bonDe = id =>
   CONTENU.bons.find(b => b.id == id) || (soldes() && SOLDES.extra.id == id ? SOLDES.extra : null) || (id == 'cadeau' && evCadeauDispo() ? EVCADEAU : null);
 const prix = x => {
   let p = (x.k == 'bon' && soldes() && SOLDES.bons[x.id] && SOLDES.bons[x.id].p) || x.p;
-  // événements spéciaux (js/evenements.js) : Valentin en vacances (prix de Gérald), dé du destin (-30 % ou ×2)
+  // événements spéciaux (js/evenements.js) : Valentin en vacances (prix de Gérald), dé du destin (-50 % ou +40 %)
   if (x.k == 'bon' && typeof evt == 'function') {
     if (evt('vacances')) p = evGerald(x).p;
     p = Math.max(1, Math.round(p * evDePrix()));
@@ -234,7 +234,7 @@ function buyOk(id) {
     S.bons.push({ id, ic: x.ic, n: x.n, used: false, at: Date.now() });
     confetti();
   }
-  // dé du destin (js/evenements.js) : les prix doublés s'arrêtent après ce premier achat d'un bon
+  // dé du destin (js/evenements.js) : les prix +40 % s'arrêtent après ce premier achat d'un bon
   if (x.k == 'bon' && typeof evDeF == 'function' && evDeF() && evDeF().f == 4 && !S.evDe.paye) S.evDe.paye = 1;
   // vaisselle pendant les soldes : 2 achetés = le 3e offert
   let offert = 0;

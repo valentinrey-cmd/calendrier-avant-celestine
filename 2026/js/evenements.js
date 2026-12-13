@@ -6,7 +6,7 @@
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains doublés jusqu'à 100 ⭐ de bonus
    marche   mar. 15 : Marché de Noël dans la boutique (5 décos-souvenirs dans SHOP, marche: 1 : Tenerife, la plante, les chaussettes, la pluie de pizzas, Paris avec Mario)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
-   de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; prix doublés jusqu'au prochain achat : S.evDe.paye) (S.evDe)
+   de       sam. 19 : le dé du destin (3 bonnes faces, 3 pièges ; boutique -50 % toute la journée, prix +40 % jusqu'au prochain achat : S.evDe.paye) (S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
    cadeau   ven. 18 : le cadeau de Noël de Valentin arrive dans la boutique (bon EVCADEAU, 400 ⭐, reste ensuite)
@@ -205,18 +205,18 @@ const evBoutiqueBan = () =>
     ? evBandeau('vacances', '🏖️', 'Valentin est en vacances', 'Aujourd’hui, la boutique est tenue par le brigadier Gérald. Il ne connaît pas les prix.')
     : '') +
   (evDePrix() < 1
-    ? evBandeau('de', '🎲', 'Dé du destin : -30 % sur les bons', 'Toute la journée')
+    ? evBandeau('de', '🎲', 'Dé du destin : -50 % sur les bons', 'Toute la journée')
     : evDePrix() > 1
-      ? evBandeau('piege', '🎲', 'Dé du destin : prix doublés', 'Jusqu’à ton prochain achat… courage')
+      ? evBandeau('piege', '🎲', 'Dé du destin : prix +40 %', 'Jusqu’à ton prochain achat… courage')
       : '');
 
 /* ----- 🎲 le dé du destin ----- */
 const EVDE = [
   ['⭐', 'Points ×3 toute la journée !', 1],
-  ['🛍️', 'La boutique à -30 % toute la journée !', 1],
+  ['🛍️', 'La boutique à -50 % toute la journée !', 1],
   ['🎁', 'Un cadeau : +40 ⭐ !', 1],
   ['😼', 'Le chat de Pépin te vole 15 ⭐…', 0],
-  ['💸', 'Les prix de la boutique sont doublés jusqu’à ton prochain achat…', 0],
+  ['💸', 'Les prix de la boutique augmentent de 40 % jusqu’à ton prochain achat…', 0],
   ['🙃', 'L’écran est à l’envers pendant 5 minutes…', 0]
 ];
 const evDeF = () => (evt('de') && S.evDe && S.evDe.k == evJour() ? S.evDe : null);
@@ -226,7 +226,7 @@ const evMult = () => {
 };
 const evDePrix = () => {
   const D = evDeF();
-  return !D ? 1 : D.f == 1 ? 0.7 : D.f == 4 && !D.paye ? 2 : 1;
+  return !D ? 1 : D.f == 1 ? 0.5 : D.f == 4 && !D.paye ? 1.4 : 1;
 };
 function evDeOffre() {
   if (!evt('de') || evDeF() || window.__evDe) return;
