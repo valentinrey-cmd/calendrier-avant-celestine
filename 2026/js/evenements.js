@@ -6,7 +6,7 @@
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains doublés jusqu'à 100 ⭐ de bonus
    marche   mar. 15 : Marché de Noël dans la boutique (5 décos-souvenirs dans SHOP, marche: 1 : Tenerife, la plante, les chaussettes, la pizza des 1 an, Paris avec Mario)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
-   de       sam. 19 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE, S.evDe)
+   de       mer. 16 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE, S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
    cadeau   ven. 18 : le cadeau de Noël de Valentin arrive dans la boutique (bon EVCADEAU, 400 ⭐, reste ensuite)
@@ -18,7 +18,7 @@ const EVTS = {
   marche: { j: 20261215 },
   vacances: { j: 20261217 },
   cadeau: { j: 20261218 },
-  de: { j: 20261219 },
+  de: { j: 20261216 },
   bebe: { j: 20261221 },
   panne: { j: 20261222, h: [21, 24] }
 };
@@ -870,9 +870,9 @@ const EVCAL = [
   [11, 'neige', '❄️', 'Tempête de neige'],
   [13, 'casino', '🍸', 'Happy Hour au casino'],
   [15, 'marche', '🎄', 'Marché de Noël'],
+  [16, 'de', '🎲', 'Dé du destin'],
   [17, 'vacances', '🏖️', 'Valentin en vacances'],
   [18, 'cadeau', '🎁', 'Le cadeau de Noël arrive dans la boutique'],
-  [19, 'de', '🎲', 'Dé du destin'],
   [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
   [22, 'panne', '⚡', 'Panne de courant (21 h → minuit)']
 ];

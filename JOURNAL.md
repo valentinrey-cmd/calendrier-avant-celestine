@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Le dé du destin passe du 19 au 16 décembre (version 1797171851)
+
+- L'événement du dé du destin à 20 faces a lieu le mercredi 16 décembre au lieu du samedi 19. Le petit calendrier du menu triche est mis à jour aussi.
+- Fichiers : `2026/js/evenements.js` (`EVTS.de`, `EVCAL`, commentaire du haut), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Pizza des 1 an : confettis en garniture, prix baissé à 50 ⭐ (version 1797171291)
 
 - Avec la déco, les confettis de victoire deviennent de la garniture qui retombe (pepperoni, basilic, fromage râpé, olives) et un petit nuage de farine qui flotte puis s'efface. Chaque garniture est dessinée une seule fois.
