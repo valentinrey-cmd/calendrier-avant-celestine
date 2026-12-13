@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Kazoo : la radio de Pépin aussi (version 1797168284)
+
+- Le jour du kazoo, la radio du bureau de Pépin (« Dance Dance ») passe aussi au kazoo. C'était la seule musique qui n'y passait pas encore. Toutes les autres y passaient déjà : musiques synthétisées, chansons importées des jours et des boss, musique de l'album.
+- Fichiers : `2026/js/cinematiques.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Menu triche : tester chaque face du dé (version 1797168200)
 
 - Dans le menu triche, sous « 🎉 Événements spéciaux », nouvelle partie « 🎲 Tester une face du dé » : un bouton pour chacune des 20 faces (malus en rouge). L'appli redémarre sur le jour du dé, et l'effet s'applique comme si le dé était tombé dessus. Un bouton « 🧹 Annuler les effets du dé » efface le tirage et débloque le cadenas et les pieds. Ça ne change que l'appareil qui l'utilise.

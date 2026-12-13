@@ -1135,7 +1135,16 @@ const CINE = (() => {
       return;
     }
     try {
-      radioA = radioA || new Audio(SCENEMED.radio);
+      if (!radioA) {
+        radioA = new Audio(SCENEMED.radio);
+        // dé du destin : le jour du kazoo, la radio aussi passe au kazoo (js/musique.js)
+        if (kazooOn())
+          try {
+            const C = window.__eggAC || (window.__eggAC = new (window.AudioContext || window.webkitAudioContext)());
+            if (C.state === 'suspended') C.resume();
+            kazooChaine(C, C.createMediaElementSource(radioA), C.destination);
+          } catch (_) {}
+      }
       radioA.currentTime = 0;
       radioA.volume = 0.75;
       radioA.play().catch(() => {});
