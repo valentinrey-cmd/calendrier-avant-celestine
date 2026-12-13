@@ -525,6 +525,15 @@ function evPkTic() {
   RCQ.push({ k: 'de-pk-' + D.k + '-' + i, type: 'attack', local: 1, at: Date.now(), items: { pts: 20, scr: 15, gem: 1 } });
 }
 function evDeTic() {
+  // face forcée depuis le menu triche : son effet s'applique une fois, après le redémarrage
+  const D = evDeF();
+  if (D && D.aFaire) {
+    delete D.aFaire;
+    save();
+    const r = evDeApplique(D.id);
+    if (r) popup(`<h2>🎲 ${EVDE.find(x => x[0] == D.id)[3]}</h2>${r}`);
+    else toast('🎲 Face du dé : ' + EVDE.find(x => x[0] == D.id)[3]);
+  }
   evValTic();
   evPkTic();
   evPiedsBan();
@@ -833,7 +842,32 @@ function evAdmin() {
     return `<button class="evadm-c${e ? ' ev' : ''}${d == j ? ' auj' : ''}${e && EVF == e[1] ? ' on' : ''}" ${e ? `onclick="evForce('${e[1]}')"` : 'disabled'}><small>${d}</small>${e ? `<i>${e[2]}</i>` : ''}</button>`;
   }).join('')}</div><div class="evadm-l">${EVCAL.filter(x => x[3])
     .map(([d, id, ic, n]) => `<button class="sm ${EVF == id ? '' : 'alt'}" onclick="evForce('${id}')">${ic} ${n}</button>`)
-    .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p></div>`;
+    .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeId() ? `En cours : <b>${evDeId()}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
+    ([id, b, ic, t]) => `<button class="sm ${evDeId() == id ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
+  ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…)</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus. Les packs de niveaux gagnés restent débloqués.</p></div>`;
+}
+// menu triche : appliquer une face précise du dé (l'effet est appliqué au redémarrage, par evDeTic()), ou tout annuler
+function evDeForce(id) {
+  if (!id) {
+    S.evDe = null;
+    if (S.evCad) S.evCad.ok = S.evCad.ok || Date.now();
+    if (S.evPieds) S.evPieds.ok = S.evPieds.ok || Date.now();
+    save();
+    try {
+      slog('🎲', 'Triche : effets du dé annulés');
+    } catch (_) {}
+    return location.reload();
+  }
+  try {
+    localStorage.setItem('avent_evt', 'de');
+  } catch (_) {}
+  S.evVu = [...(S.evVu || []).filter(k => !k.startsWith('de')), 'de' + evJour()];
+  S.evDe = { k: evJour(), id, t: Date.now(), aFaire: 1 };
+  save();
+  try {
+    slog('🎲', 'Triche : face du dé forcée « ' + id + ' »');
+  } catch (_) {}
+  location.reload();
 }
 function evForce(id) {
   try {

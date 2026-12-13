@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Menu triche : tester chaque face du dé (version 1797168200)
+
+- Dans le menu triche, sous « 🎉 Événements spéciaux », nouvelle partie « 🎲 Tester une face du dé » : un bouton pour chacune des 20 faces (malus en rouge). L'appli redémarre sur le jour du dé, et l'effet s'applique comme si le dé était tombé dessus. Un bouton « 🧹 Annuler les effets du dé » efface le tirage et débloque le cadenas et les pieds. Ça ne change que l'appareil qui l'utilise.
+- Fichiers : `2026/js/evenements.js` (`evAdmin()`, `evDeForce()`, `evDeTic()`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Mario parle avec l'accent italien (version 1797168076)
 
 - Déco « Paris avec Mario » : à la place des SMS, quand Célestine touche le titre « Calendrier de Mario », une bulle apparaît avec une phrase de Mario à l'accent italien (10 phrases, « Mamma mia ! », « Valentino ? Jamais vu, je te jourre ! »…), la moustache frétille et un petit bruit se joue. La description de l'article dans la boutique le dit.
