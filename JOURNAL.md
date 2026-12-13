@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Mario parle à voix haute (version 1797168804)
+
+- Déco « Paris avec Mario » : quand on touche le titre, Mario dit sa phrase à voix haute. C'est la voix italienne de l'appareil (synthèse vocale, italien) qui lit du français écrit « à l'italienne », pour un accent cliché (« Jamé vou, jé té jourré ! »). La bulle garde le texte normal. Le petit bruit qu'on entendait avant est retiré. Si le son est coupé dans les paramètres, Mario ne parle pas.
+- Fichiers : `2026/js/evenements.js` (`MCMOTS` = [bulle, prononcé], `mcMarioVoix()`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Menu triche : revoir l'ouverture des cases (version 1797168753)
 
 - Nouveau bouton du menu triche, « 🎬 Revoir l'ouverture des cases (sans rien changer) ». Quand il est sur ON, les 24 cases s'affichent fermées. Toucher une case rejoue son animation d'ouverture, la pluie de pizzas si la déco est achetée, puis la fenêtre « Jour X ». Ça ne compte pas comme une ouverture : pas de case ouverte, pas d'étoiles, rien dans le suivi. Le réglage est gardé sur l'appareil seulement, hors de la sauvegarde. Le bouton « Toutes les cases ouvertes » ne change pas.

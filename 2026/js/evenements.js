@@ -699,19 +699,35 @@ function mcMarioTitre() {
     h.replaceChild(sp, t);
   }
 }
-// quand elle touche le titre, Mario parle avec son accent italien (une bulle, la moustache qui frétille)
+// quand elle touche le titre, Mario parle avec son accent italien : une bulle, la moustache qui frétille, et sa voix
+// [texte de la bulle, texte prononcé] : la voix est une voix italienne de l'appareil (synthèse vocale, it-IT) qui lit
+// du français écrit « à l'italienne », pour l'accent cliché
 const MCMOTS = [
-  'Mamma mia !',
-  'Bellissima, la Célestine !',
-  'Ma qué Paris, c’est magnifico !',
-  'Una pizza, per favore ! 🍕',
-  'Valentino ? Jamais vu, je te jourre !',
-  'Andiamo à la tour Eiffel !',
-  'Molto bene, il calendario !',
-  'Moi et Valentino, on a dormi… à l’hôtel… séparés, eh !',
-  'Prego, prego !',
-  'Ma ché, tou as ouvert ta case aujourd’hui ?'
+  ['Mamma mia !', 'Mamma miiiia !'],
+  ['Bellissima, la Célestine !', 'Bellissima, la Célestina !'],
+  ['Ma qué Paris, c’est magnifico !', 'Ma qué Parigi, cé magnifico !'],
+  ['Una pizza, per favore ! 🍕', 'Ouna pizza, per favore !'],
+  ['Valentino ? Jamais vu, je te jourre !', 'Valentino ? Jamé vou, jé té jourré !'],
+  ['Andiamo à la tour Eiffel !', 'Andiamo a la tour Eiffèl !'],
+  ['Molto bene, il calendario !', 'Molto bene, il calendario !'],
+  ['Moi et Valentino, on a dormi… à l’hôtel… séparés, eh !', 'Moi é Valentino, on a dormi… a lotel… séparé, eh !'],
+  ['Prego, prego !', 'Prego, prego, prego !'],
+  ['Ma ché, tou as ouvert ta case aujourd’hui ?', 'Ma ché, tou a ouvèr ta casa ojourdoui ?']
 ];
+function mcMarioVoix(t) {
+  if (S.sound === false || !window.speechSynthesis) return;
+  try {
+    const v = speechSynthesis.getVoices(),
+      it = v.find(x => /^it/i.test(x.lang) && /luca|paola|cosimo|diego|male|homme/i.test(x.name)) || v.find(x => /^it/i.test(x.lang)),
+      u = new SpeechSynthesisUtterance(t);
+    u.lang = 'it-IT';
+    if (it) u.voice = it;
+    u.rate = 0.92;
+    u.pitch = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch (_) {}
+}
 function mcMarioParle(e) {
   e.stopPropagation();
   const sp = e.currentTarget;
@@ -719,14 +735,12 @@ function mcMarioParle(e) {
   window.__mcMot = ((window.__mcMot || 0) + 1 + Math.floor(Math.random() * (MCMOTS.length - 1))) % MCMOTS.length;
   const b = document.createElement('i');
   b.className = 'mc-bul';
-  b.textContent = MCMOTS[window.__mcMot];
+  b.textContent = MCMOTS[window.__mcMot][0];
+  mcMarioVoix(MCMOTS[window.__mcMot][1]);
   sp.appendChild(b);
   sp.classList.remove('parle');
   void sp.offsetWidth;
   sp.classList.add('parle');
-  try {
-    SFX('pin');
-  } catch (_) {}
   setTimeout(() => b.remove(), 2600);
 }
 function evDeco() {
