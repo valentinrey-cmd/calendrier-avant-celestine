@@ -2980,7 +2980,7 @@ body.evjeu .evgo {
   }
 }
 /* 🎄 décos-souvenirs du Marché de Noël (evDeco() dans js/evenements.js) ; chacune a sa place, toutes compatibles */
-.mc {
+.mcdeco {
   position: fixed;
   display: none;
 }
@@ -2988,8 +2988,8 @@ html.mcten #mcten,
 html.mcchaus #mcchaus {
   display: block;
 }
-body.playing .mc,
-body.evjeu .mc {
+body.playing .mcdeco,
+body.evjeu .mcdeco {
   display: none !important;
 }
 /* 🌋 Tenerife : le fond */

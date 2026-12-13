@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Labo : les machines avaient disparu (version 1797146634)
+
+- Bug : depuis les décos du Marché de Noël, le style des décos (classe `.mc`, cachée par défaut) avait le même nom que les machines du labo. Résultat : toutes les machines du labo étaient invisibles. Les décos utilisent maintenant leur propre classe `.mcdeco`, et les machines réapparaissent.
+- Fichiers : `2026/js/evenements.js` (`evDeco`), `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Panne de courant : plus d'étoiles (version 1797146454)
 
 - L'escape game de la panne (jeu des fusibles, le 22) ne donne plus d'étoiles : avant, c'était 60 ⭐, plus 20 si le monstre n'avait volé aucune pile. Le bilan de fin (temps, piles volées, donuts, mots doux) reste, sans le « +… ⭐ ».

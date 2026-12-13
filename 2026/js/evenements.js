@@ -509,7 +509,7 @@ function evDeco() {
     if (!mcOn(id) || document.getElementById(id)) return;
     const e = document.createElement('div');
     e.id = id;
-    e.className = 'mc';
+    e.className = 'mcdeco';
     e.innerHTML = h;
     if (id == 'mcchaus')
       e.onclick = () => {
