@@ -635,51 +635,314 @@ function mcPlante(cal) {
 const mcChaus = (x, c1, c2, c3, l, r) =>
   `<g transform="translate(${x} 0) rotate(${r} 18 6)"><path d="M18 0 V10" stroke="#c9a227" stroke-width="1.6"/><path d="M14 2 Q18 -2 22 2 L21 8 H15Z" fill="#e3c14a"/><path d="M6 16 H30 V48 Q30 55 37 59 Q44 63 42 71 Q40 78 29 76 L12 68 Q3 64 5 52 Z" fill="${c1}"/><path d="M6 16 H30 V48 Q30 55 37 59 Q44 63 42 71 Q40 78 29 76 L12 68 Q3 64 5 52 Z" fill="url(#mcK)"/><path d="M29 76 Q40 78 42 71 Q43 64 37 60 Q30 67 29 76Z" fill="${c2}"/><path d="M5 54 Q3 64 12 68 L15 69 Q8 63 9 54Z" fill="${c2}"/><path d="M6 34 H30 M6 40 H30" stroke="${c3}" stroke-width="2.4"/><path d="M18 46 l0 -7 M15 44 l6 -3 M21 44 l-6 -3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><rect x="2" y="8" width="32" height="13" rx="6.5" fill="#fffdf8"/>${[5, 10, 15, 20, 25, 30].map(c => `<circle cx="${c}" cy="${8 + (c % 2)}" r="2.6" fill="#fffdf8"/><circle cx="${c}" cy="${21 - (c % 2)}" r="2.4" fill="#f1ece2"/>`).join('')}<text x="18" y="18.4" font-size="10" font-weight="900" fill="${c1}" text-anchor="middle" font-family="Georgia">${l}</text><circle cx="36" cy="14" r="3.6" fill="#ffd23f"/><circle cx="35" cy="13" r="1.2" fill="#fff6c8"/><path d="M34 15.5 H38" stroke="#a07a10" stroke-width=".8"/></g>`;
 const MCCHAUS = `<svg viewBox="0 0 100 84"><defs><pattern id="mcK" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0 L3 4 L6 0" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/><path d="M0 1 L3 5 L6 1" stroke="#fff" stroke-opacity=".12" stroke-width=".7" fill="none"/></pattern></defs><path d="M0 2 Q50 12 100 2" stroke="#8a6a3a" stroke-width="1.6" fill="none"/>${mcChaus(6, '#c8203a', '#2f7a3f', '#fff2c4', 'C', -5)}${mcChaus(52, '#2f7a3f', '#c8203a', '#fff2c4', 'V', 6)}</svg>`;
-// 🍕 une pizza (garnitures au hasard)
-const mcPizzaSvg = k => {
-  const g = ['pep', 'oli', 'bas'][k % 3],
-    pts = Array.from({ length: 8 }, (_, i) => {
-      const a = i * 0.83 + k * 0.7,
-        r = 10 + ((i * 7 + k * 3) % 24);
-      return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r, i];
-    });
-  return `<svg viewBox="0 0 100 100"><defs><radialGradient id="mpC${k}" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#e8a24a"/><stop offset=".9" stop-color="#c97a2a"/><stop offset="1" stop-color="#8a4a1a"/></radialGradient></defs><circle cx="50" cy="52" r="48" fill="#000" opacity=".18"/><circle cx="50" cy="50" r="48" fill="url(#mpC${k})"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<circle cx="${50 + Math.cos(i * 0.7) * 44}" cy="${50 + Math.sin(i * 0.7) * 44}" r="1.6" fill="#6a3a12" opacity=".5"/>`).join('')}<circle cx="50" cy="50" r="39" fill="#c23a22"/><path d="M18 46 Q22 26 42 22 Q60 16 74 28 Q88 40 82 58 Q76 78 54 82 Q30 84 20 68 Q14 58 18 46Z" fill="#ffe6a0"/><path d="M26 44 Q32 32 46 30 M60 30 Q74 36 76 50" stroke="#fff6d0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>${pts
-    .map(([x, y, i]) =>
-      g == 'pep'
-        ? `<circle cx="${x}" cy="${y}" r="6.4" fill="#9a221a"/><circle cx="${x}" cy="${y}" r="5.2" fill="#c0352a"/><circle cx="${x - 2}" cy="${y - 2}" r="1.5" fill="#ff8a7a" opacity=".8"/>`
-        : g == 'oli'
-          ? `<circle cx="${x}" cy="${y}" r="3.8" fill="#1e1e22"/><circle cx="${x}" cy="${y}" r="1.4" fill="#ffe6a0"/><circle cx="${x - 1.4}" cy="${y - 1.4}" r=".7" fill="#888"/>`
-          : `<path d="M${x - 6} ${y} Q${x} ${y - 6} ${x + 6} ${y} Q${x} ${y + 5} ${x - 6} ${y}Z" fill="#2f8a3a" transform="rotate(${i * 47} ${x} ${y})"/><path d="M${x - 5} ${y} H${x + 5}" stroke="#7acb6a" stroke-width=".8" transform="rotate(${i * 47} ${x} ${y})"/>`
-    )
-    .join('')}</svg>`;
+/* 🍕 La pluie de pizzas (nos 1 an) : à chaque case ouverte, un spectacle tiré au hasard dans une bibliothèque de 7
+   (MCPZSC : pluie, pizzaiolo, livraison, tornade, roue géante, cœur des 1 an, fontaine), jamais deux fois le même de suite.
+   Les pizzas viennent de mcPz(type) (margherita, pepperoni, 4 fromages, végétarienne, hawaïenne, en cœur) et les parts de
+   mcPart(type). Tout bouge par element.animate (seulement transform et opacity), dans une couche .mc-pz retirée à la fin. */
+const MCPZT = ['marg', 'pep', 'fro', 'veg', 'haw'];
+let mcPzN = 0;
+// les garnitures d'une pizza, dans un disque de rayon r centré en (50, 50) ; s = graine pour varier les positions
+function mcGarni(t, r, s) {
+  const pts = Array.from({ length: 9 }, (_, i) => {
+    const a = i * 2.4 + s,
+      d = r * (0.25 + ((i * 37 + s * 13) % 70) / 100);
+    return [50 + Math.cos(a) * d, 50 + Math.sin(a) * d, i];
+  });
+  return pts
+    .map(([x, y, i]) => {
+      const rot = `transform="rotate(${i * 47 + s * 30} ${x} ${y})"`;
+      if (t == 'pep')
+        return `<circle cx="${x}" cy="${y}" r="6.2" fill="#8e1d16"/><circle cx="${x}" cy="${y}" r="5" fill="#c2352a"/><circle cx="${x - 1.8}" cy="${y - 1.8}" r="1.4" fill="#ff8f7f" opacity=".8"/>${i % 3 ? '' : `<circle cx="${x + 2}" cy="${y + 1}" r=".8" fill="#5a0d08"/>`}`;
+      if (t == 'marg')
+        return i % 3 == 2
+          ? `<path d="M${x - 5} ${y} Q${x} ${y - 6} ${x + 5} ${y} Q${x} ${y + 4} ${x - 5} ${y}Z" fill="#2f8a3a" ${rot}/><path d="M${x - 4} ${y} H${x + 4}" stroke="#7acb6a" stroke-width=".7" ${rot}/>`
+          : `<ellipse cx="${x}" cy="${y}" rx="6.5" ry="5" fill="#fff9ea" ${rot}/><ellipse cx="${x - 1.5}" cy="${y - 1.5}" rx="2.5" ry="1.6" fill="#fff" ${rot}/>`;
+      if (t == 'fro')
+        return `<path d="M${x - 6} ${y - 2} Q${x - 2} ${y - 7} ${x + 5} ${y - 3} Q${x + 7} ${y + 4} ${x} ${y + 5} Q${x - 7} ${y + 4} ${x - 6} ${y - 2}Z" fill="${['#fff6d8', '#ffe08a', '#e8eef5', '#f5d06a'][i % 4]}" ${rot}/>${i % 4 == 2 ? `<circle cx="${x + 1}" cy="${y}" r="1.2" fill="#6a8aa8"/><circle cx="${x - 2}" cy="${y + 2}" r=".9" fill="#6a8aa8"/>` : ''}`;
+      if (t == 'veg')
+        return i % 3 == 0
+          ? `<path d="M${x - 6} ${y} Q${x} ${y - 5} ${x + 6} ${y}" stroke="${i % 2 ? '#2f9a3a' : '#e03a2a'}" stroke-width="2.6" fill="none" stroke-linecap="round" ${rot}/>`
+          : i % 3 == 1
+            ? `<path d="M${x - 4} ${y + 1} Q${x - 4} ${y - 5} ${x} ${y - 5} Q${x + 4} ${y - 5} ${x + 4} ${y + 1}Z" fill="#c8b49a" ${rot}/><rect x="${x - 1.2}" y="${y}" width="2.4" height="3" fill="#b09a7a" ${rot}/>`
+            : `<circle cx="${x}" cy="${y}" r="3.4" fill="#1e1e22"/><circle cx="${x}" cy="${y}" r="1.3" fill="#ffe6a0"/>`;
+      // hawaïenne : jambon et ananas
+      return i % 2
+        ? `<rect x="${x - 5}" y="${y - 4}" width="10" height="8" rx="2" fill="#f2a0a8" ${rot}/><rect x="${x - 3.5}" y="${y - 2.5}" width="4" height="2" rx="1" fill="#f8c4c8" ${rot}/>`
+        : `<path d="M${x - 5} ${y + 3} L${x} ${y - 5} L${x + 5} ${y + 3}Z" fill="#ffd83a" ${rot}/><path d="M${x - 2} ${y} H${x + 2}" stroke="#e0a810" stroke-width=".8" ${rot}/>`;
+    })
+    .join('');
+}
+// une pizza entière (ou en cœur pour 'coeur')
+function mcPz(t) {
+  const k = ++mcPzN,
+    coeur = t == 'coeur',
+    tt = coeur ? 'pep' : t,
+    sauce = tt == 'fro' ? '#ffe9b0' : '#c23a22',
+    forme = coeur
+      ? d => `<path d="M50 ${90 - d} C${50 - 46 + d} ${68 - d * 0.4} ${4 + d} ${36} ${27} ${12 + d * 0.6} C${38} ${4 + d} ${48} ${12 + d} 50 ${22 + d * 0.5} C52 ${12 + d} ${62} ${4 + d} ${73} ${12 + d * 0.6} C${96 - d} 36 ${96 - d} ${68 - d * 0.4} 50 ${90 - d}Z"`
+      : d => `<circle cx="50" cy="50" r="${48 - d}"`;
+  return `<svg viewBox="0 0 100 100"><defs><radialGradient id="mpz${k}" cx=".45" cy=".4" r=".6"><stop offset=".7" stop-color="#eaa64e"/><stop offset=".9" stop-color="#c9782a"/><stop offset="1" stop-color="#8a4a1a"/></radialGradient></defs>${forme(0)} fill="#000" opacity=".2" transform="translate(1.5 2.5)"/>${forme(0)} fill="url(#mpz${k})"/>${forme(7)} fill="${sauce}"/>${
+    tt == 'fro' ? '' : `${forme(10)} fill="#ffe6a0" opacity=".92"/>`
+  }${mcGarni(tt, coeur ? 22 : 30, k % 7)}<ellipse cx="34" cy="28" rx="12" ry="5" fill="#fff" opacity=".18" transform="rotate(-30 34 28)"/></svg>`;
+}
+// une part de pizza (pointe en bas), avec un fil de fromage qui pend
+function mcPart(t) {
+  const k = ++mcPzN;
+  return `<svg viewBox="0 0 100 110"><defs><linearGradient id="mpp${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a3a"/><stop offset="1" stop-color="#9a5420"/></linearGradient></defs><path d="M8 18 Q50 0 92 18 L50 100Z" fill="#000" opacity=".18" transform="translate(2 3)"/><path d="M8 18 Q50 0 92 18 L50 100Z" fill="${t == 'fro' ? '#ffe9b0' : '#c23a22'}"/><path d="M14 22 Q50 8 86 22 L50 92Z" fill="#ffe6a0"/><path d="M6 16 Q50 -4 94 16 L92 24 Q50 6 8 24Z" fill="url(#mpp${k})"/><clipPath id="mpc${k}"><path d="M14 22 Q50 8 86 22 L50 92Z"/></clipPath><g clip-path="url(#mpc${k})"><g transform="translate(50 44) scale(.75) translate(-50 -50)">${mcGarni(t, 30, k % 5)}</g></g><path d="M46 94 Q48 104 50 108 Q52 104 54 94" fill="#ffe6a0"/></svg>`;
+}
+const MCBOITE = `<svg viewBox="0 0 120 70"><path d="M4 30 L60 14 L116 30 L60 46Z" fill="#e9d3a8"/><path d="M4 30 V48 L60 64 V46Z" fill="#c9a874"/><path d="M116 30 V48 L60 64 V46Z" fill="#b8955e"/><path d="M38 28 Q60 20 82 28 Q60 36 38 28Z" fill="#c23a22" opacity=".85"/><text x="60" y="31.5" font-size="7" font-weight="900" fill="#fff" text-anchor="middle" font-family="Georgia" transform="skewX(-12) translate(6 0)">PIZZA</text></svg>`;
+const MCSCOOT = `<svg viewBox="0 0 140 90"><circle cx="30" cy="72" r="14" fill="#222"/><circle cx="30" cy="72" r="6" fill="#999"/><circle cx="110" cy="72" r="14" fill="#222"/><circle cx="110" cy="72" r="6" fill="#999"/><path d="M18 60 Q30 40 60 46 L92 46 Q104 30 112 34 L120 58 Q100 64 80 62 L40 64Z" fill="#c8203a"/><path d="M106 34 L114 14 L124 14" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="20" y="26" width="34" height="22" rx="3" fill="#e9d3a8" stroke="#b8955e" stroke-width="2"/><text x="37" y="41" font-size="8" font-weight="900" fill="#c23a22" text-anchor="middle">PIZZA</text><circle cx="78" cy="18" r="9" fill="#f2c8a0"/><path d="M68 16 Q78 4 88 16Z" fill="#2a8a3a"/><path d="M72 22 Q78 26 84 22" stroke="#4a2a1a" stroke-width="2" fill="none"/><path d="M70 28 L66 48 L90 48 L86 28Z" fill="#fff"/><path d="M80 34 L96 38" stroke="#f2c8a0" stroke-width="5" stroke-linecap="round"/></svg>`;
+// un élément dans la couche, avec sa taille (px) et son contenu ; centré sur (x, y)
+function mcPzEl(L, html, w, x, y, cls) {
+  const e = document.createElement('i');
+  e.className = cls || '';
+  e.style.width = w + 'px';
+  e.style.height = w + 'px';
+  e.style.left = x - w / 2 + 'px';
+  e.style.top = y - w / 2 + 'px';
+  e.innerHTML = html;
+  L.appendChild(e);
+  return e;
+}
+// une animation par images clés [x, y, rotation, échelle, opacité] (x, y = déplacement en px)
+const mcAn = (e, K, dur, delay = 0, ease = 'linear') =>
+  e.animate(
+    K.map(([x, y, r, s, o, off]) => ({
+      transform: `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`,
+      opacity: o,
+      ...(off != null ? { offset: off } : {})
+    })),
+    { duration: dur, delay, easing: ease, fill: 'both' }
+  );
+const mcPzTxt = (L, t, y, delay, coul) => {
+  const e = document.createElement('em');
+  e.textContent = t;
+  e.style.top = y + 'px';
+  if (coul) e.style.setProperty('--c', coul);
+  L.appendChild(e);
+  e.animate(
+    [
+      { transform: 'translate(-50%,-50%) scale(0) rotate(-20deg)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.25) rotate(-6deg)', opacity: 1, offset: 0.25 },
+      { transform: 'translate(-50%,-50%) scale(1) rotate(-8deg)', opacity: 1, offset: 0.4 },
+      { transform: 'translate(-50%,-50%) scale(1) rotate(-8deg)', opacity: 1, offset: 0.85 },
+      { transform: 'translate(-50%,-50%) scale(1.1) rotate(-8deg)', opacity: 0 }
+    ],
+    { duration: 2200, delay, fill: 'both', easing: 'ease-out' }
+  );
+};
+// des petits morceaux (garnitures, fromage) qui éclatent depuis (x, y)
+function mcEclats(L, x, y, n, delay, force = 160) {
+  const C = ['#c2352a', '#fff9ea', '#2f8a3a', '#ffd83a', '#eaa64e', '#f2a0a8'];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.283 + Math.random() * 0.4,
+      d = force * (0.5 + Math.random() * 0.7),
+      e = mcPzEl(L, `<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="${3 + (i % 3)}" fill="${C[i % C.length]}"/></svg>`, 10 + (i % 3) * 4, x, y);
+    mcAn(
+      e,
+      [
+        [0, 0, 0, 0.4, 1],
+        [Math.cos(a) * d * 0.7, Math.sin(a) * d * 0.7 - 40, 180, 1, 1, 0.5],
+        [Math.cos(a) * d, Math.sin(a) * d + 120, 360, 0.8, 0]
+      ],
+      1100,
+      delay,
+      'cubic-bezier(.2,.7,.4,1)'
+    );
+  }
+}
+const MCPZSC = {
+  // 🌧️ la pluie : pizzas et parts de toutes sortes, qui tournent, se balancent et rebondissent en bas
+  pluie(L, W, H) {
+    for (let i = 0; i < 24; i++) {
+      const t = MCPZT[i % 5],
+        part = i % 3 == 1,
+        w = part ? 56 + (i % 4) * 10 : 70 + (i % 5) * 14,
+        x = ((i * 137) % 100) / 100 * W,
+        sw = (i % 2 ? 1 : -1) * (20 + (i % 4) * 12),
+        e = mcPzEl(L, part ? mcPart(t) : mcPz(t), w, x, -w);
+      mcAn(
+        e,
+        [
+          [0, 0, 0, 1, 1],
+          [sw, H * 0.45, (i % 2 ? 1 : -1) * 160, 1, 1, 0.45],
+          [-sw * 0.5, H + 30, (i % 2 ? 1 : -1) * 300, 1, 1, 0.8],
+          [-sw * 0.3, H - 10, (i % 2 ? 1 : -1) * 320, 1, 1, 0.88],
+          [-sw * 0.2, H + w, (i % 2 ? 1 : -1) * 340, 1, 0]
+        ],
+        2000 + (i % 4) * 300,
+        (i % 8) * 140,
+        'ease-in'
+      );
+    }
+    mcPzTxt(L, 'Pioggia di pizza !', H * 0.42, 900);
+    return 3600;
+  },
+  // 👨‍🍳 le pizzaiolo : la pâte est lancée en l'air en tournant, les garnitures tombent dessus, et c'est prêt
+  pizzaiolo(L, W, H) {
+    const cx = W / 2,
+      cy = H * 0.58,
+      p = mcPzEl(L, `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f2dcb0"/><circle cx="50" cy="50" r="38" fill="#f8e8c8"/><ellipse cx="38" cy="34" rx="12" ry="5" fill="#fff" opacity=".4"/></svg>`, 180, cx, cy);
+    mcAn(
+      p,
+      [
+        [0, 160, 0, 0.3, 0],
+        [0, 0, 0, 0.6, 1, 0.1],
+        [0, -H * 0.3, 360, 0.8, 1, 0.25],
+        [0, 0, 720, 0.9, 1, 0.4],
+        [0, -H * 0.25, 1080, 1, 1, 0.55],
+        [0, 0, 1440, 1.1, 1, 0.7],
+        [0, 0, 1440, 1.1, 1, 0.88],
+        [0, 0, 1440, 1.1, 0]
+      ],
+      3400,
+      0,
+      'ease-in-out'
+    );
+    const fin = mcPzEl(L, mcPz('marg'), 200, cx, cy);
+    mcAn(fin, [[0, 0, 0, 0.9, 0], [0, 0, 0, 1.1, 0, 0.62], [0, 0, 0, 1.15, 1, 0.7], [0, 0, 8, 1.15, 1, 0.92], [0, 0, 8, 1.2, 0]], 3400);
+    // les garnitures tombent du ciel sur la pâte
+    for (let i = 0; i < 10; i++) {
+      const a = i * 0.9,
+        e = mcPzEl(L, `<svg viewBox="0 0 20 20">${i % 3 == 0 ? '<path d="M3 10 Q10 2 17 10 Q10 15 3 10Z" fill="#2f8a3a"/>' : i % 3 == 1 ? '<circle cx="10" cy="10" r="8" fill="#c2352a"/>' : '<ellipse cx="10" cy="10" rx="9" ry="7" fill="#fff9ea"/>'}</svg>`, 26, cx + Math.cos(a) * 50, cy + Math.sin(a) * 40);
+      mcAn(e, [[0, -H, 0, 1, 1], [0, 0, 200, 1, 1, 0.9], [0, 0, 200, 1, 0]], 900, 1500 + i * 70, 'cubic-bezier(.5,0,.9,.6)');
+    }
+    for (let i = 0; i < 3; i++) {
+      const v = mcPzEl(L, '<svg viewBox="0 0 20 60"><path d="M10 58 Q2 44 10 30 Q18 16 10 2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>', 50, cx - 40 + i * 40, cy - 110);
+      mcAn(v, [[0, 30, 0, 0.6, 0], [0, 0, 0, 1, 0.8, 0.4], [0, -50, 0, 1.2, 0]], 1300, 2300 + i * 150);
+    }
+    mcPzTxt(L, 'Bellissima !', H * 0.24, 2300);
+    return 3800;
+  },
+  // 🛵 la livraison : le scooter traverse, le carton tombe, s'ouvre, et la pizza fumante sort
+  livraison(L, W, H) {
+    const y = H * 0.78,
+      s = mcPzEl(L, MCSCOOT, 150, -100, y);
+    mcAn(s, [[0, 0, 0, 1, 1], [W * 0.55, -6, -4, 1, 1, 0.45], [W * 0.6, 0, 0, 1, 1, 0.5], [W + 220, -10, -6, 1, 1]], 2600, 0, 'ease-in-out');
+    const b = mcPzEl(L, MCBOITE, 150, W / 2, y);
+    mcAn(b, [[-60, -30, -30, 0.6, 0], [-60, -30, -30, 0.6, 0, 0.42], [-10, -120, 20, 1, 1, 0.55], [0, 0, 0, 1, 1, 0.7], [0, -8, 0, 1.05, 1, 0.75], [0, 0, 0, 1, 1, 0.8], [0, 0, 0, 1, 0]], 3400);
+    const p = mcPzEl(L, mcPz(MCPZT[Math.floor(Math.random() * 5)]), 170, W / 2, y - 20);
+    mcAn(p, [[0, 0, 0, 0.3, 0], [0, 0, 0, 0.3, 0, 0.72], [0, -H * 0.3, 360, 1.2, 1, 0.85], [0, -H * 0.3, 380, 1.25, 1, 0.97], [0, -H * 0.3, 380, 1.3, 0]], 4200);
+    mcPzTxt(L, 'Consegna speciale !', H * 0.22, 3100);
+    return 4400;
+  },
+  // 🌪️ la tornade : 8 parts tournent autour du centre, se rejoignent en une pizza entière, puis tout éclate
+  tornade(L, W, H) {
+    const cx = W / 2,
+      cy = H * 0.48,
+      t = MCPZT[Math.floor(Math.random() * 5)];
+    for (let i = 0; i < 8; i++) {
+      const a0 = (i / 8) * 6.283,
+        R = Math.max(W, H) * 0.55,
+        e = mcPzEl(L, mcPart(t), 90, cx, cy),
+        K = [];
+      for (let k = 0; k <= 10; k++) {
+        const f = k / 10,
+          a = a0 + f * 9,
+          r = R * (1 - f) + 46 * f;
+        K.push([Math.cos(a) * r, Math.sin(a) * r, (a * 180) / Math.PI + 90, 1, k == 10 ? 1 : 0.95, f * 0.55]);
+      }
+      // à la fin, chaque part est à sa place dans la pizza, pointe vers le centre
+      const af = (i / 8) * 360;
+      K[10] = [Math.cos(((af - 90) * Math.PI) / 180) * 30, Math.sin(((af - 90) * Math.PI) / 180) * 30, af, 0.82, 1, 0.55];
+      K.push([K[10][0] * 1.06, K[10][1] * 1.06, af, 0.86, 1, 0.68], [K[10][0], K[10][1], af, 0.82, 1, 0.84], [K[10][0] * 4, K[10][1] * 4, K[10][2] + 130, 0.5, 0]);
+      mcAn(e, K, 3200, 0, 'linear');
+    }
+    mcEclats(L, cx, cy, 26, 2800, 220);
+    mcPzTxt(L, 'Mamma mia !', H * 0.2, 2500);
+    return 4200;
+  },
+  // 🛞 la roue : une pizza géante traverse l'écran en roulant, et sème ses garnitures
+  roue(L, W, H) {
+    const D = Math.min(W, H) * 0.55,
+      y = H - D / 2 - 30,
+      t = MCPZT[Math.floor(Math.random() * 5)],
+      e = mcPzEl(L, mcPz(t), D, -D / 2, y),
+      dist = W + D,
+      tours = (dist / (Math.PI * D)) * 360;
+    mcAn(e, [[0, 0, 0, 1, 1], [dist * 0.5, -40, tours * 0.5, 1, 1, 0.45], [dist * 0.55, 0, tours * 0.55, 1, 1, 0.5], [dist, 0, tours, 1, 1]], 3000, 0, 'ease-in-out');
+    for (let i = 0; i < 14; i++) {
+      const x = (i / 14) * W,
+        g = mcPzEl(L, `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="${i % 2 ? '#c2352a' : '#fff9ea'}"/></svg>`, 22, x, y + D * 0.3);
+      mcAn(g, [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0.1], [0, 30, 90, 1, 1, 0.3], [0, 40, 90, 1, 0]], 2600, (i / 14) * 2600);
+    }
+    mcPzTxt(L, 'Che rotolo !', H * 0.25, 1200);
+    return 3600;
+  },
+  // ❤️ le cœur de nos 1 an : des parts arrivent de partout et dessinent un grand cœur, avec une pizza en cœur au milieu
+  coeur(L, W, H) {
+    const cx = W / 2,
+      cy = H * 0.47,
+      S = Math.min(W, H) / 34,
+      n = 16;
+    for (let i = 0; i < n; i++) {
+      const u = (i / n) * 6.283,
+        hx = 16 * Math.sin(u) ** 3,
+        hy = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u)),
+        a = Math.random() * 6.283,
+        e = mcPzEl(L, mcPart(MCPZT[i % 5]), 56, cx, cy);
+      mcAn(
+        e,
+        [
+          [Math.cos(a) * W, Math.sin(a) * H, 400, 1, 0],
+          [hx * S, hy * S, (u * 180) / Math.PI, 1, 1, 0.45],
+          [hx * S, hy * S, (u * 180) / Math.PI, 1.1, 1, 0.55],
+          [hx * S, hy * S, (u * 180) / Math.PI, 1, 1, 0.9],
+          [hx * S * 1.6, hy * S * 1.6, (u * 180) / Math.PI, 0.6, 0]
+        ],
+        3600,
+        i * 40,
+        'ease-out'
+      );
+    }
+    const p = mcPzEl(L, mcPz('coeur'), Math.min(W, H) * 0.34, cx, cy);
+    mcAn(p, [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0.4], [0, 0, 0, 1.2, 1, 0.5], [0, 0, 0, 1, 1, 0.58], [0, 0, 0, 1.08, 1, 0.68], [0, 0, 0, 1, 1, 0.78], [0, 0, 0, 1, 1, 0.9], [0, 0, 0, 1.1, 0]], 3800);
+    mcPzTxt(L, 'Buon anniversario ❤️', H * 0.16, 1700, '#e0457f');
+    return 4000;
+  },
+  // ⛲ la fontaine : les parts jaillissent du bas comme des feux d'artifice et éclatent en garnitures
+  fontaine(L, W, H) {
+    for (let i = 0; i < 9; i++) {
+      const x0 = W * (0.3 + (i % 3) * 0.2),
+        x1 = W * (0.1 + ((i * 37) % 80) / 100),
+        y1 = H * (0.15 + (i % 3) * 0.1),
+        d = i * 260,
+        e = mcPzEl(L, mcPart(MCPZT[i % 5]), 64, x0, H + 40),
+        K = [];
+      for (let k = 0; k <= 8; k++) {
+        const f = k / 8;
+        K.push([(x1 - x0) * f, (y1 - H - 40) * (1 - (1 - f) * (1 - f)), f * 540, 1, 1, f]);
+      }
+      K[8][4] = 0;
+      mcAn(e, K, 900, d, 'linear');
+      mcEclats(L, x1, y1, 12, d + 850, 120);
+    }
+    mcPzTxt(L, 'Fuochi di pizza !', H * 0.5, 2600);
+    return 4200;
+  }
 };
 function mcPizza() {
   if (!mcOn('mcpizza') || document.querySelector('.mc-pz')) return;
   const L = document.createElement('div');
   L.className = 'mc-pz';
   L.setAttribute('aria-hidden', 'true');
-  // une pluie de pizzas qui tombent en tournant
-  L.innerHTML =
-    Array.from(
-      { length: 18 },
-      (_, i) =>
-        `<i style="left:${(i * 37 + 7) % 96}%;--d:${(i % 6) * 0.13}s;--s:${0.55 + ((i * 7) % 5) * 0.14};--r:${(i % 2 ? 1 : -1) * (200 + i * 30)}deg;--t:${1.3 + (i % 4) * 0.22}s">${mcPizzaSvg(i)}</i>`
-    ).join('') +
-    `<b><svg class="mc-sauce" viewBox="0 0 100 100">${Array.from({ length: 11 }, (_, i) => {
-      const a = (i / 11) * 6.28,
-        r = 42 + (i % 3) * 6;
-      return `<ellipse cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" rx="${4 + (i % 3) * 2}" ry="${3 + (i % 2) * 2}" fill="#c23a22" transform="rotate(${(a * 180) / Math.PI} ${50 + Math.cos(a) * r} ${50 + Math.sin(a) * r})"/>`;
-    }).join('')}</svg>${mcPizzaSvg(0)}<em>SPLAT !</em></b>`;
   document.body.appendChild(L);
+  const ks = Object.keys(MCPZSC).filter(k => k != window.__mcPzDer),
+    k = ks[Math.floor(Math.random() * ks.length)];
+  window.__mcPzDer = k;
+  let dur = 4000;
   try {
-    SFX('drop');
+    dur = MCPZSC[k](L, innerWidth, innerHeight);
+  } catch (_) {}
+  try {
+    SFX(k == 'livraison' ? 'open' : 'drop');
   } catch (_) {}
   setTimeout(() => {
     try {
       SFX('perfect');
     } catch (_) {}
-  }, 1500);
-  setTimeout(() => L.remove(), 3600);
+  }, dur * 0.6);
+  setTimeout(() => L.remove(), dur + 200);
 }
 // 👨 Paris avec « Mario » : le titre du calendrier
 const MCMOUST = `<svg viewBox="0 0 140 40"><defs><linearGradient id="mmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#2a1608"/></linearGradient></defs><path d="M70 12 C58 0 40 2 30 12 C22 20 14 22 8 16 C4 12 6 6 11 7 C6 2 -2 8 2 18 C8 32 32 34 46 28 C56 24 64 18 70 15 C76 18 84 24 94 28 C108 34 132 32 138 18 C142 8 134 2 129 7 C134 6 136 12 132 16 C126 22 118 20 110 12 C100 2 82 0 70 12Z" fill="url(#mmG)"/><path d="M40 12 Q52 8 64 14 M100 12 Q88 8 76 14" stroke="#8a6a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;

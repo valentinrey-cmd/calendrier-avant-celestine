@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-13 · La pluie de pizzas devient une bibliothèque de 7 spectacles (version 1797169934)
+
+- Déco « La pluie de pizzas (nos 1 an) » refaite entièrement. L'ancienne pluie et la pizza « SPLAT ! » sont supprimées, avec leur code et leurs styles. À chaque case ouverte, un spectacle est tiré au hasard, jamais deux fois le même de suite :
+  - 🌧️ pluie de pizzas et de parts qui tournent, se balancent et rebondissent (« Pioggia di pizza ! ») ;
+  - 👨‍🍳 le pizzaiolo : la pâte est lancée en l'air, les garnitures tombent dessus, de la vapeur monte (« Bellissima ! ») ;
+  - 🛵 la livraison : le scooter traverse, le carton tombe, rebondit, et la pizza sort (« Consegna speciale ! ») ;
+  - 🌪️ la tornade : 8 parts tournent, se rejoignent en une pizza entière, puis tout éclate (« Mamma mia ! ») ;
+  - 🛞 la roue : une pizza géante traverse l'écran en roulant et sème ses garnitures (« Che rotolo ! ») ;
+  - ❤️ nos 1 an : des parts dessinent un grand cœur autour d'une pizza en forme de cœur (« Buon anniversario ❤️ ») ;
+  - ⛲ la fontaine : des parts jaillissent du bas et explosent comme des feux d'artifice (« Fuochi di pizza ! »).
+- Il y a 6 sortes de pizzas (margherita, pepperoni, 4 fromages, végétarienne, hawaïenne, en cœur) et leurs parts. Seuls la position et la transparence s'animent, pour rester fluide sur l'iPad.
+- Fichiers : `2026/js/evenements.js` (`MCPZSC`, `mcPz`, `mcPart`, `mcGarni`, `mcPizza`…), `2026/css/12-gags.css` (`.mc-pz`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Voix de Mario sur iPad (version 1797169364)
 
 - Sur iPad / iPhone (Safari et appli de l'écran d'accueil), un bug connu de Safari rend la voix muette quand on coupe la phrase précédente juste avant d'en dire une nouvelle. Maintenant, on ne coupe que si Mario parle encore, et on attend un instant avant la phrase suivante. Les voix de l'appareil sont aussi chargées dès le lancement, pour que la voix italienne soit prête au premier toucher.
