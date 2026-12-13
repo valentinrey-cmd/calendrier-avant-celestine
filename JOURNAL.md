@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-13 · Voix de Mario sur Android, et « Mes décorations » dans les Trésors (version 1797169147)
+
+- Voix de Mario : dans l'appli Android, on n'entendait rien, parce que la WebView d'Android n'a pas de synthèse vocale. L'appli parle maintenant elle-même avec la voix italienne d'Android (pont `AventAndroid.parle`, TextToSpeech dans `MainActivity.java`). Il faut la nouvelle APK, refaite automatiquement après ce push. Sur iPad / iPhone et dans un navigateur, ça ne change pas.
+- Trésors : nouvelle partie « 🎨 Mes décorations », qui liste toutes les décos achetées (fond rose, cœurs, écriture dorée, décos du marché…) avec un bouton Activé / Désactivé. On peut toujours aussi le faire dans la boutique.
+- Fichiers : `android/app/src/main/java/io/github/valentinrey/avent/MainActivity.java`, `2026/js/evenements.js` (`mcMarioVoix`), `2026/js/tresors.js` (`decosHTML`), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Mario parle à voix haute (version 1797168804)
 
 - Déco « Paris avec Mario » : quand on touche le titre, Mario dit sa phrase à voix haute. C'est la voix italienne de l'appareil (synthèse vocale, italien) qui lit du français écrit « à l'italienne », pour un accent cliché (« Jamé vou, jé té jourré ! »). La bulle garde le texte normal. Le petit bruit qu'on entendait avant est retiré. Si le son est coupé dans les paramètres, Mario ne parle pas.

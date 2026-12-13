@@ -715,7 +715,13 @@ const MCMOTS = [
   ['Ma ché, tou as ouvert ta case aujourd’hui ?', 'Ma ché, tou a ouvèr ta casa ojourdoui ?']
 ];
 function mcMarioVoix(t) {
-  if (S.sound === false || !window.speechSynthesis) return;
+  if (S.sound === false) return;
+  // appli Android : la WebView n'a pas de synthèse vocale, c'est l'appli qui parle (AventAndroid.parle dans MainActivity.java)
+  if (window.AventAndroid && AventAndroid.parle)
+    try {
+      return AventAndroid.parle(t, 0.92, 0.85);
+    } catch (_) {}
+  if (!window.speechSynthesis) return;
   try {
     const v = speechSynthesis.getVoices(),
       it = v.find(x => /^it/i.test(x.lang) && /luca|paola|cosimo|diego|male|homme/i.test(x.name)) || v.find(x => /^it/i.test(x.lang)),

@@ -1668,6 +1668,7 @@ window.TRADUCTIONS_EN = {
   '🎉 Appli installée ! Ouvre': '🎉 App installed! Open',
   '🎉 Gagné ! +': '🎉 Won! +',
   '🎒 Mes bonus': '🎒 My bonuses',
+  '🎨 Mes décorations': '🎨 My decorations',
   '🎒 Sac': '🎒 Bag',
   '🎟️ jeton': '🎟️ token',
   '🎡 La roue est terminée : joyeux Noël 🎄': '🎡 The wheel is over: merry Christmas 🎄',

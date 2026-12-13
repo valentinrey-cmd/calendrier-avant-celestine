@@ -14,6 +14,8 @@ import android.content.ContentValues;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import java.io.*;
 
 public class MainActivity extends Activity {
@@ -97,7 +99,7 @@ public class MainActivity extends Activity {
     w.evaluateJavascript("(function(){try{var p=document.querySelector('#pop .modal');if(p){closePop();return 1}if(document.body.classList.contains('playing')){go(view);return 1}if(typeof view!='undefined'&&view!='cal'){go('cal');return 1}}catch(e){}return 0})()", r -> { if ("0".equals(r)) moveTaskToBack(true); });
   }
   @Override protected void onPause() { super.onPause(); if (!MusicService.playing) w.onPause(); CookieManager.getInstance().flush(); }
-  @Override protected void onDestroy() { if (inst == this) inst = null; MusicService.close(); super.onDestroy(); }
+  @Override protected void onDestroy() { if (inst == this) inst = null; MusicService.close(); if (tts != null) tts.shutdown(); super.onDestroy(); }
   @Override protected void onResume() { super.onResume(); w.onResume(); }
   @Override public void onWindowFocusChanged(boolean f) {
     super.onWindowFocusChanged(f);
@@ -116,10 +118,30 @@ public class MainActivity extends Activity {
     } catch (Exception e) { return "audio/mpeg"; }
   }
 
+  /* ---------- Voix de l'appareil (la WebView n'a pas la synthèse vocale) : Mario parle avec l'accent italien ---------- */
+  TextToSpeech tts; boolean ttsOk = false; String ttsAttente = null; float ttsVit = 1f, ttsTon = 1f;
+  void ttsDit(String t) {
+    tts.setLanguage(Locale.ITALIAN); tts.setSpeechRate(ttsVit); tts.setPitch(ttsTon);
+    tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "mario");
+  }
+
   boolean askedNotif = false;
   // Pont pour enregistrer et partager le « fichier mystère » (les WebView ne savent pas télécharger un fichier généré)
   class Bridge {
     File tmp; OutputStream os; Uri saved;
+    @JavascriptInterface public void parle(String t, float vitesse, float ton) {
+      runOnUiThread(() -> {
+        ttsVit = vitesse; ttsTon = ton;
+        if (tts == null) {
+          ttsAttente = t;
+          tts = new TextToSpeech(MainActivity.this, st -> {
+            ttsOk = st == TextToSpeech.SUCCESS;
+            if (ttsOk && ttsAttente != null) { ttsDit(ttsAttente); ttsAttente = null; }
+          });
+        } else if (ttsOk) ttsDit(t);
+        else ttsAttente = t;
+      });
+    }
     @JavascriptInterface public boolean fileBegin(String name) {
       try { if (os != null) os.close(); tmp = new File(getCacheDir(), name); os = new BufferedOutputStream(new FileOutputStream(tmp), 1 << 20); return true; } catch (Exception e) { return false; }
     }
