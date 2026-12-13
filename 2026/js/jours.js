@@ -1512,7 +1512,7 @@ const SHOP = [
   { id: 'mcplante', ic: '🪴', n: 'La plante du premier message', d: 'Grâce à elle, tu es tombée sous mon charme. Elle grimpe autour de ton calendrier : deux feuilles de plus à chaque jour réussi… et une fleur le 24.', p: 75, k: 'own', marche: 1 },
   { id: 'mcchaus', ic: '🧦', n: 'Nos chaussettes brodées', d: 'Deux chaussettes « C » et « V » accrochées en haut de ton écran, côte à côte.', p: 50, k: 'own', marche: 1 },
   { id: 'mcpizza', ic: '🍕', n: 'La pluie de pizzas (nos 1 an)', d: 'Un an déjà… et nos propres pizzas ! Chaque fois que tu ouvres une case, il pleut des pizzas sur ton calendrier.', p: 75, k: 'own', marche: 1 },
-  { id: 'mcmario', ic: '👨', n: 'Paris avec « Mario »', d: 'Pour mes parents, je suis parti à Paris avec mon pote Mario. Ton calendrier devient le calendrier de Mario (béret et moustache compris).', p: 60, k: 'own', marche: 1 }
+  { id: 'mcmario', ic: '👨', n: 'Paris avec « Mario »', d: 'Pour mes parents, je suis parti à Paris avec mon pote Mario. Ton calendrier devient le calendrier de Mario (béret et moustache compris). Touche le titre : il parle, avec l’accent.', p: 60, k: 'own', marche: 1 }
 ];
 const WHEEL = [2, 5, 8, 10, 15, 25, 'hint', 'joker', 's15', 's30', 'gem'];
 const wLab = w => (typeof w == 'number' ? w + '⭐' : { hint: '💡', joker: '🃏', s15: '15🔩', s30: '30🔩', gem: '💎' }[w]);

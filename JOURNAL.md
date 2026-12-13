@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Mario parle avec l'accent italien (version 1797168076)
+
+- Déco « Paris avec Mario » : à la place des SMS, quand Célestine touche le titre « Calendrier de Mario », une bulle apparaît avec une phrase de Mario à l'accent italien (10 phrases, « Mamma mia ! », « Valentino ? Jamais vu, je te jourre ! »…), la moustache frétille et un petit bruit se joue. La description de l'article dans la boutique le dit.
+- Fichiers : `2026/js/evenements.js` (`MCMOTS`, `mcMarioParle()`), `2026/css/12-gags.css` (`.mc-bul`), `2026/js/jours.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Mario sans SMS, et tout au kazoo (version 1797166680)
 
 - Déco « Paris avec Mario » : les faux SMS de la maman de Valentin sont supprimés, avec leur code, leurs styles et le texte de l'article dans la boutique. Il reste le titre « Calendrier de Mario » avec le béret, la moustache et la tour Eiffel. Le champ `S.mcSms` reste dans les sauvegardes, mais il ne sert plus.

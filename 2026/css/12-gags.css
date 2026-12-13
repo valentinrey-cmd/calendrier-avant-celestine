@@ -3344,7 +3344,7 @@ html:not(.mcplante) .mc-pl {
     transform: scale(1.1);
   }
 }
-/* 👨 Paris avec « Mario » : la moustache du titre */
+/* 👨 Paris avec « Mario » : la moustache du titre, et la bulle quand on touche le titre */
 @keyframes mcmo {
   0%,
   86%,
@@ -3503,4 +3503,46 @@ h1.calh .mc-mt {
   margin-left: -1.3em;
   transform-origin: 50% 30%;
   animation: mcmo 3s ease-in-out infinite;
+}
+/* 👨 Mario parle : la bulle au-dessus du titre, la moustache qui frétille */
+h1.calh .mc-mt {
+  cursor: pointer;
+}
+.mc-bul {
+  left: 50%;
+  bottom: 112%;
+  z-index: 5;
+  width: max-content;
+  max-width: 78vw;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: #fff;
+  color: #2a1608;
+  font: 700 0.95rem/1.25 'Comic Sans MS', 'Chalkboard SE', cursive;
+  white-space: normal;
+  box-shadow: 0 4px 14px #0006;
+  transform: translateX(-50%);
+  animation: mcbul 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+.mc-bul::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: #fff;
+}
+@keyframes mcbul {
+  from {
+    transform: translateX(-50%) scale(0.3);
+    opacity: 0;
+  }
+}
+.mc-mt.parle .mc-mo {
+  animation: mcmoparle 0.18s 6 alternate;
+}
+@keyframes mcmoparle {
+  to {
+    transform: scaleY(0.75) rotate(4deg);
+  }
 }

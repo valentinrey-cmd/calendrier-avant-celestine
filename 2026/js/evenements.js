@@ -686,8 +686,39 @@ function mcMarioTitre() {
     const sp = document.createElement('span');
     sp.className = 'mc-mt';
     sp.innerHTML = `<i class="mc-be" aria-hidden="true">${MCBERET}</i>Calendrier de Mario<i class="mc-to" aria-hidden="true">${MCTOUR}</i><i class="mc-mo" aria-hidden="true">${MCMOUST}</i>`;
+    sp.onclick = mcMarioParle;
     h.replaceChild(sp, t);
   }
+}
+// quand elle touche le titre, Mario parle avec son accent italien (une bulle, la moustache qui frétille)
+const MCMOTS = [
+  'Mamma mia !',
+  'Bellissima, la Célestine !',
+  'Ma qué Paris, c’est magnifico !',
+  'Una pizza, per favore ! 🍕',
+  'Valentino ? Jamais vu, je te jourre !',
+  'Andiamo à la tour Eiffel !',
+  'Molto bene, il calendario !',
+  'Moi et Valentino, on a dormi… à l’hôtel… séparés, eh !',
+  'Prego, prego !',
+  'Ma ché, tou as ouvert ta case aujourd’hui ?'
+];
+function mcMarioParle(e) {
+  e.stopPropagation();
+  const sp = e.currentTarget;
+  sp.querySelectorAll('.mc-bul').forEach(b => b.remove());
+  window.__mcMot = ((window.__mcMot || 0) + 1 + Math.floor(Math.random() * (MCMOTS.length - 1))) % MCMOTS.length;
+  const b = document.createElement('i');
+  b.className = 'mc-bul';
+  b.textContent = MCMOTS[window.__mcMot];
+  sp.appendChild(b);
+  sp.classList.remove('parle');
+  void sp.offsetWidth;
+  sp.classList.add('parle');
+  try {
+    SFX('pin');
+  } catch (_) {}
+  setTimeout(() => b.remove(), 2600);
 }
 function evDeco() {
   const R = document.documentElement;
