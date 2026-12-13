@@ -3344,7 +3344,7 @@ html:not(.mcplante) .mc-pl {
     transform: scale(1.1);
   }
 }
-/* 👨 Paris avec « Mario » : la moustache du titre et les faux SMS */
+/* 👨 Paris avec « Mario » : la moustache du titre */
 @keyframes mcmo {
   0%,
   86%,
@@ -3357,68 +3357,6 @@ html:not(.mcplante) .mc-pl {
   95% {
     transform: rotate(6deg);
   }
-}
-.mc-sms {
-  position: fixed;
-  left: 50%;
-  top: calc(env(safe-area-inset-top) + 10px);
-  z-index: 26;
-  width: min(92vw, 380px);
-  margin-left: max(-46vw, -190px);
-  padding: 10px 12px 12px;
-  border-radius: 18px;
-  background: #f6f6f8f2;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: #1a1a1e;
-  box-shadow: 0 10px 30px #0006;
-  animation: mcsms 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
-  font: 500 0.9rem/1.35 system-ui;
-}
-.mc-sms.part {
-  transform: translateY(-140%);
-  transition: transform 0.35s ease-in;
-  animation: none !important;
-}
-@keyframes mcsms {
-  from {
-    transform: translateY(-140%);
-  }
-}
-.mc-smsh {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-}
-.mc-smsh small {
-  margin-left: auto;
-  color: #8a8a90;
-}
-.mc-smsav {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: #3fd77d;
-}
-.mc-sms p {
-  margin: 6px 0 8px;
-}
-.mc-smsr {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.mc-smsr button {
-  margin: 0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  background: #007aff;
-  color: #fff;
-  border: 0;
 }
 /* 🌋 Tenerife : les cases (roche volcanique fissurée de lave, mer turquoise du jour, timbres des activités) */
 html.mcten .day.lock {

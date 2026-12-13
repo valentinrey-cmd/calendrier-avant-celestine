@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-12-13 · Mario sans SMS, et tout au kazoo (version 1797166680)
+
+- Déco « Paris avec Mario » : les faux SMS de la maman de Valentin sont supprimés, avec leur code, leurs styles et le texte de l'article dans la boutique. Il reste le titre « Calendrier de Mario » avec le béret, la moustache et la tour Eiffel. Le champ `S.mcSms` reste dans les sauvegardes, mais il ne sert plus.
+- Malus du kazoo (dé du destin) : la chanson « Vive le vent » est supprimée. Ce jour-là, **toutes** les musiques passent au kazoo :
+  - les musiques synthétisées (calendrier, jeux, thèmes : `MUS`) et la boîte à musique de l'album, en notes nasillardes qui tremblent ;
+  - les chansons importées (musiques des jours et des boss dans le lecteur `YTM`, musique de l'album), qui passent dans un filtre kazoo.
+- Sur iPad / iPhone, ce jour-là seulement, les chansons importées passent par le moteur audio pour pouvoir être mises au kazoo : écran verrouillé, elles peuvent se couper. Tout redevient normal au prochain lancement de l'appli après ce jour.
+- Fichiers : `2026/js/evenements.js`, `2026/js/jours.js`, `2026/css/12-gags.css`, `2026/js/musique.js`, `2026/js/album.js`, `2026/js/musiques-jeux.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Dé du destin à 20 faces : 10 bonus, 10 malus (version 1797165738)
 
 - Le dé du 19 a maintenant 20 faces. Avant de lancer, Célestine voit la liste complète (bonus en vert, pièges en rouge). Elle n'a qu'un lancer : la lumière saute de ligne en ligne, ralentit, puis s'arrête sur la face tirée.

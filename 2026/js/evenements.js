@@ -537,8 +537,7 @@ function evDeTic() {
    🪴 mcplante la plante du premier message : grimpe autour de la grille, 2 feuilles par jour réussi, fleurit au 24e
    🧦 mcchaus nos chaussettes brodées C et V, accrochées en haut à droite
    🍕 mcpizza la pluie de pizzas (nos 1 an) : quand une case s'ouvre (mcPizza(), appelé par tapDay())
-   👨 mcmario Paris avec « Mario » : le titre devient « Calendrier de Mario » avec une moustache, et de temps en temps
-              un faux SMS de la maman de Valentin (MCSMS, au plus 2 par jour, S.mcSms) ----- */
+   👨 mcmario Paris avec « Mario » : le titre devient « Calendrier de Mario » avec un béret, une moustache et une tour Eiffel ----- */
 const EVMAR = ['mcten', 'mcplante', 'mcchaus', 'mcpizza', 'mcmario'];
 const evMarcheItems = () => SHOP.filter(x => x.marche && (evt('marche') || S.own.includes(x.id)));
 const mcOn = id => S.own.includes(id) && S[id] !== false;
@@ -673,15 +672,7 @@ function mcPizza() {
   }, 1500);
   setTimeout(() => L.remove(), 3600);
 }
-// 👨 Paris avec « Mario » : le titre du calendrier, et les faux SMS de la maman de Valentin
-const MCSMS = [
-  ['Alors, c’est bien Paris avec Mario ? 😊', ['Trop bien, Mario est adorable 👨', 'Mario ronfle un peu…', 'Quel Mario ? 😳']],
-  ['Dis à Mario qu’il peut venir manger à la maison un de ces jours !', ['Il est très occupé…', 'Mario est au régime', 'Promis, je lui dis 🤞']],
-  ['Mario a l’air très gentil sur ta story. Il a les cheveux longs maintenant ?', ['C’est… un nouveau look', 'Il a beaucoup changé 😅', 'Ce n’est pas Mario sur la photo']],
-  ['Tu remercieras Mario pour le petit mot. Il a une très jolie écriture !', ['Oui, très féminine… euh', 'Il prend des cours', 'Je transmets 💌']],
-  ['Vous avez fait quoi avec Mario aujourd’hui ?', ['Tour Eiffel, bisous… euh, BISON', 'Musée, très viril', 'Mario a acheté une robe. Pour sa sœur.']],
-  ['Mario fête Noël avec qui cette année ?', ['Avec nous, comme d’hab', 'Mario est très demandé', 'On en reparle 😬']]
-];
+// 👨 Paris avec « Mario » : le titre du calendrier
 const MCMOUST = `<svg viewBox="0 0 140 40"><defs><linearGradient id="mmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#2a1608"/></linearGradient></defs><path d="M70 12 C58 0 40 2 30 12 C22 20 14 22 8 16 C4 12 6 6 11 7 C6 2 -2 8 2 18 C8 32 32 34 46 28 C56 24 64 18 70 15 C76 18 84 24 94 28 C108 34 132 32 138 18 C142 8 134 2 129 7 C134 6 136 12 132 16 C126 22 118 20 110 12 C100 2 82 0 70 12Z" fill="url(#mmG)"/><path d="M40 12 Q52 8 64 14 M100 12 Q88 8 76 14" stroke="#8a6a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 const MCBERET = `<svg viewBox="0 0 60 30"><ellipse cx="30" cy="20" rx="28" ry="9" fill="#2a2a3a"/><path d="M3 18 Q8 4 30 4 Q52 4 57 18 Q40 12 30 12 Q20 12 3 18Z" fill="#3a3a52"/><path d="M28 4 Q30 -3 33 4" stroke="#2a2a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 14 Q22 8 34 9" stroke="#5a5a7a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const MCTOUR = `<svg viewBox="0 0 30 60"><path d="M15 0 V6 M13 6 H17 L18 20 H12Z M11 20 H19 L22 34 H8Z M7 34 H23 L28 58 H20 Q15 44 10 58 H2Z" fill="#c9a227" stroke="#8a6a10" stroke-width=".8"/><path d="M9 40 H21 M12 26 H18" stroke="#8a6a10" stroke-width=".8"/></svg>`;
@@ -697,37 +688,6 @@ function mcMarioTitre() {
     sp.innerHTML = `<i class="mc-be" aria-hidden="true">${MCBERET}</i>Calendrier de Mario<i class="mc-to" aria-hidden="true">${MCTOUR}</i><i class="mc-mo" aria-hidden="true">${MCMOUST}</i>`;
     h.replaceChild(sp, t);
   }
-}
-function mcMarioSms() {
-  if (!mcOn('mcmario') || view != 'cal' || document.querySelector('.mc-sms') || !evLibre()) return;
-  const j = evJour();
-  if (!S.mcSms || S.mcSms.j != j) S.mcSms = { j, n: 0, k: (S.mcSms && S.mcSms.k) || 0 };
-  if (S.mcSms.n >= 2 || Date.now() - (window.mcSmsT || 0) < 40000) return;
-  if (!window.mcSmsT) return (window.mcSmsT = Date.now()); // pas dès l'ouverture : on laisse passer un moment
-  const [msg, rep] = MCSMS[S.mcSms.k % MCSMS.length];
-  S.mcSms.n++;
-  S.mcSms.k++;
-  save();
-  window.mcSmsT = Date.now();
-  const b = document.createElement('div');
-  b.className = 'mc-sms';
-  b.innerHTML = `<div class="mc-smsh"><span class="mc-smsav">👩‍🦳</span><b>Maman de Valentin ❤️</b><small>maintenant</small></div><p>${esc(msg)}</p><div class="mc-smsr">${rep.map(r => `<button>${esc(r)}</button>`).join('')}</div>`;
-  b.querySelectorAll('button').forEach(
-    x =>
-      (x.onclick = () => {
-        b.classList.add('part');
-        toast(`📱 Envoyé : « ${x.textContent} »`);
-        setTimeout(() => b.remove(), 400);
-        try {
-          slog('📱', `Répond à la maman de Valentin : « ${x.textContent} »`);
-        } catch (_) {}
-      })
-  );
-  document.body.appendChild(b);
-  try {
-    SFX('pin');
-  } catch (_) {}
-  setTimeout(() => b.isConnected && (b.classList.add('part'), setTimeout(() => b.remove(), 400)), 15000);
 }
 function evDeco() {
   const R = document.documentElement;
@@ -765,12 +725,6 @@ function evDeco() {
   }
   mcMarioTitre();
 }
-setInterval(() => {
-  if (!document.hidden)
-    try {
-      mcMarioSms();
-    } catch (_) {}
-}, 5000);
 
 /* ----- à chaque affichage (appelé par render()) et toutes les secondes pour la panne et le dé du destin ----- */
 function evRender() {

@@ -38,6 +38,7 @@ const ALBM = (() => {
       g2 = A.createGain();
     o.type = 'sine';
     o2.type = 'sine';
+    if (kazooOn()) kazooNote(A, o, f, t, t + d + 0.05); // dé du destin : au kazoo
     o.frequency.value = f;
     o2.frequency.value = f * 2.01;
     g.gain.setValueAtTime(0, t);
@@ -103,6 +104,13 @@ const ALBM = (() => {
         fa = new Audio(fu);
         fa.loop = true;
         fa.volume = 0;
+        // dé du destin : la musique de l'album au kazoo
+        if (kazooOn())
+          try {
+            const C = window.__eggAC || (window.__eggAC = new (window.AudioContext || window.webkitAudioContext)());
+            if (C.state === 'suspended') C.resume();
+            kazooChaine(C, C.createMediaElementSource(fa), C.destination);
+          } catch (_) {}
         try {
           await fa.play();
         } catch (_) {}
@@ -140,7 +148,8 @@ const ALBM = (() => {
       dl.delayTime.value = 0.34;
       fb.gain.value = 0.32;
       wet.gain.value = 0.3;
-      G.connect(A.destination);
+      if (kazooOn()) G.connect(kazooFiltre(A)).connect(A.destination);
+      else G.connect(A.destination);
       G.connect(dl);
       dl.connect(fb);
       fb.connect(dl);

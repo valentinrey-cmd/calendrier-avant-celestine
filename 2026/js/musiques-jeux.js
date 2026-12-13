@@ -474,21 +474,33 @@ const YTM = (() => {
     if (mode == 'list') next(1, 1);
   };
   let G = null,
+    KZ = null, // [sans kazoo, avec kazoo] : les deux chemins du son, l'un ouvert, l'autre fermé (dé du destin)
     BV = 1,
     DK = 1,
     duckP = 0; // musique mise en pause par une vidéo de l'album (iOS)
+  // Sur iPhone / iPad, la musique ne passe jamais par un AudioContext (iOS le coupe écran verrouillé),
+  // sauf le jour du kazoo du dé du destin (sinon pas de kazoo possible) : ce jour-là seulement, jusqu'au prochain lancement de l'appli.
   function route() {
-    if (G || IOS) return;
+    if (G || (IOS && !kazooOn())) return;
     try {
       const C = window.__eggAC || (window.__eggAC = new (window.AudioContext || window.webkitAudioContext)());
       if (C.state === 'suspended') C.resume();
       const src = C.createMediaElementSource(au);
       G = C.createGain();
-      src.connect(G);
+      KZ = [C.createGain(), C.createGain()];
+      src.connect(KZ[0]).connect(G);
+      kazooChaine(C, src, KZ[1]);
+      KZ[1].connect(G);
       G.connect(C.destination);
     } catch (_) {
       G = null;
     }
+  }
+  function kazoo() {
+    if (!KZ) return;
+    const k = kazooOn() ? 1 : 0;
+    KZ[0].gain.value = 1 - k;
+    KZ[1].gain.value = k;
   }
   function setV() {
     const v = Math.max(0, Math.min(1, BV * DK));
@@ -511,6 +523,7 @@ const YTM = (() => {
     au.loop = !!loop;
     BV = vol;
     route();
+    kazoo();
     setV();
     au.currentTime = 0;
     lance();
