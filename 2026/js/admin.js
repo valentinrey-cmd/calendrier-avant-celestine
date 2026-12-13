@@ -42,6 +42,24 @@ function demGo() {
     }
   }, 350);
 }
+// triche : revoir l'ouverture des cases. Sur cet appareil seulement (avent_casesanim, hors de la sauvegarde) : les 24 cases
+// redeviennent fermées à l'écran et chaque toucher rejoue l'animation d'ouverture (et la pluie de pizzas), sans rien changer
+// à la partie (ni case ouverte, ni étoiles, ni suivi). Utilisé par calView() et tapDay() (js/calendrier.js).
+const casesAnim = () => {
+  try {
+    return localStorage.getItem('avent_casesanim') == '1';
+  } catch (_) {
+    return false;
+  }
+};
+function casesAnimToggle() {
+  try {
+    if (casesAnim()) localStorage.removeItem('avent_casesanim');
+    else localStorage.setItem('avent_casesanim', '1');
+  } catch (_) {}
+  toast(casesAnim() ? '🎬 Touche une case pour revoir son ouverture' : '📅 Cases revenues comme avant');
+  admin();
+}
 // triche : tous les souvenirs de la vitrine 3D ouverts, même ceux des boss pas encore battus
 // triche : ouvre vraiment les 24 cases d'un coup (comme si elle les avait touchées : morceaux du puzzle, labo, roue,
 // casino, pièces du dossier…), sans changer la date. Sur OFF, on remet les cases ouvertes d'avant (S.casesAvant).
@@ -92,6 +110,7 @@ function admin() {
  <p><button class="${S.demOn ? '' : 'alt'}" onclick="demToggle()">⚖️ Accusation débloquée (test) : <b>${S.demOn ? 'ON' : 'OFF'}</b></button>${S.demOn ? `<button class="alt" onclick="demGo()">⚖️ Aller au fax du procureur</button>` : ''}</p>
  ${typeof evAdmin == 'function' ? evAdmin() : ''}
  <p><button class="${S.casesTout ? '' : 'alt'}" onclick="casesToggle()">📅 Toutes les cases ouvertes (triche) : <b>${S.casesTout ? 'ON' : 'OFF'}</b></button></p>
+ <p><button class="${casesAnim() ? '' : 'alt'}" onclick="casesAnimToggle()">🎬 Revoir l’ouverture des cases (sans rien changer) : <b>${casesAnim() ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {
    const B = bossCfg(d);

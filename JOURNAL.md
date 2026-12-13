@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-13 · Menu triche : revoir l'ouverture des cases (version 1797168753)
+
+- Nouveau bouton du menu triche, « 🎬 Revoir l'ouverture des cases (sans rien changer) ». Quand il est sur ON, les 24 cases s'affichent fermées. Toucher une case rejoue son animation d'ouverture, la pluie de pizzas si la déco est achetée, puis la fenêtre « Jour X ». Ça ne compte pas comme une ouverture : pas de case ouverte, pas d'étoiles, rien dans le suivi. Le réglage est gardé sur l'appareil seulement, hors de la sauvegarde. Le bouton « Toutes les cases ouvertes » ne change pas.
+- Fichiers : `2026/js/admin.js` (`casesAnim()`, `casesAnimToggle()`), `2026/js/calendrier.js` (`calView`, `tapDay`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Kazoo : la radio de Pépin aussi (version 1797168284)
 
 - Le jour du kazoo, la radio du bureau de Pépin (« Dance Dance ») passe aussi au kazoo. C'était la seule musique qui n'y passait pas encore. Toutes les autres y passaient déjà : musiques synthétisées, chansons importées des jours et des boss, musique de l'album.

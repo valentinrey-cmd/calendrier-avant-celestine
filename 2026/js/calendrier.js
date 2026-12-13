@@ -42,8 +42,9 @@ function calView() {
  ${feat(7) ? (wheelEnd() ? `<div class="row"><button disabled>🎡 La roue est terminée : joyeux Noël 🎄</button></div>` : `<div class="row"><button onclick="wheel()" ${S.wheel == dayKey() && !(S.roueBonus > 0) ? 'disabled' : ''}>🎡 Roue de la chance${S.roueBonus > 0 ? ` · ${S.roueBonus} tour${S.roueBonus > 1 ? 's' : ''} gratuit${S.roueBonus > 1 ? 's' : ''} 🎲` : S.wheel == dayKey() ? ' : reviens demain' : ''}</button></div>`) : ''}
  <div class="cal">${Array.from({ length: 24 }, (_, i) => {
    const d = i + 1,
-     o = S.opened.includes(d),
-     ok = avail(d),
+     CA = typeof casesAnim == 'function' && casesAnim(), // triche : revoir l'ouverture des cases (js/admin.js)
+     o = S.opened.includes(d) && !CA,
+     ok = CA || avail(d),
      D = DAYS[d],
      dn = S.days[d] && S.days[d].done;
    return `<button class="day ${o ? 'done' : ok ? 'ok' : 'lock'}" style="${o ? pcs(S.map[i]) : ''}" aria-label="Jour ${d}${o ? ', ouvert' : ok ? ', disponible' : ', verrouillé'}" onclick="tapDay(${d})">${o || ok ? d : '🔒'}${D.ev && (o || ok) ? `<span class="ev">${D.ev}</span>` : ''}${o ? `<span class="ck">${dn ? (S.days[d].lost ? '😢' : '✅') : '⏳'}</span>` : ''}${bossCfg(d) ? `<span class="bsb ${(S.boss || {})[d] ? 'won' : ''}" title="Boss">${(S.boss || {})[d] ? '🏆' : '👹'}</span>` : ''}</button>`;
@@ -84,6 +85,17 @@ const JK = {
 };
 let lockT = { d: 0, n: 0 };
 function tapDay(d) {
+  // triche « revoir l'ouverture des cases » : l'animation seule, sans rien changer à la partie
+  if (typeof casesAnim == 'function' && casesAnim()) {
+    SFX('open');
+    const D = DAYS[d];
+    return openAnim(d, () => {
+      if (typeof mcPizza == 'function') mcPizza();
+      popup(
+        `<h2>Jour ${d}</h2><p class="muted">🎬 Aperçu de l’ouverture (rien n’a changé dans la partie)</p><div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p><b>${esc(D.t)}</b></p><button onclick="closePop()">Fermer</button>`
+      );
+    });
+  }
   if (!avail(d)) {
     SFX('bad');
     if (d > unl()) {
