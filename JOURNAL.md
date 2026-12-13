@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-13 · Dé du destin : -30 % / +30 % jusqu'au prochain achat (version 1797153314)
+
+- Correction de la version précédente, à la demande de Valentin :
+  - face bonus 🛍️ = la boutique à **-30 % jusqu'au prochain achat** (avant : -50 % toute la journée) ;
+  - face piège 💸 = la boutique à **+30 % jusqu'au prochain achat** (avant : +40 %).
+- Le premier bon acheté arrête la réduction comme la hausse (`S.evDe.paye`). Sans achat, l'effet s'arrête de toute façon à la fin du 19.
+- Fichiers : `2026/js/evenements.js` (`EVDE`, `evDePrix`, bandeaux), `2026/js/boutique.js` (`buy`), `2026/js/langue-anglais.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Dé du destin : -50 % et +40 % (version 1797152163)
 
 - Face bonus 🛍️ : la boutique passe de -30 % à **-50 %** (toujours toute la journée du 19).
