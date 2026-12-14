@@ -3470,6 +3470,11 @@ canvas#fx {
   text-transform: uppercase;
   color: #c9d6f2;
 }
+.gl-tt small.gl-test {
+  letter-spacing: 0.5px;
+  text-transform: none;
+  color: #8fe3b0;
+}
 .gl-x {
   width: 44px;
   height: 44px;

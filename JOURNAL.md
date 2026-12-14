@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 · Menu triche : tester les guirlandes de Noël (version 1797289416)
+
+- Le menu triche a une nouvelle ligne « 🧪 Tester un jeu bonus (rien n'est enregistré) → ✨ Les guirlandes de Noël ». Elle ouvre le jeu en mode test, avec tous les niveaux jouables et la mention « 🧪 Mode test » en haut. Les niveaux réussis ne sont gardés que pendant le test : rien n'est enregistré dans la partie, rien n'est envoyé au suivi, et le jeu n'est pas débloqué pour de vrai.
+- L'ancien bouton « ✨ Ouvrir les guirlandes », qui débloquait le jeu dans la partie, est supprimé.
+- Fichiers : `2026/js/admin.js`, `2026/js/jeux/bonus-guirlandes.js` (`GTEST`, `gNiv()`, `guirMenu(test)`), `2026/css/02-mini-jeux.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-14 · Les guirlandes de Noël : nouveau graphisme (version 1797286432)
 
 - Le mini-jeu a été entièrement redessiné :

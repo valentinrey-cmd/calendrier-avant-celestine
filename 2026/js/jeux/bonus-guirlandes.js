@@ -1,5 +1,6 @@
 /* ✨ Les guirlandes de Noël : le mini-jeu légendaire de la roue améliorée (js/roue-casino.js, case 'legende').
    Débloqué dans S.guirl = { ok: heure, niv: { numéro: 1 } }. Pour le plaisir : aucune étoile.
+   Menu triche (js/admin.js) : guirMenu(1) ouvre le jeu en test (GTEST : rien n'est enregistré ni envoyé au suivi).
    Tourner les morceaux de câble (toucher = un quart de tour) pour relier toutes les ampoules à la prise ; le courant
    allume ce qui est bien branché, et à la fin toute la guirlande scintille.
    12 niveaux fixes (GUIRN) : chacun est un arbre de câbles tiré avec une graine fixe (guirFab), puis chaque pièce est
@@ -65,7 +66,9 @@ function guirFab(n) {
   if (rot.every(r => r == 0)) rot[0] = 1;
   return { N, sol, src, rot };
 }
-let GJ = null; // la partie en cours
+let GJ = null, // la partie en cours
+  GTEST = null; // le mode test du menu triche : ses niveaux réussis, gardés seulement le temps du test
+const gNiv = () => (GTEST ? GTEST.niv : (S.guirl && S.guirl.niv) || {});
 const gMasque = i => {
   let m = GJ.sol[i];
   for (let k = 0; k < GJ.rc[i] % 4; k++) m = gRot(m);
@@ -145,10 +148,11 @@ function gDecor() {
     fl += `<i style="left:${(j * 37) % 100}%;--t:${8 + (j % 7) * 1.6}s;--d:-${(j * 1.9) % 12}s;--s:${2 + (j % 4)}px;--o:${0.35 + (j % 5) * 0.12}"></i>`;
   return `<div class="gl-ciel" aria-hidden="true"></div><div class="gl-neige" aria-hidden="true">${fl}</div><svg class="gl-coll" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 Q60 30 130 48 T260 40 T400 46 V90 H0Z" fill="#1b2846"/><path d="M0 70 Q90 50 180 64 T400 60 V90 H0Z" fill="#dfe8f5"/><g fill="#0f1830"><path d="M52 62 h22 v-12 l-11 -9 l-11 9z"/><path d="M300 57 h26 v-14 l-13 -10 l-13 10z"/></g><g fill="#ffd36a"><rect x="58" y="53" width="4" height="4"/><rect x="66" y="53" width="4" height="4"/><rect x="308" y="47" width="4" height="5"/><rect x="317" y="47" width="4" height="5"/></g></svg>`;
 }
-function guirMenu() {
-  if (!S.guirl) return;
+function guirMenu(test) {
+  if (test) GTEST = GTEST || { niv: {} };
+  if (!S.guirl && !GTEST) return;
   GJ = null;
-  const fait = S.guirl.niv || {},
+  const fait = gNiv(),
     nb = Object.keys(fait).length;
   guirCadre(
     `<p class="gl-int">Tourne les morceaux de câble pour brancher toutes les ampoules sur la prise. Pour le plaisir, à ton rythme ✨</p><div class="gl-prog"><i style="width:${(nb / GUIRN.length) * 100}%"></i><span>${nb} / ${GUIRN.length} guirlandes allumées</span></div><div class="gl-niv">${GUIRN.map(
@@ -184,12 +188,13 @@ function guirCadre(h, sous) {
     o.innerHTML = gDecor() + gDefs() + '<div class="gl-in"></div>';
     document.body.appendChild(o);
   }
-  o.querySelector('.gl-in').innerHTML = `<div class="gl-hd"><div class="gl-tt"><b>Les guirlandes de Noël</b>${sous ? `<small>${sous}</small>` : ''}</div><button class="gl-x" onclick="${sous ? 'guirMenu()' : 'guirFerme()'}" aria-label="${sous ? 'Les niveaux' : 'Fermer'}">${sous ? '☰' : '✕'}</button></div><div class="gl-bd">${h}</div>`;
+  o.querySelector('.gl-in').innerHTML = `<div class="gl-hd"><div class="gl-tt"><b>Les guirlandes de Noël</b>${sous ? `<small>${sous}</small>` : ''}${GTEST ? '<small class="gl-test">🧪 Mode test · rien n’est enregistré</small>' : ''}</div><button class="gl-x" onclick="${sous ? 'guirMenu()' : 'guirFerme()'}" aria-label="${sous ? 'Les niveaux' : 'Fermer'}">${sous ? '☰' : '✕'}</button></div><div class="gl-bd">${h}</div>`;
 }
 function guirFerme() {
   const o = document.getElementById('guir');
   if (o) o.remove();
   GJ = null;
+  GTEST = null;
   try {
     render();
   } catch (_) {}
@@ -257,11 +262,11 @@ function guirMaj() {
   GJ.fini = 1;
   const n = GJ.n,
     D = gDist();
-  S.guirl.niv = S.guirl.niv || {};
-  const deja = S.guirl.niv[n + 1];
-  S.guirl.niv[n + 1] = 1;
-  save();
-  if (!deja) slog('✨', `Guirlandes de Noël : niveau ${n + 1} réussi (${Object.keys(S.guirl.niv).length}/12)`);
+  const NV = gNiv(),
+    deja = NV[n + 1];
+  NV[n + 1] = 1;
+  if (!GTEST) (S.guirl.niv = NV), save();
+  if (!deja && !GTEST) slog('✨', `Guirlandes de Noël : niveau ${n + 1} réussi (${Object.keys(NV).length}/12)`);
   // la vague : chaque case s'illumine à son tour, en partant de la prise, puis la guirlande scintille
   document.querySelectorAll('#glg .gl-c').forEach(e => e.style.setProperty('--d', (D[+e.dataset.i] || 0) * 70 + 'ms'));
   setTimeout(() => {
