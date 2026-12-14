@@ -3373,196 +3373,404 @@ canvas#fx {
   margin: 14px 0 6px;
 }
 
-/* ✨ Les guirlandes de Noël (js/jeux/bonus-guirlandes.js) : plein écran, sélection bloquée */
+/* ✨ Les guirlandes de Noël (js/jeux/bonus-guirlandes.js) : plein écran, nuit d'hiver, sélection bloquée.
+   Animations : seulement transform / opacity (neige, rotation, scintillement). */
 #guir {
   position: fixed;
   inset: 0;
   z-index: 60;
-  display: flex;
-  flex-direction: column;
-  background: radial-gradient(circle at 50% 30%, #1d2a44, #0a0f1c 75%);
+  overflow: hidden;
   color: #fff;
+  background: linear-gradient(180deg, #070b1f 0%, #101a3c 55%, #1b2a55 100%);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+}
+.gl-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.gl-ciel {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 8%, #fffb, transparent),
+    radial-gradient(1.5px 1.5px at 44% 22%, #fffd, transparent),
+    radial-gradient(1px 1px at 63% 11%, #fff, transparent),
+    radial-gradient(2px 2px at 81% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 7%, #fffa, transparent),
+    radial-gradient(1px 1px at 7% 34%, #fff9, transparent),
+    radial-gradient(1.5px 1.5px at 72% 31%, #fffc, transparent),
+    radial-gradient(1px 1px at 36% 40%, #fff8, transparent),
+    radial-gradient(circle at 8% 5%, #fff6d8 0 11px, #fff6d833 12px, transparent 32px);
+}
+.gl-coll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 16vh;
+}
+.gl-neige {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gl-neige i {
+  position: absolute;
+  top: -10px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+  animation: glNeige var(--t) linear var(--d) infinite;
+}
+@keyframes glNeige {
+  to {
+    transform: translate3d(30px, 110vh, 0);
+  }
+}
+.gl-in {
+  position: relative;
+  height: 100%;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
 }
 .gl-hd {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: max(12px, env(safe-area-inset-top)) 14px 10px;
-  flex-wrap: wrap;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top)) 16px 8px;
 }
-.gl-hd b {
-  font-size: 1.1rem;
-  color: #ffd24a;
+.gl-tt {
+  flex: 1;
+  text-align: center;
+  padding-left: 44px;
 }
-.gl-hd small {
-  opacity: 0.8;
+.gl-tt b {
+  display: block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  letter-spacing: 0.5px;
+  color: #ffd86a;
+  text-shadow: 0 0 14px #ffb81c66;
+}
+.gl-tt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c9d6f2;
 }
 .gl-x {
-  margin-left: auto;
-  background: #ffffff22;
-  border: 0;
-  color: #fff;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  font-size: 1rem;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: #fff;
+  background: #ffffff1f;
+  box-shadow: inset 0 0 0 1px #ffffff33;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .gl-bd {
   flex: 1;
-  padding: 0 14px 20px;
+  padding: 4px 16px 18vh;
 }
 .gl-int {
   text-align: center;
-  opacity: 0.85;
-  max-width: 440px;
-  margin: 4px auto 14px;
+  color: #dbe5fa;
+  max-width: 460px;
+  margin: 2px auto 12px;
+  line-height: 1.4;
+}
+.gl-prog {
+  position: relative;
+  max-width: 460px;
+  height: 26px;
+  margin: 0 auto 16px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffffff14;
+  box-shadow: inset 0 0 0 1px #ffffff22;
+}
+.gl-prog i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #ff3048, #ffb81c, #2fd27a);
+}
+.gl-prog span {
+  position: relative;
+  display: block;
+  text-align: center;
+  line-height: 26px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000a;
 }
 .gl-niv {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 10px;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto;
 }
 .gl-niv button {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 14px;
+  gap: 6px;
+  padding: 10px;
   border: 0;
-  text-align: left;
+  border-radius: 18px;
   color: #fff;
-  background: linear-gradient(160deg, var(--gc), #0a0f1c);
-  box-shadow: inset 0 0 0 1.5px #ffffff22;
+  text-align: left;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--gc) 75%, #fff 8%), #0b1128);
+  box-shadow:
+    inset 0 0 0 1px #ffffff26,
+    0 6px 16px #0007;
 }
 .gl-niv button.ok {
-  box-shadow: inset 0 0 0 2px #ffd24a;
+  box-shadow:
+    inset 0 0 0 2px #ffd86a,
+    0 6px 18px #ffb81c33;
 }
-.gl-niv b {
-  font-size: 1.3rem;
+.gl-ap {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #050a1c99;
 }
-.gl-niv small {
-  font-size: 0.78rem;
-  opacity: 0.9;
+.gl-nt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.gl-nt b {
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  color: #ffd86a;
+}
+.gl-nt small {
+  font-size: 0.8rem;
+  line-height: 1.2;
 }
 .gl-niv i {
   font-style: normal;
-  font-size: 0.75rem;
-  opacity: 0.75;
+  font-size: 0.72rem;
+  opacity: 0.8;
 }
 .gl-jeu {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .gl-cpt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 20px;
+  background: #ffffff14;
+  box-shadow: inset 0 0 0 1px #ffffff22;
   font-weight: 700;
+  font-size: 0.9rem;
   color: #ffe9a8;
+}
+.gl-cpt-b {
+  position: relative;
+  width: 90px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff1f;
+}
+.gl-cpt-b i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, #ffb81c, #fff2b0);
+  transition: width 0.35s;
+}
+/* le cadre doré autour du plateau, comme une fenêtre décorée */
+.gl-cadre {
+  padding: 9px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #8a5a14, #f6d77c 30%, #b07a22 55%, #ffe8a3 80%, #8a5a14);
+  box-shadow:
+    0 14px 40px #000b,
+    0 0 0 1px #00000055;
 }
 .gl-g {
   display: grid;
   grid-template-columns: repeat(var(--n), 1fr);
-  width: min(92vw, 480px);
+  width: min(88vw, 62vh, 500px);
   aspect-ratio: 1;
-  padding: 8px;
-  border-radius: 18px;
-  background: linear-gradient(160deg, var(--gc), #0a0f1c 90%);
-  box-shadow:
-    inset 0 0 0 2px #ffffff18,
-    0 10px 30px #0008;
+  padding: 6px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--gc) 55%, #0b1230), transparent 70%),
+    linear-gradient(160deg, #0d1734, #060a18);
+  box-shadow: inset 0 0 30px #000c;
 }
 .gl-c {
   position: relative;
   cursor: pointer;
-  transition: transform 0.18s ease-out;
 }
-.gl-c svg {
+/* la petite case sous chaque pièce (à part, pour que les câbles se touchent d'une case à l'autre) */
+.gl-c::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 10px;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #ffffff0c;
+}
+.gl-c.tap {
+  animation: glTap 0.22s ease-out;
+}
+@keyframes glTap {
+  50% {
+    transform: scale(0.92);
+  }
+}
+.gl-r {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gl-r svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.gl-h,
-.gl-f {
+/* le fil : torsadé vert sombre quand il est éteint, doré quand le courant passe */
+.gc-o,
+.gc-t,
+.gc-on {
   fill: none;
-  stroke-linecap: round;
 }
-.gl-f {
-  stroke: #24412f;
+.gc-o {
+  stroke: #173826;
   stroke-width: 9;
-  transition: stroke 0.25s;
 }
-.gl-h {
-  stroke: #ffd24a;
-  stroke-width: 22;
-  opacity: 0;
-  transition: opacity 0.25s;
+.gc-t {
+  stroke: #2f6a45;
+  stroke-width: 4;
+  stroke-dasharray: 5 7;
 }
-.gl-c.on .gl-f {
-  stroke: #ffe28a;
-}
-.gl-c.on .gl-h {
-  opacity: 0.22;
-}
-.gl-n {
-  fill: #24412f;
-}
-.gl-c.on .gl-n {
-  fill: #ffe28a;
-}
-.gl-pr {
-  fill: #e8e2d6;
-  stroke: #8a8f96;
-  stroke-width: 3;
-}
-.gl-amp {
-  opacity: 0.35;
-  transition: opacity 0.25s;
-}
-.gl-halo {
+.gc-on {
+  stroke: #ffe9a0;
+  stroke-width: 7;
   opacity: 0;
   transition: opacity 0.3s;
 }
-.gl-c.on .gl-amp {
+.gl-c.on .gc-on {
   opacity: 1;
 }
-.gl-c.on .gl-halo {
-  opacity: 0.28;
+.gn,
+.gn-on {
+  transition: opacity 0.3s;
 }
-.gl-g.fini .gl-c.on .gl-halo {
-  animation: glScint 1.4s ease-in-out infinite alternate;
+.gn {
+  fill: #173826;
+  stroke: #2f6a45;
+  stroke-width: 2;
 }
-.gl-g.fini .gl-c:nth-child(3n) .gl-halo {
-  animation-delay: -0.5s;
+.gn-on {
+  fill: #fff2b0;
+  opacity: 0;
 }
-.gl-g.fini .gl-c:nth-child(3n + 1) .gl-halo {
-  animation-delay: -0.9s;
+.gl-c.on .gn-on {
+  opacity: 1;
+}
+/* l'ampoule : verre sombre, puis allumée avec son halo */
+.gb-on,
+.gb-ha {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.gl-c.on .gb-on {
+  opacity: 1;
+}
+.gl-c.on .gb-ha {
+  opacity: 0.75;
+}
+/* victoire : une vague de lumière depuis la prise, puis la guirlande scintille */
+.gl-g.fini .gl-c {
+  animation: glVague 0.6s ease-out var(--d) backwards;
+}
+@keyframes glVague {
+  from {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+}
+.gl-g.fini .gb-ha {
+  animation: glScint 1.6s ease-in-out calc(var(--d) + 0.6s) infinite alternate;
+}
+.gl-g.fini .gl-c:nth-child(3n) .gb-ha {
+  animation-duration: 1.2s;
+}
+.gl-g.fini .gl-c:nth-child(4n + 1) .gb-ha {
+  animation-duration: 2s;
 }
 @keyframes glScint {
   from {
-    opacity: 0.12;
+    opacity: 0.35;
   }
   to {
-    opacity: 0.55;
+    opacity: 1;
   }
 }
 .gl-pied {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  min-height: 60px;
+}
+.gl-aide {
+  color: #c9d6f2;
+  opacity: 0.8;
 }
 .gl-bravo {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffd24a;
   margin: 0;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: #ffd86a;
+  text-shadow: 0 0 16px #ffb81c88;
+  animation: glBravo 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+.gl-bravo small {
+  font-size: 1rem;
+  color: #fff;
+}
+@keyframes glBravo {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+.gl-bts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
 }

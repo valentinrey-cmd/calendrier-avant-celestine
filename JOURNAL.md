@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-14 · Les guirlandes de Noël : nouveau graphisme (version 1797286432)
+
+- Le mini-jeu a été entièrement redessiné :
+  - **Décor** : nuit d'hiver avec ciel étoilé, lune, neige qui tombe, et collines enneigées avec des maisons éclairées.
+  - **Plateau** : encadré d'un cadre doré comme une fenêtre décorée.
+  - **Pièces** : de vraies ampoules de Noël (verre coloré avec reflet, culot métallique) tournées vers leur câble, et une prise murale au départ. Le fil est vert torsadé quand il est éteint et devient doré quand le courant passe.
+  - **Animations** : rotation avec un petit rebond, barre de progression des ampoules. À la victoire, une vague de lumière part de la prise, puis la guirlande scintille.
+- **Menu** : un aperçu par niveau. Le tracé allumé n'apparaît qu'une fois le niveau réussi ; avant, on voit seulement la prise et les ampoules, pour ne pas donner la solution. Une barre montre combien de guirlandes sont allumées.
+- L'ancien dessin (traits plats, ampoules rondes) est supprimé.
+- Fichiers : `2026/js/jeux/bonus-guirlandes.js`, `2026/css/02-mini-jeux.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-14 · Roue améliorée, relancers en gemmes et mini-jeu « Les guirlandes de Noël » (version 1797286178)
 
 - **Améliorer la roue de la chance** (à partir du 15 décembre) : un bouton sous la roue l'envoie à l'atelier pour 60 🔩. Elle revient au bout de 10 h, avec une annonce. La roue améliorée garde 11 cases : 10, 20, 35 et 60 ⭐, 2 💎, indice + joker, un lancer du dé du destin gratuit, un ticket -50 % sur le prochain bon, un tour gratuit, le trèfle (le prochain lancer du dé tombe forcément sur un porte-bonheur) et une case dorée légendaire (1 chance sur 11). Les petits lots (2, 5, 8 ⭐ et les 🔩) disparaissent. La déco pizza suit la nouvelle roue, avec une part dorée pour la case légendaire.
