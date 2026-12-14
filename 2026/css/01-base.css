@@ -795,6 +795,7 @@ textarea {
   transition: transform 3.2s cubic-bezier(0.15, 0.8, 0.2, 1);
 }
 .wheel span {
+  white-space: nowrap;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -802,6 +803,18 @@ textarea {
   font-weight: 700;
   color: #fff;
   font-size: 1rem;
+}
+.wheel.am {
+  border-color: #ffd24a;
+  box-shadow:
+    0 0 0 3px #7a1f33,
+    0 0 18px #ffd24a88;
+}
+.roueam {
+  margin-top: -4px;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .pin {
   width: 0;

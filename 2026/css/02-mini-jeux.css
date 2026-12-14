@@ -3372,3 +3372,197 @@ canvas#fx {
 .pcde {
   margin: 14px 0 6px;
 }
+
+/* ✨ Les guirlandes de Noël (js/jeux/bonus-guirlandes.js) : plein écran, sélection bloquée */
+#guir {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 30%, #1d2a44, #0a0f1c 75%);
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overflow-y: auto;
+}
+.gl-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+  flex-wrap: wrap;
+}
+.gl-hd b {
+  font-size: 1.1rem;
+  color: #ffd24a;
+}
+.gl-hd small {
+  opacity: 0.8;
+}
+.gl-x {
+  margin-left: auto;
+  background: #ffffff22;
+  border: 0;
+  color: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1rem;
+}
+.gl-bd {
+  flex: 1;
+  padding: 0 14px 20px;
+}
+.gl-int {
+  text-align: center;
+  opacity: 0.85;
+  max-width: 440px;
+  margin: 4px auto 14px;
+}
+.gl-niv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.gl-niv button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 0;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(160deg, var(--gc), #0a0f1c);
+  box-shadow: inset 0 0 0 1.5px #ffffff22;
+}
+.gl-niv button.ok {
+  box-shadow: inset 0 0 0 2px #ffd24a;
+}
+.gl-niv b {
+  font-size: 1.3rem;
+}
+.gl-niv small {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+.gl-niv i {
+  font-style: normal;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+.gl-jeu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.gl-cpt {
+  font-weight: 700;
+  color: #ffe9a8;
+}
+.gl-g {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  width: min(92vw, 480px);
+  aspect-ratio: 1;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--gc), #0a0f1c 90%);
+  box-shadow:
+    inset 0 0 0 2px #ffffff18,
+    0 10px 30px #0008;
+}
+.gl-c {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.18s ease-out;
+}
+.gl-c svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gl-h,
+.gl-f {
+  fill: none;
+  stroke-linecap: round;
+}
+.gl-f {
+  stroke: #24412f;
+  stroke-width: 9;
+  transition: stroke 0.25s;
+}
+.gl-h {
+  stroke: #ffd24a;
+  stroke-width: 22;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.gl-c.on .gl-f {
+  stroke: #ffe28a;
+}
+.gl-c.on .gl-h {
+  opacity: 0.22;
+}
+.gl-n {
+  fill: #24412f;
+}
+.gl-c.on .gl-n {
+  fill: #ffe28a;
+}
+.gl-pr {
+  fill: #e8e2d6;
+  stroke: #8a8f96;
+  stroke-width: 3;
+}
+.gl-amp {
+  opacity: 0.35;
+  transition: opacity 0.25s;
+}
+.gl-halo {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gl-c.on .gl-amp {
+  opacity: 1;
+}
+.gl-c.on .gl-halo {
+  opacity: 0.28;
+}
+.gl-g.fini .gl-c.on .gl-halo {
+  animation: glScint 1.4s ease-in-out infinite alternate;
+}
+.gl-g.fini .gl-c:nth-child(3n) .gl-halo {
+  animation-delay: -0.5s;
+}
+.gl-g.fini .gl-c:nth-child(3n + 1) .gl-halo {
+  animation-delay: -0.9s;
+}
+@keyframes glScint {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+.gl-pied {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.gl-bravo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffd24a;
+  margin: 0;
+}

@@ -3304,7 +3304,6 @@ html:not(.mcplante) .mc-pl {
     transform: rotate(4deg);
   }
 }
-/* 🍕 la pluie de pizzas */
 /* 🍕 notre pizza des 1 an : la roue en pizza (étiquettes lisibles sur la garniture, aiguille = roulette) et le four des flammes
    (classe mcpz, pas pz : pz = les pièces du puzzle) */
 .wheel.mcpz {

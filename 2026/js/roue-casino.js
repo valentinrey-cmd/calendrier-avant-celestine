@@ -1,54 +1,143 @@
-/* ---------- Roue de la chance ---------- */
+/* ---------- Roue de la chance ----------
+   Améliorable à partir du 15 décembre (ROUEAM : 60 🔩, 10 h d'atelier, S.roueAm = heure du début) : la roue améliorée WHEEL2
+   (js/jours.js) a les mêmes 11 cases, avec de meilleurs lots et une case dorée légendaire (1 chance sur 11) qui débloque le
+   mini-jeu « Les guirlandes de Noël » (js/jeux/bonus-guirlandes.js). */
+const ROUEAM = { px: 60, h: 10, du: 20261215 };
+const roueAmDispo = () => (typeof EVF != 'undefined' && EVF) || solDate() >= ROUEAM.du;
+const roueAmFin = () => (S.roueAm ? S.roueAm + ROUEAM.h * 3600e3 : 0);
+const roueAm = () => !!S.roueAm && Date.now() >= roueAmFin();
+const roueW = () => (roueAm() ? WHEEL2 : WHEEL);
+// 💎 relancer la roue avec des gemmes, une fois le tour gratuit du jour pris : 1 💎, puis 2, puis 3… (remis à 1 chaque jour)
+const roueGemPx = () => (S.roueGem && S.roueGem.k == dayKey() ? S.roueGem.n : 0) + 1;
+const roueLibre = () => S.wheel != dayKey() || S.roueBonus > 0; // tour gratuit (du jour, ou gagné)
+const roueOuverte = () => roueLibre() || S.gem >= roueGemPx();
+// les angles de chaque case [début, fin] en degrés (toutes égales)
+const roueAng = W => W.map((_, i) => [(i * 360) / W.length, ((i + 1) * 360) / W.length]);
+// la ligne de la roue dans le calendrier : améliorer (dès le 15), atelier en cours, guirlandes débloquées
+function roueAmLigne() {
+  let h = '';
+  if (roueAmDispo() && !S.roueAm)
+    h += `<button class="alt sm" ${S.scr < ROUEAM.px ? 'disabled' : ''} onclick="roueAmAchat()">⚙️ Améliorer la roue · ${ROUEAM.px} 🔩</button>`;
+  else if (S.roueAm && !roueAm()) {
+    const r = roueAmFin() - Date.now();
+    h += `<button class="alt sm" disabled>⚙️ Roue à l’atelier · encore ${Math.floor(r / 3600e3)} h ${String(Math.floor((r % 3600e3) / 60e3)).padStart(2, '0')}</button>`;
+  }
+  if (S.guirl) h += `<button class="alt sm" onclick="guirMenu()">✨ Les guirlandes de Noël</button>`;
+  return h ? `<div class="row roueam">${h}</div>` : '';
+}
+function roueAmAchat() {
+  if (!roueAmDispo() || S.roueAm) return;
+  popup(
+    `<h2>⚙️ Améliorer la roue</h2><p>Pour <b>${ROUEAM.px} 🔩</b>, la roue part <b>${ROUEAM.h} h</b> à l’atelier et revient avec de plus gros lots d’étoiles, un lancer de dé gratuit, un ticket -50 %, un tour gratuit, un trèfle porte-bonheur… et une case dorée <b>légendaire</b>.</p><button ${S.scr < ROUEAM.px ? 'disabled' : ''} onclick="roueAmOk()">⚙️ Envoyer à l’atelier</button><button class="alt" onclick="closePop()">Plus tard</button>`
+  );
+}
+function roueAmOk() {
+  if (!roueAmDispo() || S.roueAm || S.scr < ROUEAM.px) return closePop();
+  S.scr -= ROUEAM.px;
+  S.roueAm = Date.now();
+  save();
+  slog('⚙️', `Envoie la roue de la chance à l’atelier (${ROUEAM.px} 🔩, ${ROUEAM.h} h)`);
+  closePop();
+  toast(`⚙️ La roue est à l’atelier : elle revient dans ${ROUEAM.h} h`);
+  render();
+}
+// la roue revenue de l'atelier : une annonce, une fois
+setInterval(() => {
+  if (!S || !S.roueAm || S.roueAmVu || !roueAm() || document.hidden) return;
+  if (typeof evLibre == 'function' && !evLibre()) return;
+  S.roueAmVu = Date.now();
+  save();
+  slog('⚙️', 'La roue améliorée est sortie de l’atelier');
+  popup(
+    `<h2>⚙️ La roue est de retour !</h2><p>Elle sort de l’atelier toute neuve : plus d’étoiles, un dé gratuit, un ticket -50 %, un trèfle… et une petite case dorée <b>légendaire</b>. Bonne chance !</p><button onclick="closePop();render()">🎡 Super !</button>`
+  );
+  try {
+    confetti();
+  } catch (_) {}
+}, 20e3);
 function wheel() {
-  if (!feat(7) || wheelEnd() || (S.wheel == dayKey() && !(S.roueBonus > 0))) return; // S.roueBonus : tours gratuits du dé du destin
-  const n = WHEEL.length,
+  if (!feat(7) || wheelEnd() || !roueOuverte()) return; // S.roueBonus : tours gratuits (dé du destin, roue) ; sinon des gemmes
+  const W = roueW(),
+    A = roueAng(W),
+    am = roueAm(),
     pz = typeof mcOn == 'function' && mcOn('mcpizza'), // 🍕 déco « Notre pizza des 1 an » : la roue est une pizza (js/evenements.js)
     cols = ['#7a1f33', '#d9b45f', '#1c5240', '#b0456e'];
-  const bg = `conic-gradient(${WHEEL.map((_, i) => `${cols[i % 4]} ${(i * 360) / n}deg ${((i + 1) * 360) / n}deg`).join(',')})`;
+  const bg = `conic-gradient(${W.map((w, i) => `${w == 'legende' ? '#ffd24a' : cols[i % 4]} ${A[i][0]}deg ${A[i][1]}deg`).join(',')})`;
   popup(
-    `<h2>Roue de la chance</h2>${
-      pz ? `<div class="pin mcpz">${MCROULETTE}</div><div class="wheel mcpz" id="wh">${mcRouePizza(n)}` : `<div class="pin"></div><div class="wheel" id="wh" style="background:${bg}">`
-    }${WHEEL.map((w, i) => `<span style="transform:rotate(${(i * 360) / n + 360 / n / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><button id="spin" onclick="spin()">Tourner !</button>`
+    `<h2>${am ? 'Roue de la chance ⚙️' : 'Roue de la chance'}</h2>${
+      pz
+        ? `<div class="pin mcpz">${MCROULETTE}</div><div class="wheel mcpz${am ? ' am' : ''}" id="wh">${mcRouePizza(A, W)}`
+        : `<div class="pin"></div><div class="wheel${am ? ' am' : ''}" id="wh" style="background:${bg}">`
+    }${W.map((w, i) => `<span style="transform:rotate(${(A[i][0] + A[i][1]) / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><button id="spin" onclick="spin()">${roueLibre() ? 'Tourner !' : `Relancer · ${roueGemPx()} 💎`}</button>${roueLibre() ? '' : `<p class="muted" style="font-size:.85rem">Le prochain relancer coûtera ${roueGemPx() + 1} 💎. Demain, ça repart à 1 💎.</p>`}`
   );
 }
 function spin() {
-  const n = WHEEL.length,
-    k = Math.floor(Math.random() * n),
+  const W = roueW(),
+    A = roueAng(W),
+    x = Math.random() * 360,
+    k = Math.max(0, A.findIndex(a => x < a[1])),
     w = $('#wh');
-  if (S.wheel == dayKey() && S.roueBonus > 0) S.roueBonus--; // un tour gratuit du dé du destin
+  if (!roueOuverte()) return;
+  if (S.wheel == dayKey() && S.roueBonus > 0) S.roueBonus--; // un tour gratuit
+  else if (S.wheel == dayKey()) {
+    // un relancer payé en gemmes
+    const px = roueGemPx();
+    S.gem -= px;
+    S.roueGem = { k: dayKey(), n: px };
+    slog('💎', `Relance la roue de la chance (${px} 💎)`);
+    hdr();
+  }
   S.wheel = dayKey();
   save();
   EV('wheel');
   $('#spin').disabled = true;
-  w.style.transform = `rotate(${360 * 6 - ((k * 360) / n + 360 / n / 2)}deg)`;
+  w.style.transform = `rotate(${360 * 6 - (A[k][0] + A[k][1]) / 2}deg)`;
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(
     () => {
-      if (typeof mcRoueGagne == 'function') mcRoueGagne(k); // 🍕 la part gagnée se soulève (si la roue est une pizza)
-      const r = WHEEL[k],
+      if (typeof mcRoueGagne == 'function') mcRoueGagne(k, A); // 🍕 la part gagnée se soulève (si la roue est une pizza)
+      const r = W[k],
         bo = typeof r == 'number' && typeof evCasinoBonus == 'function' ? evCasinoBonus(r) : 0; // Happy Hour
-      if (r === Math.min(...WHEEL.filter(v => typeof v == 'number')))
+      if (r === Math.min(...W.filter(v => typeof v == 'number')))
         setTimeout(() => toast('La roue a été truquée par Valentin. Toutes nos excuses. (Non.)'), 1800);
-      if (typeof r == 'number') award(r + bo, 'roue de la chance');
-      else if (r == 's15' || r == 's30') {
-        S.scr += +r.slice(1);
-        save();
-        toast(`+${r.slice(1)} 🔩`);
-      } else if (r == 'gem') {
-        S.gem++;
-        save();
-        confetti();
-        toast('+1 💎 Gemme !');
-      } else {
-        S.inv[r]++;
-        save();
-        toast(r == 'hint' ? '+1 💡 Indice' : '+1 🃏 Joker');
-      }
+      const t = roueGain(r, bo);
+      slog('🎡', `Roue de la chance${roueAm() ? ' améliorée' : ''} : ${t}`);
       $('#spin').outerHTML =
-        `<p><b>${typeof r == 'number' ? '+' + (r + bo) + ' ⭐' : r == 'hint' ? 'Un indice 💡' : r == 'joker' ? 'Un joker 🃏' : r == 'gem' ? 'Une gemme 💎 !' : '+' + r.slice(1) + ' 🔩'}</b></p><button onclick="go('cal')">Super !</button>`;
+        `<p><b>${t}</b></p>` +
+        (r == 'tour'
+          ? `<button onclick="wheel()">🔁 Retourner la roue</button>`
+          : r == 'legende'
+            ? `<button onclick="closePop();guirMenu()">✨ Découvrir</button>`
+            : `<button onclick="go('cal')">Super !</button>${S.gem >= roueGemPx() && !roueLibre() ? `<button class="alt" onclick="wheel()">🎡 Relancer · ${roueGemPx()} 💎</button>` : ''}`);
     },
     rm ? 300 : 3400
   );
+}
+// le lot gagné : il est donné, et son texte est renvoyé
+function roueGain(r, bo) {
+  if (typeof r == 'number') {
+    award(r + bo, 'roue de la chance');
+    return `+${r + bo} ⭐`;
+  }
+  let t = '';
+  if (r == 's15' || r == 's30') (S.scr += +r.slice(1)), (t = `+${r.slice(1)} 🔩`);
+  else if (r == 'gem') S.gem++, (t = 'Une gemme 💎 !');
+  else if (r == 'gem2') (S.gem += 2), (t = 'Deux gemmes 💎💎 !');
+  else if (r == 'hint' || r == 'joker') S.inv[r]++, (t = r == 'hint' ? 'Un indice 💡' : 'Un joker 🃏');
+  else if (r == 'hj') S.inv.hint++, S.inv.joker++, (t = 'Un indice 💡 et un joker 🃏');
+  else if (r == 'de') (S.evDeJeton = (S.evDeJeton || 0) + 1), (t = '🎲 Un lancer du dé du destin gratuit (à la boutique)');
+  else if (r == 't50') (S.ticket50 = (S.ticket50 || 0) + 1), (t = '🎟️ Ticket -50 % : ton prochain bon est à moitié prix');
+  else if (r == 'tour') (S.roueBonus = (S.roueBonus || 0) + 1), (t = '🔁 Un tour gratuit : la roue repart !');
+  else if (r == 'trefle') (S.evTrefle = 1), (t = '🍀 Trèfle : ton prochain lancer du dé tombera sur un porte-bonheur');
+  else if (r == 'legende') {
+    if (!S.guirl) (S.guirl = { ok: Date.now(), niv: {} }), (t = '✨ LÉGENDAIRE ! Un mini-jeu surprise : les guirlandes de Noël');
+    else (S.gem += 2), (t = '✨ Légendaire… déjà à toi ! À la place : deux gemmes 💎💎');
+  }
+  save();
+  hdr();
+  if (['gem', 'gem2', 'legende'].includes(r)) confetti();
+  toast(t);
+  return t;
 }
 /* ---------- Casino ---------- */
 const RL = [

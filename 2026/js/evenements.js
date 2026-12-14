@@ -64,7 +64,7 @@ const evLibre = () =>
     $('#pop').innerHTML ||
     document.getElementById('smo') ||
     document.getElementById('vbo') ||
-    document.querySelector('.mysl,#v3z,#evng,#evp2') ||
+    document.querySelector('.mysl,#v3z,#evng,#evp2,#guir') ||
     document.body.classList.contains('playing')
   );
 
@@ -317,9 +317,9 @@ function evDeCarte() {
         .map(evDeLigne)
         .join('')}<h4 class="pg">💀 Pièges</h4>${EVDE.filter(x => !x[1])
         .map(evDeLigne)
-        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, un lancer par jour s’achète à la boutique (${EVDEPX} ⭐).` : 'Un lancer par jour.'}</p>`,
+        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, un lancer par jour s’achète à la boutique (${EVDEPX} ⭐).` : 'Un lancer par jour.'}${S.evTrefle ? ' <b>🍀 Trèfle : ce lancer tombera sur un porte-bonheur !</b>' : ''}</p>`,
       '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>',
-      gr ? '' : 'Lancer acheté à la boutique'
+      gr ? '' : 'Lancer en réserve'
     )
   );
 }
@@ -345,7 +345,7 @@ function evDeShopItem() {
     : evDeAuj()
       ? ['Déjà lancé aujourd’hui. Un lancer par jour : reviens demain.', '<button class="alt sm" disabled>Demain</button>']
       : evDeGratuit() || j
-      ? [`Ton lancer ${evDeGratuit() ? 'gratuit' : 'acheté'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
+      ? [`Ton lancer ${evDeGratuit() ? 'gratuit' : 'en réserve'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
       : [
             `Un lancer : porte-bonheur… ou piège. Les faces déjà tombées sont barrées : il en reste ${n} sur 20.`,
             `<button class="sm" ${S.pts < EVDEPX ? 'disabled' : ''} onclick="evDeShop()">${EVDEPX} ⭐</button>`
@@ -372,9 +372,12 @@ function evDeShopOk() {
 }
 function evDeLance() {
   if (!evDePeut()) return;
-  const R = evDeReste(),
+  // 🍀 trèfle de la roue améliorée (js/roue-casino.js) : ce lancer tombe sur un porte-bonheur, s'il en reste
+  const tr = S.evTrefle && evDeReste().some(e => e[1]),
+    R = tr ? evDeReste().filter(e => e[1]) : evDeReste(),
     [id, bon, ic, t, x] = R[Math.floor(Math.random() * R.length)],
     f = EVDE.findIndex(e => e[0] == id);
+  if (tr) S.evTrefle = 0;
   if (evDeGratuit()) S.evDeGr = evJour();
   else S.evDeJeton = Math.max(0, (S.evDeJeton || 0) - 1);
   S.evDeFaits = [...evDeFaits(), id];
@@ -384,7 +387,7 @@ function evDeLance() {
   if (b) b.disabled = true;
   const de = document.getElementById('evde'),
     L = [...document.querySelectorAll('.evdl')],
-    LR = L.filter(e => !e.classList.contains('barre'));
+    LR = L.filter(e => !e.classList.contains('barre') && (!tr || e.classList.contains('eok')));
   if (de) de.classList.add('roule');
   // le dé roule : la lumière saute d'une ligne à l'autre de plus en plus lentement, puis s'arrête sur la face tirée
   let d = 60,
@@ -753,22 +756,23 @@ const mcChaus = (x, c1, c2, c3, l, r) =>
 const MCCHAUS = `<svg viewBox="0 0 100 84"><defs><pattern id="mcK" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0 L3 4 L6 0" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/><path d="M0 1 L3 5 L6 1" stroke="#fff" stroke-opacity=".12" stroke-width=".7" fill="none"/></pattern></defs><path d="M0 2 Q50 12 100 2" stroke="#8a6a3a" stroke-width="1.6" fill="none"/>${mcChaus(6, '#c8203a', '#2f7a3f', '#fff2c4', 'C', -5)}${mcChaus(52, '#2f7a3f', '#c8203a', '#fff2c4', 'V', 6)}</svg>`;
 /* 🍕 Notre pizza des 1 an : la déco transforme deux choses du calendrier, sans rien ajouter à regarder en plus :
    - la roue de la chance devient notre pizza (une part par case de la roue, chacune sa garniture, aiguille = roulette ;
-     la part gagnée se soulève) : mcRouePizza(), MCROULETTE, mcRoueGagne(k), appelés par wheel() / spin() (js/roue-casino.js) ;
+     la part gagnée se soulève) : mcRouePizza(A, W), MCROULETTE, mcRoueGagne(k, A), appelés par wheel() / spin() (js/roue-casino.js) ;
    - les flammes (jours d'affilée) deviennent le four à pizza, qui chauffe avec la série : mcFour(f), appelé par calView(). */
-function mcRouePizza(n) {
+function mcRouePizza(A, W) {
   const P = (r, a) => [130 + r * Math.sin(a), 130 - r * Math.cos(a)],
     G = ['pep', 'champ', 'oli', 'bas', 'haw'];
   let h = `<svg class="mc-roue" viewBox="0 0 260 260"><defs><radialGradient id="mcrC" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#e9a752"/><stop offset=".95" stop-color="#c47a2c"/><stop offset="1" stop-color="#8a4a1a"/></radialGradient></defs><circle cx="130" cy="130" r="130" fill="url(#mcrC)"/>`;
-  for (let i = 0; i < n; i++) {
-    const a0 = (i / n) * 6.2832,
-      a1 = ((i + 1) / n) * 6.2832,
+  for (let i = 0; i < A.length; i++) {
+    const a0 = (A[i][0] / 360) * 6.2832,
+      a1 = (A[i][1] / 360) * 6.2832,
+      lg = W[i] == 'legende',
       am = (a0 + a1) / 2,
       [x0, y0] = P(112, a0),
       [x1, y1] = P(112, a1),
       g = G[i % G.length];
     let top = '';
     [[50, -0.18], [78, 0.2], [96, -0.12]].forEach(([r, d], j) => {
-      const [x, y] = P(r, am + d * (6.2832 / n) * 1.6);
+      const [x, y] = P(r, am + d * (a1 - a0) * 1.6);
       top +=
         g == 'pep'
           ? `<circle cx="${x}" cy="${y}" r="7" fill="#a3241a"/><circle cx="${x}" cy="${y}" r="5.6" fill="#c53a2a"/><circle cx="${x - 2}" cy="${y - 2}" r="1.6" fill="#ff9a86" opacity=".7"/>`
@@ -782,17 +786,16 @@ function mcRouePizza(n) {
                   ? `<rect x="${x - 6}" y="${y - 5}" width="12" height="10" rx="2" fill="#f2a0a8"/>`
                   : `<path d="M${x - 6} ${y + 4} L${x} ${y - 6} L${x + 6} ${y + 4}Z" fill="#ffd83a"/>`;
     });
-    h += `<g class="mc-part" data-i="${i}"><path d="M130 130 L${x0} ${y0} A112 112 0 0 1 ${x1} ${y1}Z" fill="#c8361f"/><path d="M130 130 L${P(104, a0 + 0.02).join(' ')} A104 104 0 0 1 ${P(104, a1 - 0.02).join(' ')}Z" fill="#ffe4a0"/>${top}<path d="M130 130 L${x0} ${y0}" stroke="#7a3a14" stroke-width="2.2" opacity=".55"/></g>`;
+    h += `<g class="mc-part" data-i="${i}"><path d="M130 130 L${x0} ${y0} A112 112 0 0 1 ${x1} ${y1}Z" fill="${lg ? '#e0a21a' : '#c8361f'}"/><path d="M130 130 L${P(104, a0 + 0.02).join(' ')} A104 104 0 0 1 ${P(104, a1 - 0.02).join(' ')}Z" fill="${lg ? '#ffd24a' : '#ffe4a0'}"/>${lg ? '' : top}<path d="M130 130 L${x0} ${y0}" stroke="#7a3a14" stroke-width="2.2" opacity=".55"/></g>`;
   }
   return h + `<circle cx="130" cy="130" r="9" fill="#ffe4a0"/></svg>`;
 }
 const MCROULETTE = `<svg viewBox="0 0 40 70"><rect x="16" y="0" width="8" height="34" rx="4" fill="#7a4a2a"/><rect x="16" y="4" width="8" height="3" fill="#5a321a"/><rect x="16" y="12" width="8" height="3" fill="#5a321a"/><path d="M18 32 H22 V42 H18Z" fill="#9aa3ad"/><circle cx="20" cy="52" r="16" fill="#d8dee5" stroke="#8a939d" stroke-width="2"/><circle cx="20" cy="52" r="4" fill="#8a939d"/><path d="M8 46 Q14 40 22 40" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></svg>`;
 // la part gagnée se soulève de la pizza (elle glisse vers l'extérieur, puis revient un peu)
-function mcRoueGagne(k) {
+function mcRoueGagne(k, A) {
   const g = document.querySelector(`#wh .mc-part[data-i="${k}"]`);
   if (!g || !g.animate) return;
-  const n = WHEEL.length,
-    am = ((k + 0.5) / n) * 6.2832,
+  const am = ((A[k][0] + A[k][1]) / 720) * 6.2832,
     dx = Math.sin(am) * 16,
     dy = -Math.cos(am) * 16;
   g.parentNode.appendChild(g); // la part passe au-dessus des autres

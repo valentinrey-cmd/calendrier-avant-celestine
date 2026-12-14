@@ -1515,4 +1515,9 @@ const SHOP = [
   { id: 'mcmario', ic: '👨', n: 'Paris avec « Mario »', d: 'Pour mes parents, je suis parti à Paris avec mon pote Mario. Ton calendrier devient le calendrier de Mario (béret et moustache compris). Touche le titre : il parle, avec l’accent.', p: 60, k: 'own', marche: 1 }
 ];
 const WHEEL = [2, 5, 8, 10, 15, 25, 'hint', 'joker', 's15', 's30', 'gem'];
-const wLab = w => (typeof w == 'number' ? w + '⭐' : { hint: '💡', joker: '🃏', s15: '15🔩', s30: '30🔩', gem: '💎' }[w]);
+// la roue améliorée (js/roue-casino.js, roueAm()) : mêmes 11 cases, de meilleurs lots, dont une case dorée légendaire
+const WHEEL2 = [10, 20, 35, 60, 'gem2', 'hj', 'de', 't50', 'tour', 'trefle', 'legende'];
+const wLab = w =>
+  typeof w == 'number'
+    ? w + '⭐'
+    : { hint: '💡', joker: '🃏', s15: '15🔩', s30: '30🔩', gem: '💎', gem2: '2💎', hj: '💡🃏', de: '🎲', t50: '-50%', tour: '🔁', trefle: '🍀', legende: '✨' }[w];

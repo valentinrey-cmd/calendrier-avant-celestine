@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-14 · Roue améliorée, relancers en gemmes et mini-jeu « Les guirlandes de Noël » (version 1797286178)
+
+- **Améliorer la roue de la chance** (à partir du 15 décembre) : un bouton sous la roue l'envoie à l'atelier pour 60 🔩. Elle revient au bout de 10 h, avec une annonce. La roue améliorée garde 11 cases : 10, 20, 35 et 60 ⭐, 2 💎, indice + joker, un lancer du dé du destin gratuit, un ticket -50 % sur le prochain bon, un tour gratuit, le trèfle (le prochain lancer du dé tombe forcément sur un porte-bonheur) et une case dorée légendaire (1 chance sur 11). Les petits lots (2, 5, 8 ⭐ et les 🔩) disparaissent. La déco pizza suit la nouvelle roue, avec une part dorée pour la case légendaire.
+- **Relancer la roue avec des gemmes** : une fois le tour gratuit du jour pris, elle peut relancer pour 1 💎, puis 2, puis 3… Le prix revient à 1 💎 chaque jour.
+- **Nouveau mini-jeu légendaire « Les guirlandes de Noël »**, gagné sur la case dorée. Il faut tourner les morceaux de câble pour relier toutes les ampoules à la prise ; ce qui est branché s'allume, et la guirlande scintille quand tout brille. Il y a 12 niveaux, du petit sapin à « Notre maison », de 4×4 à 8×8, tous vérifiés solubles. C'est pour le plaisir, sans étoiles. On le rejoue depuis le bouton « ✨ Les guirlandes de Noël » sous la roue.
+- Menu triche : « ⚙️ Roue améliorée tout de suite » et « ✨ Ouvrir les guirlandes ».
+- Fichiers : `2026/js/roue-casino.js`, `2026/js/jours.js` (`WHEEL2`, `wLab`), `2026/js/calendrier.js`, `2026/js/boutique.js`, `2026/js/evenements.js`, `2026/js/admin.js`, nouveau `2026/js/jeux/bonus-guirlandes.js` (+ `2026/js/fichiers.js`), `2026/css/01-base.css`, `2026/css/02-mini-jeux.css`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-14 · Dé du destin : de nouveau un seul lancer par jour (version 1797282183)
 
 - Comme demandé par Valentin, on revient à **un seul lancer par jour** : le lancer gratuit le jour du dé, puis un lancer acheté à la boutique (30 ⭐) les autres jours. Après un lancer, la boutique affiche « Déjà lancé aujourd'hui · Demain », et le bouton « Relancer » est retiré. Les effets d'une même journée ne peuvent donc plus s'additionner.

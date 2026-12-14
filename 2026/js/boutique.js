@@ -36,6 +36,8 @@ const prix = x => {
     if (evt('vacances')) p = evGerald(x).p;
     p = Math.max(1, Math.round(p * evDePrix()));
   }
+  // 🎟️ ticket -50 % gagné à la roue améliorée (js/roue-casino.js) : le prochain bon est à moitié prix
+  if (x.k == 'bon' && S.ticket50 > 0) p = Math.max(1, Math.round(p / 2));
   return p;
 };
 function solTemps() {
@@ -125,6 +127,7 @@ function shopView() {
      : ''
  }
  ${typeof evBoutiqueBan == 'function' ? evBoutiqueBan() : ''}
+ ${S.ticket50 > 0 ? evBandeau('de', '🎟️', 'Ticket -50 % de la roue', `Ton prochain bon est à moitié prix${S.ticket50 > 1 ? ` (encore ${S.ticket50} tickets)` : ''}`) : ''}
  ${
    typeof evMarcheItems == 'function' && evMarcheItems().length
      ? `<h2>🎄 ${evt('marche') ? 'Marché de Noël · jusqu’au 18 au soir' : 'Tes trouvailles du Marché de Noël'}</h2>${evt('marche') ? `<div class="evchalet"><div class="evchalet-toit"></div><div class="evchalet-lum">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div>${evBandeau('marche', '🎄', 'Le chalet du Marché de Noël', '5 décorations, en vente jusqu’au vendredi 18 au soir. Une fois achetées, elles restent à toi.')}</div>` : ''}<div class="shop evmarche">${evMarcheItems().map(it).join('')}</div>`
@@ -241,6 +244,7 @@ function buyOk(id) {
   // dé du destin (js/evenements.js) : l'effet de la boutique en cours (-30 %, +30 %, inversée) s'arrête après cet achat d'un bon
   // et le suivant commence ; retour à l'envoyeur en attente (elle n'avait pas de bon) : c'est celui-ci qui repart
   if (x.k == 'bon' && typeof evDeAchat == 'function') evDeAchat();
+  if (x.k == 'bon' && S.ticket50 > 0) S.ticket50--; // le ticket -50 % de la roue est utilisé
   // vaisselle pendant les soldes : 2 achetés = le 3e offert
   let offert = 0;
   if (so && id == 'vaisselle') {

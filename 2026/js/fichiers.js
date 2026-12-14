@@ -69,6 +69,7 @@ const FICHIERS = {
     'js/jeux/j22-sauve-celestine.js',
     'js/jeux/j23-tu-me-connais-par-coeur.js',
     'js/jeux/j24-puzzle-final.js',
+    'js/jeux/bonus-guirlandes.js',
     'js/roue-casino.js',
     'js/boutique.js',
     'js/evenements.js',

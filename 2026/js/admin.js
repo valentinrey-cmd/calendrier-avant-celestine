@@ -111,6 +111,7 @@ function admin() {
  ${typeof evAdmin == 'function' ? evAdmin() : ''}
  <p><button class="${S.casesTout ? '' : 'alt'}" onclick="casesToggle()">📅 Toutes les cases ouvertes (triche) : <b>${S.casesTout ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="${casesAnim() ? '' : 'alt'}" onclick="casesAnimToggle()">🎬 Revoir l’ouverture des cases (sans rien changer) : <b>${casesAnim() ? 'ON' : 'OFF'}</b></button></p>
+ <p><button class="alt" onclick="S.roueAm=Date.now()-ROUEAM.h*3600e3;S.roueAmVu=Date.now();S.wheel='';save();closePop();go('cal')">⚙️ Roue améliorée tout de suite</button><button class="alt" onclick="S.guirl=S.guirl||{ok:Date.now(),niv:{}};save();closePop();guirMenu()">✨ Ouvrir les guirlandes</button></p>
  <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {
    const B = bossCfg(d);
