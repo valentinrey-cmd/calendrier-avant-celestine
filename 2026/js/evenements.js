@@ -4,9 +4,10 @@
    avent_evt), ou dans la version de test &evt=<id> dans l'adresse (ex. 2026/?test&evt=neige).
    neige    ven. 11 : tempête de neige : mini-jeu « Déneige la voiture de Pépin » (js/evenements-neige.js, S.evNg)
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains doublés jusqu'à 100 ⭐ de bonus
-   marche   mar. 15 : Marché de Noël dans la boutique (5 décos-souvenirs dans SHOP, marche: 1 : Tenerife, la plante, les chaussettes, la pizza des 1 an, Paris avec Mario)
+   de       mar. 15 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE, S.evDe) : un lancer gratuit ce jour-là, puis des
+            lancers à acheter à la boutique (EVDEPX), un par jour ; une face tombée est barrée (S.evDeFaits), après 20 le dé est fini
+   marche   mer. 16 → ven. 18 (72 h, n: 3) : Marché de Noël dans la boutique (5 décos-souvenirs dans SHOP, marche: 1 : Tenerife, la plante, les chaussettes, la pizza des 1 an, Paris avec Mario)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
-   de       mer. 16 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE, S.evDe)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
             puis tout le calendrier parle comme un bébé (js/langue.js)
    cadeau   ven. 18 : le cadeau de Noël de Valentin arrive dans la boutique (bon EVCADEAU, 400 ⭐, reste ensuite)
@@ -15,10 +16,10 @@
 const EVTS = {
   neige: { j: 20261211 },
   casino: { j: 20261213 },
-  marche: { j: 20261215 },
+  marche: { j: 20261216, n: 3 },
   vacances: { j: 20261217 },
   cadeau: { j: 20261218 },
-  de: { j: 20261216 },
+  de: { j: 20261215 },
   bebe: { j: 20261221 },
   panne: { j: 20261222, h: [21, 24] }
 };
@@ -33,10 +34,12 @@ const evHeure = () => +new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Pari
 function evt(id) {
   if (EVF) return EVF == id;
   const E = EVTS[id];
-  if (!E || solDate() != E.j) return false;
+  if (!E || solDate() < E.j || solDate() >= E.j + (E.n || 1)) return false; // n : nombre de jours (1 par défaut)
   return !E.h || (evHeure() >= E.h[0] && evHeure() < E.h[1]);
 }
 const evJour = () => today().join('-');
+// la clé d'une annonce : un événement de plusieurs jours n'est annoncé qu'une fois
+const evCle = k => k + (EVTS[k] && EVTS[k].n ? EVTS[k].j : evJour());
 // couleurs de chaque événement (dégradé de l'en-tête des fenêtres et des bandeaux)
 const EVTH = {
   neige: ['#0d3b66', '#5fb6e6', '#e8f6ff'],
@@ -100,7 +103,7 @@ const EVANN = {
   ],
   marche: [
     'Le Marché de Noël est arrivé !',
-    'Pour une seule journée, un chalet s’installe dans la boutique avec <b>5 décorations-souvenirs</b> : Tenerife, la plante de notre premier message, nos chaussettes brodées, notre pizza des 1 an et Paris avec « Mario ». Elles transforment ton calendrier, et tu peux toutes les mettre en même temps.<br>Achetées, elles restent à toi. Demain, le chalet repart…',
+    'Pendant <b>3 jours</b> (jusqu’au vendredi 18 au soir), un chalet s’installe dans la boutique avec <b>5 décorations-souvenirs</b> : Tenerife, la plante de notre premier message, nos chaussettes brodées, notre pizza des 1 an et Paris avec « Mario ». Elles transforment ton calendrier, et tu peux toutes les mettre en même temps.<br>Achetées, elles restent à toi. Samedi, le chalet repart…',
     '🛍️ Aller au marché',
     'shop'
   ]
@@ -108,7 +111,7 @@ const EVANN = {
 let evAttend = 0;
 function evAnnonces() {
   if (evAttend) return;
-  const id = Object.keys(EVANN).find(k => evt(k) && !(S.evVu || []).includes(k + evJour()));
+  const id = Object.keys(EVANN).find(k => evt(k) && !(S.evVu || []).includes(evCle(k)));
   if (!id) return;
   evAttend = 1;
   let n = 0;
@@ -116,7 +119,7 @@ function evAnnonces() {
     if (!evt(id)) return (evAttend = 0);
     const ou = EVANN[id][3];
     if (!evLibre() || (ou && ou[0] != '!' && view == ou)) return ++n < 200 ? setTimeout(essai, 3000) : (evAttend = 0);
-    S.evVu = [...(S.evVu || []), id + evJour()];
+    S.evVu = [...(S.evVu || []), evCle(id)];
     save();
     evAttend = 0;
     const [t, x, b] = EVANN[id];
@@ -127,7 +130,7 @@ function evAnnonces() {
         t,
         id == 'vacances' ? x : `<p>${x}</p>`,
         `<button onclick="${!ou ? 'closePop()' : ou[0] == '!' ? ou.slice(1) + '()' : `go('${ou}')`}">${b}</button>${ou ? '<button class="alt" onclick="closePop()">Plus tard</button>' : ''}`,
-        id == 'cadeau' ? 'Événement spécial · une livraison pour toi' : ''
+        id == 'cadeau' ? 'Événement spécial · une livraison pour toi' : id == 'marche' ? 'Événement spécial · pendant 3 jours' : ''
       )
     );
     try {
@@ -212,8 +215,11 @@ const evBoutiqueBan = () =>
         ? evBandeau('piege', '🔄', 'Dé du destin : boutique inversée', 'Ton prochain bon, c’est toi qui le dois à Valentin 😈')
         : '');
 
-/* ----- 🎲 le dé du destin : un dé à 20 faces, 10 bonus et 10 malus, tous affichés avant le lancer (un seul lancer)
-   S.evDe = { k: jour, id: face, t: heure du lancer, paye: 1 après le 1er achat d'un bon, pk: heures des attaques, pkd, ret }
+/* ----- 🎲 le dé du destin : un dé à 20 faces, 10 bonus et 10 malus, tous affichés avant le lancer
+   Un lancer gratuit le jour du dé ; ensuite un lancer s'achète à la boutique (EVDEPX ⭐, un par jour : evDeShop()), gardé
+   dans S.evDeJeton tant qu'il n'est pas lancé. Une face tombée est barrée et ne peut plus tomber (S.evDeFaits) ; quand les 20
+   sont tombées, le dé est fini.
+   S.evDe = le lancer du jour { k: jour, id: face, t: heure du lancer, paye: 1 après le 1er achat d'un bon, pk: heures des attaques, pkd, ret }
    Ce qui reste après la journée : S.deGain (packs de niveaux), S.roueBonus (tours de roue), S.evCad (cadenas), S.evPieds,
    et les bons (« J'ai raison », bon offert, bons inversés). ----- */
 const EVDE = [
@@ -238,7 +244,13 @@ const EVDE = [
   ['valentin', 0, '🤡', 'Valentin prend le contrôle', 'son thème pendant 1 heure'],
   ['retour', 0, '📦', 'Retour à l’envoyeur', 'ton dernier bon repart à la boutique, remboursé à moitié']
 ];
-const evDeF = () => (evt('de') && S.evDe && S.evDe.k == evJour() && S.evDe.id ? S.evDe : null);
+const evDeF = () => (S.evDe && S.evDe.k == evJour() && S.evDe.id ? S.evDe : null);
+const EVDEPX = 30; // prix d'un lancer à la boutique
+const evDeFaits = () => S.evDeFaits || [];
+const evDeReste = () => EVDE.filter(x => !evDeFaits().includes(x[0]));
+const evDeOuvert = () => EVF == 'de' || solDate() >= EVTS.de.j; // le dé existe à partir de son jour
+// peut-elle lancer maintenant ? (pas déjà lancé aujourd'hui, il reste des faces, et c'est le lancer gratuit ou un lancer acheté)
+const evDePeut = () => !evDeF() && evDeReste().length > 0 && (evt('de') || (S.evDeJeton || 0) > 0);
 const evDeId = () => (evDeF() || {}).id || '';
 const evMult = () => ({ x3: 3, moitie: 0.5 })[evDeId()] || 1;
 const evDePrix = () => {
@@ -251,50 +263,96 @@ const evKazoo = () => evDeId() == 'kazoo';
 const evValOn = () => evDeId() == 'valentin' && Date.now() - S.evDe.t < 3600e3;
 const evCadOn = () => !!(S.evCad && S.evCad.code && !S.evCad.ok);
 const evPiedsOn = () => !!(S.evPieds && !S.evPieds.ok);
+// une ligne de la liste ; une face déjà tombée est barrée
 const evDeLigne = ([id, b, ic, t, x]) =>
-  `<div class="evdl ${b ? 'eok' : 'pg'}" data-id="${id}"><span>${ic}</span><div><b>${t}</b><small>${x}</small></div></div>`;
+  `<div class="evdl ${b ? 'eok' : 'pg'}${evDeFaits().includes(id) ? ' barre' : ''}" data-id="${id}"><span>${ic}</span><div><b>${t}</b><small>${x}</small></div></div>`;
+// la carte du dé (le jour du dé pour le lancer gratuit, ou après l'achat d'un lancer à la boutique)
+function evDeCarte() {
+  const n = evDeReste().length,
+    gr = evt('de');
+  popup(
+    evCarte(
+      'de',
+      '🎲',
+      'Le dé du destin',
+      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
+        .map(evDeLigne)
+        .join('')}<h4 class="pg">💀 Pièges</h4>${EVDE.filter(x => !x[1])
+        .map(evDeLigne)
+        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, d’autres lancers s’achètent à la boutique (${EVDEPX} ⭐, un par jour).` : 'Un lancer par jour.'}</p>`,
+      '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>',
+      gr ? '' : 'Lancer acheté à la boutique'
+    )
+  );
+}
 function evDeOffre() {
-  if (!evt('de') || evDeF() || window.__evDe) return;
+  if (!evt('de') || !evDePeut() || window.__evDe) return;
   window.__evDe = 1;
   let n = 0;
   const essai = () => {
-    if (!evt('de') || evDeF()) return (window.__evDe = 0);
+    if (!evt('de') || !evDePeut()) return (window.__evDe = 0);
     if (!evLibre()) return ++n < 200 ? setTimeout(essai, 3000) : (window.__evDe = 0);
     window.__evDe = 0;
-    popup(
-      evCarte(
-        'de',
-        '🎲',
-        'Le dé du destin',
-        `<p>Aujourd’hui, c’est le dé qui décide de ta journée. Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Voilà tout ce qui peut tomber :</p><div class="evd20" id="evde"><b>20</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
-          .map(evDeLigne)
-          .join('')}<h4 class="pg">💀 Pièges</h4>${EVDE.filter(x => !x[1])
-          .map(evDeLigne)
-          .join('')}</div><p id="evdet" class="muted">Tu n’as droit qu’à un seul lancer.</p>`,
-        '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>'
-      )
-    );
+    evDeCarte();
   };
   setTimeout(essai, 4500);
 }
+// 🛍️ la ligne du dé dans la boutique (à partir du jour du dé)
+function evDeShopItem() {
+  if (!evDeOuvert()) return '';
+  const n = evDeReste().length,
+    D = evDeF(),
+    j = S.evDeJeton || 0;
+  const [sous, bt] = !n
+    ? ['Le dé est fini : ses 20 faces sont toutes tombées.', '<button class="alt sm" disabled>Fini</button>']
+    : D
+      ? [`Déjà lancé aujourd’hui (${EVDE.find(x => x[0] == D.id)[2]} ${esc(EVDE.find(x => x[0] == D.id)[3])}). Un lancer par jour : reviens demain.`, '<button class="alt sm" disabled>Demain</button>']
+      : evt('de') || j
+        ? [`Ton lancer ${evt('de') ? 'gratuit' : 'acheté'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
+        : [
+            `Un lancer : porte-bonheur… ou piège. Les faces déjà tombées sont barrées : il en reste ${n} sur 20.`,
+            `<button class="sm" ${S.pts < EVDEPX ? 'disabled' : ''} onclick="evDeShop()">${EVDEPX} ⭐</button>`
+          ];
+  return `<h2>🎲 Le dé du destin</h2><div class="shop"><div class="item"><div class="ic">🎲</div><div class="tx"><b>Un lancer du dé du destin</b><small>${sous}</small></div>${bt}</div></div>`;
+}
+function evDeShop() {
+  if (!evDeOuvert() || evDeF() || !evDeReste().length || S.pts < EVDEPX) return;
+  popup(
+    `<h2>🎲 Un lancer du dé</h2><p>Échanger <b>${EVDEPX} ⭐</b> contre un lancer ?</p><p class="muted">Attention : il reste ${evDeReste().filter(x => !x[1]).length} piège${evDeReste().filter(x => !x[1]).length > 1 ? 's' : ''} et ${evDeReste().filter(x => x[1]).length} porte-bonheur dans le dé.</p><button onclick="evDeShopOk()">Oui, je tente ma chance</button><button class="alt" onclick="closePop()">Annuler</button>`
+  );
+}
+function evDeShopOk() {
+  if (!evDeOuvert() || evDeF() || !evDeReste().length || S.pts < EVDEPX) return closePop();
+  S.pts -= EVDEPX;
+  S.evDeJeton = (S.evDeJeton || 0) + 1;
+  save();
+  slog('🛍️', `Achète 🎲 un lancer du dé du destin (${EVDEPX} ⭐)`);
+  hdr();
+  evDeCarte();
+}
 function evDeLance() {
-  if (evDeF()) return;
-  const f = Math.floor(Math.random() * EVDE.length),
-    [id, bon, ic, t, x] = EVDE[f];
+  if (!evDePeut()) return;
+  const R = evDeReste(),
+    [id, bon, ic, t, x] = R[Math.floor(Math.random() * R.length)],
+    f = EVDE.findIndex(e => e[0] == id);
+  if (!evt('de')) S.evDeJeton = Math.max(0, (S.evDeJeton || 0) - 1);
+  S.evDeFaits = [...evDeFaits(), id];
   S.evDe = { k: evJour(), id, t: Date.now() };
   save();
   const b = document.getElementById('evdeb');
   if (b) b.disabled = true;
   const de = document.getElementById('evde'),
-    L = [...document.querySelectorAll('.evdl')];
+    L = [...document.querySelectorAll('.evdl')],
+    LR = L.filter(e => !e.classList.contains('barre'));
   if (de) de.classList.add('roule');
   // le dé roule : la lumière saute d'une ligne à l'autre de plus en plus lentement, puis s'arrête sur la face tirée
   let d = 60,
     pas = 0;
   const N = 26 + Math.floor(Math.random() * 6);
   const saute = () => {
-    const k = pas < N ? Math.floor(Math.random() * EVDE.length) : f;
-    L.forEach((e, j) => e.classList.toggle('lum', j == k));
+    // la lumière ne passe que sur les faces encore possibles
+    const k = pas < N ? LR[Math.floor(Math.random() * LR.length)] : L.find(e => e.dataset.id == id);
+    L.forEach(e => e.classList.toggle('lum', e == k));
     if (de) de.innerHTML = `<b>${pas < N ? 1 + Math.floor(Math.random() * 20) : f + 1}</b>`;
     try {
       SFX('tap');
@@ -313,14 +371,14 @@ function evDeLance() {
     if (s) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     const p = document.getElementById('evdet');
     if (p)
-      p.outerHTML = `<div class="evres ${bon ? 'eok' : 'piege'}"><span class="evres-ic">${ic}</span><div><small>${bon ? 'Porte-bonheur' : 'Piège'}</small><b>${t}</b><em>${x}</em></div></div>`;
+      p.outerHTML = `<div class="evres ${bon ? 'eok' : 'piege'}"><span class="evres-ic">${ic}</span><div><small>${bon ? 'Porte-bonheur' : 'Piège'}</small><b>${t}</b><em>${x}</em></div></div><p class="muted">${evDeReste().length ? `Cette face est maintenant barrée. Il en reste ${evDeReste().length} dans le dé.` : 'C’était la dernière face : le dé est fini.'}</p>`;
     const suite = evDeApplique(id);
     if (b) b.outerHTML = suite || `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`;
     if (bon) confetti();
     try {
       SFX(bon ? 'win' : 'bad');
     } catch (_) {}
-    slog('🎲', `Dé du destin : ${ic} ${t} (${x})`);
+    slog('🎲', `Dé du destin : ${ic} ${t} (${x}) · ${evDeReste().length} face(s) restante(s)`);
     evRender();
   };
   saute();
@@ -539,7 +597,7 @@ function evDeTic() {
   evPiedsBan();
 }
 
-/* ----- 🎄 Marché de Noël : 5 décorations-souvenirs (en vente le jour du marché ; achetées, elles restent ; aucune étoile)
+/* ----- 🎄 Marché de Noël : 5 décorations-souvenirs (en vente pendant les 3 jours du marché ; achetées, elles restent ; aucune étoile)
    Chacune a sa place, on peut toutes les activer en même temps :
    🌋 mcten   Tenerife : le fond (coucher de soleil sur le Teide au-dessus de la mer de nuages, étoiles, parapente, tortue)
               et l'aspect des cases (roche volcanique, mer turquoise, tampons des activités du voyage sur les cases ouvertes)
@@ -869,8 +927,8 @@ const EVCAL = [
   [10, 'soldes', '🏷️'],
   [11, 'neige', '❄️', 'Tempête de neige'],
   [13, 'casino', '🍸', 'Happy Hour au casino'],
-  [15, 'marche', '🎄', 'Marché de Noël'],
-  [16, 'de', '🎲', 'Dé du destin'],
+  [15, 'de', '🎲', 'Dé du destin'],
+  [16, 'marche', '🎄', 'Marché de Noël (16 au 18)'],
   [17, 'vacances', '🏖️', 'Valentin en vacances'],
   [18, 'cadeau', '🎁', 'Le cadeau de Noël arrive dans la boutique'],
   [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
@@ -889,12 +947,14 @@ function evAdmin() {
     .map(([d, id, ic, n]) => `<button class="sm ${EVF == id ? '' : 'alt'}" onclick="evForce('${id}')">${ic} ${n}</button>`)
     .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeId() ? `En cours : <b>${evDeId()}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
     ([id, b, ic, t]) => `<button class="sm ${evDeId() == id ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
-  ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…)</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus. Les packs de niveaux gagnés restent débloqués.</p></div>`;
+  ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…) et le remettre à neuf</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus. Les packs de niveaux gagnés restent débloqués.</p></div>`;
 }
 // menu triche : appliquer une face précise du dé (l'effet est appliqué au redémarrage, par evDeTic()), ou tout annuler
 function evDeForce(id) {
   if (!id) {
     S.evDe = null;
+    S.evDeFaits = [];
+    S.evDeJeton = 0;
     if (S.evCad) S.evCad.ok = S.evCad.ok || Date.now();
     if (S.evPieds) S.evPieds.ok = S.evPieds.ok || Date.now();
     save();

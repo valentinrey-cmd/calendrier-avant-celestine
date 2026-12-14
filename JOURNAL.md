@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-14 · Dé du destin le 15 et rejouable, Marché de Noël pendant 3 jours (version 1797281642)
+
+- Le dé du destin et le Marché de Noël échangent leurs dates. Le dé passe au mardi 15 décembre. Le marché commence le mercredi 16 et dure maintenant **72 h**, jusqu'au vendredi 18 au soir (`n: 3` dans `EVTS`). Son annonce ne s'affiche qu'une fois, et ses textes disent « jusqu'au 18 au soir ».
+- Le dé se rejoue. Le jour du dé, le lancer est gratuit. Ensuite, la boutique a une ligne « 🎲 Le dé du destin » pour acheter un lancer à 30 ⭐, avec un lancer par jour au maximum. Un lancer acheté et pas encore lancé reste en réserve.
+- Une face qui est tombée est barrée dans la liste et ne peut plus tomber. Quand les 20 faces sont tombées, le dé est fini : la boutique affiche « Fini ». Les effets « de la journée » (×3, kazoo…) valent pour le jour du lancer, même si ce n'est pas le jour du dé.
+- Menu triche : « Annuler les effets du dé » remet aussi le dé à neuf (aucune face barrée).
+- Fichiers : `2026/js/evenements.js`, `2026/js/boutique.js`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-13 · Le dé du destin passe du 19 au 16 décembre (version 1797171851)
 
 - L'événement du dé du destin à 20 faces a lieu le mercredi 16 décembre au lieu du samedi 19. Le petit calendrier du menu triche est mis à jour aussi.
