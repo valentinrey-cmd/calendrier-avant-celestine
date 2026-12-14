@@ -68,8 +68,21 @@ function wheel() {
       pz
         ? `<div class="pin mcpz">${MCROULETTE}</div><div class="wheel mcpz${am ? ' am' : ''}" id="wh">${mcRouePizza(A, W)}`
         : `<div class="pin"></div><div class="wheel${am ? ' am' : ''}" id="wh" style="background:${bg}">`
-    }${W.map((w, i) => `<span style="transform:rotate(${(A[i][0] + A[i][1]) / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><button id="spin" onclick="spin()">${roueLibre() ? 'Tourner !' : `Relancer · ${roueGemPx()} 💎`}</button>${roueLibre() ? '' : `<p class="muted" style="font-size:.85rem">Le prochain relancer coûtera ${roueGemPx() + 1} 💎. Demain, ça repart à 1 💎.</p>`}`
+    }${W.map((w, i) => `<span style="transform:rotate(${(A[i][0] + A[i][1]) / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><div id="rouebt">${roueBouton()}</div>`
   );
+  ROUEROT = 0;
+}
+// le bouton sous la roue (tour gratuit, ou relancer payé en gemmes)
+const roueBouton = () =>
+  `<button id="spin" onclick="spin()">${roueLibre() ? 'Tourner !' : `Relancer · ${roueGemPx()} 💎`}</button>${roueLibre() ? '' : `<p class="muted" style="font-size:.85rem">Le prochain relancer coûtera ${roueGemPx() + 1} 💎. Demain, ça repart à 1 💎.</p>`}`;
+// relancer sans rouvrir la fenêtre : la roue repart de là où elle s'est arrêtée (pas de saut ni de flash)
+let ROUEROT = 0,
+  ROUETOURNE = 0;
+function roueEncore() {
+  const b = document.getElementById('rouebt');
+  if (!b || ROUETOURNE || !roueOuverte()) return;
+  document.querySelectorAll('#wh .mc-part').forEach(g => g.getAnimations && g.getAnimations().forEach(a => a.cancel())); // la part de pizza soulevée revient
+  b.innerHTML = roueBouton();
 }
 function spin() {
   const W = roueW(),
@@ -77,7 +90,8 @@ function spin() {
     x = Math.random() * 360,
     k = Math.max(0, A.findIndex(a => x < a[1])),
     w = $('#wh');
-  if (!roueOuverte()) return;
+  if (!w || ROUETOURNE || !roueOuverte()) return;
+  ROUETOURNE = 1;
   if (S.wheel == dayKey() && S.roueBonus > 0) S.roueBonus--; // un tour gratuit
   else if (S.wheel == dayKey()) {
     // un relancer payé en gemmes
@@ -91,7 +105,9 @@ function spin() {
   save();
   EV('wheel');
   $('#spin').disabled = true;
-  w.style.transform = `rotate(${360 * 6 - (A[k][0] + A[k][1]) / 2}deg)`;
+  // toujours vers l'avant, à partir de la position actuelle
+  ROUEROT = Math.ceil(ROUEROT / 360) * 360 + 360 * 6 - (A[k][0] + A[k][1]) / 2;
+  w.style.transform = `rotate(${ROUEROT}deg)`;
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(
     () => {
@@ -102,13 +118,16 @@ function spin() {
         setTimeout(() => toast('La roue a été truquée par Valentin. Toutes nos excuses. (Non.)'), 1800);
       const t = roueGain(r, bo);
       slog('🎡', `Roue de la chance${roueAm() ? ' améliorée' : ''} : ${t}`);
-      $('#spin').outerHTML =
+      ROUETOURNE = 0;
+      const bt = document.getElementById('rouebt');
+      if (bt)
+        bt.innerHTML =
         `<p><b>${t}</b></p>` +
         (r == 'tour'
-          ? `<button onclick="wheel()">🔁 Retourner la roue</button>`
+          ? `<button onclick="roueEncore()">🔁 Retourner la roue</button>`
           : r == 'legende'
             ? `<button onclick="closePop();guirMenu()">✨ Découvrir</button>`
-            : `<button onclick="go('cal')">Super !</button>${S.gem >= roueGemPx() && !roueLibre() ? `<button class="alt" onclick="wheel()">🎡 Relancer · ${roueGemPx()} 💎</button>` : ''}`);
+            : `<button onclick="go('cal')">Super !</button>${S.gem >= roueGemPx() && !roueLibre() ? `<button class="alt" onclick="roueEncore()">🎡 Relancer · ${roueGemPx()} 💎</button>` : ''}`);
     },
     rm ? 300 : 3400
   );

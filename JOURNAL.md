@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-15 · Roue de la chance : plus de flash au relancer (version 1797289783)
+
+- « Relancer » (avec des gemmes) et « Retourner la roue » (tour gratuit) ne rouvrent plus toute la fenêtre. Avant, la roue revenait d'un coup à sa position de départ, ce qui faisait un flash. Maintenant, seul le bouton change, et la roue repart de là où elle s'est arrêtée, toujours vers l'avant. Avec la déco pizza, la part soulevée se remet en place.
+- Un deuxième toucher pendant que la roue tourne est ignoré (avant, il pouvait faire planter le tirage).
+- La lueur dorée de la roue améliorée, qui tournait avec elle et faisait clignoter certains écrans, est retirée. Il reste le bord doré. La roue est préparée pour la carte graphique (`will-change`) pour tourner sans scintiller sur iPad et Android.
+- Fichiers : `2026/js/roue-casino.js` (`roueBouton()`, `roueEncore()`, `ROUEROT`, `ROUETOURNE`), `2026/css/01-base.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-15 · Menu triche : tester les guirlandes de Noël (version 1797289416)
 
 - Le menu triche a une nouvelle ligne « 🧪 Tester un jeu bonus (rien n'est enregistré) → ✨ Les guirlandes de Noël ». Elle ouvre le jeu en mode test, avec tous les niveaux jouables et la mention « 🧪 Mode test » en haut. Les niveaux réussis ne sont gardés que pendant le test : rien n'est enregistré dans la partie, rien n'est envoyé au suivi, et le jeu n'est pas débloqué pour de vrai.
