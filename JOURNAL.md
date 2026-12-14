@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-14 · Dé du destin : de nouveau un seul lancer par jour (version 1797282183)
+
+- Comme demandé par Valentin, on revient à **un seul lancer par jour** : le lancer gratuit le jour du dé, puis un lancer acheté à la boutique (30 ⭐) les autres jours. Après un lancer, la boutique affiche « Déjà lancé aujourd'hui · Demain », et le bouton « Relancer » est retiré. Les effets d'une même journée ne peuvent donc plus s'additionner.
+- Ce qui ne change pas : la file d'attente des effets de la boutique (-30 %, +30 %, inversée). Ils se suivent d'un jour à l'autre, avec l'encart « C'est bien noté ! » et la fenêtre « Au tour de… » après l'achat d'un bon.
+- Fichiers : `2026/js/evenements.js` (`evDeAuj()`, `evDePeut()`, `evDeShopItem()`, `evDeShop()`, `evDeLance()`, `evDeForce()`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-14 · Dé du destin : lancers illimités, effets qui se cumulent et se suivent (version 1797281953)
 
 - Plus de limite d'un lancer par jour : elle peut acheter autant de lancers qu'elle veut (30 ⭐ chacun). Après chaque lancer, un bouton « 🎲 Relancer » apparaît s'il lui reste un lancer ou assez d'étoiles.

@@ -5,7 +5,7 @@
    neige    ven. 11 : tempête de neige : mini-jeu « Déneige la voiture de Pépin » (js/evenements-neige.js, S.evNg)
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains doublés jusqu'à 100 ⭐ de bonus
    de       mar. 15 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE) : un lancer gratuit ce jour-là, puis autant de
-            lancers qu'elle veut à la boutique (EVDEPX) ; une face tombée est barrée (S.evDeFaits), après 20 le dé est fini
+            un lancer par jour à acheter à la boutique (EVDEPX) ; une face tombée est barrée (S.evDeFaits), après 20 le dé est fini
    marche   mer. 16 → ven. 18 (72 h, n: 3) : Marché de Noël dans la boutique (5 décos-souvenirs dans SHOP, marche: 1 : Tenerife, la plante, les chaussettes, la pizza des 1 an, Paris avec Mario)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
@@ -221,12 +221,12 @@ const evDeSuite = () => {
 };
 
 /* ----- 🎲 le dé du destin : un dé à 20 faces, 10 bonus et 10 malus, tous affichés avant le lancer
-   Un lancer gratuit le jour du dé (S.evDeGr = jour où il a été pris) ; ensuite des lancers s'achètent à la boutique (EVDEPX ⭐,
-   autant qu'elle veut : evDeShop()), gardés dans S.evDeJeton tant qu'ils ne sont pas lancés. Une face tombée est barrée et ne
-   peut plus tomber (S.evDeFaits) ; quand les 20 sont tombées, le dé est fini. S.evDe = le dernier lancer { k, id, t }.
-   Les effets se cumulent :
-   - ceux de la journée (EVDEJOUR : ×3, ÷2, kazoo, Valentin, pickpocket, turbo) valent pour le jour du lancer, ensemble
-     (×3 et ÷2 ensemble = ×1,5) : S.evDeJ = { k: jour, ids, t: { face: heure }, pk: heures des attaques, pkd } ;
+   Un seul lancer par jour (S.evDe = le dernier lancer { k: jour, id, t }, evDeAuj()) : gratuit le jour du dé (S.evDeGr = jour où
+   il a été pris), ensuite il s'achète à la boutique (EVDEPX ⭐ : evDeShop()), gardé dans S.evDeJeton tant qu'il n'est pas lancé.
+   Une face tombée est barrée et ne peut plus tomber (S.evDeFaits) ; quand les 20 sont tombées, le dé est fini.
+   Les effets :
+   - ceux de la journée (EVDEJOUR : ×3, ÷2, kazoo, Valentin, pickpocket, turbo) valent pour le jour du lancer :
+     S.evDeJ = { k: jour, ids, t: { face: heure }, pk: heures des attaques, pkd } ;
    - ceux de la boutique « jusqu'à ton prochain achat » (EVDEBOUT : -30 %, +30 %, inversée) ne vont pas ensemble : ils se
      suivent dans S.evDeFile, le premier est en cours, le suivant commence après l'achat d'un bon (evDeAchat()) ;
    - le reste est tout de suite ou reste ensuite : S.deGain (packs), S.roueBonus, S.evCad, S.evPieds, S.evDeBon (bon offert à
@@ -260,8 +260,9 @@ const evDeFaits = () => S.evDeFaits || [];
 const evDeReste = () => EVDE.filter(x => !evDeFaits().includes(x[0]));
 const evDeOuvert = () => EVF == 'de' || solDate() >= EVTS.de.j; // le dé existe à partir de son jour
 const evDeGratuit = () => evt('de') && S.evDeGr != evJour();
-// peut-elle lancer maintenant ? (il reste des faces, et c'est le lancer gratuit ou un lancer acheté)
-const evDePeut = () => evDeReste().length > 0 && (evDeGratuit() || (S.evDeJeton || 0) > 0);
+const evDeAuj = () => !!(S.evDe && S.evDe.k == evJour()); // déjà lancé aujourd'hui
+// peut-elle lancer maintenant ? (pas encore lancé aujourd'hui, il reste des faces, et c'est le lancer gratuit ou un lancer acheté)
+const evDePeut = () => !evDeAuj() && evDeReste().length > 0 && (evDeGratuit() || (S.evDeJeton || 0) > 0);
 const evDeJ = () => (S.evDeJ && S.evDeJ.k == evJour() ? S.evDeJ : null);
 const evDeA = id => !!(evDeJ() && evDeJ().ids.includes(id));
 const evDeFile = () => S.evDeFile || [];
@@ -312,11 +313,11 @@ function evDeCarte() {
       'de',
       '🎲',
       'Le dé du destin',
-      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber. Les effets s’ajoutent ; ceux qui changent la boutique attendent leur tour.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
+      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber. Si un effet de la boutique est déjà en cours, le nouveau attend son tour.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
         .map(evDeLigne)
         .join('')}<h4 class="pg">💀 Pièges</h4>${EVDE.filter(x => !x[1])
         .map(evDeLigne)
-        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, d’autres lancers s’achètent à la boutique (${EVDEPX} ⭐).` : (S.evDeJeton || 0) > 1 ? `Tu as ${S.evDeJeton} lancers en réserve.` : ''}</p>`,
+        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, un lancer par jour s’achète à la boutique (${EVDEPX} ⭐).` : 'Un lancer par jour.'}</p>`,
       '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>',
       gr ? '' : 'Lancer acheté à la boutique'
     )
@@ -341,7 +342,9 @@ function evDeShopItem() {
     j = S.evDeJeton || 0;
   const [sous, bt] = !n
     ? ['Le dé est fini : ses 20 faces sont toutes tombées.', '<button class="alt sm" disabled>Fini</button>']
-    : evDeGratuit() || j
+    : evDeAuj()
+      ? ['Déjà lancé aujourd’hui. Un lancer par jour : reviens demain.', '<button class="alt sm" disabled>Demain</button>']
+      : evDeGratuit() || j
       ? [`Ton lancer ${evDeGratuit() ? 'gratuit' : 'acheté'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
       : [
             `Un lancer : porte-bonheur… ou piège. Les faces déjà tombées sont barrées : il en reste ${n} sur 20.`,
@@ -353,13 +356,13 @@ function evDeShopItem() {
   return `<h2>🎲 Le dé du destin</h2><div class="shop"><div class="item"><div class="ic">🎲</div><div class="tx"><b>Un lancer du dé du destin</b><small>${sous}</small></div>${bt}</div>${bon}</div>`;
 }
 function evDeShop() {
-  if (!evDeOuvert() || !evDeReste().length || S.pts < EVDEPX) return;
+  if (!evDeOuvert() || evDeAuj() || S.evDeJeton || !evDeReste().length || S.pts < EVDEPX) return;
   popup(
     `<h2>🎲 Un lancer du dé</h2><p>Échanger <b>${EVDEPX} ⭐</b> contre un lancer ?</p><p class="muted">Attention : il reste ${evDeReste().filter(x => !x[1]).length} piège${evDeReste().filter(x => !x[1]).length > 1 ? 's' : ''} et ${evDeReste().filter(x => x[1]).length} porte-bonheur dans le dé.</p><button onclick="evDeShopOk()">Oui, je tente ma chance</button><button class="alt" onclick="closePop()">Annuler</button>`
   );
 }
 function evDeShopOk() {
-  if (!evDeOuvert() || !evDeReste().length || S.pts < EVDEPX) return closePop();
+  if (!evDeOuvert() || evDeAuj() || S.evDeJeton || !evDeReste().length || S.pts < EVDEPX) return closePop();
   S.pts -= EVDEPX;
   S.evDeJeton = (S.evDeJeton || 0) + 1;
   save();
@@ -421,11 +424,7 @@ function evDeLance() {
           `<div class="evfile"><span>⏳</span><div><b>C’est bien noté !</b><small>La boutique ne peut pas changer deux fois en même temps. En ce moment : <b>${EVDE.find(e => e[0] == evDeTete())[3]}</b>. « ${t} » commencera après ${att == 1 ? 'ton prochain achat' : `tes ${att} prochains achats`}.</small></div></div>`
         );
     }
-    const encore = evDePeut() || (evDeReste().length && S.pts >= EVDEPX);
-    if (b)
-      b.outerHTML =
-        (suite || `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`) +
-        (encore && !suite ? `<button class="alt" onclick="${evDePeut() ? 'evDeCarte()' : 'evDeShop()'}">🎲 Relancer${evDePeut() ? '' : ` (${EVDEPX} ⭐)`}</button>` : '');
+    if (b) b.outerHTML = suite || `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`;
     if (bon) confetti();
     try {
       SFX(bon ? 'win' : 'bad');
@@ -1032,6 +1031,7 @@ function evDeForce(id) {
   } catch (_) {}
   S.evVu = [...(S.evVu || []).filter(k => !k.startsWith('de')), 'de' + evJour()];
   S.evDeGr = evJour(); // pas de lancer gratuit par-dessus le test
+  S.evDe = { k: evJour(), id, t: Date.now() };
   S.evDeAFaire = id;
   save();
   try {
