@@ -4,8 +4,8 @@
    avent_evt), ou dans la version de test &evt=<id> dans l'adresse (ex. 2026/?test&evt=neige).
    neige    ven. 11 : tempête de neige : mini-jeu « Déneige la voiture de Pépin » (js/evenements-neige.js, S.evNg)
    casino   dim. 13 : Happy Hour, casino ouvert en avant-première, gains doublés jusqu'à 100 ⭐ de bonus
-   de       mar. 15 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE, S.evDe) : un lancer gratuit ce jour-là, puis des
-            lancers à acheter à la boutique (EVDEPX), un par jour ; une face tombée est barrée (S.evDeFaits), après 20 le dé est fini
+   de       mar. 15 : le dé du destin à 20 faces (10 bonus, 10 malus : EVDE) : un lancer gratuit ce jour-là, puis autant de
+            lancers qu'elle veut à la boutique (EVDEPX) ; une face tombée est barrée (S.evDeFaits), après 20 le dé est fini
    marche   mer. 16 → ven. 18 (72 h, n: 3) : Marché de Noël dans la boutique (5 décos-souvenirs dans SHOP, marche: 1 : Tenerife, la plante, les chaussettes, la pizza des 1 an, Paris avec Mario)
    vacances jeu. 17 : Valentin en vacances, la boutique tenue par le brigadier Gérald (prix farfelus)
    bebe     lun. 21 : mode bébé : scène « Imprévu au commissariat » (STORY.bebe, le fils de Pépin remplace son papa),
@@ -208,20 +208,29 @@ const evBoutiqueBan = () =>
     ? evBandeau('vacances', '🏖️', 'Valentin est en vacances', 'Aujourd’hui, la boutique est tenue par le brigadier Gérald. Il ne connaît pas les prix.')
     : '') +
   (evDePrix() < 1
-    ? evBandeau('de', '🎲', 'Dé du destin : -30 % sur les bons', 'Jusqu’à ton prochain achat')
+    ? evBandeau('de', '🎲', 'Dé du destin : -30 % sur les bons', 'Jusqu’à ton prochain achat' + evDeSuite())
     : evDePrix() > 1
-      ? evBandeau('piege', '🎲', 'Dé du destin : prix +30 %', 'Jusqu’à ton prochain achat… courage')
+      ? evBandeau('piege', '🎲', 'Dé du destin : prix +30 %', 'Jusqu’à ton prochain achat… courage' + evDeSuite())
       : evInverse()
-        ? evBandeau('piege', '🔄', 'Dé du destin : boutique inversée', 'Ton prochain bon, c’est toi qui le dois à Valentin 😈')
+        ? evBandeau('piege', '🔄', 'Dé du destin : boutique inversée', 'Ton prochain bon, c’est toi qui le dois à Valentin 😈' + evDeSuite())
         : '');
+// ce qui attend son tour dans la file de la boutique
+const evDeSuite = () => {
+  const F = evDeFile().slice(1);
+  return F.length ? ' · ensuite : ' + F.map(id => ({ moins30: '-30 %', plus30: '+30 %', inverse: 'boutique inversée' })[id]).join(', puis ') : '';
+};
 
 /* ----- 🎲 le dé du destin : un dé à 20 faces, 10 bonus et 10 malus, tous affichés avant le lancer
-   Un lancer gratuit le jour du dé ; ensuite un lancer s'achète à la boutique (EVDEPX ⭐, un par jour : evDeShop()), gardé
-   dans S.evDeJeton tant qu'il n'est pas lancé. Une face tombée est barrée et ne peut plus tomber (S.evDeFaits) ; quand les 20
-   sont tombées, le dé est fini.
-   S.evDe = le lancer du jour { k: jour, id: face, t: heure du lancer, paye: 1 après le 1er achat d'un bon, pk: heures des attaques, pkd, ret }
-   Ce qui reste après la journée : S.deGain (packs de niveaux), S.roueBonus (tours de roue), S.evCad (cadenas), S.evPieds,
-   et les bons (« J'ai raison », bon offert, bons inversés). ----- */
+   Un lancer gratuit le jour du dé (S.evDeGr = jour où il a été pris) ; ensuite des lancers s'achètent à la boutique (EVDEPX ⭐,
+   autant qu'elle veut : evDeShop()), gardés dans S.evDeJeton tant qu'ils ne sont pas lancés. Une face tombée est barrée et ne
+   peut plus tomber (S.evDeFaits) ; quand les 20 sont tombées, le dé est fini. S.evDe = le dernier lancer { k, id, t }.
+   Les effets se cumulent :
+   - ceux de la journée (EVDEJOUR : ×3, ÷2, kazoo, Valentin, pickpocket, turbo) valent pour le jour du lancer, ensemble
+     (×3 et ÷2 ensemble = ×1,5) : S.evDeJ = { k: jour, ids, t: { face: heure }, pk: heures des attaques, pkd } ;
+   - ceux de la boutique « jusqu'à ton prochain achat » (EVDEBOUT : -30 %, +30 %, inversée) ne vont pas ensemble : ils se
+     suivent dans S.evDeFile, le premier est en cours, le suivant commence après l'achat d'un bon (evDeAchat()) ;
+   - le reste est tout de suite ou reste ensuite : S.deGain (packs), S.roueBonus, S.evCad, S.evPieds, S.evDeBon (bon offert à
+     choisir), S.evDeRet (retour à l'envoyeur en attente d'un bon), les bons (« J'ai raison », bons inversés). ----- */
 const EVDE = [
   ['picross', 1, '🧩', 'Pack Picross', '10 nouveaux niveaux bonus dans la case du 10 (pour le plaisir)'],
   ['colony', 1, '🐜', 'Pack Colony Flow', '10 nouveaux niveaux de fourmis dans la case du 2 (pour le plaisir)'],
@@ -244,23 +253,51 @@ const EVDE = [
   ['valentin', 0, '🤡', 'Valentin prend le contrôle', 'son thème pendant 1 heure'],
   ['retour', 0, '📦', 'Retour à l’envoyeur', 'ton dernier bon repart à la boutique, remboursé à moitié']
 ];
-const evDeF = () => (S.evDe && S.evDe.k == evJour() && S.evDe.id ? S.evDe : null);
 const EVDEPX = 30; // prix d'un lancer à la boutique
+const EVDEJOUR = ['x3', 'moitie', 'kazoo', 'valentin', 'pickpocket', 'turbo'];
+const EVDEBOUT = ['moins30', 'plus30', 'inverse'];
 const evDeFaits = () => S.evDeFaits || [];
 const evDeReste = () => EVDE.filter(x => !evDeFaits().includes(x[0]));
 const evDeOuvert = () => EVF == 'de' || solDate() >= EVTS.de.j; // le dé existe à partir de son jour
-// peut-elle lancer maintenant ? (pas déjà lancé aujourd'hui, il reste des faces, et c'est le lancer gratuit ou un lancer acheté)
-const evDePeut = () => !evDeF() && evDeReste().length > 0 && (evt('de') || (S.evDeJeton || 0) > 0);
-const evDeId = () => (evDeF() || {}).id || '';
-const evMult = () => ({ x3: 3, moitie: 0.5 })[evDeId()] || 1;
-const evDePrix = () => {
-  const D = evDeF();
-  return !D || D.paye ? 1 : D.id == 'moins30' ? 0.7 : D.id == 'plus30' ? 1.3 : 1;
-};
-const evInverse = () => evDeId() == 'inverse' && !S.evDe.paye;
-const evTurbo = () => evDeId() == 'turbo';
-const evKazoo = () => evDeId() == 'kazoo';
-const evValOn = () => evDeId() == 'valentin' && Date.now() - S.evDe.t < 3600e3;
+const evDeGratuit = () => evt('de') && S.evDeGr != evJour();
+// peut-elle lancer maintenant ? (il reste des faces, et c'est le lancer gratuit ou un lancer acheté)
+const evDePeut = () => evDeReste().length > 0 && (evDeGratuit() || (S.evDeJeton || 0) > 0);
+const evDeJ = () => (S.evDeJ && S.evDeJ.k == evJour() ? S.evDeJ : null);
+const evDeA = id => !!(evDeJ() && evDeJ().ids.includes(id));
+const evDeFile = () => S.evDeFile || [];
+const evDeTete = () => evDeFile()[0] || '';
+// tout ce qui est en cours (pour le menu triche)
+const evDeEnCours = () => [...((evDeJ() || {}).ids || []), ...evDeFile()];
+const evMult = () => (evDeA('x3') ? 3 : 1) * (evDeA('moitie') ? 0.5 : 1);
+const evDePrix = () => (evDeTete() == 'moins30' ? 0.7 : evDeTete() == 'plus30' ? 1.3 : 1);
+const evInverse = () => evDeTete() == 'inverse';
+const evTurbo = () => evDeA('turbo');
+const evKazoo = () => evDeA('kazoo');
+const evValOn = () => evDeA('valentin') && Date.now() - evDeJ().t.valentin < 3600e3;
+// un bon vient d'être acheté (buyOk() de js/boutique.js) : l'effet de la boutique en cours s'arrête, le suivant commence
+function evDeAchat() {
+  if (S.evDeRet) evRetour();
+  if (!evDeFile().length) return;
+  S.evDeFile = evDeFile().slice(1);
+  const n = evDeTete();
+  if (!n) return;
+  const [, bon, ic, t, x] = EVDE.find(e => e[0] == n);
+  slog('🎲', `Dé du destin : au tour de ${ic} ${t}`);
+  setTimeout(
+    () =>
+      popup(
+        evCarte(
+          bon ? 'de' : 'piege',
+          ic,
+          `Au tour de : ${t}`,
+          `<p>L’effet du dé qui attendait son tour commence maintenant : <b>${x}</b>.</p>`,
+          `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`,
+          'Dé du destin · effet suivant'
+        )
+      ),
+    900
+  );
+}
 const evCadOn = () => !!(S.evCad && S.evCad.code && !S.evCad.ok);
 const evPiedsOn = () => !!(S.evPieds && !S.evPieds.ok);
 // une ligne de la liste ; une face déjà tombée est barrée
@@ -269,28 +306,28 @@ const evDeLigne = ([id, b, ic, t, x]) =>
 // la carte du dé (le jour du dé pour le lancer gratuit, ou après l'achat d'un lancer à la boutique)
 function evDeCarte() {
   const n = evDeReste().length,
-    gr = evt('de');
+    gr = evDeGratuit();
   popup(
     evCarte(
       'de',
       '🎲',
       'Le dé du destin',
-      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
+      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber. Les effets s’ajoutent ; ceux qui changent la boutique attendent leur tour.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
         .map(evDeLigne)
         .join('')}<h4 class="pg">💀 Pièges</h4>${EVDE.filter(x => !x[1])
         .map(evDeLigne)
-        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, d’autres lancers s’achètent à la boutique (${EVDEPX} ⭐, un par jour).` : 'Un lancer par jour.'}</p>`,
+        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, d’autres lancers s’achètent à la boutique (${EVDEPX} ⭐).` : (S.evDeJeton || 0) > 1 ? `Tu as ${S.evDeJeton} lancers en réserve.` : ''}</p>`,
       '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>',
       gr ? '' : 'Lancer acheté à la boutique'
     )
   );
 }
 function evDeOffre() {
-  if (!evt('de') || !evDePeut() || window.__evDe) return;
+  if (!evDeGratuit() || !evDePeut() || window.__evDe) return;
   window.__evDe = 1;
   let n = 0;
   const essai = () => {
-    if (!evt('de') || !evDePeut()) return (window.__evDe = 0);
+    if (!evDeGratuit() || !evDePeut()) return (window.__evDe = 0);
     if (!evLibre()) return ++n < 200 ? setTimeout(essai, 3000) : (window.__evDe = 0);
     window.__evDe = 0;
     evDeCarte();
@@ -301,28 +338,28 @@ function evDeOffre() {
 function evDeShopItem() {
   if (!evDeOuvert()) return '';
   const n = evDeReste().length,
-    D = evDeF(),
     j = S.evDeJeton || 0;
   const [sous, bt] = !n
     ? ['Le dé est fini : ses 20 faces sont toutes tombées.', '<button class="alt sm" disabled>Fini</button>']
-    : D
-      ? [`Déjà lancé aujourd’hui (${EVDE.find(x => x[0] == D.id)[2]} ${esc(EVDE.find(x => x[0] == D.id)[3])}). Un lancer par jour : reviens demain.`, '<button class="alt sm" disabled>Demain</button>']
-      : evt('de') || j
-        ? [`Ton lancer ${evt('de') ? 'gratuit' : 'acheté'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
-        : [
+    : evDeGratuit() || j
+      ? [`Ton lancer ${evDeGratuit() ? 'gratuit' : 'acheté'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
+      : [
             `Un lancer : porte-bonheur… ou piège. Les faces déjà tombées sont barrées : il en reste ${n} sur 20.`,
             `<button class="sm" ${S.pts < EVDEPX ? 'disabled' : ''} onclick="evDeShop()">${EVDEPX} ⭐</button>`
           ];
-  return `<h2>🎲 Le dé du destin</h2><div class="shop"><div class="item"><div class="ic">🎲</div><div class="tx"><b>Un lancer du dé du destin</b><small>${sous}</small></div>${bt}</div></div>`;
+  const bon = S.evDeBon
+    ? `<div class="item"><div class="ic">🎟️</div><div class="tx"><b>Ton bon offert par le dé</b><small>Choisis n’importe quel bon, il est gratuit.</small></div><button class="sm" onclick="evBonChoix()">Choisir</button></div>`
+    : '';
+  return `<h2>🎲 Le dé du destin</h2><div class="shop"><div class="item"><div class="ic">🎲</div><div class="tx"><b>Un lancer du dé du destin</b><small>${sous}</small></div>${bt}</div>${bon}</div>`;
 }
 function evDeShop() {
-  if (!evDeOuvert() || evDeF() || !evDeReste().length || S.pts < EVDEPX) return;
+  if (!evDeOuvert() || !evDeReste().length || S.pts < EVDEPX) return;
   popup(
     `<h2>🎲 Un lancer du dé</h2><p>Échanger <b>${EVDEPX} ⭐</b> contre un lancer ?</p><p class="muted">Attention : il reste ${evDeReste().filter(x => !x[1]).length} piège${evDeReste().filter(x => !x[1]).length > 1 ? 's' : ''} et ${evDeReste().filter(x => x[1]).length} porte-bonheur dans le dé.</p><button onclick="evDeShopOk()">Oui, je tente ma chance</button><button class="alt" onclick="closePop()">Annuler</button>`
   );
 }
 function evDeShopOk() {
-  if (!evDeOuvert() || evDeF() || !evDeReste().length || S.pts < EVDEPX) return closePop();
+  if (!evDeOuvert() || !evDeReste().length || S.pts < EVDEPX) return closePop();
   S.pts -= EVDEPX;
   S.evDeJeton = (S.evDeJeton || 0) + 1;
   save();
@@ -335,7 +372,8 @@ function evDeLance() {
   const R = evDeReste(),
     [id, bon, ic, t, x] = R[Math.floor(Math.random() * R.length)],
     f = EVDE.findIndex(e => e[0] == id);
-  if (!evt('de')) S.evDeJeton = Math.max(0, (S.evDeJeton || 0) - 1);
+  if (evDeGratuit()) S.evDeGr = evJour();
+  else S.evDeJeton = Math.max(0, (S.evDeJeton || 0) - 1);
   S.evDeFaits = [...evDeFaits(), id];
   S.evDe = { k: evJour(), id, t: Date.now() };
   save();
@@ -372,8 +410,22 @@ function evDeLance() {
     const p = document.getElementById('evdet');
     if (p)
       p.outerHTML = `<div class="evres ${bon ? 'eok' : 'piege'}"><span class="evres-ic">${ic}</span><div><small>${bon ? 'Porte-bonheur' : 'Piège'}</small><b>${t}</b><em>${x}</em></div></div><p class="muted">${evDeReste().length ? `Cette face est maintenant barrée. Il en reste ${evDeReste().length} dans le dé.` : 'C’était la dernière face : le dé est fini.'}</p>`;
+    // un effet de la boutique alors qu'un autre est en cours : il attend son tour (on le dit joliment)
+    const att = EVDEBOUT.includes(id) ? evDeFile().length : 0;
     const suite = evDeApplique(id);
-    if (b) b.outerHTML = suite || `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`;
+    if (att) {
+      const R = document.querySelector('#pop .evres');
+      if (R)
+        R.insertAdjacentHTML(
+          'afterend',
+          `<div class="evfile"><span>⏳</span><div><b>C’est bien noté !</b><small>La boutique ne peut pas changer deux fois en même temps. En ce moment : <b>${EVDE.find(e => e[0] == evDeTete())[3]}</b>. « ${t} » commencera après ${att == 1 ? 'ton prochain achat' : `tes ${att} prochains achats`}.</small></div></div>`
+        );
+    }
+    const encore = evDePeut() || (evDeReste().length && S.pts >= EVDEPX);
+    if (b)
+      b.outerHTML =
+        (suite || `<button onclick="closePop()">${bon ? 'Youpi 🎉' : 'Pfff… 😤'}</button>`) +
+        (encore && !suite ? `<button class="alt" onclick="${evDePeut() ? 'evDeCarte()' : 'evDeShop()'}">🎲 Relancer${evDePeut() ? '' : ` (${EVDEPX} ⭐)`}</button>` : '');
     if (bon) confetti();
     try {
       SFX(bon ? 'win' : 'bad');
@@ -386,6 +438,13 @@ function evDeLance() {
 // l'effet de la face tirée ; peut renvoyer le bouton du bas de la carte
 function evDeApplique(id) {
   const t = Date.now();
+  if (EVDEBOUT.includes(id)) S.evDeFile = [...evDeFile(), id];
+  if (EVDEJOUR.includes(id)) {
+    if (!evDeJ()) S.evDeJ = { k: evJour(), ids: [], t: {} };
+    if (!S.evDeJ.ids.includes(id)) S.evDeJ.ids.push(id);
+    S.evDeJ.t[id] = t;
+  }
+  if (id == 'bon') S.evDeBon = 1;
   if (id == 'picross' || id == 'colony') (S.deGain = S.deGain || {})[id] = t;
   if (id == 'jackpot') award(100, 'jackpot du dé 💰');
   if (id == 'gemmes') S.gem = (S.gem || 0) + 10;
@@ -405,10 +464,10 @@ function evDeApplique(id) {
     // 3 attaques réparties dans le reste de la journée (au plus tard vers 23 h)
     const fin = new Date().setHours(23, 0, 0, 0),
       reste = Math.max(30 * 60e3, fin - t);
-    S.evDe.pk = [0.08, 0.45, 0.85].map(r => t + reste * (r + Math.random() * 0.1));
-    S.evDe.pkd = 0;
+    S.evDeJ.pk = [0.08, 0.45, 0.85].map(r => t + reste * (r + Math.random() * 0.1));
+    S.evDeJ.pkd = 0;
   }
-  if (id == 'retour' && !evRetour()) S.evDe.ret = 1;
+  if (id == 'retour' && !evRetour()) S.evDeRet = 1;
   save();
   hdr();
   if (id == 'kazoo')
@@ -424,7 +483,7 @@ function evDeApplique(id) {
 // 🎟️ le bon gratuit : n'importe quel bon de la boutique (sauf le cadeau de Noël), une seule fois
 const evBonsOffrables = () => CONTENU.bons;
 function evBonChoix() {
-  if (evDeId() != 'bon' || S.evDe.pris) return closePop();
+  if (!S.evDeBon) return closePop();
   popup(
     `<h2>🎟️ Choisis ton bon offert</h2><div class="evbons">${evBonsOffrables()
       .map(x => `<button onclick="evBonPris('${x.id}')"><span>${x.ic}</span>${esc(x.n)}</button>`)
@@ -433,8 +492,8 @@ function evBonChoix() {
 }
 function evBonPris(k) {
   const x = CONTENU.bons.find(s => s.id == k);
-  if (!x || evDeId() != 'bon' || S.evDe.pris) return closePop();
-  S.evDe.pris = k;
+  if (!x || !S.evDeBon) return closePop();
+  S.evDeBon = 0;
   S.bons.push({ id: k, ic: x.ic, n: x.n, used: false, at: Date.now(), offert: true });
   save();
   closePop();
@@ -458,7 +517,7 @@ function evRetour() {
     x = CONTENU.bons.find(s => s.id == b.id),
     r = b.offert ? 0 : Math.round(x.p / 2);
   S.pts += r;
-  S.evDe.ret = 0;
+  S.evDeRet = 0;
   save();
   setTimeout(() => toast(`📦 « ${b.n} » repart à la boutique${r ? ` · +${r} ⭐ remboursées` : ''}`), 600);
   slog('📦', `Dé du destin : bon « ${b.n} » renvoyé à la boutique (+${r} ⭐)`);
@@ -566,7 +625,7 @@ function evValTic() {
     else if (h.firstChild && h.firstChild.nodeType == 3) h.firstChild.remove();
     h.insertAdjacentHTML('afterbegin', '<span class="evvalt">Le calendrier de Valentin 😎</span>');
   }
-  const n = Math.floor((Date.now() - S.evDe.t) / 150e3);
+  const n = Math.floor((Date.now() - evDeJ().t.valentin) / 150e3);
   if (n != window.__evBlag && evLibre()) {
     window.__evBlag = n;
     toast('🤡 ' + EVBLAG[n % EVBLAG.length]);
@@ -574,8 +633,8 @@ function evValTic() {
 }
 // 🦹 le pickpocket enragé : les attaques arrivent à l'heure prévue (dans la file des attaques, sans passer par le suivi)
 function evPkTic() {
-  const D = evDeF();
-  if (!D || D.id != 'pickpocket' || !D.pk || typeof RCQ == 'undefined') return;
+  const D = evDeJ();
+  if (!D || !D.ids.includes('pickpocket') || !D.pk || typeof RCQ == 'undefined') return;
   const i = D.pkd || 0;
   if (i >= 3 || Date.now() < D.pk[i]) return;
   D.pkd = i + 1;
@@ -584,13 +643,13 @@ function evPkTic() {
 }
 function evDeTic() {
   // face forcée depuis le menu triche : son effet s'applique une fois, après le redémarrage
-  const D = evDeF();
-  if (D && D.aFaire) {
-    delete D.aFaire;
+  const id = S.evDeAFaire;
+  if (id) {
+    S.evDeAFaire = '';
     save();
-    const r = evDeApplique(D.id);
-    if (r) popup(`<h2>🎲 ${EVDE.find(x => x[0] == D.id)[3]}</h2>${r}`);
-    else toast('🎲 Face du dé : ' + EVDE.find(x => x[0] == D.id)[3]);
+    const r = evDeApplique(id);
+    if (r) popup(`<h2>🎲 ${EVDE.find(x => x[0] == id)[3]}</h2>${r}`);
+    else toast('🎲 Face du dé : ' + EVDE.find(x => x[0] == id)[3]);
   }
   evValTic();
   evPkTic();
@@ -945,14 +1004,19 @@ function evAdmin() {
     return `<button class="evadm-c${e ? ' ev' : ''}${d == j ? ' auj' : ''}${e && EVF == e[1] ? ' on' : ''}" ${e ? `onclick="evForce('${e[1]}')"` : 'disabled'}><small>${d}</small>${e ? `<i>${e[2]}</i>` : ''}</button>`;
   }).join('')}</div><div class="evadm-l">${EVCAL.filter(x => x[3])
     .map(([d, id, ic, n]) => `<button class="sm ${EVF == id ? '' : 'alt'}" onclick="evForce('${id}')">${ic} ${n}</button>`)
-    .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeId() ? `En cours : <b>${evDeId()}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
-    ([id, b, ic, t]) => `<button class="sm ${evDeId() == id ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
-  ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…) et le remettre à neuf</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus. Les packs de niveaux gagnés restent débloqués.</p></div>`;
+    .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeEnCours().length ? `En cours : <b>${evDeEnCours().join(', ')}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
+    ([id, b, ic, t]) =>  `<button class="sm ${evDeEnCours().includes(id) ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
+  ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…) et le remettre à neuf</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus (elle s’ajoute à celles en cours). Les packs de niveaux gagnés restent débloqués.</p></div>`;
 }
 // menu triche : appliquer une face précise du dé (l'effet est appliqué au redémarrage, par evDeTic()), ou tout annuler
 function evDeForce(id) {
   if (!id) {
     S.evDe = null;
+    S.evDeJ = null;
+    S.evDeFile = [];
+    S.evDeRet = 0;
+    S.evDeBon = 0;
+    S.evDeGr = '';
     S.evDeFaits = [];
     S.evDeJeton = 0;
     if (S.evCad) S.evCad.ok = S.evCad.ok || Date.now();
@@ -967,7 +1031,8 @@ function evDeForce(id) {
     localStorage.setItem('avent_evt', 'de');
   } catch (_) {}
   S.evVu = [...(S.evVu || []).filter(k => !k.startsWith('de')), 'de' + evJour()];
-  S.evDe = { k: evJour(), id, t: Date.now(), aFaire: 1 };
+  S.evDeGr = evJour(); // pas de lancer gratuit par-dessus le test
+  S.evDeAFaire = id;
   save();
   try {
     slog('🎲', 'Triche : face du dé forcée « ' + id + ' »');
@@ -984,7 +1049,7 @@ function evForce(id) {
     S.evVu = (S.evVu || []).filter(k => !k.startsWith(id));
     if (id == 'neige') S.evNg = 0;
     if (id == 'panne') (S.evPanne = 0), (EVPJ = null);
-    if (id == 'de') S.evDe = null;
+    if (id == 'de') (S.evDe = null), (S.evDeGr = '');
     if (id == 'bebe' && S.story) S.story.bebe = 0;
     if (id == 'soldes') S.solVu = [];
   }

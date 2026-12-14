@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-14 · Dé du destin : lancers illimités, effets qui se cumulent et se suivent (version 1797281953)
+
+- Plus de limite d'un lancer par jour : elle peut acheter autant de lancers qu'elle veut (30 ⭐ chacun). Après chaque lancer, un bouton « 🎲 Relancer » apparaît s'il lui reste un lancer ou assez d'étoiles.
+- Les effets se cumulent au lieu de se remplacer :
+  - Ceux de la journée (×3, ÷2, kazoo, Valentin, pickpocket, labo turbo) valent tous ensemble pour le jour du lancer. ×3 et ÷2 ensemble donnent ×1,5.
+  - Ceux de la boutique « jusqu'à ton prochain achat » (-30 %, +30 %, boutique inversée) ne peuvent pas aller ensemble, donc ils **se suivent**. Le premier est en cours. Le suivant commence après l'achat d'un bon, avec une fenêtre « Au tour de : … ». Quand un effet doit attendre, un joli encart « ⏳ C'est bien noté ! » le dit sous le résultat du dé. Le bandeau de la boutique affiche aussi ce qui vient ensuite.
+  - Le bon offert ne se perd plus : s'il n'est pas choisi tout de suite, il attend dans la ligne du dé de la boutique. Le retour à l'envoyeur attend toujours son prochain bon.
+- Menu triche : une face testée s'ajoute à celles en cours, et « Annuler » remet tout à neuf.
+- Fichiers : `2026/js/evenements.js`, `2026/js/boutique.js`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-14 · Dé du destin le 15 et rejouable, Marché de Noël pendant 3 jours (version 1797281642)
 
 - Le dé du destin et le Marché de Noël échangent leurs dates. Le dé passe au mardi 15 décembre. Le marché commence le mercredi 16 et dure maintenant **72 h**, jusqu'au vendredi 18 au soir (`n: 3` dans `EVTS`). Son annonce ne s'affiche qu'une fois, et ses textes disent « jusqu'au 18 au soir ».

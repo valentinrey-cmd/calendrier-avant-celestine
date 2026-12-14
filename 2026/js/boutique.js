@@ -238,11 +238,9 @@ function buyOk(id) {
     S.bons.push({ id, ic: x.ic, n: inv ? 'Célestine doit à Valentin : ' + x.n : x.n, used: false, at: Date.now(), ...(inv ? { inv: 1 } : {}) });
     confetti();
   }
-  // dé du destin (js/evenements.js) : le -30 %, le +30 % et la boutique inversée s'arrêtent après ce premier achat d'un bon ;
-  // retour à l'envoyeur en attente (elle n'avait pas de bon) : c'est celui-ci qui repart
-  const dd = x.k == 'bon' && typeof evDeF == 'function' && evDeF();
-  if (dd && !dd.paye) dd.paye = 1;
-  if (dd && dd.ret) evRetour();
+  // dé du destin (js/evenements.js) : l'effet de la boutique en cours (-30 %, +30 %, inversée) s'arrête après cet achat d'un bon
+  // et le suivant commence ; retour à l'envoyeur en attente (elle n'avait pas de bon) : c'est celui-ci qui repart
+  if (x.k == 'bon' && typeof evDeAchat == 'function') evDeAchat();
   // vaisselle pendant les soldes : 2 achetés = le 3e offert
   let offert = 0;
   if (so && id == 'vaisselle') {
