@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-15 · Les guirlandes de Noël : nouveau jeu sur le thème du sapin à décorer, avec « Last Nite » (version 1797346361)
+
+- Le mini-jeu est entièrement refait sur le thème choisi par Valentin, « le sapin à décorer » :
+  - **Les niveaux** : chaque niveau est un sapin (du petit sapin du bureau à « Notre sapin », 12 sapins de 5×4 à 9×11). Les morceaux de câble suivent la forme du sapin, et la prise est au pied.
+  - **Le décor** : aiguilles, neige sur les branches, tronc, tapis rouge et cadeaux, dans un salon la nuit avec des lumières floues et de la neige qui tombe.
+  - **Les câbles** : quand le courant passe, une couleur arc-en-ciel défile dans les câbles, de la prise jusqu'aux ampoules (choix de Valentin : « couleur qui défile »).
+  - **Les ampoules** : de vraies ampoules de Noël en verre, avec reflet et culot, qui s'allument avec un halo de leur couleur. Un petit son retentit quand une ampoule s'allume.
+  - **Les animations** : les pièces tournent avec un petit rebond. À la fin, une vague de lumière parcourt le sapin, l'étoile du sommet s'allume et rayonne, et des paillettes tombent.
+  - **Le menu** : un aperçu de chaque sapin, avec ses ampoules en couleur une fois réussi, et la barre « sapins illuminés ».
+  - **La fluidité** : tout le sapin est dessiné dans une seule image, comme la roue.
+- **Musique** : « Last Nite » (The Strokes), envoyée par Valentin. C'est déjà la chanson du jour 14 du fichier mystère, donc le jeu la joue depuis là (petite barre de lecture par-dessus le jeu). Le morceau n'est pas ajouté au site, et Célestine n'a rien à réimporter. Si la chanson n'est pas sur l'appareil, le jeu reste sans musique.
+- L'ancien jeu (grille carrée, pièces en SVG, collines) et ses styles sont supprimés.
+- Fichiers : `2026/js/jeux/bonus-guirlandes.js`, `2026/css/02-mini-jeux.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-15 · Mario : la bulle n'est plus cachée par la barre du haut (version 1797345834)
 
 - Quand on touche le titre « Calendrier de Mario », la bulle s'affichait au-dessus du titre et passait derrière la barre du haut (photo, Test, œufs, étoiles) : on ne pouvait pas lire le texte. Elle s'affiche maintenant juste sous le titre, avec sa pointe vers Mario, et passe devant tout le reste.
