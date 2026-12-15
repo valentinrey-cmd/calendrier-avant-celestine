@@ -4,8 +4,8 @@
 
 ---
 
-## 2026-12-15 · Boss final : la photo gênante commentée par Valérie et Marie-Jo (version 1797364937)
-- Attaque « 📸 Photo gênante » du combat façon Pokémon : « Les tantes commentent déjà » devient « Marie-Jo et Valérie commentent déjà ❤️❤️❤️ ». Dans la conversation du groupe famille, les commentaires sont maintenant de Valérie (sa mère) et Marie-Jo (sa grand-mère) au lieu de « Tata Sophie », « Mamie » et « Tonton Gérard ». Traduction anglaise mise à jour.
+## 2026-12-15 · Boss final : la photo gênante commentée par Valérie et Marie-Jo (version 1797364949)
+- Attaque « 📸 Photo gênante » du combat façon Pokémon : « Les tantes commentent déjà » devient « Marie-Jo et Valérie commentent déjà ❤️❤️❤️ ». Dans la conversation du groupe famille, les commentaires sont maintenant de Valérie (sa mère) et Marie-Jo (sa grand-mère) au lieu de « Tata Sophie », « Mamie » et « Tonton Gérard ». Traduction anglaise mise à jour (les anciens noms retirés du dictionnaire).
 - Fichiers : 2026/js/boss/boss-final.js, 2026/js/langue-anglais.js, 2026/index.html, 2026/version.json
 
 ---
