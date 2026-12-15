@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-15 · Temps de jeu : dans le générique au lieu des succès (version 1797371399)
+- Le temps de jeu total n'est plus affiché en haut des succès : il est maintenant dans le générique de fin, en tête des statistiques (« ⏱️ Temps de jeu : X h YY »). Toujours l'estimation d'avant le 15 décembre (environ 9 h 08) + le temps compté exactement à partir de maintenant.
+- Fichiers : 2026/js/succes.js, 2026/js/boss/boss-final.js, 2026/js/langue-anglais.js, 2026/css/04-oeufs-casino-succes.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Temps de jeu total dans les succès (version 1797371184)
 - En haut des succès (Trésors) : « ⏱️ Temps passé sur le calendrier : X h YY ». Il est maintenant compté pour de vrai (appli ouverte et visible, compté toutes les 10 s, gardé dans la partie et partagé entre ses appareils reliés).
 - Le temps d'avant n'était enregistré nulle part : il a été estimé une fois à partir du suivi (tous ses événements depuis sa nouvelle partie du 1er décembre, regroupés en séances, 15 min sans rien = fin de séance ; les tests de Valentin, avec date simulée ou sur d'autres emplacements, sont exclus) : environ 9 h 08, ajoutées une seule fois à sa vraie partie.

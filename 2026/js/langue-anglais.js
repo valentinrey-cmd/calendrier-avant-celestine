@@ -1748,6 +1748,7 @@ window.TRADUCTIONS_EN = {
   '💾 Si tu sauvegardes, tu ne perds': "💾 If you save, you don't lose",
   "📂 Importer plusieurs fichiers d'un coup": '📂 Import several files at once',
   '📅 Défis réussis :': '📅 Challenges won:',
+  '⏱️ Temps de jeu :': '⏱️ Play time:',
   '📅 Ouvrir les 24 cases du calendrier (il en manque': '📅 Open all 24 calendar boxes (missing',
   '📊 Statistiques': '📊 Statistics',
   '📕 Refermer l’album': '📕 Close the album',

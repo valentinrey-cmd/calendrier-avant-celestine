@@ -479,7 +479,7 @@ function achShow() {
     achShow();
   };
 }
-/* ---------- ⏱️ Temps de jeu total (affiché en haut des succès) ---------- */
+/* ---------- ⏱️ Temps de jeu total (affiché dans le générique de fin, avec les statistiques) ---------- */
 // S.tj = secondes passées sur le calendrier (appli ouverte et visible). Le compteur n'existait pas avant le 15 décembre :
 // le temps d'avant (TJAVANT ≈ 9 h 08) a été estimé une fois depuis le suivi (événements de sa vraie partie depuis le
 // 1er décembre, regroupés en séances : 15 min sans rien = fin de séance ; tests de Valentin exclus). Il n'est donné
@@ -524,7 +524,7 @@ function achHTML() {
   const A = achS(),
     n = ACHS.filter(a => A[a.id]).length,
     fmt = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-  return `<h2 id="achsec">🏆 Succès <small class="muted">${n} / ${ACHS.length}</small></h2><div class="panel"><p class="achtj">⏱️ Temps passé sur le calendrier : <b>${tjTexte()}</b></p>${(() => {
+  return `<h2 id="achsec">🏆 Succès <small class="muted">${n} / ${ACHS.length}</small></h2><div class="panel">${(() => {
     const k = ACHS.filter(a => A[a.id] && !achGot(a)).length;
     return k ? `<p class="achwait">🎁 ${k} récompense${k > 1 ? 's' : ''} à collecter !</p>` : '';
   })()}<div class="bar"><i style="width:${(n / ACHS.length) * 100}%"></i></div>

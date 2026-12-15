@@ -2780,6 +2780,13 @@ function vCredits() {
     ['p', '24 jours. 24 mini-jeux. 6 boss.'],
     ['p', 'Et un Valentin vaincu… par amour.'],
     ['', ''],
+    ['s', '⏱️ Temps de jeu : ' + (() => {
+      try {
+        return tjTexte();
+      } catch (_) {
+        return '?';
+      }
+    })()],
     ['s', '📅 Défis réussis : ' + won + ' / 24'],
     ['s', '🥚 Œufs trouvés : ' + eggs + ' / 24'],
     ['s', '⚔️ Boss vaincus : ' + (bo + 1) + ' / 7'],
