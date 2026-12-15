@@ -108,7 +108,7 @@ function shopView() {
       : x.k == 'bon' && x.id == 'gouter' && soldes()
         ? 'Réapprovisionné : plus que 1 en stock !'
         : x.k == 'bon' && typeof evt == 'function' && evt('vacances')
-          ? `<span class="soltag evger">✍️ Étiquette de Gérald</span>${esc(evGerald(x).note)}`
+          ? `<span class="soltag evger">✍️ Étiquette de Gérald</span>${esc(evGerald(x).note)}${S.ticket50 > 0 ? ' · 🎟️ puis ton ticket -50 %' : ''}`
           : esc(x.d || 'Bon à échanger avec moi');
     const bt =
       so && so.p && so != SOLDES.extra

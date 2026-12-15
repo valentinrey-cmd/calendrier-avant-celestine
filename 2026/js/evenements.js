@@ -197,10 +197,13 @@ const EVGER = [
   [1.5, '« C’est la TVA » (Gérald)'],
   [0.9, 'Gérald a arrondi « à peu près »']
 ];
+// étiquettes imposées par Valentin (numéro dans EVGER) : la vaisselle à -50 %, le massage avec un zéro oublié (150 → 15)
+const EVGERFIX = { vaisselle: 0, massage: 3 };
 function evGerald(x) {
+  // l'étiquette d'un bon ne dépend que du bon (pas du jour) : ce que Valentin voit en test est ce qu'elle verra le 17
   let h = 0;
-  for (const c of x.id + evJour()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const [m, t] = EVGER[h % EVGER.length];
+  for (const c of x.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [m, t] = EVGER[EVGERFIX[x.id] != null ? EVGERFIX[x.id] : h % EVGER.length];
   return { p: Math.max(1, Math.round(x.p * m)), note: t };
 }
 const evBoutiqueBan = () =>

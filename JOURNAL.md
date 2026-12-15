@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Boutique de Gérald : vaisselle -50 %, massage à 15 ⭐ (version 1797372077)
+- Les étiquettes de Gérald (Valentin en vacances, le 17) ne changent plus selon le jour : chaque bon a toujours la même, donc ce que Valentin voit en test est ce que Célestine verra. Imposées : la vaisselle à -50 % (150 → 75 ⭐) et le massage avec un zéro oublié (150 → 15 ⭐).
+- Ticket -50 % de la roue : il s'applique bien après le prix de Gérald, sur tous les bons, y compris ceux où « Gérald laisse le prix » (vérifié sur les 10 bons). L'étiquette de Gérald le dit maintenant (« · 🎟️ puis ton ticket -50 % »), pour qu'on ne croie plus que le prix est bloqué.
+- Fichiers : 2026/js/evenements.js, 2026/js/boutique.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Temps de jeu : dans le générique au lieu des succès (version 1797371399)
 - Le temps de jeu total n'est plus affiché en haut des succès : il est maintenant dans le générique de fin, en tête des statistiques (« ⏱️ Temps de jeu : X h YY »). Toujours l'estimation d'avant le 15 décembre (environ 9 h 08) + le temps compté exactement à partir de maintenant.
 - Fichiers : 2026/js/succes.js, 2026/js/boss/boss-final.js, 2026/js/langue-anglais.js, 2026/css/04-oeufs-casino-succes.css, CLAUDE.md, 2026/index.html, 2026/version.json
