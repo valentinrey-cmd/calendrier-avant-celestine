@@ -9,7 +9,7 @@
    Tout le sapin est dessiné dans un seul canvas, image par image (gDessin()) : le fond (sapin, aiguilles, neige, tronc,
    tapis, cadeaux) est préparé une fois par niveau (gFond()), les ampoules, leurs halos et la prise sont de petites images
    préparées une fois (gSprites()). Une case = des bits de connexion (1 haut, 2 droite, 4 bas, 8 gauche).
-   Musique : « Last Nite » (The Strokes), retrouvée par son nom dans le fichier mystère (GUIRMUS, gMusKey), jouée par YTM.boss() si
+   Musique : la place b32 du fichier mystère, sinon « Last Nite » retrouvée par son nom (GUIRMUS, gMusKey), sinon une autre chanson, jouée par YTM.boss() si
    elle est sur l'appareil ; rien n'est ajouté au site.
    12 niveaux fixes : chacun est un arbre de câbles tiré avec une graine fixe (guirFab), puis chaque pièce est tournée au
    hasard. */
@@ -93,6 +93,17 @@ let GJ = null, // la partie en cours
   GTEST = null, // le mode test du menu triche : ses niveaux réussis, gardés seulement le temps du test
   GMUS = 0; // la musique du jeu est lancée
 const gNiv = () => (GTEST ? GTEST.niv : (S.guirl && S.guirl.niv) || {});
+// l'avancement de chaque sapin (les tours de chaque morceau), gardé pour le retrouver tel quel en revenant
+function gTours() {
+  if (GTEST) return (GTEST.rc = GTEST.rc || {});
+  return (S.guirl.rc = S.guirl.rc || {});
+}
+// les tours d'un sapin : réussi = la solution ; commencé = là où elle s'était arrêtée ; sinon le départ
+function gToursDe(n, F) {
+  if (gNiv()[n + 1]) return F.sol.map(() => 0);
+  const t = gTours()[n];
+  return t && t.length == F.rot.length ? t.slice() : F.rot.slice();
+}
 const gMasq = i => {
   let m = GJ.sol[i];
   for (let k = 0; k < GJ.rc[i] % 4; k++) m = gRot(m);
@@ -560,28 +571,42 @@ function gBoucle(now) {
 }
 
 /* ---------- les écrans : menu des sapins, partie ---------- */
-// petit aperçu du sapin dans le menu : sa forme, ses ampoules (allumées s'il est réussi) et son étoile
+// aperçu du niveau dans le menu : les vrais morceaux de câble, tournés comme elle les a laissés,
+// ceux où passe le courant en couleur, les ampoules (allumées si elles sont branchées) et la prise
 function gApercu(n, on) {
-  const { M, R, ok, sol, src } = guirFab(n),
-    t = 100 / (M + 1),
-    x0 = t / 2,
-    y0 = 18,
-    ry = t * 0.62;
-  let b = '',
-    tri = '';
-  for (let r = 0; r < R; r++) {
-    let c0 = -1,
-      c1 = -1;
-    for (let c = 0; c < M; c++) if (ok[r * M + c]) (c0 = c0 < 0 ? c : c0), (c1 = c);
-    const y = y0 + (r + 1) * ry + 4;
-    tri += `M50 ${y - t * 0.95}L${x0 + (c1 + 1) * t + t * 0.25} ${y}H${x0 + c0 * t - t * 0.25}Z`;
-  }
+  const F = guirFab(n),
+    { M, R, ok, sol, src } = F,
+    rc = gToursDe(n, F),
+    sv = GJ;
+  GJ = { ...F, rc };
+  const D = gCourant(),
+    q = (i, m) => {
+      let x = sol[i];
+      for (let k = 0; k < rc[i] % 4; k++) x = gRot(x);
+      return x & m;
+    };
+  GJ = sv;
+  const t = 100 / Math.max(M, R),
+    x0 = (100 - M * t) / 2,
+    y0 = (100 - R * t) / 2;
+  let fils = '',
+    allum = '',
+    amp = '';
   ok.forEach((v, i) => {
-    if (!v || i == src || gBits(sol[i]) != 1) return;
-    const c = GCOL[i % GCOL.length][0];
-    b += `<circle cx="${x0 + ((i % M) + 0.5) * t}" cy="${y0 + (Math.floor(i / M) + 0.6) * ry + 4}" r="${t * 0.2}" fill="${on ? c : '#0c2a18'}"/>`;
+    if (!v) return;
+    const cx = x0 + ((i % M) + 0.5) * t,
+      cy = y0 + (Math.floor(i / M) + 0.5) * t;
+    let d = '';
+    for (const [b, dx, dy] of GDIR) if (q(i, b)) d += `M${cx} ${cy}l${(dx * t) / 2} ${(dy * t) / 2}`;
+    if (D.has(i)) allum += d;
+    else fils += d;
+    if (i == src) amp += `<rect x="${cx - t * 0.28}" y="${cy - t * 0.28}" width="${t * 0.56}" height="${t * 0.56}" rx="${t * 0.12}" fill="#e8e2d4"/>`;
+    else if (gBits(sol[i]) == 1) {
+      const c = GCOL[i % GCOL.length];
+      amp += `<circle cx="${cx}" cy="${cy}" r="${t * 0.26}" fill="${D.has(i) ? c[0] : c[2]}"${D.has(i) ? ` stroke="${c[1]}" stroke-width="${t * 0.06}"` : ''}/>`;
+    }
   });
-  return `<svg class="gl-ap" viewBox="0 0 100 ${y0 + R * ry + 22}"><path d="${tri}" fill="${on ? '#2a8a4e' : '#1d5a36'}"/><rect x="46" y="${y0 + R * ry + 4}" width="8" height="10" fill="#5a3a22"/>${b}<path d="M50 4l2.6 5.4 5.9.8-4.3 4.1 1 5.8L50 17.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="${on ? '#ffd24a' : '#6a5a34'}"/></svg>`;
+  return `<svg class="gl-ap" viewBox="0 0 100 100"><path d="${fils}" stroke="#5d6f66" stroke-width="${t * 0.16}" stroke-linecap="round" fill="none"/><path d="${allum}" stroke="${on ? '#ffd86a' : '#ffb84a'}" stroke-width="${t * 0.2}" stroke-linecap="round" fill="none"/>${amp}</svg>`;
 }
 function guirMenu(test) {
   if (test) GTEST = GTEST || { niv: {} };
@@ -598,10 +623,14 @@ function guirMenu(test) {
     }).join('')}</div>`
   );
 }
-// « Last Nite », retrouvée par son nom de fichier dans le fichier mystère (si elle est sur l'appareil), pendant tout le jeu
+// la musique du jeu : la place « Les guirlandes de Noël » (b32, importée dans 🎵 du mode admin), sinon « Last Nite »
+// retrouvée par son nom de fichier, sinon une autre chanson du fichier mystère (pour qu'il y ait toujours de la musique)
 function gMusKey() {
-  for (const k of Object.keys(SONGS)) if (GUIRMUS.test(nrm(YTM.name(k)))) return k;
-  return '';
+  if (YTM.has('b32')) return 'b32';
+  const K = Object.keys(SONGS);
+  for (const k of K) if (YTM.has(k) && GUIRMUS.test(nrm(YTM.name(k)))) return k;
+  const J = K.filter(k => /^\d+$/.test(k) && YTM.has(k));
+  return J.length ? J[Math.floor(Math.random() * J.length)] : '';
 }
 function gMusique() {
   if (GMUS) return;
@@ -645,8 +674,10 @@ function guirFerme() {
 function guirJoue(n) {
   gStop();
   gMusique();
-  const F = guirFab(n);
-  GJ = { ...F, n, rc: F.rot.slice(), a: F.rot.map(r => r * 90), v: F.rot.map(() => 0), fini: 0, pail: [], D: new Map(), dmax: 0 };
+  const F = guirFab(n),
+    rc = gToursDe(n, F),
+    deja = !!gNiv()[n + 1];
+  GJ = { ...F, n, rc, a: rc.map(r => r * 90), v: rc.map(() => 0), fini: 0, deja, pail: [], D: new Map(), dmax: 0 };
   const [, , t, c] = GUIRN[n];
   guirCadre(
     `<div class="gl-jeu" style="--gc:${c}"><div class="gl-cpt"><span class="gl-cpt-b"><i id="glbar"></i></span><span id="glcpt"></span></div><canvas id="glcv" aria-label="Le sapin à décorer"></canvas><div class="gl-pied" id="glpied"><small class="gl-aide">Touche un morceau de câble pour le tourner</small></div></div>`,
@@ -684,6 +715,9 @@ function gToucher(e) {
   // le courant ne passe qu'une fois le morceau tourné (plus doux qu'un allumage tout de suite)
   clearTimeout(GJ.tm);
   GJ.tm = setTimeout(() => GJ && !GJ.fini && guirMaj(), 260);
+  // l'avancement est gardé à chaque tour
+  gTours()[GJ.n] = GJ.rc.slice();
+  if (!GTEST) save();
 }
 function guirMaj(debut) {
   const avant = GJ.D,
@@ -701,6 +735,16 @@ function guirMaj(debut) {
   if (k) k.textContent = `💡 ${amp} / ${nb} ampoules`;
   if (br) br.style.width = (amp / nb) * 100 + '%';
   if (!gFini(D)) return;
+  if (GJ.deja) {
+    GJ.dmax = Math.max(...D.values());
+    GJ.fini = performance.now() - 60000;
+    const p = document.getElementById('glpied');
+    if (p)
+      p.innerHTML = `<p class="gl-bravo">Ce sapin brille déjà ✨</p><div class="gl-bts">${
+        GJ.n < GUIRN.length - 1 ? `<button onclick="guirJoue(${GJ.n + 1})">Sapin suivant →</button>` : ''
+      }<button class="alt sm" onclick="guirMenu()">☰ Les sapins</button></div>`;
+    return;
+  }
   // gagné : la vague de lumière, l'étoile, les paillettes
   GJ.fini = performance.now();
   GJ.dmax = Math.max(...D.values());

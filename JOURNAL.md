@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : aperçu du vrai niveau, avancement gardé, musique qui marche (version 1797349087)
+- Le menu montre maintenant un aperçu du vrai niveau (les morceaux de câble tels qu'ils sont, les câbles branchés en couleur, les ampoules allumées si elles sont branchées), et plus un dessin de sapin.
+- L'avancement de chaque sapin est gardé (S.guirl.rc) : on retrouve les câbles là où on les a laissés, et un sapin réussi se rouvre réussi, tout allumé (« Ce sapin brille déjà ✨ »).
+- Musique : nouvelle place « ✨ Jeu bonus · Les guirlandes de Noël » (b32) dans 🎵 du mode admin ; sinon le jeu cherche « Last Nite » par son nom dans le fichier mystère, et sinon il joue une autre chanson du fichier mystère, pour qu'il y ait toujours de la musique.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/js/musiques-jeux.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : rotation plus douce, plus de cadre bleu, bonne chanson (version 1797348271)
 - Les morceaux de câble tournent plus doucement, et le courant ne passe qu'une fois le morceau tourné (avant, tout s'allumait d'un coup au toucher).
 - Plus de cadre bleu qui clignote au toucher (surbrillance du navigateur retirée sur tout le jeu).

@@ -37,7 +37,8 @@ const SONGS = {
   b28: { t: 'Combat final · partie 3', a: 'Musique au choix' },
   b29: { t: 'Combat final · partie 4', a: 'Musique au choix' },
   b30: { t: 'Combat final · dialogues', a: 'Musique au choix' },
-  b31: { t: 'Combat final · scène de fin', a: 'Musique au choix' }
+  b31: { t: 'Combat final · scène de fin', a: 'Musique au choix' },
+  b32: { t: 'Les guirlandes de Noël', a: 'Musique au choix' }
 };
 /* Les fichiers audio (venus du fichier mystère, ou importés par Valentin en mode admin) sont gardés sur cet appareil (IndexedDB).
    Ils y sont rangés en données brutes (ArrayBuffer) et redeviennent des fichiers audio (Blob) à la lecture : sur iPad et
@@ -9674,7 +9675,8 @@ const MUSFOR = {
   b30: '😈 Combat final · dialogues (intro et scènes entre les parties)',
   b31: '💖 Combat final · scène de fin (la gravure, « Je t’aime »)',
   b25: '🎬 Générique de fin',
-  b26: '📖 Album photo (quand il est ouvert)'
+  b26: '📖 Album photo (quand il est ouvert)',
+  b32: '✨ Jeu bonus · Les guirlandes de Noël'
 };
 const musFor = d => MUSFOR[d] || (DAYS[+d] ? `📅 Jour ${d} du calendrier · ${DAYS[+d].t}` : '');
 function musAdmin() {
