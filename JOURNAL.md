@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-15 · Boutique de Gérald : prix choisis par Valentin, définitifs (version 1797372655)
+- Chaque bon a maintenant son étiquette de Gérald écrite en dur (plus aucun hasard, ne plus y toucher) : massage 150 → 15, vaisselle 150 → 75, resto 450 → 225 (les 3 bonnes affaires), goûter 120 → 90, repas 250 → 225, Lego 350 (inchangé), série 150 → 300, ciné 250 → 375, escape game 450 → 675, Écosse 500 → 5 000. Le ticket -50 % de la roue s'applique toujours en plus.
+- Fichiers : 2026/js/evenements.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boutique de Gérald : vaisselle -50 %, massage à 15 ⭐ (version 1797372077)
 - Les étiquettes de Gérald (Valentin en vacances, le 17) ne changent plus selon le jour : chaque bon a toujours la même, donc ce que Valentin voit en test est ce que Célestine verra. Imposées : la vaisselle à -50 % (150 → 75 ⭐) et le massage avec un zéro oublié (150 → 15 ⭐).
 - Ticket -50 % de la roue : il s'applique bien après le prix de Gérald, sur tous les bons, y compris ceux où « Gérald laisse le prix » (vérifié sur les 10 bons). L'étiquette de Gérald le dit maintenant (« · 🎟️ puis ton ticket -50 % »), pour qu'on ne croie plus que le prix est bloqué.

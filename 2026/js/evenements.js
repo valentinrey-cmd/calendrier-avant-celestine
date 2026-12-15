@@ -197,13 +197,12 @@ const EVGER = [
   [1.5, '« C’est la TVA » (Gérald)'],
   [0.9, 'Gérald a arrondi « à peu près »']
 ];
-// étiquettes imposées par Valentin (numéro dans EVGER) : la vaisselle à -50 %, le massage avec un zéro oublié (150 → 15)
-const EVGERFIX = { vaisselle: 0, massage: 3 };
+// l'étiquette de Gérald de chaque bon, choisie par Valentin (numéro dans EVGER), toujours la même, jamais au hasard :
+// massage 150 → 15, vaisselle et resto -50 % (les 3 bonnes affaires), goûter -25 %, repas -10 %, Lego inchangé,
+// série ×2, ciné et escape game +50 %, Écosse ×10 ; un bon absent de la liste garde son prix
+const EVGERFIX = { massage: 3, vaisselle: 0, resto: 0, gouter: 5, repas: 7, lego: 1, serie: 2, cine: 6, escape: 6, ecosse: 4 };
 function evGerald(x) {
-  // l'étiquette d'un bon ne dépend que du bon (pas du jour) : ce que Valentin voit en test est ce qu'elle verra le 17
-  let h = 0;
-  for (const c of x.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const [m, t] = EVGER[EVGERFIX[x.id] != null ? EVGERFIX[x.id] : h % EVGER.length];
+  const [m, t] = EVGER[EVGERFIX[x.id] != null ? EVGERFIX[x.id] : 1];
   return { p: Math.max(1, Math.round(x.p * m)), note: t };
 }
 const evBoutiqueBan = () =>
