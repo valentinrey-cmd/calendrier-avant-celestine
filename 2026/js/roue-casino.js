@@ -11,7 +11,7 @@ const roueW = () => (roueAm() ? WHEEL2 : WHEEL);
 const roueGemPx = () => (S.roueGem && S.roueGem.k == dayKey() ? S.roueGem.n : 0) + 1;
 const roueLibre = () => S.wheel != dayKey() || S.roueBonus > 0; // tour gratuit (du jour, ou gagné)
 const roueOuverte = () => roueLibre() || S.gem >= roueGemPx();
-// les angles de chaque case [début, fin] en degrés (toutes égales)
+// les angles de chaque case [début, fin] en degrés, à partir du haut, dans le sens des aiguilles (toutes égales)
 const roueAng = W => W.map((_, i) => [(i * 360) / W.length, ((i + 1) * 360) / W.length]);
 // la ligne de la roue dans le calendrier : améliorer (dès le 15), atelier en cours, guirlandes débloquées
 function roueAmLigne() {
@@ -57,40 +57,168 @@ setInterval(() => {
 }, 20e3);
 function wheel() {
   if (!feat(7) || wheelEnd() || !roueOuverte()) return; // S.roueBonus : tours gratuits (dé du destin, roue) ; sinon des gemmes
-  const W = roueW(),
-    A = roueAng(W),
-    am = roueAm(),
-    pz = typeof mcOn == 'function' && mcOn('mcpizza'), // 🍕 déco « Notre pizza des 1 an » : la roue est une pizza (js/evenements.js)
-    cols = ['#7a1f33', '#d9b45f', '#1c5240', '#b0456e'];
-  const bg = `conic-gradient(${W.map((w, i) => `${w == 'legende' ? '#ffd24a' : cols[i % 4]} ${A[i][0]}deg ${A[i][1]}deg`).join(',')})`;
+  const am = roueAm(),
+    pz = typeof mcOn == 'function' && mcOn('mcpizza'); // 🍕 déco « Notre pizza des 1 an » : la roue est une pizza (js/evenements.js)
   popup(
-    `<h2>${am ? 'Roue de la chance ⚙️' : 'Roue de la chance'}</h2>${
-      pz
-        ? `<div class="pin mcpz">${MCROULETTE}</div><div class="wheel mcpz${am ? ' am' : ''}" id="wh">${mcRouePizza(A, W)}`
-        : `<div class="pin"></div><div class="wheel${am ? ' am' : ''}" id="wh" style="background:${bg}">`
-    }${W.map((w, i) => `<span style="transform:rotate(${(A[i][0] + A[i][1]) / 2 - 90}deg) translate(70px,-.6em)">${wLab(w)}</span>`).join('')}</div><div id="rouebt">${roueBouton()}</div>`
+    `<h2>${am ? 'Roue de la chance ⚙️' : 'Roue de la chance'}</h2>${pz ? `<div class="pin mcpz">${MCROULETTE}</div>` : '<div class="pin"></div>'}<canvas class="wheelc" id="wh" width="272" height="272"></canvas><div id="rouebt">${roueBouton()}</div>`
   );
   ROUEROT = 0;
+  ROUEGAGNE = -1;
+  roueImage(roueW(), am, pz);
+}
+/* La roue est dessinée une seule fois dans une image (ROUEIMG : cases, étiquettes, ou la pizza de la déco), puis
+   recopiée tournée à chaque image (roueTrace()). Avant, c'était un élément de la page qui tournait avec ses emojis :
+   il clignotait sur iPad et Android. */
+let ROUEIMG = null,
+  ROUEROT = 0, // l'angle actuel (degrés, sens des aiguilles d'une montre)
+  ROUETOURNE = 0, // la roue est en train de tourner : un toucher en plus est ignoré
+  ROUEGAGNE = -1, // la case gagnée, qui sort un peu de la roue
+  ROUESORT = 0; // de combien elle sort (0 → 1)
+const ROUEPX = 272; // taille de la roue à l'écran
+function roueImage(W, am, pz) {
+  const A = roueAng(W),
+    dpr = Math.min(3, window.devicePixelRatio || 1),
+    T = ROUEPX * dpr,
+    c = document.createElement('canvas');
+  c.width = c.height = T;
+  const g = c.getContext('2d'),
+    R = ROUEPX / 2,
+    rad = d => ((d - 90) * Math.PI) / 180,
+    police = getComputedStyle(document.body).fontFamily;
+  g.scale(dpr, dpr);
+  // les étiquettes, du centre vers l'extérieur (comme avant)
+  const etiquettes = () =>
+    W.forEach((w, i) => {
+      g.save();
+      g.translate(R, R);
+      g.rotate(rad((A[i][0] + A[i][1]) / 2));
+      g.font = `700 ${pz ? 14.5 : 16}px ${police}`;
+      g.textBaseline = 'middle';
+      const t = wLab(w),
+        lx = pz ? 70 : 76;
+      if (pz) {
+        const lw = g.measureText(t).width + 12;
+        g.fillStyle = '#4a1a0ccc';
+        g.beginPath();
+        g.roundRect ? g.roundRect(lx - 6, -11, lw, 22, 8) : g.rect(lx - 6, -11, lw, 22);
+        g.fill();
+      }
+      g.fillStyle = '#fff';
+      g.fillText(t, lx, 1);
+      g.restore();
+    });
+  const fini = () => {
+    ROUEIMG = { c, W, A, pz, R: pz ? 112 : R - 6 };
+    roueTrace();
+  };
+  if (pz) {
+    // la pizza de la déco : son dessin SVG devient une image
+    const im = new Image();
+    im.onload = () => {
+      g.drawImage(im, 6, 6, ROUEPX - 12, ROUEPX - 12);
+      etiquettes();
+      fini();
+    };
+    im.src =
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(mcRouePizza(A, W).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${ROUEPX - 12}" height="${ROUEPX - 12}" `));
+    return;
+  }
+  const cols = ['#7a1f33', '#d9b45f', '#1c5240', '#b0456e'];
+  g.beginPath();
+  g.arc(R, R, R, 0, 7);
+  g.fillStyle = am ? '#ffd24a' : getComputedStyle(document.documentElement).getPropertyValue('--o').trim() || '#d9b45f';
+  g.fill();
+  W.forEach((w, i) => {
+    g.beginPath();
+    g.moveTo(R, R);
+    g.arc(R, R, R - 6, rad(A[i][0]), rad(A[i][1]));
+    g.closePath();
+    g.fillStyle = w == 'legende' ? '#ffd24a' : cols[i % 4];
+    g.fill();
+  });
+  etiquettes();
+  fini();
+}
+// dessine la roue à l'angle ROUEROT (et la case gagnée qui sort un peu, avec son ombre)
+function roueTrace() {
+  const cv = document.getElementById('wh');
+  if (!cv || !ROUEIMG) return;
+  const dpr = ROUEIMG.c.width / ROUEPX,
+    T = ROUEPX * dpr;
+  if (cv.width != T) (cv.width = cv.height = T), (cv.style.width = cv.style.height = ROUEPX + 'px');
+  const g = cv.getContext('2d'),
+    R = T / 2;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, T, T);
+  g.translate(R, R);
+  g.rotate((ROUEROT * Math.PI) / 180);
+  g.drawImage(ROUEIMG.c, -R, -R);
+  if (ROUEGAGNE >= 0 && ROUESORT > 0) {
+    const [a0, a1] = ROUEIMG.A[ROUEGAGNE],
+      rad = d => ((d - 90) * Math.PI) / 180,
+      m = rad((a0 + a1) / 2),
+      d = 14 * dpr * ROUESORT,
+      r = ROUEIMG.R * dpr,
+      part = () => (g.beginPath(), g.moveTo(0, 0), g.arc(0, 0, r, rad(a0), rad(a1)), g.closePath());
+    // le creux qu'elle laisse, puis la part elle-même, déplacée vers l'extérieur
+    part();
+    g.fillStyle = `rgba(0,0,0,${0.35 * ROUESORT})`;
+    g.fill();
+    g.save();
+    g.translate(Math.cos(m) * d, Math.sin(m) * d);
+    part();
+    g.shadowColor = 'rgba(0,0,0,.45)';
+    g.shadowBlur = 10 * dpr * ROUESORT;
+    g.fillStyle = '#000';
+    g.fill();
+    g.shadowColor = 'transparent';
+    g.clip();
+    g.drawImage(ROUEIMG.c, -R, -R);
+    g.restore();
+  }
+}
+// une animation sur la roue, image par image (f reçoit l'avancement 0 → 1, déjà adouci)
+function roueAnime(ms, f, fin) {
+  const t0 = performance.now(),
+    // la même courbe qu'avant : cubic-bezier(0.15, 0.8, 0.2, 1)
+    bez = x => {
+      let t = x;
+      for (let k = 0; k < 8; k++) {
+        const bx = 3 * (1 - t) * (1 - t) * t * 0.15 + 3 * (1 - t) * t * t * 0.2 + t * t * t - x,
+          dx = 3 * (1 - t) * (1 - t) * 0.15 + 6 * (1 - t) * t * (0.2 - 0.15) + 3 * t * t * (1 - 0.2);
+        if (Math.abs(bx) < 1e-5 || !dx) break;
+        t -= bx / dx;
+      }
+      t = Math.min(1, Math.max(0, t));
+      return 3 * (1 - t) * (1 - t) * t * 0.8 + 3 * (1 - t) * t * t + t * t * t;
+    },
+    pas = now => {
+      const x = Math.min(1, (now - t0) / ms);
+      f(bez(x));
+      roueTrace();
+      if (x < 1 && document.getElementById('wh')) requestAnimationFrame(pas);
+      else fin && fin();
+    };
+  requestAnimationFrame(pas);
 }
 // le bouton sous la roue (tour gratuit, ou relancer payé en gemmes)
 const roueBouton = () =>
   `<button id="spin" onclick="spin()">${roueLibre() ? 'Tourner !' : `Relancer · ${roueGemPx()} 💎`}</button>${roueLibre() ? '' : `<p class="muted" style="font-size:.85rem">Le prochain relancer coûtera ${roueGemPx() + 1} 💎. Demain, ça repart à 1 💎.</p>`}`;
-// relancer sans rouvrir la fenêtre : la roue repart de là où elle s'est arrêtée (pas de saut ni de flash)
-let ROUEROT = 0,
-  ROUETOURNE = 0;
+// relancer sans rouvrir la fenêtre : la roue repart de là où elle s'est arrêtée
 function roueEncore() {
   const b = document.getElementById('rouebt');
   if (!b || ROUETOURNE || !roueOuverte()) return;
-  document.querySelectorAll('#wh .mc-part').forEach(g => g.getAnimations && g.getAnimations().forEach(a => a.cancel())); // la part de pizza soulevée revient
+  ROUEGAGNE = -1; // la case gagnée rentre dans la roue
+  roueTrace();
   b.innerHTML = roueBouton();
 }
 function spin() {
   const W = roueW(),
     A = roueAng(W),
     x = Math.random() * 360,
-    k = Math.max(0, A.findIndex(a => x < a[1])),
-    w = $('#wh');
-  if (!w || ROUETOURNE || !roueOuverte()) return;
+    k = Math.max(0, A.findIndex(a => x < a[1]));
+  if (!document.getElementById('wh') || ROUETOURNE || !roueOuverte()) return;
   ROUETOURNE = 1;
   if (S.wheel == dayKey() && S.roueBonus > 0) S.roueBonus--; // un tour gratuit
   else if (S.wheel == dayKey()) {
@@ -105,32 +233,34 @@ function spin() {
   save();
   EV('wheel');
   $('#spin').disabled = true;
+  ROUEGAGNE = -1;
   // toujours vers l'avant, à partir de la position actuelle
-  ROUEROT = Math.ceil(ROUEROT / 360) * 360 + 360 * 6 - (A[k][0] + A[k][1]) / 2;
-  w.style.transform = `rotate(${ROUEROT}deg)`;
-  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  setTimeout(
-    () => {
-      if (typeof mcRoueGagne == 'function') mcRoueGagne(k, A); // 🍕 la part gagnée se soulève (si la roue est une pizza)
-      const r = W[k],
-        bo = typeof r == 'number' && typeof evCasinoBonus == 'function' ? evCasinoBonus(r) : 0; // Happy Hour
-      if (r === Math.min(...W.filter(v => typeof v == 'number')))
-        setTimeout(() => toast('La roue a été truquée par Valentin. Toutes nos excuses. (Non.)'), 1800);
-      const t = roueGain(r, bo);
-      slog('🎡', `Roue de la chance${roueAm() ? ' améliorée' : ''} : ${t}`);
-      ROUETOURNE = 0;
-      const bt = document.getElementById('rouebt');
-      if (bt)
-        bt.innerHTML =
-        `<p><b>${t}</b></p>` +
-        (r == 'tour'
-          ? `<button onclick="roueEncore()">🔁 Retourner la roue</button>`
-          : r == 'legende'
-            ? `<button onclick="closePop();guirMenu()">✨ Découvrir</button>`
-            : `<button onclick="go('cal')">Super !</button>${S.gem >= roueGemPx() && !roueLibre() ? `<button class="alt" onclick="roueEncore()">🎡 Relancer · ${roueGemPx()} 💎</button>` : ''}`);
-    },
-    rm ? 300 : 3400
-  );
+  const de = ROUEROT,
+    vers = Math.ceil(ROUEROT / 360) * 360 + 360 * 6 - (A[k][0] + A[k][1]) / 2,
+    rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  roueAnime(rm ? 300 : 3400, p => (ROUEROT = de + (vers - de) * p), () => roueFin(W, k));
+}
+// la roue s'est arrêtée : la case gagnée sort un peu, le lot est donné
+function roueFin(W, k) {
+  ROUEGAGNE = k;
+  ROUESORT = 0;
+  roueAnime(500, p => (ROUESORT = p));
+  const r = W[k],
+    bo = typeof r == 'number' && typeof evCasinoBonus == 'function' ? evCasinoBonus(r) : 0; // Happy Hour
+  if (r === Math.min(...W.filter(v => typeof v == 'number')))
+    setTimeout(() => toast('La roue a été truquée par Valentin. Toutes nos excuses. (Non.)'), 1800);
+  const t = roueGain(r, bo);
+  slog('🎡', `Roue de la chance${roueAm() ? ' améliorée' : ''} : ${t}`);
+  ROUETOURNE = 0;
+  const bt = document.getElementById('rouebt');
+  if (bt)
+    bt.innerHTML =
+      `<p><b>${t}</b></p>` +
+      (r == 'tour'
+        ? `<button onclick="roueEncore()">🔁 Retourner la roue</button>`
+        : r == 'legende'
+          ? `<button onclick="closePop();guirMenu()">✨ Découvrir</button>`
+          : `<button onclick="go('cal')">Super !</button>${S.gem >= roueGemPx() && !roueLibre() ? `<button class="alt" onclick="roueEncore()">🎡 Relancer · ${roueGemPx()} 💎</button>` : ''}`);
 }
 // le lot gagné : il est donné, et son texte est renvoyé
 function roueGain(r, bo) {

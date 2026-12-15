@@ -3306,23 +3306,6 @@ html:not(.mcplante) .mc-pl {
 }
 /* 🍕 notre pizza des 1 an : la roue en pizza (étiquettes lisibles sur la garniture, aiguille = roulette) et le four des flammes
    (classe mcpz, pas pz : pz = les pièces du puzzle) */
-.wheel.mcpz {
-  border: 0;
-  background: none !important;
-}
-.wheel.mcpz .mc-roue {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.wheel.mcpz span {
-  padding: 1px 6px;
-  border-radius: 8px;
-  background: #4a1a0ccc;
-  font-size: 0.92rem;
-}
 .pin.mcpz {
   width: 34px;
   height: 58px;

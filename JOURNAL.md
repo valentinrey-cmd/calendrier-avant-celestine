@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-15 · Roue de la chance : plus de clignotement (dessinée dans une image) (version 1797344606)
+
+- La roue clignotait quand elle tournait : le fond de l'écran disparaissait puis réapparaissait sur la tablette. La cause : c'était un élément de la page, avec ses étiquettes et ses emojis, qui tournait, et l'appareil redessinait tout l'écran à chaque image.
+- La roue est maintenant dessinée une seule fois dans une image (cases et étiquettes, ou la pizza de la déco), puis cette image est simplement tournée à chaque image d'animation. Le reste de la page ne bouge plus du tout. La vitesse et le ralentissement sont les mêmes qu'avant.
+- À l'arrêt, la case gagnée sort un peu de la roue avec une ombre, sur la roue normale comme sur la pizza. Elle rentre quand on relance.
+- L'ancienne roue (élément qui tourne, étiquettes posées par-dessus, part de pizza soulevée par `mcRoueGagne()`) et ses styles (`.wheel`, `.wheel span`, `.wheel.am`, `.wheel.mcpz`) sont supprimés.
+- Fichiers : `2026/js/roue-casino.js` (`roueImage()`, `roueTrace()`, `roueAnime()`, `roueFin()`, `wheel()`, `spin()`, `roueEncore()`), `2026/js/evenements.js`, `2026/css/01-base.css`, `2026/css/12-gags.css`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-15 · Roue de la chance : plus de flash au relancer (version 1797289783)
 
 - « Relancer » (avec des gemmes) et « Retourner la roue » (tour gratuit) ne rouvrent plus toute la fenêtre. Avant, la roue revenait d'un coup à sa position de départ, ce qui faisait un flash. Maintenant, seul le bouton change, et la roue repart de là où elle s'est arrêtée, toujours vers l'avant. Avec la déco pizza, la part soulevée se remet en place.

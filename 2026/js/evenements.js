@@ -756,7 +756,7 @@ const mcChaus = (x, c1, c2, c3, l, r) =>
 const MCCHAUS = `<svg viewBox="0 0 100 84"><defs><pattern id="mcK" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0 L3 4 L6 0" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/><path d="M0 1 L3 5 L6 1" stroke="#fff" stroke-opacity=".12" stroke-width=".7" fill="none"/></pattern></defs><path d="M0 2 Q50 12 100 2" stroke="#8a6a3a" stroke-width="1.6" fill="none"/>${mcChaus(6, '#c8203a', '#2f7a3f', '#fff2c4', 'C', -5)}${mcChaus(52, '#2f7a3f', '#c8203a', '#fff2c4', 'V', 6)}</svg>`;
 /* 🍕 Notre pizza des 1 an : la déco transforme deux choses du calendrier, sans rien ajouter à regarder en plus :
    - la roue de la chance devient notre pizza (une part par case de la roue, chacune sa garniture, aiguille = roulette ;
-     la part gagnée se soulève) : mcRouePizza(A, W), MCROULETTE, mcRoueGagne(k, A), appelés par wheel() / spin() (js/roue-casino.js) ;
+     la part gagnée se soulève) : mcRouePizza(A, W) (dessinée une fois dans l'image de la roue par roueImage()), MCROULETTE, appelés par wheel() (js/roue-casino.js) ;
    - les flammes (jours d'affilée) deviennent le four à pizza, qui chauffe avec la série : mcFour(f), appelé par calView(). */
 function mcRouePizza(A, W) {
   const P = (r, a) => [130 + r * Math.sin(a), 130 - r * Math.cos(a)],
@@ -791,23 +791,6 @@ function mcRouePizza(A, W) {
   return h + `<circle cx="130" cy="130" r="9" fill="#ffe4a0"/></svg>`;
 }
 const MCROULETTE = `<svg viewBox="0 0 40 70"><rect x="16" y="0" width="8" height="34" rx="4" fill="#7a4a2a"/><rect x="16" y="4" width="8" height="3" fill="#5a321a"/><rect x="16" y="12" width="8" height="3" fill="#5a321a"/><path d="M18 32 H22 V42 H18Z" fill="#9aa3ad"/><circle cx="20" cy="52" r="16" fill="#d8dee5" stroke="#8a939d" stroke-width="2"/><circle cx="20" cy="52" r="4" fill="#8a939d"/><path d="M8 46 Q14 40 22 40" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></svg>`;
-// la part gagnée se soulève de la pizza (elle glisse vers l'extérieur, puis revient un peu)
-function mcRoueGagne(k, A) {
-  const g = document.querySelector(`#wh .mc-part[data-i="${k}"]`);
-  if (!g || !g.animate) return;
-  const am = ((A[k][0] + A[k][1]) / 720) * 6.2832,
-    dx = Math.sin(am) * 16,
-    dy = -Math.cos(am) * 16;
-  g.parentNode.appendChild(g); // la part passe au-dessus des autres
-  g.animate(
-    [
-      { transform: 'translate(0,0)', filter: 'none' },
-      { transform: `translate(${dx}px,${dy}px)`, filter: 'drop-shadow(0 6px 6px #0008)', offset: 0.5 },
-      { transform: `translate(${dx * 0.8}px,${dy * 0.8}px)`, filter: 'drop-shadow(0 6px 6px #0008)' }
-    ],
-    { duration: 900, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' }
-  );
-}
 // le four à pizza à la place des flammes : il chauffe avec les jours d'affilée (éteint à 0)
 function mcFour(f) {
   const t = f ? Math.min(450, 60 + f * 30) : 0,

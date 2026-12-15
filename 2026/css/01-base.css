@@ -785,30 +785,12 @@ textarea {
 .bon .tx {
   flex: 1;
 }
-.wheel {
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  position: relative;
-  width: 260px;
-  height: 260px;
-  margin: 10px auto;
-  border-radius: 50%;
-  border: 6px solid var(--o);
-  transition: transform 3.2s cubic-bezier(0.15, 0.8, 0.2, 1);
-}
-.wheel span {
-  white-space: nowrap;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-origin: 0 0;
-  font-weight: 700;
-  color: #fff;
-  font-size: 1rem;
-}
-.wheel.am {
-  border-color: #ffd24a;
+/* la roue de la chance : un canvas dessiné image par image (js/roue-casino.js, roueTrace()) */
+.wheelc {
+  display: block;
+  width: 272px;
+  height: 272px;
+  margin: 6px auto 10px;
 }
 .roueam {
   margin-top: -4px;
