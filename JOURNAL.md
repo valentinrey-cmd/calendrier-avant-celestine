@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : 12 décorations différentes à illuminer (version 1797350120)
+- Chaque niveau est maintenant une décoration différente, avec sa forme et son dessin : le petit sapin du bureau, la bougie de l'Avent, le cadeau de Célestine, la boule du sapin, l'étoile du berger, le bonhomme de neige, le cœur du bracelet, le chocolat chaud, notre petite maison, la tour Eiffel, la basilique de Fourvière, notre sapin.
+- Quand tout est branché, la décoration elle-même s'illumine (la flamme s'allume, les fenêtres s'éclairent, la tour Eiffel scintille…) et rayonne.
+- Le menu montre chaque décoration avec ses vrais câbles par-dessus, illuminée si elle est réussie.
+- L'ancien avancement (les sapins) repart de zéro une fois, car les niveaux ont changé.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : aperçu du vrai niveau, avancement gardé, musique qui marche (version 1797349087)
 - Le menu montre maintenant un aperçu du vrai niveau (les morceaux de câble tels qu'ils sont, les câbles branchés en couleur, les ampoules allumées si elles sont branchées), et plus un dessin de sapin.
 - L'avancement de chaque sapin est gardé (S.guirl.rc) : on retrouve les câbles là où on les a laissés, et un sapin réussi se rouvre réussi, tout allumé (« Ce sapin brille déjà ✨ »).

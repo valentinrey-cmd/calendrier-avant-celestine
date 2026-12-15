@@ -1,32 +1,20 @@
 /* ✨ Les guirlandes de Noël : le mini-jeu légendaire de la roue améliorée (js/roue-casino.js, case 'legende').
    Débloqué dans S.guirl = { ok: heure, niv: { numéro: 1 } }. Pour le plaisir : aucune étoile.
    Menu triche (js/admin.js) : guirMenu(1) ouvre le jeu en test (GTEST : rien n'est enregistré ni envoyé au suivi).
-   Thème « le sapin à décorer » : chaque niveau est un sapin (GUIRN : [largeur, rangées, nom, teinte]). Les cases suivent
-   la forme du sapin (gMasque : rangées de plus en plus larges vers le bas), la prise est au pied du sapin.
+   Chaque niveau est une décoration différente à illuminer (GUIRN : sapin, bougie, cadeau, boule, étoile, bonhomme de
+   neige, cœur du bracelet, chocolat chaud, maison, tour Eiffel, Fourvière, notre sapin) : ses cases suivent sa forme
+   (f, lue par gForme ; les sapins par gMasque), la prise est sa case P.
    On touche un morceau de câble pour le tourner d'un quart de tour ; le courant part de la prise et une couleur
    arc-en-ciel défile dans les câbles branchés (gTeinte), jusqu'aux ampoules. Quand tout est allumé : vague de lumière,
-   l'étoile du sommet s'allume et rayonne, paillettes.
-   Tout le sapin est dessiné dans un seul canvas, image par image (gDessin()) : le fond (sapin, aiguilles, neige, tronc,
-   tapis, cadeaux) est préparé une fois par niveau (gFond()), les ampoules, leurs halos et la prise sont de petites images
-   préparées une fois (gSprites()). Une case = des bits de connexion (1 haut, 2 droite, 4 bas, 8 gauche).
+   la décoration s'illumine (son dessin allumé apparaît en fondu) et rayonne depuis son point pt, paillettes.
+   Tout est dessiné dans un seul canvas, image par image (gDessin()) : le fond (la décoration, éteinte et allumée) est
+   préparé une fois par niveau (gFond(), dessins d dans GUIRN, gSapin pour les sapins), les ampoules, leurs halos et la
+   prise sont de petites images préparées une fois (gSprites()). Une case = des bits de connexion (1 haut, 2 droite,
+   4 bas, 8 gauche). Le menu montre chaque décoration avec ses vrais câbles (gApercu, images en cache GAPC).
    Musique : la place b32 du fichier mystère, sinon « Last Nite » retrouvée par son nom (GUIRMUS, gMusKey), sinon une autre chanson, jouée par YTM.boss() si
    elle est sur l'appareil ; rien n'est ajouté au site.
    12 niveaux fixes : chacun est un arbre de câbles tiré avec une graine fixe (guirFab), puis chaque pièce est tournée au
    hasard. */
-const GUIRN = [
-  [5, 4, 'Le petit sapin du bureau', '#24304a'],
-  [5, 5, 'Le sapin de la fenêtre', '#2a2440'],
-  [5, 6, 'Le sapin de la pharmacie', '#1f3a40'],
-  [7, 5, 'Le sapin du salon', '#3a2430'],
-  [7, 6, 'Le sapin du commissariat', '#22304a'],
-  [7, 7, 'Le sapin de la fac', '#2c2a44'],
-  [7, 8, 'Le sapin de mamie', '#3a2a26'],
-  [9, 7, 'Le sapin du marché de Noël', '#2a2a40'],
-  [9, 8, 'Le sapin de la place Bellecour', '#1e2c44'],
-  [9, 9, 'Le sapin de Fourvière', '#2a2044'],
-  [9, 10, 'Le grand sapin des Terreaux', '#302438'],
-  [9, 11, 'Notre sapin', '#3a2030']
-];
 // la chanson jouée pendant le jeu : « Last Nite », cherchée par son nom dans le fichier mystère (gMusKey)
 const GUIRMUS = /last ?nite|last ?night/;
 // couleurs des ampoules : [verre allumé, cœur clair, verre éteint]
@@ -57,14 +45,439 @@ function gMasque(M, R) {
   }
   return ok;
 }
+// les 12 décorations à illuminer, chacune sa forme : f = les rangées de cases (# = un morceau de câble, P = la prise,
+// 'sapin' = la forme du sapin), pt = le point qui rayonne à la victoire (en cases), gl = la couleur de sa lumière,
+// d = son dessin (g est déjà en unités de case : x de 0 à M, y de 0 à R ; on = illuminée ou pas)
+const GUIRN = [
+  { nom: 'Le petit sapin du bureau', t: '#24304a', M: 5, R: 4, f: 'sapin', gl: '#ffd86a' },
+  {
+    nom: 'La bougie de l’Avent',
+    t: '#2e2238',
+    f: ['..#..', '..#..', '.###.', '.###.', '.###.', '.###.', '##P##'],
+    pt: [2.5, 0.7],
+    gl: '#ffb84a',
+    d: (g, on) => {
+      // la coupelle dorée
+      gEll(g, 2.5, 6.6, 2.9, 0.62, gLin(g, 0, 6, 0, 7.3, on ? ['#ffe08a', '#b07a1c'] : ['#6a5a3a', '#3a3020']));
+      // la bougie et ses coulures de cire
+      gRect(g, 0.75, 1.75, 3.5, 4.75, 0.3, gLin(g, 0.75, 0, 4.25, 0, on ? ['#e03a50', '#ff6a7a', '#b0203a'] : ['#4a1a24', '#6a2a34', '#3a1420']));
+      g.fillStyle = on ? '#fff2e8' : '#8a7a80';
+      g.beginPath();
+      g.moveTo(0.75, 2.0);
+      for (let k = 0; k <= 7; k++) g.lineTo(0.75 + k * 0.5, 2.0 + (k % 2 ? 0.25 + (k % 3) * 0.3 : 0.05));
+      g.lineTo(4.25, 1.75);
+      g.lineTo(0.75, 1.75);
+      g.fill();
+      g.strokeStyle = '#1a1210';
+      g.lineWidth = 0.08;
+      g.beginPath();
+      g.moveTo(2.5, 1.75);
+      g.lineTo(2.5, 1.35);
+      g.stroke();
+      // la flamme : allumée, ou juste un filet de fumée
+      if (on) {
+        gGlow(g, 2.5, 0.8, 1.8, '#ffb84a');
+        g.beginPath();
+        g.moveTo(2.5, -0.5);
+        g.bezierCurveTo(3.3, 0.5, 3.1, 1.4, 2.5, 1.45);
+        g.bezierCurveTo(1.9, 1.4, 1.7, 0.5, 2.5, -0.5);
+        g.fillStyle = gRad(g, 2.5, 1.0, 0, 1.2, ['#fff', '#ffe27a', '#ff8a1c']);
+        g.fill();
+      } else {
+        g.strokeStyle = 'rgba(200,210,230,.25)';
+        g.lineWidth = 0.1;
+        g.beginPath();
+        g.moveTo(2.5, 1.3);
+        g.bezierCurveTo(2.2, 0.8, 2.8, 0.4, 2.4, -0.3);
+        g.stroke();
+      }
+    }
+  },
+  {
+    nom: 'Le cadeau de Célestine',
+    t: '#22304a',
+    f: ['.#..#.', '######', '######', '######', '######', '##P###'],
+    pt: [3, 0.9],
+    gl: '#ffd24a',
+    d: (g, on) => {
+      gRect(g, 0.1, 1.6, 5.8, 4.55, 0.15, gLin(g, 0, 0, 6, 0, on ? ['#2e5ad0', '#4a7aff', '#2448b0'] : ['#16223e', '#1e2c4e', '#121a30']));
+      gRect(g, -0.15, 0.95, 6.3, 0.95, 0.15, on ? '#3a6ae0' : '#1a2848');
+      const rub = on ? '#ffd24a' : '#5a4e2a';
+      g.fillStyle = rub;
+      g.fillRect(2.62, 0.95, 0.76, 5.2);
+      g.fillRect(-0.15, 3.3, 6.3, 0.6);
+      // le nœud : deux boucles et deux pans
+      g.lineWidth = 0.38;
+      g.strokeStyle = rub;
+      g.beginPath();
+      g.ellipse(1.75, 0.45, 1.2, 0.6, -0.25, 0, 7);
+      g.stroke();
+      g.beginPath();
+      g.ellipse(4.25, 0.45, 1.2, 0.6, 0.25, 0, 7);
+      g.stroke();
+      gEll(g, 3, 0.95, 0.45, 0.4, rub);
+      if (on) (g.fillStyle = 'rgba(255,255,255,.18)'), g.fillRect(0.1, 1.9, 1.2, 4.2);
+    }
+  },
+  {
+    nom: 'La boule du sapin',
+    t: '#3a2236',
+    f: ['...P...', '..###..', '.#####.', '#######', '#######', '.#####.', '..###..'],
+    pt: [3.5, 4.1],
+    gl: '#ff5a7a',
+    d: (g, on) => {
+      g.strokeStyle = on ? '#e8d6a0' : '#5a5040';
+      g.lineWidth = 0.1;
+      g.beginPath();
+      g.arc(3.5, -0.15, 0.4, 0, 7);
+      g.stroke();
+      g.beginPath();
+      g.arc(3.5, 4.05, 3.55, 0, 7);
+      g.fillStyle = gRad(g, 2.4, 2.8, 0.3, 4.2, on ? ['#ffb0c0', '#e0284a', '#7a0c22'] : ['#4a2030', '#2e0e1a', '#16060c']);
+      g.fill();
+      // une frise dorée et des flocons
+      g.save();
+      g.clip();
+      g.fillStyle = on ? '#ffd24a' : '#4a3e20';
+      g.fillRect(-1, 3.6, 9, 0.35);
+      g.fillRect(-1, 4.6, 9, 0.12);
+      g.strokeStyle = on ? '#fff' : '#5a4050';
+      g.lineWidth = 0.08;
+      [[1.6, 2.4], [5.4, 2.6], [2.6, 6.0], [4.8, 6.1]].forEach(([x, y]) => {
+        for (let k = 0; k < 3; k++) {
+          const a = (k * Math.PI) / 3;
+          g.beginPath();
+          g.moveTo(x - Math.cos(a) * 0.35, y - Math.sin(a) * 0.35);
+          g.lineTo(x + Math.cos(a) * 0.35, y + Math.sin(a) * 0.35);
+          g.stroke();
+        }
+      });
+      g.restore();
+      gRect(g, 2.4, 0.25, 2.2, 1.0, 0.15, gLin(g, 2.4, 0, 4.6, 0, on ? ['#8a8f9a', '#f4f6fa', '#7a808a'] : ['#3a3c42', '#5a5e66', '#2e3034']));
+    }
+  },
+  {
+    nom: 'L’étoile du berger',
+    t: '#1e2444',
+    f: ['...#...', '...#...', '#######', '.##P##.', '..###..', '.##.##.', '.#...#.'],
+    pt: [3.5, 3.4],
+    gl: '#ffe27a',
+    d: (g, on) => {
+      g.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const a = -Math.PI / 2 + (k * Math.PI) / 5,
+          r = k % 2 ? 1.75 : 4.2;
+        g.lineTo(3.5 + Math.cos(a) * r, 3.75 + Math.sin(a) * r);
+      }
+      g.closePath();
+      g.fillStyle = gRad(g, 3.5, 3.6, 0.2, 4.2, on ? ['#fffbe0', '#ffd24a', '#c88a10'] : ['#5a5030', '#3a3218', '#22200e']);
+      g.fill();
+      g.strokeStyle = on ? '#fff4c0' : '#4a4020';
+      g.lineWidth = 0.1;
+      g.stroke();
+      // les arêtes de l'étoile, comme taillée
+      g.strokeStyle = on ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.3)';
+      g.lineWidth = 0.05;
+      for (let k = 0; k < 10; k += 2) {
+        const a = -Math.PI / 2 + (k * Math.PI) / 5;
+        g.beginPath();
+        g.moveTo(3.5, 3.75);
+        g.lineTo(3.5 + Math.cos(a) * 4.2, 3.75 + Math.sin(a) * 4.2);
+        g.stroke();
+      }
+    }
+  },
+  {
+    nom: 'Le bonhomme de neige',
+    t: '#1e3040',
+    f: ['..###..', '.#####.', '.#####.', '..###..', '.#####.', '#######', '#######', '#######', '.##P##.'],
+    pt: [3.5, 1.5],
+    gl: '#bfe4ff',
+    d: (g, on) => {
+      const neige = c => gRad(g, c[0] - 0.8, c[1] - 0.9, 0.2, c[2] * 1.3, on ? ['#ffffff', '#e8f2ff', '#a8bcd6'] : ['#5a6478', '#3a4458', '#1e2638']);
+      g.beginPath();
+      g.arc(3.5, 6.35, 3.3, 0, 7);
+      g.fillStyle = neige([3.5, 6.35, 3.3]);
+      g.fill();
+      g.beginPath();
+      g.arc(3.5, 1.65, 2.0, 0, 7);
+      g.fillStyle = neige([3.5, 1.65, 2.0]);
+      g.fill();
+      // l'écharpe, le chapeau, les yeux, la carotte, les boutons
+      const ech = on ? '#e0283c' : '#4a1a20';
+      gRect(g, 1.6, 3.15, 3.8, 0.7, 0.3, ech);
+      gRect(g, 4.3, 3.4, 0.7, 1.9, 0.25, ech);
+      g.fillStyle = '#151518';
+      g.fillRect(1.9, -0.05, 3.2, 0.32);
+      g.fillRect(2.4, -1.15, 2.2, 1.2);
+      g.fillStyle = ech;
+      g.fillRect(2.4, -0.35, 2.2, 0.28);
+      [[2.8, 1.35], [4.2, 1.35], [3.5, 5.0], [3.5, 6.1], [3.5, 7.2]].forEach(([x, y]) => gEll(g, x, y, 0.2, 0.2, '#151518'));
+      g.fillStyle = on ? '#ff8a1c' : '#5a3418';
+      g.beginPath();
+      g.moveTo(3.5, 1.75);
+      g.lineTo(4.9, 2.05);
+      g.lineTo(3.5, 2.25);
+      g.fill();
+    }
+  },
+  {
+    nom: 'Le cœur du bracelet',
+    t: '#3a1e34',
+    f: ['.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....P....'],
+    pt: [4.5, 3.4],
+    gl: '#ff6ab8',
+    d: (g, on) => {
+      g.beginPath();
+      g.moveTo(4.5, 8.3);
+      g.bezierCurveTo(0.6, 5.8, -0.9, 3.1, 0.0, 1.3);
+      g.bezierCurveTo(0.9, -0.6, 3.7, -0.6, 4.5, 1.6);
+      g.bezierCurveTo(5.3, -0.6, 8.1, -0.6, 9.0, 1.3);
+      g.bezierCurveTo(9.9, 3.1, 8.4, 5.8, 4.5, 8.3);
+      g.closePath();
+      g.fillStyle = gRad(g, 3.0, 2.2, 0.2, 6.5, on ? ['#fff0f8', '#ff8ac8', '#d02a80'] : ['#4a2a3c', '#3a1a2c', '#1e0c18']);
+      g.fill();
+      g.strokeStyle = on ? '#ffd86a' : '#4a3a20';
+      g.lineWidth = 0.18;
+      g.stroke();
+      // les facettes du cœur taillé, et les griffes dorées
+      g.strokeStyle = on ? 'rgba(255,255,255,.45)' : 'rgba(0,0,0,.25)';
+      g.lineWidth = 0.05;
+      [[4.5, 1.6, 4.5, 8.3], [4.5, 3.6, 0.2, 1.6], [4.5, 3.6, 8.8, 1.6], [4.5, 3.6, 1.8, 5.6], [4.5, 3.6, 7.2, 5.6], [2.3, 0.3, 4.5, 3.6], [6.7, 0.3, 4.5, 3.6]].forEach(
+        ([a, b, c, d]) => (g.beginPath(), g.moveTo(a, b), g.lineTo(c, d), g.stroke())
+      );
+      [[0.1, 1.3], [8.9, 1.3], [4.5, 8.2], [4.5, 1.65]].forEach(([x, y]) => gEll(g, x, y, 0.28, 0.28, on ? '#ffd86a' : '#5a4a24'));
+    }
+  },
+  {
+    nom: 'Le chocolat chaud',
+    t: '#3a2a26',
+    f: ['.#.#.#.', '.#.#.#.', '######.', '#######', '#######', '######.', '.#####.', '###P###'],
+    pt: [3, 1.0],
+    gl: '#ffc48a',
+    d: (g, on) => {
+      gEll(g, 3.3, 7.55, 3.8, 0.65, gLin(g, 0, 7, 0, 8.2, on ? ['#ffffff', '#c8c0b8'] : ['#4a4a52', '#2a2a30']));
+      // l'anse
+      g.strokeStyle = on ? '#f2e6d0' : '#4a4448';
+      g.lineWidth = 0.45;
+      g.beginPath();
+      g.ellipse(6.1, 4.2, 0.95, 1.2, 0, -1.4, 1.4);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(0, 2.1);
+      g.lineTo(6.1, 2.1);
+      g.lineTo(5.9, 6.0);
+      g.quadraticCurveTo(5.8, 7.2, 4.6, 7.2);
+      g.lineTo(1.4, 7.2);
+      g.quadraticCurveTo(0.2, 7.2, 0.1, 6.0);
+      g.closePath();
+      g.fillStyle = gLin(g, 0, 0, 6.1, 0, on ? ['#e8d8c0', '#fff8ec', '#d0bea4'] : ['#3a3438', '#4a4448', '#2a2428']);
+      g.fill();
+      g.fillStyle = on ? '#d8283c' : '#3a1a20';
+      g.fillRect(0.05, 3.4, 6.0, 0.5);
+      gEll(g, 3.05, 2.15, 3.05, 0.42, on ? '#6a3416' : '#2a1a14');
+      // la vapeur
+      g.strokeStyle = on ? 'rgba(255,255,255,.65)' : 'rgba(200,200,220,.15)';
+      g.lineWidth = 0.14;
+      g.lineCap = 'round';
+      [1.5, 3.5, 5.5].forEach(x => {
+        g.beginPath();
+        g.moveTo(x, 1.8);
+        g.bezierCurveTo(x - 0.5, 1.2, x + 0.5, 0.7, x, -0.2);
+        g.stroke();
+      });
+    }
+  },
+  {
+    nom: 'Notre petite maison',
+    t: '#2a2440',
+    f: ['....#....', '...###...', '..#####..', '.#######.', '#########', '.#######.', '.#######.', '.###P###.'],
+    pt: [4.5, 6.4],
+    gl: '#ffd27a',
+    d: (g, on) => {
+      gRect(g, 6.1, 0.6, 0.9, 2.4, 0.05, on ? '#8a4a3a' : '#2e2028');
+      gRect(g, 0.55, 4.3, 7.9, 3.85, 0.1, gLin(g, 0, 4, 0, 8, on ? ['#d8a46a', '#a8743e'] : ['#3a2e30', '#261e22']));
+      // les fenêtres et la porte
+      const fen = on ? '#ffe08a' : '#141a2e';
+      [[1.4, 5.0], [6.0, 5.0]].forEach(([x, y]) => {
+        if (on) gGlow(g, x + 0.8, y + 0.7, 1.6, '#ffc84a');
+        gRect(g, x, y, 1.6, 1.4, 0.1, fen);
+        g.strokeStyle = on ? '#8a4a2a' : '#2a2026';
+        g.lineWidth = 0.1;
+        g.strokeRect(x, y, 1.6, 1.4);
+        g.beginPath();
+        g.moveTo(x + 0.8, y);
+        g.lineTo(x + 0.8, y + 1.4);
+        g.moveTo(x, y + 0.7);
+        g.lineTo(x + 1.6, y + 0.7);
+        g.stroke();
+      });
+      gRect(g, 3.7, 6.0, 1.6, 2.15, 0.3, on ? '#7a2a1e' : '#2a1618');
+      // le toit enneigé
+      g.beginPath();
+      g.moveTo(4.5, -0.4);
+      g.lineTo(9.4, 4.9);
+      g.lineTo(-0.4, 4.9);
+      g.closePath();
+      g.fillStyle = gLin(g, 0, 0, 0, 5, on ? ['#c84a3a', '#8a2a22'] : ['#3a2228', '#24141a']);
+      g.fill();
+      g.strokeStyle = on ? '#ffffff' : '#7a8498';
+      g.lineWidth = 0.32;
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(-0.4, 4.9);
+      g.lineTo(4.5, -0.4);
+      g.lineTo(9.4, 4.9);
+      g.stroke();
+    }
+  },
+  {
+    nom: 'La tour Eiffel',
+    t: '#22263e',
+    f: ['...#...', '...#...', '..###..', '..###..', '.#####.', '#######', '.##.##.', '.#...#.', '##...##', '#P...##'],
+    pt: [3.5, -0.3],
+    gl: '#ffcc5a',
+    d: (g, on) => {
+      const fer = on ? '#e8a83a' : '#3a3028',
+        tr = on ? 'rgba(255,240,190,.7)' : 'rgba(0,0,0,.35)';
+      g.fillStyle = fer;
+      g.beginPath();
+      g.moveTo(3.5, -0.9);
+      g.lineTo(3.8, 0.4);
+      g.lineTo(4.4, 2.9);
+      g.lineTo(5.0, 4.9);
+      g.lineTo(2.0, 4.9);
+      g.lineTo(2.6, 2.9);
+      g.lineTo(3.2, 0.4);
+      g.closePath();
+      g.fill();
+      g.beginPath();
+      g.moveTo(0.6, 5.5);
+      g.lineTo(6.4, 5.5);
+      g.lineTo(7.2, 10);
+      g.lineTo(5.1, 10);
+      g.quadraticCurveTo(3.5, 6.6, 1.9, 10);
+      g.lineTo(-0.2, 10);
+      g.closePath();
+      g.fill();
+      gRect(g, 2.3, 2.7, 2.4, 0.4, 0.05, fer);
+      gRect(g, 0.1, 4.9, 6.8, 0.6, 0.05, fer);
+      // le treillis
+      g.strokeStyle = tr;
+      g.lineWidth = 0.05;
+      for (let y = 0.5; y < 10; y += 0.6) {
+        const l = y < 5 ? 0.12 + y * 0.28 : 2.9 + (y - 5) * 0.75;
+        g.beginPath();
+        g.moveTo(3.5 - l, y);
+        g.lineTo(3.5 + l, y + 0.6);
+        g.moveTo(3.5 + l, y);
+        g.lineTo(3.5 - l, y + 0.6);
+        g.stroke();
+      }
+      // à la victoire, elle scintille
+      if (on)
+        for (let k = 0; k < 40; k++) {
+          const y = ((k * 37) % 95) / 10,
+            l = y < 5 ? 0.12 + y * 0.28 : 2.9 + (y - 5) * 0.75;
+          gEll(g, 3.5 + (((k * 53) % 20) / 10 - 1) * l, y, 0.07, 0.07, '#fff');
+        }
+    }
+  },
+  {
+    nom: 'La basilique de Fourvière',
+    t: '#2a2444',
+    f: ['#...#...#', '#..###..#', '##.###.##', '##.###.##', '#########', '#########', '##.###.##', '##.###.##', '####P####'],
+    pt: [4.5, -0.2],
+    gl: '#ffe6a8',
+    d: (g, on) => {
+      const pierre = gLin(g, 0, 0, 0, 9, on ? ['#fff6e0', '#e0cfa8'] : ['#3e4256', '#2a2c3c']),
+        ombre = on ? '#c8b48a' : '#22242e',
+        fen = on ? '#ffc65a' : '#12141e';
+      // les quatre tours, la nef, le fronton
+      [[-0.2, 2.2], [6.95, 9.2]].forEach(([a, b]) => {
+        gRect(g, a, 0.4, b - a, 8.7, 0.1, pierre);
+        g.fillStyle = ombre;
+        for (let k = 0; k < 4; k++) g.fillRect(a + (k * (b - a)) / 4 + 0.1, -0.05, (b - a) / 8, 0.5);
+        [1.6, 3.6, 6.0].forEach(y => gRect(g, a + 0.55, y, b - a - 1.1, 1.0, 0.45, fen));
+      });
+      gRect(g, 2.0, 3.8, 5.0, 5.3, 0.05, pierre);
+      g.beginPath();
+      g.moveTo(2.3, 1.1);
+      g.lineTo(4.5, 0.15);
+      g.lineTo(6.7, 1.1);
+      g.lineTo(6.7, 3.9);
+      g.lineTo(2.3, 3.9);
+      g.closePath();
+      g.fillStyle = pierre;
+      g.fill();
+      [3.0, 4.2, 5.4].forEach(x => gRect(g, x, 4.6, 0.6, 3.0, 0.3, fen));
+      gRect(g, 3.9, 7.2, 1.2, 1.9, 0.6, on ? '#7a5a3a' : '#16161e');
+      gEll(g, 4.5, 2.3, 0.75, 0.75, fen);
+      // la Vierge dorée au sommet
+      g.fillStyle = on ? '#ffd24a' : '#4a4028';
+      g.beginPath();
+      g.moveTo(4.5, -0.9);
+      g.lineTo(4.8, 0.3);
+      g.lineTo(4.2, 0.3);
+      g.closePath();
+      g.fill();
+      gEll(g, 4.5, -0.95, 0.16, 0.16, g.fillStyle);
+    }
+  },
+  { nom: 'Notre sapin', t: '#3a2030', M: 9, R: 11, f: 'sapin', gl: '#ffd86a' }
+];
+// petits outils de dessin (en unités de case)
+const gLin = (g, x0, y0, x1, y1, C) => {
+  const d = g.createLinearGradient(x0, y0, x1, y1);
+  C.forEach((c, i) => d.addColorStop(i / (C.length - 1), c));
+  return d;
+};
+const gRad = (g, x, y, r0, r1, C) => {
+  const d = g.createRadialGradient(x, y, r0, x, y, r1);
+  C.forEach((c, i) => d.addColorStop(i / (C.length - 1), c));
+  return d;
+};
+function gRect(g, x, y, w, h, r, f) {
+  g.beginPath();
+  if (g.roundRect) g.roundRect(x, y, w, h, r);
+  else g.rect(x, y, w, h);
+  g.fillStyle = f;
+  g.fill();
+}
+function gEll(g, x, y, rx, ry, f) {
+  g.beginPath();
+  g.ellipse(x, y, rx, ry, 0, 0, 7);
+  g.fillStyle = f;
+  g.fill();
+}
+function gGlow(g, x, y, r, c) {
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = gRad(g, x, y, 0, r, [c + 'aa', c + '33', c + '00']);
+  g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  g.restore();
+}
+// la forme d'un niveau : taille, cases, prise
+function gForme(n) {
+  const T = GUIRN[n];
+  if (T.f == 'sapin') {
+    const ok = gMasque(T.M, T.R);
+    return { M: T.M, R: T.R, ok, src: (T.R - 1) * T.M + (T.M - 1) / 2 };
+  }
+  const R = T.f.length,
+    M = T.f[0].length,
+    ok = [],
+    L = T.f.join('');
+  for (const ch of L) ok.push(ch != '.');
+  return { M, R, ok, src: L.indexOf('P') };
+}
+const gPt = n => GUIRN[n].pt || [GUIRN[n].M / 2, -0.78];
 // fabrique le niveau n : la forme, la solution (bits de chaque case), la prise (en bas au milieu), les tours de départ
 function guirFab(n) {
-  const [M, R] = GUIRN[n],
-    ok = gMasque(M, R);
+  const { M, R, ok, src } = gForme(n);
   let g = 1234567 + n * 7919;
   const rnd = () => (g = (g * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const sol = new Array(M * R).fill(0),
-    src = (R - 1) * M + (M - 1) / 2,
     vu = new Set([src]),
     nb = ok.filter(Boolean).length;
   // arbre couvrant tiré au hasard, en évitant les croisements à 4 branches (moins jolis, et ils ne tournent pas)
@@ -277,15 +690,51 @@ function gGeo() {
   return { cv, s, w, h, x0: 0.3 * s, y0: 1.25 * s };
 }
 const gCentre = (G, i) => [G.x0 + ((i % GJ.M) + 0.5) * G.s, G.y0 + (Math.floor(i / GJ.M) + 0.5) * G.s];
-function gFond(G, dpr) {
-  const { M, R, ok } = GJ,
-    { s, w, h, y0 } = G,
+// le fond du niveau (on = la version illuminée, fondue par-dessus à la victoire), préparé une fois
+function gFond(G, dpr, on, J = GJ) {
+  const { M, R, ok, n } = J,
+    { s, w, h, x0, y0 } = G,
+    T = GUIRN[n],
     c = document.createElement('canvas');
   c.width = Math.round(w * dpr);
   c.height = Math.round(h * dpr);
   const g = c.getContext('2d');
   g.scale(dpr, dpr);
-  let gr = 98765 + GJ.n * 131;
+  if (T.f == 'sapin') gSapin(g, G, J, on);
+  else {
+    g.save();
+    g.translate(x0, y0);
+    g.scale(s, s);
+    // la neige au sol, et à la victoire un grand halo de sa couleur derrière
+    gEll(g, M / 2, R + 0.55, M / 2 + 0.6, 0.5, 'rgba(220,235,255,.13)');
+    if (on) {
+      // un halo ovale qui s'éteint avant les bords de l'image (sinon on voit son cadre)
+      const W = M / 2 + 0.3,
+        H = (R + 2.9) / 2;
+      g.save();
+      g.translate(M / 2, (R + 0.4) / 2);
+      g.scale(1, H / W);
+      gGlow(g, 0, 0, W, T.gl);
+      g.restore();
+    }
+    T.d(g, on);
+    g.restore();
+  }
+  // une petite marque sous chaque case : on voit où sont les morceaux à tourner
+  for (let i = 0; i < M * R; i++) {
+    if (!ok[i]) continue;
+    g.fillStyle = on ? 'rgba(0,0,0,.14)' : 'rgba(0,0,0,.26)';
+    g.beginPath();
+    g.arc(x0 + ((i % M) + 0.5) * s, y0 + (Math.floor(i / M) + 0.5) * s, s * 0.4, 0, 7);
+    g.fill();
+  }
+  return c;
+}
+// le sapin : tapis, tronc, cadeaux, étages avec aiguilles et neige, étoile au sommet (allumée si on)
+function gSapin(g, G, J, on) {
+  const { M, R, ok } = J,
+    { s, w, y0 } = G;
+  let gr = 98765 + J.n * 131;
   const rnd = () => (gr = (gr * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const cx = w / 2,
     bas = y0 + R * s;
@@ -377,16 +826,25 @@ function gFond(G, dpr) {
       g.fill();
     }
   }
-  // une petite marque sous chaque case : on voit où sont les morceaux à tourner
-  for (let i = 0; i < M * R; i++) {
-    if (!ok[i]) continue;
-    const [x, y] = gCentre(G, i);
-    g.fillStyle = 'rgba(0,30,14,.3)';
-    g.beginPath();
-    g.arc(x, y, s * 0.4, 0, 7);
-    g.fill();
+  // l'étoile du sommet
+  const sx = w / 2,
+    sy = y0 - s * 0.78,
+    r = s * 0.44;
+  g.beginPath();
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5,
+      rr = k % 2 ? r * 0.45 : r;
+    g.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr);
   }
-  return c;
+  g.closePath();
+  const sg = g.createLinearGradient(0, sy - r, 0, sy + r);
+  sg.addColorStop(0, on ? '#fff6c8' : '#8a7a4a');
+  sg.addColorStop(1, on ? '#ffb81c' : '#5a4a26');
+  g.fillStyle = sg;
+  g.fill();
+  g.strokeStyle = on ? '#fff2b0' : '#3a3018';
+  g.lineWidth = 2;
+  g.stroke();
 }
 
 /* ---------- le dessin, image par image ---------- */
@@ -402,6 +860,12 @@ function gDessin(now) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, w, h);
   g.drawImage(GJ.fond, 0, 0, w, h);
+  // à la victoire, la décoration illuminée apparaît en fondu (sous les câbles)
+  if (fin >= 0) {
+    g.globalAlpha = Math.min(1, Math.max(0, fin - GJ.dmax * 0.07 - 0.2) / 0.5);
+    g.drawImage(GJ.fond1, 0, 0, w, h);
+    g.globalAlpha = 1;
+  }
   // 1. les câbles (sous les ampoules)
   for (let i = 0; i < M * R; i++) {
     if (!ok[i]) continue;
@@ -504,13 +968,13 @@ function gDessin(now) {
     g.drawImage((allume ? SP.on : SP.off)[k], -bw / 2, -s * 0.36 * z, bw, bh);
     g.restore();
   }
-  // 3. l'étoile du sommet : éteinte, puis allumée et rayonnante à la victoire
+  // 3. à la victoire : la décoration s'illumine (son fond allumé apparaît en fondu) et rayonne
   {
-    const sx = w / 2,
-      sy = G.y0 - s * 0.78,
-      r = s * 0.44,
-      fe = fin >= 0 ? Math.min(1, Math.max(0, fin - GJ.dmax * 0.07 - 0.2) / 0.5) : 0;
+    const fe = fin >= 0 ? Math.min(1, Math.max(0, fin - GJ.dmax * 0.07 - 0.2) / 0.5) : 0;
     if (fe > 0) {
+      const [px, py] = gPt(GJ.n),
+        sx = G.x0 + px * s,
+        sy = G.y0 + py * s;
       g.save();
       g.translate(sx, sy);
       g.rotate(now / 2400);
@@ -529,24 +993,6 @@ function gDessin(now) {
       }
       g.restore();
     }
-    g.save();
-    g.translate(sx, sy);
-    g.beginPath();
-    for (let k = 0; k < 10; k++) {
-      const a = -Math.PI / 2 + (k * Math.PI) / 5,
-        rr = k % 2 ? r * 0.45 : r;
-      g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-    }
-    g.closePath();
-    const sg = g.createLinearGradient(0, -r, 0, r);
-    sg.addColorStop(0, fe > 0 ? '#fff6c8' : '#8a7a4a');
-    sg.addColorStop(1, fe > 0 ? '#ffb81c' : '#5a4a26');
-    g.fillStyle = sg;
-    g.fill();
-    g.strokeStyle = fe > 0 ? '#fff2b0' : '#3a3018';
-    g.lineWidth = 2;
-    g.stroke();
-    g.restore();
   }
   // 4. les paillettes de la victoire
   if (GJ.pail.length) {
@@ -571,55 +1017,64 @@ function gBoucle(now) {
 }
 
 /* ---------- les écrans : menu des sapins, partie ---------- */
-// aperçu du niveau dans le menu : les vrais morceaux de câble, tournés comme elle les a laissés,
-// ceux où passe le courant en couleur, les ampoules (allumées si elles sont branchées) et la prise
+// aperçu du niveau dans le menu : la décoration elle-même (illuminée si elle est réussie), et par-dessus les vrais
+// morceaux de câble tournés comme elle les a laissés, ceux où passe le courant en couleur, les ampoules et la prise
+const GAPC = {};
 function gApercu(n, on) {
   const F = guirFab(n),
     { M, R, ok, sol, src } = F,
     rc = gToursDe(n, F),
-    sv = GJ;
-  GJ = { ...F, rc };
+    sv = GJ,
+    t = 22,
+    G = { s: t, w: t * (M + 0.6), h: t * (R + 2.9), x0: 0.3 * t, y0: 1.25 * t };
+  GJ = { ...F, n, rc };
   const D = gCourant(),
     q = (i, m) => {
       let x = sol[i];
       for (let k = 0; k < rc[i] % 4; k++) x = gRot(x);
       return x & m;
     };
+  const ck = n + '_' + (on ? 1 : 0);
+  if (!GAPC[ck])
+    try {
+      GAPC[ck] = gFond(G, 2, on ? 1 : 0, GJ).toDataURL();
+    } catch (_) {
+      GAPC[ck] = '';
+    }
   GJ = sv;
-  const t = 100 / Math.max(M, R),
-    x0 = (100 - M * t) / 2,
-    y0 = (100 - R * t) / 2;
   let fils = '',
     allum = '',
     amp = '';
   ok.forEach((v, i) => {
     if (!v) return;
-    const cx = x0 + ((i % M) + 0.5) * t,
-      cy = y0 + (Math.floor(i / M) + 0.5) * t;
+    const cx = G.x0 + ((i % M) + 0.5) * t,
+      cy = G.y0 + (Math.floor(i / M) + 0.5) * t;
     let d = '';
     for (const [b, dx, dy] of GDIR) if (q(i, b)) d += `M${cx} ${cy}l${(dx * t) / 2} ${(dy * t) / 2}`;
     if (D.has(i)) allum += d;
     else fils += d;
-    if (i == src) amp += `<rect x="${cx - t * 0.28}" y="${cy - t * 0.28}" width="${t * 0.56}" height="${t * 0.56}" rx="${t * 0.12}" fill="#e8e2d4"/>`;
+    if (i == src) amp += `<rect x="${cx - t * 0.3}" y="${cy - t * 0.3}" width="${t * 0.6}" height="${t * 0.6}" rx="${t * 0.14}" fill="#f4eee0"/>`;
     else if (gBits(sol[i]) == 1) {
       const c = GCOL[i % GCOL.length];
-      amp += `<circle cx="${cx}" cy="${cy}" r="${t * 0.26}" fill="${D.has(i) ? c[0] : c[2]}"${D.has(i) ? ` stroke="${c[1]}" stroke-width="${t * 0.06}"` : ''}/>`;
+      amp += `<circle cx="${cx}" cy="${cy}" r="${t * 0.24}" fill="${D.has(i) ? c[0] : c[2]}" stroke="${D.has(i) ? c[1] : '#0008'}" stroke-width="${t * 0.06}"/>`;
     }
   });
-  return `<svg class="gl-ap" viewBox="0 0 100 100"><path d="${fils}" stroke="#5d6f66" stroke-width="${t * 0.16}" stroke-linecap="round" fill="none"/><path d="${allum}" stroke="${on ? '#ffd86a' : '#ffb84a'}" stroke-width="${t * 0.2}" stroke-linecap="round" fill="none"/>${amp}</svg>`;
+  return `<svg class="gl-ap" viewBox="0 0 ${G.w} ${G.h}">${GAPC[ck] ? `<image href="${GAPC[ck]}" width="${G.w}" height="${G.h}"/>` : ''}<path d="${fils}" stroke="#0d2a18" stroke-width="${t * 0.2}" stroke-linecap="round" fill="none"/><path d="${fils}" stroke="#4a7a5a" stroke-width="${t * 0.08}" stroke-linecap="round" fill="none"/><path d="${allum}" stroke="#ffd86a" stroke-width="${t * 0.18}" stroke-linecap="round" fill="none"/>${amp}</svg>`;
 }
 function guirMenu(test) {
   if (test) GTEST = GTEST || { niv: {} };
   if (!S.guirl && !GTEST) return;
+  // les niveaux ont changé (des décorations différentes, plus que des sapins) : l'ancien avancement repart de zéro
+  if (S.guirl && S.guirl.v != 2) (S.guirl.niv = {}), (S.guirl.rc = {}), (S.guirl.v = 2), save();
   gStop();
   gMusique();
   const fait = gNiv(),
     nb = Object.keys(fait).length;
   guirCadre(
-    `<p class="gl-int">Chaque sapin attend ses guirlandes. Tourne les morceaux de câble pour brancher toutes les ampoules sur la prise, au pied du sapin. Pour le plaisir, à ton rythme ✨</p><div class="gl-prog"><i style="width:${(nb / GUIRN.length) * 100}%"></i><span>${nb} / ${GUIRN.length} sapins illuminés</span></div><div class="gl-niv">${GUIRN.map((x, n) => {
+    `<p class="gl-int">Chaque décoration attend sa guirlande. Tourne les morceaux de câble pour brancher toutes les ampoules sur la prise, et elle s'illumine. Pour le plaisir, à ton rythme ✨</p><div class="gl-prog"><i style="width:${(nb / GUIRN.length) * 100}%"></i><span>${nb} / ${GUIRN.length} décorations illuminées</span></div><div class="gl-niv">${GUIRN.map((x, n) => {
       const F = guirFab(n),
         amp = F.sol.filter((m, i) => F.ok[i] && gBits(m) == 1 && i != F.src).length;
-      return `<button style="--gc:${x[3]}" class="${fait[n + 1] ? 'ok' : ''}" onclick="guirJoue(${n})">${gApercu(n, !!fait[n + 1])}<span class="gl-nt"><b>${n + 1}</b><small>${esc(x[2])}</small></span><i>${fait[n + 1] ? '⭐ Illuminé' : amp + ' ampoules'}</i></button>`;
+      return `<button style="--gc:${x.t}" class="${fait[n + 1] ? 'ok' : ''}" onclick="guirJoue(${n})">${gApercu(n, !!fait[n + 1])}<span class="gl-nt"><b>${n + 1}</b><small>${esc(x.nom)}</small></span><i>${fait[n + 1] ? '⭐ Illuminé' : amp + ' ampoules'}</i></button>`;
     }).join('')}</div>`
   );
 }
@@ -651,7 +1106,7 @@ function guirCadre(h, sous) {
     o.innerHTML = `<div class="gl-salon" aria-hidden="true"></div><div class="gl-neige" aria-hidden="true">${fl}</div><div class="gl-in"></div>`;
     document.body.appendChild(o);
   }
-  o.querySelector('.gl-in').innerHTML = `<div class="gl-hd"><div class="gl-tt"><b>Les guirlandes de Noël</b>${sous ? `<small>${sous}</small>` : ''}${GTEST ? '<small class="gl-test">🧪 Mode test · rien n’est enregistré</small>' : ''}</div><button class="gl-x" onclick="${sous ? 'guirMenu()' : 'guirFerme()'}" aria-label="${sous ? 'Les sapins' : 'Fermer'}">${sous ? '☰' : '✕'}</button></div><div class="gl-bd">${h}</div>`;
+  o.querySelector('.gl-in').innerHTML = `<div class="gl-hd"><div class="gl-tt"><b>Les guirlandes de Noël</b>${sous ? `<small>${sous}</small>` : ''}${GTEST ? '<small class="gl-test">🧪 Mode test · rien n’est enregistré</small>' : ''}</div><button class="gl-x" onclick="${sous ? 'guirMenu()' : 'guirFerme()'}" aria-label="${sous ? 'Toutes les décorations' : 'Fermer'}">${sous ? '☰' : '✕'}</button></div><div class="gl-bd">${h}</div>`;
 }
 function gStop() {
   if (GJ && GJ.raf) cancelAnimationFrame(GJ.raf);
@@ -678,9 +1133,9 @@ function guirJoue(n) {
     rc = gToursDe(n, F),
     deja = !!gNiv()[n + 1];
   GJ = { ...F, n, rc, a: rc.map(r => r * 90), v: rc.map(() => 0), fini: 0, deja, pail: [], D: new Map(), dmax: 0 };
-  const [, , t, c] = GUIRN[n];
+  const { nom: t, t: c } = GUIRN[n];
   guirCadre(
-    `<div class="gl-jeu" style="--gc:${c}"><div class="gl-cpt"><span class="gl-cpt-b"><i id="glbar"></i></span><span id="glcpt"></span></div><canvas id="glcv" aria-label="Le sapin à décorer"></canvas><div class="gl-pied" id="glpied"><small class="gl-aide">Touche un morceau de câble pour le tourner</small></div></div>`,
+    `<div class="gl-jeu" style="--gc:${c}"><div class="gl-cpt"><span class="gl-cpt-b"><i id="glbar"></i></span><span id="glcpt"></span></div><canvas id="glcv" aria-label="La décoration à illuminer"></canvas><div class="gl-pied" id="glpied"><small class="gl-aide">Touche un morceau de câble pour le tourner</small></div></div>`,
     `${n + 1}. ${esc(t)}`
   );
   gTaille();
@@ -698,7 +1153,8 @@ function gTaille() {
   G.cv.style.width = G.w + 'px';
   G.cv.style.height = G.h + 'px';
   GJ.G = G;
-  GJ.fond = gFond(G, GJ.dpr);
+  GJ.fond = gFond(G, GJ.dpr, 0);
+  GJ.fond1 = gFond(G, GJ.dpr, 1);
 }
 addEventListener('resize', () => GJ && document.getElementById('glcv') && gTaille());
 function gToucher(e) {
@@ -740,9 +1196,9 @@ function guirMaj(debut) {
     GJ.fini = performance.now() - 60000;
     const p = document.getElementById('glpied');
     if (p)
-      p.innerHTML = `<p class="gl-bravo">Ce sapin brille déjà ✨</p><div class="gl-bts">${
-        GJ.n < GUIRN.length - 1 ? `<button onclick="guirJoue(${GJ.n + 1})">Sapin suivant →</button>` : ''
-      }<button class="alt sm" onclick="guirMenu()">☰ Les sapins</button></div>`;
+      p.innerHTML = `<p class="gl-bravo">Déjà illuminé ✨</p><div class="gl-bts">${
+        GJ.n < GUIRN.length - 1 ? `<button onclick="guirJoue(${GJ.n + 1})">Suivant →</button>` : ''
+      }<button class="alt sm" onclick="guirMenu()">☰ Toutes les décorations</button></div>`;
     return;
   }
   // gagné : la vague de lumière, l'étoile, les paillettes
@@ -760,8 +1216,8 @@ function guirMaj(debut) {
     const a = Math.random() * 7,
       v = 0.6 + Math.random() * 2.2;
     GJ.pail.push({
-      x: G.w / 2,
-      y: G.y0 - G.s * 0.78,
+      x: G.x0 + gPt(n)[0] * G.s,
+      y: G.y0 + gPt(n)[1] * G.s,
       vx: Math.cos(a) * v,
       vy: Math.sin(a) * v - 0.6,
       r: 1.5 + Math.random() * 2.5,
@@ -776,8 +1232,8 @@ function guirMaj(debut) {
     } catch (_) {}
     const p = document.getElementById('glpied');
     if (p)
-      p.innerHTML = `<p class="gl-bravo">${n == GUIRN.length - 1 ? 'Notre sapin brille ✨<br><small>Joyeux Noël 🎄</small>' : 'Le sapin brille ✨'}</p><div class="gl-bts">${
-        n < GUIRN.length - 1 ? `<button onclick="guirJoue(${n + 1})">Sapin suivant →</button>` : ''
-      }<button class="alt sm" onclick="guirMenu()">☰ Les sapins</button></div>`;
+      p.innerHTML = `<p class="gl-bravo">${n == GUIRN.length - 1 ? 'Notre sapin brille ✨<br><small>Joyeux Noël 🎄</small>' : 'Illuminé ✨'}</p><div class="gl-bts">${
+        n < GUIRN.length - 1 ? `<button onclick="guirJoue(${n + 1})">Suivant →</button>` : ''
+      }<button class="alt sm" onclick="guirMenu()">☰ Toutes les décorations</button></div>`;
   }, GJ.dmax * 70 + 700);
 }
