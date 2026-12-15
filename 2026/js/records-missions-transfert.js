@@ -65,7 +65,6 @@ function recEnd(ok) {
     if ((bs || bt) && !S.beatV[s.g]) {
       S.beatV[s.g] = 1;
       save();
-      ACH('beatV');
       setTimeout(
         () =>
           popup(

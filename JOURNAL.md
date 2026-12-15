@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-15 · Succès : plus aucun succès impossible (version 1797374995)
+- Vérification de tous les succès, un par un (ce qui les déclenche existe-t-il encore ?). Deux étaient impossibles :
+  - « L'élève dépasse le maître » (bats un record de Valentin) : aucun record de Valentin n'est enregistré dans le jeu, donc impossible à battre. Succès retiré (avec sa récompense de 3 💎 et sa traduction).
+  - « Sauce fromagère » (sers 6 tacos parfaits à Edgar) : il attendait une victoire contre un boss du jour 11, alors qu'Edgar est le boss du jour 10. Corrigé : il se débloque en battant Edgar, et tout seul si elle l'a déjà battu.
+- Tous les autres succès ont bien quelque chose qui les déclenche.
+- Fichiers : 2026/js/succes.js, 2026/js/records-missions-transfert.js, 2026/js/langue-anglais.js, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boutique de Gérald : prix choisis par Valentin, définitifs (version 1797372655)
 - Chaque bon a maintenant son étiquette de Gérald écrite en dur (plus aucun hasard, ne plus y toucher) : massage 150 → 15, vaisselle 150 → 75, resto 450 → 225 (les 3 bonnes affaires), goûter 120 → 90, repas 250 → 225, Lego 350 (inchangé), série 150 → 300, ciné 250 → 375, escape game 450 → 675, Écosse 500 → 5 000. Le ticket -50 % de la roue s'applique toujours en plus.
 - Fichiers : 2026/js/evenements.js, CLAUDE.md, 2026/index.html, 2026/version.json
