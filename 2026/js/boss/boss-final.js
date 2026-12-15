@@ -122,6 +122,14 @@ function vMusic(keys, pk, VOL, calme) {
     get vol() {
       return gv();
     },
+    // durée de la chanson et où on en est (null tant qu'elle n'a pas démarré) ; utilisé par le générique
+    temps() {
+      if (dead || !a || a.paused || !isFinite(a.duration) || !a.duration) return null;
+      return { d: a.duration, t: a.currentTime };
+    },
+    boucle(b) {
+      if (a) a.loop = !!b;
+    },
     alive() {
       return !dead;
     },
@@ -2918,11 +2926,43 @@ function vCredits() {
     }, 600);
   };
   o.querySelector('.vc-x').onclick = close;
+  // Le générique défile à vitesse constante, réglée pour que la chanson se termine pile à la fin du « Fin » :
+  // durée du défilement = ce qui reste de la chanson − la vidéo du bisou − le passage au rond − le « Fin » (VCFIN).
+  const TX = o.querySelector('.vc-tx'),
+    vs = (((CONTENU.videos || [])[0] || {}).src || 'videos/x').replace(/[^/]*$/, '') + 'fin-bisou.mp4',
+    VCFIN = 5.5;
+  let dv = 7.5; // durée de la vidéo du bisou (lue dans le fichier dès qu'il est chargé)
   try {
-    o.querySelector('.vc-tx').style.animationDuration =
-      // défilement lent, pour avoir le temps de tout lire (1,6 × plus lent qu'avant)
-      Math.max(130, Math.round((L.length * 0.62 + L.filter(x => x[0] == 'c').length * 2.6) * 1.6)) + 's';
+    const pv = document.createElement('video');
+    pv.preload = 'metadata';
+    pv.muted = true;
+    pv.onloadedmetadata = () => isFinite(pv.duration) && pv.duration > 1 && (dv = pv.duration);
+    pv.src = vs;
   } catch (_) {}
+  let cale = 0; // 1 = défilement calé sur la chanson
+  TX.style.animationPlayState = 'paused';
+  TX.style.animationDelay = '0s';
+  const lance = T => {
+    TX.style.animationDuration = Math.round(T * 10) / 10 + 's';
+    TX.style.animationPlayState = 'running';
+  };
+  (async () => {
+    const t0 = performance.now();
+    let m = null;
+    // on attend que la chanson joue (4 s au plus), puis 0,8 s de plus pour la vidéo
+    while (!gone && performance.now() - t0 < 4000 && !(m = mu.temps && mu.temps())) await new Promise(r => setTimeout(r, 100));
+    await new Promise(r => setTimeout(r, 800));
+    if (gone) return;
+    m = (mu.temps && mu.temps()) || m;
+    const T = m ? m.d - m.t - dv - 0.7 - VCFIN : 0;
+    if (m && T >= 45) {
+      cale = 1;
+      try {
+        mu.boucle(0);
+      } catch (_) {}
+      lance(T);
+    } else lance(Math.max(80, Math.round(L.length * 0.62 + L.filter(x => x[0] == 'c').length * 2.6))); // sans chanson (ou trop courte)
+  })();
   try {
     slog('🎬', 'Regarde le générique de fin');
   } catch (_) {}
@@ -2930,7 +2970,6 @@ function vCredits() {
     if (e.animationName != 'vcs' || gone) return;
     const f = document.createElement('div');
     f.className = 'vc-fin';
-    const vs = (((CONTENU.videos || [])[0] || {}).src || 'videos/x').replace(/[^/]*$/, '') + 'fin-bisou.mp4';
     f.innerHTML = `<div class="vc-fw"><video src="${vs}" poster="${VFIN}" muted playsinline webkit-playsinline autoplay preload="auto"></video></div>`;
     o.appendChild(f);
     requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
@@ -2948,14 +2987,17 @@ function vCredits() {
       fe.className = 'vc-end';
       fe.innerHTML = '<span class="vc-eh l">💖</span><b>Fin</b><span class="vc-eh r">💖</span>';
       f.appendChild(fe);
+      // le « Fin » reste jusqu'à la toute dernière note de la chanson
+      const m = cale && mu.temps ? mu.temps() : null,
+        reste = m ? Math.max(1, Math.min(20, m.d - m.t)) : cale ? 2 : 6; // calé mais déjà finie : on ferme vite
       setTimeout(() => {
         if (gone) return;
         mu.stop();
         setTimeout(close, 900);
-      }, 6000);
+      }, reste * 1000);
     };
     v.onended = () => setTimeout(iris, 700);
     v.onerror = () => setTimeout(iris, 4000);
-    setTimeout(iris, 12000);
+    setTimeout(iris, (dv + 1.5) * 1000); // si la vidéo ne finit pas (bloquée), on n'attend pas plus
   });
 }

@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Générique de fin calé sur la chanson (version 1797370256)
+- Le générique défile toujours à la même vitesse, mais cette vitesse est maintenant calculée pour que la chanson du générique se termine pile à la fin : durée du défilement = ce qui reste de la chanson − la vidéo du bisou (durée lue dans le fichier) − le passage au rond − le « Fin » (5,5 s). La chanson ne repart plus au début, et le « Fin » reste affiché jusqu'à sa toute dernière note, puis tout se ferme. Avec une chanson plus courte que l'ancien défilement (au moins 130 s), ça va donc plus vite.
+- Sans chanson (ou s'il resterait moins de 45 s), durée calculée sur le nombre de lignes (au moins 80 s).
+- Fichiers : 2026/js/boss/boss-final.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : Patrick bien détouré, et la voix de Valentin qui sort enfin (version 1797369131)
 - Le son : la voix de Valentin ne sortait pas (les lecteurs audio de la page étaient refusés). Elle est maintenant décodée dès le début du boss final et jouée par le même moteur son que les bruitages : chaque « Patrick » / « Kapouchouchka » sort bien.
 - Patrick : plus d'autocollant ovale (c'était la bulle noire vide). C'est le vrai lièvre de la vidéo, bien détouré (oreilles comprises), en 7 images : il mâche, arrive en sautant à côté de Valentin, reste devant les bulles, et repart en sautant quand la chaussette arrive.
