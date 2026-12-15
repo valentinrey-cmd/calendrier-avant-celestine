@@ -356,90 +356,102 @@ function vbPic(kind) {
     setTimeout(end, kind == 'gene' ? 5600 : 4200);
   });
 }
-// attaque PATRICK de Valentin : Valentin en entier (sa vraie tête sur un corps dessiné), avachi dans le canapé, le
-// téléphone dans les deux mains qui lui éclaire le visage ; puis on zoome dans l'écran du téléphone et la vraie vidéo
-// du lièvre Patrick passe dedans (avec le son). Touche pour passer (après 2 s) ; si l'appareil refuse le son, la vidéo
-// part sans le son avec « 🔊 Touche pour le son ». Le téléphone (HTML) part de la place marquée dans le dessin
-// (#vbpaAn) : sa position et sa taille sont calculées à l'ouverture (--tx, --ty, --sc).
-const VBPAP = (() => {
-  // le dessin, viewBox 0 0 300 420 : canapé, corps (sweat), bras, et la place du téléphone dans ses mains
-  const canape = `<path d="M-40 300q0-40 40-40h300q40 0 40 40v140h-380z" fill="#5a1e2a"/><path d="M-40 360h380v80h-380z" fill="#4a1622"/><rect x="-46" y="292" width="56" height="128" rx="22" fill="#6a2432"/><rect x="290" y="292" width="56" height="128" rx="22" fill="#6a2432"/>`,
-    corps = `<path d="M70 420c-6-80 8-170 30-196 14-16 30-22 50-22s36 6 50 22c22 26 36 116 30 196z" fill="#3c4a6a"/><path d="M128 204q22 26 44 0" fill="none" stroke="#2c3854" stroke-width="7" stroke-linecap="round"/><path d="M140 214v40M160 214v40" stroke="#d8dde8" stroke-width="2.5" stroke-linecap="round"/><rect x="126" y="186" width="48" height="26" rx="12" fill="#e2b08c"/>`,
-    bras = `<path d="M92 236c-26 40-26 92 6 112 20 12 40 6 52-6" fill="none" stroke="#2e3a56" stroke-width="34" stroke-linecap="round"/><path d="M208 236c26 40 26 92-6 112-20 12-40 6-52-6" fill="none" stroke="#2e3a56" stroke-width="34" stroke-linecap="round"/>`,
-    mains = `<ellipse cx="130" cy="334" rx="15" ry="12" fill="#e2b08c"/><ellipse cx="170" cy="334" rx="15" ry="12" fill="#e2b08c"/><path d="M122 326q4-6 10-4M178 326q-4-6-10-4" stroke="#c8906c" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  return { canape, corps, bras, mains };
-})();
-function vbPatrick() {
-  return new Promise(res => {
-    const root = document.getElementById('vbo') || document.body;
-    const o = document.createElement('div');
+// attaque PATRICK de Valentin, dans l'arène (le combat ne s'arrête pas, la musique est juste baissée) :
+// Valentin lance sa balle (rose et or, un cœur au milieu), elle s'ouvre sur un flash et Patrick apparaît sur une
+// petite plateforme à côté de lui (la vraie vidéo, sans le son, en boucle). Puis Valentin répète « PATRICK ! » et
+// « KAPOUCHOUCHKA ! » de plus en plus vite : bulles au-dessus de lui, et c'est la vraie voix du petit garçon de la
+// vidéo qui sort (morceaux VBPASEG du son de la vidéo). Célestine en a marre (elle tremble, 😤) et renvoie Patrick
+// dans sa balle. Si l'appareil refuse le son, les bulles s'affichent quand même.
+const VBPASEG = { p1: [0.36, 1.06], p2: [5.42, 6.16], k: [8.7, 9.92] };
+function vbPatrick(mu) {
+  return new Promise(async res => {
+    const ar = document.querySelector('#vbo .vb-ar');
+    if (!ar) return res();
+    const SE = ar.querySelector('#vbSE'),
+      SC = ar.querySelector('#vbSC'),
+      o = document.createElement('div');
     o.className = 'vbpa';
-    o.innerHTML = `<div class="vbpa-lampe"></div><div class="vbpa-perso"><svg viewBox="0 0 300 420" aria-hidden="true">${VBPAP.canape}${VBPAP.corps}${VBPAP.bras}<image href="${VIMG.v}" x="86" y="30" width="128" height="168" transform="rotate(-6 150 120)"/><ellipse class="vbpa-lueur" cx="150" cy="150" rx="70" ry="80" fill="url(#vbpaL)"/><rect id="vbpaAn" x="127" y="246" width="46" height="92" rx="7" fill="none"/><defs><radialGradient id="vbpaL" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#9fd4ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fd4ff" stop-opacity="0"/></radialGradient></defs></svg></div><div class="vbpa-tel"><div class="vbpa-ec"><video src="${VBPH.patrick}" poster="${VBPH.patrickImg}" playsinline webkit-playsinline preload="auto"></video><button class="vbpa-son">🔊 Touche pour le son</button></div><i class="vbpa-cam"></i></div><div class="vbpa-perso vbpa-mains"><svg viewBox="0 0 300 420" aria-hidden="true">${VBPAP.mains}</svg></div><div class="vbpa-txt">📱 Valentin regarde son téléphone…</div><span class="vbpa-r r1">😂</span><span class="vbpa-r r2">🤣</span><span class="vbpa-r r3">🐇</span><span class="vbpa-r r4">🥬</span>`;
-    root.appendChild(o);
+    o.innerHTML = `<div class="vbpa-ball"><i></i><b>♥</b></div><div class="vbpa-flash"></div><div class="vbpa-pat"><div class="vbpa-pl"></div><div class="vbpa-cad"><video src="${VBPH.patrick}" poster="${VBPH.patrickImg}" muted loop playsinline webkit-playsinline preload="auto"></video></div><span>PATRICK</span></div><div class="vbpa-bul"></div><div class="vbpa-marre">😤</div>`;
+    ar.appendChild(o);
     const V = o.querySelector('video'),
-      T = o.querySelector('.vbpa-txt'),
-      tel = o.querySelector('.vbpa-tel');
-    // le téléphone se pose exactement dans ses mains (même place que dans le dessin, même taille)
-    const place = () => {
-      const a = o.querySelector('#vbpaAn').getBoundingClientRect(),
-        t = tel.getBoundingClientRect();
-      if (!a.width || !t.height) return;
-      o.style.setProperty('--tx', a.left + a.width / 2 - (t.left + t.width / 2) + 'px');
-      o.style.setProperty('--ty', a.top + a.height / 2 - (t.top + t.height / 2) + 'px');
-      o.style.setProperty('--sc', (a.height / t.height).toFixed(3));
-    };
-    place();
-    o.classList.add('pret');
-    let fini = 0,
-      ok = 0;
-    const end = () => {
-      if (fini) return;
-      fini = 1;
+      B = o.querySelector('.vbpa-bul'),
+      A = new Audio(VBPH.patrick),
+      wait = ms => new Promise(r => setTimeout(r, ms));
+    A.preload = 'auto';
+    let son = 1;
+    const voix = async (k, i) => {
+      const [a, b] = VBPASEG[k],
+        r = Math.min(1.5, 1 + i * 0.07);
+      if (son)
+        try {
+          A.playbackRate = r;
+          A.currentTime = a;
+          await A.play();
+        } catch (_) {
+          son = 0;
+        }
+      await wait(((b - a) / r) * 1000);
       try {
-        V.pause();
+        A.pause();
       } catch (_) {}
-      o.classList.remove('p2');
-      o.classList.add('p3');
-      T.textContent = '🤣 Il rit tout seul…';
-      setTimeout(() => {
-        o.classList.add('out');
-        setTimeout(() => {
-          o.remove();
-          res();
-        }, 350);
-      }, 1500);
     };
-    requestAnimationFrame(() => o.classList.add('p1'));
-    // le zoom dans le téléphone, puis la vidéo
-    setTimeout(() => {
-      if (fini) return;
-      o.classList.add('p2');
-      T.textContent = '';
-      setTimeout(() => {
-        if (fini) return;
-        ok = 1;
-        V.currentTime = 0;
-        const p = V.play();
-        if (p && p.catch)
-          p.catch(() => {
-            V.muted = true;
-            o.classList.add('muet');
-            V.play().catch(() => {});
-          });
-      }, 900);
-    }, 2200);
-    V.onended = end;
-    o.querySelector('.vbpa-son').onclick = e => {
-      e.stopPropagation();
-      V.muted = false;
-      o.classList.remove('muet');
-      V.play().catch(() => {});
-    };
-    o.addEventListener('click', e => {
-      e.stopPropagation();
-      if (ok && V.currentTime > 2) end();
-    });
-    setTimeout(end, 17500);
+    // 1 — la balle part de Valentin et s'ouvre sur sa plateforme
+    try {
+      mu.setVol(0.15, 300);
+    } catch (_) {}
+    o.classList.add('lance');
+    try {
+      bkT(500, 0.35, 'sine', 0.04, 1200);
+    } catch (_) {}
+    await wait(650);
+    o.classList.add('ouvre');
+    try {
+      bkT(1400, 0.25, 'triangle', 0.06, 2400);
+    } catch (_) {}
+    V.play().catch(() => {});
+    await wait(800);
+    // 2 — Valentin répète, de plus en plus vite
+    const SEQ = [
+      ['p1', 'PATRICK !'],
+      ['p2', 'PATRICK !'],
+      ['k', 'KAPOUCHOUCHKA !'],
+      ['p1', 'Patrick… 🥰'],
+      ['k', 'KAPOUCHOUCHKA !'],
+      ['p2', 'PATRIIICK !'],
+      ['k', 'KAPOUCHOUCHKAAA ! 🥬']
+    ];
+    for (let i = 0; i < SEQ.length; i++) {
+      B.textContent = SEQ[i][1];
+      B.classList.remove('on');
+      void B.offsetWidth;
+      B.classList.add('on');
+      SE.classList.remove('vbpa-dit');
+      void SE.offsetWidth;
+      SE.classList.add('vbpa-dit');
+      await voix(SEQ[i][0], i);
+      await wait(Math.max(60, 260 - i * 35));
+    }
+    B.classList.remove('on');
+    // 3 — Célestine en a marre… et renvoie Patrick dans sa balle
+    SC.classList.add('vbpa-agace');
+    o.classList.add('marre');
+    await wait(1100);
+    o.classList.add('rentre');
+    try {
+      bkT(1200, 0.3, 'sine', 0.05, 400);
+    } catch (_) {}
+    await wait(700);
+    SC.classList.remove('vbpa-agace');
+    SE.classList.remove('vbpa-dit');
+    try {
+      V.pause();
+      A.pause();
+    } catch (_) {}
+    o.remove();
+    try {
+      mu.setVol(0.75, 700);
+    } catch (_) {}
+    res();
   });
 }
 function vBoss(test, sp, so) {
@@ -843,8 +855,8 @@ function vBoss(test, sp, so) {
     {
       k: 'patrick',
       pr: 1,
-      l: ['VALENTIN utilise PATRICK ! 🐇'],
-      apres: ['Il regarde le lièvre qui mâche sa salade… pour la 847e fois. 🥬', 'Il rit tout seul depuis dix minutes. Les nerfs de Célestine lâchent ! 💥'],
+      l: ['VALENTIN lance sa balle… PATRICK, je te choisis ! 🐇'],
+      apres: ['Il ne s’arrête plus : « Patrick ! Kapouchouchka ! » 🥬', 'CÉLESTINE renvoie Patrick dans sa balle… mais « Kapouchouchka » reste coincé dans sa tête. 💥'],
       d: [12, 15]
     },
     {
@@ -902,13 +914,7 @@ function vBoss(test, sp, so) {
     const v = VMQ.pop();
     for (const x of v.l) await say(x);
     if (v.k == 'patrick') {
-      try {
-        mu.pause();
-      } catch (_) {}
-      await vbPatrick();
-      try {
-        mu.resume();
-      } catch (_) {}
+      await vbPatrick(mu);
       for (const x of v.apres) await say(x);
     }
     if (v.charm) st.charm = 1;

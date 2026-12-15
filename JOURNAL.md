@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Boss final : Patrick sort de la balle (version 1797367194)
+- L'attaque Patrick est refaite, dans le combat lui-même (plus d'écran à part, plus de téléphone, la musique n'est plus coupée, juste baissée) : « VALENTIN lance sa balle… PATRICK, je te choisis ! 🐇 ». La balle (rose et or, un cœur au milieu) vole, s'ouvre sur un flash, et Patrick apparaît sur une petite plateforme à côté de Valentin (la vraie vidéo, sans le son). Valentin se met à répéter « PATRICK ! », « KAPOUCHOUCHKA ! » de plus en plus vite, dans des bulles, avec la vraie voix du petit garçon de la vidéo. Célestine en a marre (elle tremble, 😤) et renvoie Patrick dans sa balle : « Il ne s'arrête plus : « Patrick ! Kapouchouchka ! » 🥬 », puis « CÉLESTINE renvoie Patrick dans sa balle… mais « Kapouchouchka » reste coincé dans sa tête. 💥 ». Environ 10 secondes en tout. Toujours la première attaque de Valentin.
+- L'ancienne mise en scène (Valentin sur le canapé avec le téléphone) est retirée, avec ses styles et ses textes.
+- Fichiers : 2026/js/boss/boss-final.js, 2026/css/07-boss-final.css, 2026/js/langue-anglais.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Menu triche : guirlandes presque finies (version 1797366739)
 - Nouveau bouton du menu triche « ✨ Guirlandes : les 11 premières décorations faites » : il débloque le jeu des guirlandes et marque les 11 premières décorations comme illuminées (dans la vraie partie de l'appareil), puis ouvre le menu du jeu. Il ne reste qu'à faire « Notre sapin » pour gagner la déco des guirlandes lumineuses.
 - Fichiers : 2026/js/admin.js, 2026/js/jeux/bonus-guirlandes.js, CLAUDE.md, 2026/index.html, 2026/version.json

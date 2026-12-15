@@ -2659,184 +2659,237 @@ body.fini h1 {
   font-weight: 400;
   opacity: 0.7;
 }
-/* attaque PATRICK de Valentin (vbPatrick dans js/boss/boss-final.js) : Valentin avachi dans le canapé avec son
-   téléphone, zoom dans l'écran, la vidéo du lièvre dedans */
+/* attaque PATRICK de Valentin (vbPatrick dans js/boss/boss-final.js), dans l'arène : la balle, Patrick sur sa
+   plateforme, les bulles de Valentin, Célestine qui en a marre */
 .vbpa {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 200;
-  overflow: hidden;
-  background: radial-gradient(120% 80% at 50% 25%, #2a2140, #0b0914 70%);
-  animation: smIn 0.3s;
-  cursor: pointer;
-  -webkit-user-select: none;
-  user-select: none;
+  z-index: 5;
+  pointer-events: none;
 }
-.vbpa.out {
-  animation: smOut 0.35s forwards;
-}
-.vbpa-lampe {
+.vbpa-ball {
   position: absolute;
-  left: -15%;
-  top: -10%;
-  width: 70%;
-  height: 55%;
-  background: radial-gradient(circle, #ffb86a26, transparent 70%);
-}
-.vbpa-perso {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(92vw, 420px, 64vh);
-  margin-left: calc(min(92vw, 420px, 64vh) / -2);
-  transform-origin: 50% 70%;
-  transition:
-    transform 0.9s cubic-bezier(0.6, 0, 0.3, 1),
-    opacity 0.6s;
-}
-.vbpa-perso svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.vbpa-lueur {
-  opacity: 0.6;
-  animation: vbpaL 0.9s ease-in-out infinite alternate;
-}
-@keyframes vbpaL {
-  to {
-    opacity: 1;
-  }
-}
-.vbpa.p1 .vbpa-perso:not(.vbpa-mains) {
-  animation: vbpaRit 0.45s ease-in-out 1s 4 alternate;
-}
-@keyframes vbpaRit {
-  to {
-    transform: translateY(-5px) rotate(0.6deg);
-  }
-}
-.vbpa.p2 .vbpa-perso {
+  right: 22%;
+  top: 22%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff6aa8 0 47%, #3a1a2a 47% 53%, #fff6dc 53%);
+  box-shadow:
+    inset 0 -3px 0 #0002,
+    0 4px 10px #0006;
   opacity: 0;
-  transform: scale(1.8);
-  animation: none;
 }
-/* le téléphone : posé dans ses mains (--tx, --ty, --sc calculés à l'ouverture), puis il devient tout l'écran */
-.vbpa-tel {
+.vbpa-ball i {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(300px, 72vw, 44vh);
-  aspect-ratio: 9 / 18.5;
-  padding: 10px;
-  border-radius: 34px;
-  background: linear-gradient(145deg, #3a3a44, #111116);
-  box-shadow:
-    0 20px 50px #000c,
-    inset 0 0 0 2px #55556a;
-  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #ffd86a;
+  box-shadow: 0 0 0 2px #3a1a2a;
 }
-.vbpa.pret .vbpa-tel {
-  transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(var(--sc));
-}
-.vbpa.p1 .vbpa-tel {
-  transition: transform 0.9s cubic-bezier(0.6, 0, 0.25, 1);
-}
-.vbpa.p2 .vbpa-tel {
-  transform: translate(-50%, -50%);
-}
-.vbpa-cam {
+.vbpa-ball b {
   position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: -6px;
+  font-size: 8px;
+  line-height: 12px;
+  text-align: center;
+  color: #c8285a;
+}
+.vbpa.lance .vbpa-ball {
+  animation: vbpaLance 0.65s cubic-bezier(0.3, 0.6, 0.5, 1) forwards;
+}
+@keyframes vbpaLance {
+  0% {
+    opacity: 1;
+    transform: translate(40px, 10px) rotate(0) scale(0.6);
+  }
+  55% {
+    transform: translate(-60px, -50px) rotate(-360deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-110px, 20px) rotate(-640deg) scale(1);
+  }
+}
+.vbpa.ouvre .vbpa-ball {
+  animation: none;
+  opacity: 0;
+}
+.vbpa.rentre .vbpa-ball {
+  animation: vbpaRentre 0.6s ease-in forwards;
+}
+@keyframes vbpaRentre {
+  0% {
+    opacity: 1;
+    transform: translate(-110px, 20px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40px, 10px) scale(0.4) rotate(360deg);
+  }
+}
+.vbpa-flash {
+  position: absolute;
+  left: 24%;
+  top: 12%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #ffe08a99 40%, transparent 70%);
+  opacity: 0;
+}
+.vbpa.ouvre .vbpa-flash,
+.vbpa.rentre .vbpa-flash {
+  animation: vbpaFlash 0.6s ease-out;
+}
+@keyframes vbpaFlash {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.vbpa-pat {
+  position: absolute;
+  left: 14%;
+  top: 12%;
+  width: 36%;
+  height: 36%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: scale(0.2);
+  transform-origin: 50% 90%;
+}
+.vbpa.ouvre .vbpa-pat {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.2s;
+}
+.vbpa.rentre .vbpa-pat {
+  opacity: 0 !important;
+  transform: scale(0.1) !important;
+  transition:
+    transform 0.4s ease-in,
+    opacity 0.4s;
+}
+.vbpa-pl {
+  position: absolute;
+  bottom: -4%;
   left: 50%;
-  top: 16px;
-  width: 54px;
-  height: 14px;
-  margin-left: -27px;
-  border-radius: 10px;
-  background: #000;
+  width: 120%;
+  height: 18%;
+  border-radius: 50%;
+  background: #7cc46a;
+  box-shadow: inset 0 -5px 0 #5aa04a;
+  transform: translateX(-50%);
 }
-.vbpa-ec {
+.vbpa-cad {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 92%;
+  flex: 1;
+  margin-bottom: 4%;
   overflow: hidden;
-  border-radius: 25px;
+  border-radius: 40% 40% 16% 16%;
+  border: 3px solid #fff6dc;
+  box-shadow: 0 6px 14px #0006;
   background: #000;
 }
-.vbpa-ec video {
+.vbpa-cad video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 30% 40%;
 }
-.vbpa-son {
+.vbpa-pat span {
   position: absolute;
-  left: 50%;
-  bottom: 16px;
-  display: none;
-  padding: 8px 14px;
-  border: 0;
+  top: -14px;
+  padding: 1px 8px;
   border-radius: 999px;
-  font-weight: 700;
-  color: #111;
+  font: 800 0.65rem system-ui;
+  letter-spacing: 0.08em;
+  color: #3a2a3a;
+  background: #fffdf6;
+  box-shadow: 0 0 0 2px #3a2a3a;
+}
+.vbpa-bul {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  max-width: 88%;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font: 900 1rem system-ui;
+  color: #3a2a3a;
   background: #fff;
-  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 3px #3a2a3a,
+    0 6px 14px #0005;
+  opacity: 0;
 }
-.vbpa.muet .vbpa-son {
-  display: block;
-}
-.vbpa-mains {
-  pointer-events: none;
-}
-.vbpa-txt {
+.vbpa-bul::after {
+  content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: max(24px, env(safe-area-inset-top));
-  font-weight: 700;
-  text-align: center;
-  color: #fff;
-  text-shadow: 0 2px 8px #000;
+  right: 24%;
+  bottom: 100%;
+  border: 9px solid transparent;
+  border-bottom-color: #3a2a3a;
 }
-.vbpa-r {
+.vbpa-bul.on {
+  animation: vbpaBul 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+@keyframes vbpaBul {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.vb-spr.vbpa-dit img {
+  animation: vbpaDit 0.3s ease-out !important;
+}
+@keyframes vbpaDit {
+  40% {
+    transform: translateY(-10px) scale(1.06);
+  }
+}
+.vbpa-marre {
   position: absolute;
+  left: 18%;
+  bottom: 44%;
   font-size: 2.4rem;
   opacity: 0;
-  pointer-events: none;
 }
-.vbpa.p3 .vbpa-r {
-  animation: vbpaR 1.3s ease-out both;
+.vbpa.marre .vbpa-marre {
+  animation: vbpaBul 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) both;
 }
-.vbpa-r.r1 {
-  left: 14%;
-  top: 30%;
+.vb-spr.vbpa-agace img {
+  animation: vbpaAgace 0.12s linear 8 !important;
 }
-.vbpa-r.r2 {
-  right: 14%;
-  top: 36%;
-  animation-delay: 0.15s !important;
-}
-.vbpa-r.r3 {
-  left: 20%;
-  top: 58%;
-  animation-delay: 0.3s !important;
-}
-.vbpa-r.r4 {
-  right: 20%;
-  top: 62%;
-  animation-delay: 0.45s !important;
-}
-@keyframes vbpaR {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) translateY(10px);
+@keyframes vbpaAgace {
+  25% {
+    transform: scaleX(-1) translateX(-4px) rotate(-3deg);
   }
-  30% {
-    opacity: 1;
-    transform: scale(1.2) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1) translateY(-40px);
+  75% {
+    transform: scaleX(-1) translateX(4px) rotate(3deg);
   }
 }
