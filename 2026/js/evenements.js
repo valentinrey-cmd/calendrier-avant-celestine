@@ -12,7 +12,9 @@
             puis tout le calendrier parle comme un bébé (js/langue.js)
    cadeau   ven. 18 : le cadeau de Noël de Valentin arrive dans la boutique (bon EVCADEAU, 400 ⭐, reste ensuite)
    panne    mar. 22, 21 h → minuit : panne de courant : escape game dans le bureau de Pépin avec un monstre
-            (js/evenements-panne.js, S.evPanne) */
+            (js/evenements-panne.js, S.evPanne)
+   reveillon jeu. 24 : le réveillon, le calendrier met sa tenue de fête (bonnets, pull de Pépin, gui, grelots, minuit…) :
+            tout est dans js/evenements-noel.js */
 const EVTS = {
   neige: { j: 20261211 },
   casino: { j: 20261213 },
@@ -21,7 +23,8 @@ const EVTS = {
   cadeau: { j: 20261218 },
   de: { j: 20261215 },
   bebe: { j: 20261221 },
-  panne: { j: 20261222, h: [21, 24] }
+  panne: { j: 20261222, h: [21, 24] },
+  reveillon: { j: 20261224 }
 };
 const EVF = (() => {
   try {
@@ -927,6 +930,7 @@ function evRender() {
     evBoutonJeu();
     evAnnonces();
     evDeOffre();
+    if (typeof noelRender == 'function') noelRender();
   } catch (_) {}
 }
 setInterval(() => {
@@ -979,7 +983,8 @@ const EVCAL = [
   [17, 'vacances', '🏖️', 'Valentin en vacances'],
   [18, 'cadeau', '🎁', 'Le cadeau de Noël arrive dans la boutique'],
   [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
-  [22, 'panne', '⚡', 'Panne de courant (21 h → minuit)']
+  [22, 'panne', '⚡', 'Panne de courant (21 h → minuit)'],
+  [24, 'reveillon', '🎅', 'Le réveillon (tenue de fête)']
 ];
 function evAdmin() {
   const [, , j] = today(),
@@ -992,7 +997,7 @@ function evAdmin() {
     return `<button class="evadm-c${e ? ' ev' : ''}${d == j ? ' auj' : ''}${e && EVF == e[1] ? ' on' : ''}" ${e ? `onclick="evForce('${e[1]}')"` : 'disabled'}><small>${d}</small>${e ? `<i>${e[2]}</i>` : ''}</button>`;
   }).join('')}</div><div class="evadm-l">${EVCAL.filter(x => x[3])
     .map(([d, id, ic, n]) => `<button class="sm ${EVF == id ? '' : 'alt'}" onclick="evForce('${id}')">${ic} ${n}</button>`)
-    .join('')}</div>${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeEnCours().length ? `En cours : <b>${evDeEnCours().join(', ')}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
+    .join('')}</div>${EVF == 'reveillon' ? `<button onclick="closePop();noelMinuit(1)">🎆 Tester minuit (le feu d’artifice)</button>` : ''}${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeEnCours().length ? `En cours : <b>${evDeEnCours().join(', ')}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
     ([id, b, ic, t]) =>  `<button class="sm ${evDeEnCours().includes(id) ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
   ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…) et le remettre à neuf</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus (elle s’ajoute à celles en cours). Les packs de niveaux gagnés restent débloqués.</p></div>`;
 }
@@ -1040,6 +1045,7 @@ function evForce(id) {
     if (id == 'panne') (S.evPanne = 0), (EVPJ = null);
     if (id == 'de') (S.evDe = null), (S.evDeGr = '');
     if (id == 'bebe' && S.story) S.story.bebe = 0;
+    if (id == 'reveillon') (S.story && (S.story.reveillon = 0)), (S.noelPap = []), (S.noelMin = 0);
     if (id == 'soldes') S.solVu = [];
   }
   save();

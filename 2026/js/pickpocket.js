@@ -90,24 +90,29 @@ function rcRun(c) {
   ov.className = 'rcov ' + (c.type == 'attack' ? 'atk' : 'gift');
   document.body.appendChild(ov);
   if (c.type == 'attack') {
-    const took = [];
-    for (const k in RCI) {
-      const w = +items[k] || 0;
-      if (w <= 0) continue;
-      const n = Math.min(w, rcHave(k));
-      if (n > 0) {
-        rcAdd(k, -n);
-        took.push([RCI[k][0], `${n} ${n > 1 ? RCI[k][2] : RCI[k][1]}`]);
+    const took = [],
+      noel = typeof noelOn == 'function' && noelOn(), // 🎅 le 24 : déguisé en lutin, il ne vole que des chocolats de l'Avent
+      H = h => (noel ? noelPk(h) : h);
+    if (noel) took.push(['🍫', `${6 + Math.floor(Math.random() * 7)} chocolats de l’Avent`], ['🍬', '1 sucre d’orge']);
+    else
+      for (const k in RCI) {
+        const w = +items[k] || 0;
+        if (w <= 0) continue;
+        const n = Math.min(w, rcHave(k));
+        if (n > 0) {
+          rcAdd(k, -n);
+          took.push([RCI[k][0], `${n} ${n > 1 ? RCI[k][2] : RCI[k][1]}`]);
+        }
       }
-    }
-    for (const b of c.bons || []) {
-      let i = S.bons.findIndex(x => !x.used && b.at && x.at == b.at);
-      if (i < 0) i = S.bons.findIndex(x => !x.used && x.n == b.n);
-      if (i >= 0) {
-        const x = S.bons.splice(i, 1)[0];
-        took.push([x.ic, 'Bon : ' + esc(x.n)]);
+    if (!noel)
+      for (const b of c.bons || []) {
+        let i = S.bons.findIndex(x => !x.used && b.at && x.at == b.at);
+        if (i < 0) i = S.bons.findIndex(x => !x.used && x.n == b.n);
+        if (i >= 0) {
+          const x = S.bons.splice(i, 1)[0];
+          took.push([x.ic, 'Bon : ' + esc(x.n)]);
+        }
       }
-    }
     slog(
       '🦹',
       `Attaque du pickpocket : ${took.length ? took.map(t => t[0] + ' ' + t[1].replace(/<[^>]+>/g, '')).join(', ') : 'rien à voler'}`
@@ -116,12 +121,16 @@ function rcRun(c) {
       left = 10,
       mv = 0,
       tick = 0;
-    ov.innerHTML = `<div class="rcbox"><div class="rcg0">🦹<span>💰</span></div><h2>Le pickpocket attaque !</h2><p>Bonsoir… <b>pas un geste</b>. Je viens piller <b>tout ton trésor</b> ! 💰</p><p>Tape sur moi le plus vite possible pendant 10 secondes pour me ralentir !</p><button id="rcgo">Je suis prête 😤</button></div>`;
+    ov.innerHTML = H(
+      `<div class="rcbox"><div class="rcg0">🦹<span>💰</span></div><h2>Le pickpocket attaque !</h2><p>Bonsoir… <b>pas un geste</b>. Je viens piller <b>tout ton trésor</b> ! 💰</p><p>Tape sur moi le plus vite possible pendant 10 secondes pour me ralentir !</p><button id="rcgo">Je suis prête 😤</button></div>`
+    );
     try {
       SFX('bad');
     } catch (_) {}
     $('#rcgo').onclick = () => {
-      ov.innerHTML = `<div class="rchud"><span>⏱️ <b id="rct">10</b></span><span>👊 <b id="rcn">0</b></span></div><button class="rcg" id="rcg" aria-label="Le pickpocket">🦹<span>💰</span></button>`;
+      ov.innerHTML = H(
+        `<div class="rchud"><span>⏱️ <b id="rct">10</b></span><span>👊 <b id="rcn">0</b></span></div><button class="rcg" id="rcg" aria-label="Le pickpocket">🦹<span>💰</span></button>`
+      );
       const g = $('#rcg');
       const jump = () => {
         const W = innerWidth - 110,
@@ -164,7 +173,9 @@ function rcRun(c) {
       try {
         SFX('lose');
       } catch (_) {}
-      ov.innerHTML = `<div class="rcbox"><div class="rcg0 laugh">🦹<span>💰</span></div><h2>Hahaha !</h2><p>Tu m'as frappé <b>${taps} fois</b>… mais trop tard ! ${took.length ? "Je t'ai volé :" : 'Ton trésor était vide… quelle déception !'}</p>${rcList(took)}${msg}<button id="rcok">Grrr… 😤</button></div>`;
+      ov.innerHTML = H(
+        `<div class="rcbox"><div class="rcg0 laugh">🦹<span>💰</span></div><h2>Hahaha !</h2><p>Tu m'as frappé <b>${taps} fois</b>… mais trop tard ! ${took.length ? "Je t'ai volé :" : 'Ton trésor était vide… quelle déception !'}</p>${rcList(took)}${msg}<button id="rcok">Grrr… 😤</button></div>`
+      );
       $('#rcok').onclick = () => {
         ov.remove();
         fin(took.map(t => t[0] + ' ' + t[1].replace(/<[^>]+>/g, '')).join(', '), taps);

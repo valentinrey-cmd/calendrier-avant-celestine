@@ -1061,6 +1061,7 @@ function storyCheck() {
     const C = [
       ['pro', true],
       ['bebe', typeof evt == 'function' && evt('bebe')],
+      ['reveillon', typeof evt == 'function' && evt('reveillon')],
       ['fiche', op.includes(1)],
       ['lab', op.includes(3)],
       ['s5', op.includes(5)],

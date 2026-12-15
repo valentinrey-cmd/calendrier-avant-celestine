@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-16 · Le réveillon du 24 : le calendrier met sa tenue de fête (version 1797376526)
+- Nouvel événement le jeudi 24 décembre (idées cochées par Valentin), tout s'ajoute aux décos existantes (Tenerife, plante, chaussettes, Mario, guirlandes… restent) :
+  - une scène d'ouverture « Le réveillon au commissariat » : Pépin en pull de Noël annonce la tenue de fête ;
+  - des bonnets de Noël bien posés sur toutes les têtes (suspects, Valentin, Valérie…) et des bois de renne pour Célestine, partout où elles apparaissent ;
+  - Pépin en pull moche qui clignote, avec un bonnet (Gérald : chapeau de lutin) ;
+  - au boss final, Valentin en Père Noël raté : une fausse barbe en coton qui se décolle à chaque coup et tombe au 5e ;
+  - du gui au-dessus du titre : bisou « smack » et pluie de cœurs ;
+  - le chat en bonnet ; le pickpocket déguisé en lutin, qui ne vole que des chocolats de l'Avent ce jour-là ;
+  - les onglets du bas en paquets cadeaux (le nœud saute quand on touche) ; les compteurs en boules de Noël qui se balancent ;
+  - des grelots de traîneau sur la musique du calendrier ;
+  - la première fois de chaque fenêtre, un papier cadeau à déchirer ;
+  - toucher Pépin dans une scène le fait chanter (faux) « Vive le vent » ;
+  - un compte à rebours « Noël dans hh:mm:ss » sous la barre du haut, puis à minuit pile un feu d'artifice « Joyeux Noël Célestine ».
+- Pour tester : menu triche → Événements spéciaux → 24, puis « 🎆 Tester minuit ».
+- Fichiers : 2026/js/evenements-noel.js (nouveau), 2026/media/noel/ (10 têtes), outils/noel/ (fabrique des têtes), 2026/js/evenements.js, 2026/js/histoire.js, 2026/js/menu-demarrer.js, 2026/js/cinematiques.js, 2026/js/boss/boss-final.js, 2026/js/musique.js, 2026/js/pickpocket.js, 2026/js/gags.js, 2026/js/fichiers.js, 2026/css/12-gags.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Succès : plus aucun succès impossible (version 1797374995)
 - Vérification de tous les succès, un par un (ce qui les déclenche existe-t-il encore ?). Deux étaient impossibles :
   - « L'élève dépasse le maître » (bats un record de Valentin) : aucun record de Valentin n'est enregistré dans le jeu, donc impossible à battre. Succès retiré (avec sa récompense de 3 💎 et sa traduction).

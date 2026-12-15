@@ -807,5 +807,21 @@ Object.assign(STORY, {
       ['c', 'Bon. Ça va être une longue journée…'],
       ['e', 'Aweuh ! On commence l’enquête ? Ze veux zouer avec les menottes ! 👮']
     ]
+  },
+  // 🎅 le réveillon (24 décembre) : Pépin annonce la tenue de fête (js/evenements-noel.js)
+  reveillon: {
+    t: 'Le réveillon au commissariat',
+    sc: 'pole',
+    l: [
+      ['n', 'Jeudi 24 décembre. Commissariat du 8e arrondissement. Quelqu’un a mis de la musique avec des grelots. 🔔', { fx: 'ein' }],
+      ['e', 'Célestine ! Joyeux réveillon ! Vous avez vu ? J’ai mis mon pull de Noël. Ma femme dit qu’il clignote trop. 🎄'],
+      ['c', 'Il clignote… beaucoup, oui.', { fx: 'cin' }],
+      ['e', 'Aujourd’hui, tout le commissariat est en tenue de fête. J’ai distribué des bonnets à tout le monde : aux suspects, aux témoins… et même à Valentin. 🎅'],
+      ['c', 'Et moi, j’ai droit à quoi ?'],
+      ['e', 'Vous, ce sont des bois de renne. C’est vous qui tirez le traîneau de l’enquête aujourd’hui. 🦌', { fx: 'glow' }],
+      ['e', 'Le calendrier aussi s’est mis sur son trente-et-un. Regardez bien partout, il y a des surprises. Et à minuit… vous verrez. 🎆'],
+      ['c', 'Dernier jour, dernière case. On l’attrape, ce voleur.'],
+      ['e', 'Au travail, détective ! Mais en musique. Et si vous me touchez, je chante. 🎶']
+    ]
   }
 });

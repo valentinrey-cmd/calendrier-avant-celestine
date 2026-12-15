@@ -60,7 +60,7 @@ function funCat() {
   funLog('Le chat traverse l’écran');
   const c = document.createElement('div');
   c.className = 'fun-cat';
-  c.innerHTML = '<span class="fct-c">🐈</span><span class="fct-b"></span>';
+  c.innerHTML = `<span class="fct-c">🐈${typeof noelOn == 'function' && noelOn() ? `<svg class="nl-chat" viewBox="-8 -50 124 72">${NBON}</svg>` : ''}</span><span class="fct-b"></span>`; // le 24 : le chat a un bonnet
   document.body.appendChild(c);
   let tapped = 0;
   c.onclick = () => {

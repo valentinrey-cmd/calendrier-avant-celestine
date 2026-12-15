@@ -507,6 +507,9 @@ function vBoss(test, sp, so) {
   document.body.appendChild(o);
   document.documentElement.classList.add('gl');
   cnArena(o);
+  try {
+    noelBarbe(o.querySelector('#vbSE')); // 🎅 le 24 : Valentin en Père Noël raté, avec une fausse barbe (js/evenements-noel.js)
+  } catch (_) {}
   const $$ = q => o.querySelector(q),
     T = $$('#vbT'),
     M = $$('#vbM'),
@@ -692,6 +695,10 @@ function vBoss(test, sp, so) {
     sp.classList.add('hit');
     if (who == 'e') st.e -= dmg;
     else st.c -= dmg;
+    if (who == 'e')
+      try {
+        noelBarbe(sp, 1); // la fausse barbe se décolle un peu plus
+      } catch (_) {}
     pop(who, '-' + Math.round(dmg), '#ff4f7b');
     hp();
     try {

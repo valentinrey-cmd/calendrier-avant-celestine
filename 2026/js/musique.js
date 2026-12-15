@@ -265,9 +265,20 @@ const MUS = (() => {
       bt = 60 / sg.bpm;
     let i = 0,
       tt = A.currentTime + 0.15,
-      beat = 0;
+      beat = 0,
+      tg = tt,
+      gi = 0;
     const tick = () => {
       if (M !== out) return;
+      // 🎅 le réveillon (24 décembre) : des grelots de traîneau sur la musique du calendrier (js/evenements-noel.js)
+      if (isBg && typeof noelOn == 'function' && noelOn()) {
+        if (tg < A.currentTime) tg = A.currentTime + 0.05;
+        while (tg < A.currentTime + 0.4) {
+          noelGrelot(A, out, tg, gi % 2 == 0);
+          tg += bt / 2;
+          gi++;
+        }
+      }
       while (tt < A.currentTime + 0.4) {
         const [n, d] = notes[i];
         if (n != 'R') {

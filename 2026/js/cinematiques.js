@@ -2383,6 +2383,9 @@ function story(id, cb, tst) {
   try {
     CINE.stage(c, D.sc, { boss: D.b, person: D.p });
   } catch (_) {}
+  try {
+    noelScene(c); // 🎅 le 24 : toucher Pépin le fait chanter (js/evenements-noel.js)
+  } catch (_) {}
   const $$ = q => c.querySelector(q),
     N = $$('.vb-nar'),
     BU = $$('.vb-bub'),

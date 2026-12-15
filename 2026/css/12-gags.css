@@ -3478,3 +3478,411 @@ html.guirdeco h1.calh {
 .gd-gagne-in .gl-mp-go {
   width: 100%;
 }
+
+/* ---------- 🎅 Le réveillon (24 décembre) : la tenue de fête (js/evenements-noel.js) ---------- */
+/* Pépin : bonnet (et chapeau de lutin pour Gérald, dans les scènes « malade »), pull qui clignote */
+.nl-lh {
+  display: none;
+}
+.sick .nl-pb {
+  display: none;
+}
+.sick .nl-lh {
+  display: inline;
+}
+.nl-lum circle {
+  animation: nlLum 0.9s steps(2, jump-none) infinite;
+}
+.nl-lum .b {
+  animation-delay: -0.45s;
+}
+@keyframes nlLum {
+  50% {
+    opacity: 0.25;
+  }
+}
+/* Pépin qui chante quand on le touche */
+.st-elf.nl-chanteur {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.nl-bulle {
+  position: absolute;
+  left: 50%;
+  bottom: 96%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fff;
+  color: #3b1a08;
+  border-radius: 14px;
+  padding: 6px 10px;
+  font: 700 13px system-ui, sans-serif;
+  box-shadow: 0 4px 12px #0006;
+  animation: nlPop 0.3s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+  pointer-events: none;
+}
+.nl-note {
+  position: absolute;
+  top: 10%;
+  font: 700 26px system-ui, sans-serif;
+  color: #ffe27a;
+  text-shadow: 0 2px 6px #0008;
+  pointer-events: none;
+  opacity: 0;
+  animation: nlNote 2.2s ease-out forwards;
+}
+@keyframes nlNote {
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(30px, -90px) rotate(20deg);
+  }
+}
+@keyframes nlPop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+  }
+}
+/* Valentin en Père Noël raté : la fausse barbe en coton, qui se décolle à chaque coup */
+.nl-barbe {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 8% 12%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.5s;
+}
+.nl-barbe svg {
+  display: block;
+  width: 100%;
+  animation: vbbob 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 3px 3px #0004);
+}
+.nl-barbe.d1 {
+  transform: rotate(-7deg);
+}
+.nl-barbe.d2 {
+  transform: rotate(-16deg) translateY(4%);
+}
+.nl-barbe.d3 {
+  transform: rotate(-28deg) translateY(10%);
+}
+.nl-barbe.d4 {
+  transform: rotate(-44deg) translate(-4%, 18%);
+}
+.nl-barbe.d5 {
+  transform: rotate(-80deg) translate(-30%, 140%);
+  opacity: 0;
+  transition: transform 1.2s ease-in, opacity 1.2s ease-in;
+}
+/* le gui au-dessus du titre */
+html.reveillon h1.calh {
+  position: relative;
+}
+.nl-gui {
+  position: absolute;
+  left: 2%;
+  top: -10px;
+  width: 44px;
+  height: 42px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform-origin: 50% 0;
+  animation: nlBalance 3.2s ease-in-out infinite alternate;
+  cursor: pointer;
+  z-index: 2;
+}
+html.guirdeco .nl-gui {
+  top: 30px;
+}
+.nl-gui svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 4px #0007);
+}
+.nl-gui.smack {
+  animation: nlSmack 0.5s ease-out;
+}
+@keyframes nlBalance {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+@keyframes nlSmack {
+  30% {
+    transform: scale(1.35) rotate(-10deg);
+  }
+  60% {
+    transform: scale(0.9) rotate(8deg);
+  }
+}
+.nl-coeur {
+  position: fixed;
+  z-index: 10070;
+  font-size: 24px;
+  pointer-events: none;
+  animation: nlCoeur 1.5s ease-out both;
+}
+@keyframes nlCoeur {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2);
+    opacity: 0;
+  }
+}
+/* le chat avec un bonnet */
+.fun-cat .fct-c {
+  position: relative;
+}
+.nl-chat {
+  position: absolute;
+  left: -0.06em;
+  top: -0.34em;
+  width: 0.56em;
+  transform: rotate(-14deg);
+  overflow: visible;
+}
+/* les onglets du bas en paquets cadeaux, qui s'ouvrent quand on les touche */
+html.reveillon #tabs button {
+  position: relative;
+  margin-top: 6px;
+  background:
+    linear-gradient(90deg, transparent 45%, #f3c64a 45% 55%, transparent 55%),
+    linear-gradient(transparent 38%, #f3c64a 38% 46%, transparent 46%),
+    linear-gradient(160deg, #d42532, #8d141c);
+  color: #fff;
+  opacity: 0.85;
+  box-shadow: inset 0 -3px 0 #0003;
+}
+html.reveillon #tabs button:nth-child(even) {
+  background:
+    linear-gradient(90deg, transparent 45%, #f3c64a 45% 55%, transparent 55%),
+    linear-gradient(transparent 38%, #f3c64a 38% 46%, transparent 46%),
+    linear-gradient(160deg, #2a9a4c, #14602d);
+}
+html.reveillon #tabs button::after {
+  content: '🎀';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+html.reveillon #tabs button.on {
+  opacity: 1;
+  color: #fff;
+  box-shadow:
+    0 0 0 2px #ffe27a,
+    inset 0 -3px 0 #0003;
+}
+html.reveillon #tabs button.nl-ouvre {
+  animation: nlSecoue 0.4s ease;
+}
+html.reveillon #tabs button.nl-ouvre::after {
+  animation: nlNoeud 0.6s ease-out;
+}
+@keyframes nlSecoue {
+  30% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes nlNoeud {
+  50% {
+    transform: translate(-50%, -16px) rotate(-20deg) scale(1.3);
+  }
+}
+/* les compteurs en boules de Noël qui se balancent */
+html.reveillon #pts,
+html.reveillon #top #eggb {
+  position: relative;
+  background: radial-gradient(circle at 35% 30%, #ff8a8a, #d01c2a 55%, #7d0c14);
+  border: 2px solid #ffd76a;
+  color: #fff;
+  transform-origin: 50% -12px;
+  animation: nlBoule 2.6s ease-in-out infinite alternate;
+}
+html.reveillon #top #eggb {
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #e3a91c 55%, #8a5a06);
+  color: #3b2200;
+  animation-delay: -1.3s;
+}
+html.reveillon #pts::before,
+html.reveillon #top #eggb::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 12px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(#fff3b0, #b8860b);
+}
+@keyframes nlBoule {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+/* minuit en direct : le compte à rebours, puis le feu d'artifice */
+#nlcpt {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 60px);
+  transform: translateX(-50%);
+  z-index: 7;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #8d141cdd;
+  border: 1px solid #ffd76a;
+  color: #fff;
+  font: 600 0.8rem system-ui, sans-serif;
+  pointer-events: none;
+  box-shadow: 0 4px 12px #0005;
+}
+#nlcpt b {
+  font-variant-numeric: tabular-nums;
+  color: #ffe27a;
+}
+#nlmin {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  background: #060816;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+#nlmin.on {
+  opacity: 1;
+}
+#nlmin.out {
+  opacity: 0;
+}
+#nlmin canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.nlm-t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+}
+.nlm-t small {
+  display: block;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.nlm-t b {
+  display: block;
+  font:
+    700 2.6rem Georgia,
+    serif;
+  color: #ffe27a;
+  text-shadow: 0 0 18px #ffb34d;
+}
+.nlm-t em {
+  display: block;
+  font:
+    italic 700 2rem Georgia,
+    serif;
+  color: #ff9ec4;
+}
+.nlm-t span {
+  font-size: 1.8rem;
+}
+.nlm-x {
+  position: absolute;
+  left: 50%;
+  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+}
+/* les fenêtres emballées : du papier cadeau à déchirer la première fois */
+html.reveillon #pop .card {
+  position: relative;
+}
+.nl-pap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nl-pap i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    linear-gradient(90deg, transparent 46%, #f3c64a 46% 54%, transparent 54%),
+    radial-gradient(circle, #ffe9a0 18%, transparent 20%) 0 0 / 26px 26px,
+    linear-gradient(160deg, #d42532, #8d141c);
+  transition:
+    transform 0.6s cubic-bezier(0.5, 0, 0.8, 0.6),
+    opacity 0.6s;
+}
+.nl-pap i.g {
+  left: 0;
+  border-radius: 16px 0 0 16px;
+  background-position: 100% 0, 0 0, 0 0;
+}
+.nl-pap i.d {
+  right: 0;
+  border-radius: 0 16px 16px 0;
+}
+.nl-pap .nl-noeud {
+  position: relative;
+  font-size: 54px;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.nl-pap span {
+  position: absolute;
+  bottom: 14%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font: 700 1rem system-ui, sans-serif;
+  text-shadow: 0 2px 6px #0008;
+}
+.nl-pap.ouvre i.g {
+  transform: translateX(-70%) rotate(-12deg);
+  opacity: 0;
+}
+.nl-pap.ouvre i.d {
+  transform: translateX(70%) rotate(12deg);
+  opacity: 0;
+}
+.nl-pap.ouvre .nl-noeud {
+  transform: translateY(-80px) rotate(-30deg) scale(1.3);
+  opacity: 0;
+}
+.nl-pap.ouvre span {
+  opacity: 0;
+}
