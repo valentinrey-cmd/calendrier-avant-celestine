@@ -2312,7 +2312,7 @@ window.TRADUCTIONS_EN = {
   'Valentin est dévasté 😭': 'Valentin is devastated 😭',
   '📸 Photo gênante': '📸 Embarrassing photo',
   'CÉLESTINE poste sa pire photo dans le groupe famille !': 'CÉLESTINE posts his worst photo in the family group chat!',
-  'Les tantes commentent déjà ❤️❤️❤️': 'The aunties are already commenting ❤️❤️❤️',
+  'Marie-Jo et Valérie commentent déjà ❤️❤️❤️': 'Marie-Jo and Valérie are already commenting ❤️❤️❤️',
   '🧊 Pieds gelés': '🧊 Frozen feet',
   'CÉLESTINE colle ses pieds gelés sur Valentin !': 'CÉLESTINE puts her frozen feet on Valentin!',
   'Il hurle comme une sirène 🚨': 'He screams like a siren 🚨',

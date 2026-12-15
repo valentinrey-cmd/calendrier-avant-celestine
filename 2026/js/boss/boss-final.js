@@ -310,9 +310,9 @@ function vbPic(kind) {
     if (kind == 'gene') {
       o.innerHTML = `<div class="vbph-ph"><div class="vbph-hd"><span>‹</span><b>👨‍👩‍👧‍👦 Famille ❤️</b><small>14 membres</small></div><div class="vbph-ms"><div class="vbph-bu me"><img src="${VBPH.gene}" alt=""><p>Regardez Valentin 😂😂</p><i>08:12 ✓✓</i></div></div></div>`;
       const R = [
-          ['Tata Sophie', '❤️❤️❤️'],
-          ['Mamie', 'Qu’il est mignon 😍'],
-          ['Tonton Gérard', '😂😂😂 on l’imprime ?'],
+          ['Valérie', '❤️❤️❤️'],
+          ['Marie-Jo', 'Qu’il est mignon 😍'],
+          ['Valérie', '😂😂😂 on l’imprime ?'],
           ['Valentin', 'SUPPRIME ÇA 😭😭']
         ],
         ms = o.querySelector('.vbph-ms');
@@ -605,7 +605,7 @@ function vBoss(test, sp, so) {
       pr: 1,
       t: '📸 Photo gênante',
       b: 34,
-      l: ['CÉLESTINE poste sa pire photo dans le groupe famille !', 'Les tantes commentent déjà ❤️❤️❤️']
+      l: ['CÉLESTINE poste sa pire photo dans le groupe famille !', 'Marie-Jo et Valérie commentent déjà ❤️❤️❤️']
     },
     { k: 'feet', pr: 1, t: '🧊 Pieds gelés', b: 26, l: ['CÉLESTINE colle ses pieds gelés sur Valentin !', 'Il hurle comme une sirène 🚨'] },
     { k: 'spoil', pr: 1, t: '📺 Spoiler', b: 32, l: ['CÉLESTINE spoile la fin de LUPIN !', '« NOOOON ! » 😱'] },
