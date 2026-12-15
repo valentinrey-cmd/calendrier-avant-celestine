@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Boss final : Patrick devient « le disque rayé », avec la voix de Valentin (version 1797367998)
+- L'attaque Patrick est refaite : plus de balle ni de vidéo. « VALENTIN fait son disque rayé… 🐇 » : un autocollant de Patrick (image ovale découpée dans la vidéo, qui mâche) se colle à côté de Valentin, et Valentin répète « PATRICK ! » / « KAPOUCHOUCHKA ! » avec sa vraie voix (son enregistrement découpé : 10 « Patrick » et 6 « Kapouchouchka », tous différents), de plus en plus vite, les mots finissent par se chevaucher. Chaque mot laisse une bulle, jusqu'à remplir l'écran. Célestine se bouche les oreilles 🙉, puis lui lance une chaussette dans la bouche 🧦 : silence d'un coup, toutes les bulles éclatent. Puis : « « Patrick ! Kapouchouchka ! »… ça ne s'arrête JAMAIS. 🥬 » et « CÉLESTINE lui colle une chaussette dans la bouche 🧦… mais « Kapouchouchka » reste coincé dans sa tête. 💥 ». Environ 8 secondes, dans le combat, musique juste baissée. Toujours la première attaque de Valentin.
+- Retirés : la vidéo patrick.mp4 et son image, la balle, l'ancien son du petit garçon ; ajoutés : media/boss-final/patrick-voix.mp3 et patrick-sticker.webp.
+- Fichiers : 2026/js/boss/boss-final.js, 2026/js/medias.js, 2026/js/fichiers.js, 2026/js/langue-anglais.js, 2026/css/07-boss-final.css, 2026/media/boss-final/, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : Patrick sort de la balle (version 1797367194)
 - L'attaque Patrick est refaite, dans le combat lui-même (plus d'écran à part, plus de téléphone, la musique n'est plus coupée, juste baissée) : « VALENTIN lance sa balle… PATRICK, je te choisis ! 🐇 ». La balle (rose et or, un cœur au milieu) vole, s'ouvre sur un flash, et Patrick apparaît sur une petite plateforme à côté de Valentin (la vraie vidéo, sans le son). Valentin se met à répéter « PATRICK ! », « KAPOUCHOUCHKA ! » de plus en plus vite, dans des bulles, avec la vraie voix du petit garçon de la vidéo. Célestine en a marre (elle tremble, 😤) et renvoie Patrick dans sa balle : « Il ne s'arrête plus : « Patrick ! Kapouchouchka ! » 🥬 », puis « CÉLESTINE renvoie Patrick dans sa balle… mais « Kapouchouchka » reste coincé dans sa tête. 💥 ». Environ 10 secondes en tout. Toujours la première attaque de Valentin.
 - L'ancienne mise en scène (Valentin sur le canapé avec le téléphone) est retirée, avec ses styles et ses textes.

@@ -356,97 +356,93 @@ function vbPic(kind) {
     setTimeout(end, kind == 'gene' ? 5600 : 4200);
   });
 }
-// attaque PATRICK de Valentin, dans l'arène (le combat ne s'arrête pas, la musique est juste baissée) :
-// Valentin lance sa balle (rose et or, un cœur au milieu), elle s'ouvre sur un flash et Patrick apparaît sur une
-// petite plateforme à côté de lui (la vraie vidéo, sans le son, en boucle). Puis Valentin répète « PATRICK ! » et
-// « KAPOUCHOUCHKA ! » de plus en plus vite : bulles au-dessus de lui, et c'est la vraie voix du petit garçon de la
-// vidéo qui sort (morceaux VBPASEG du son de la vidéo). Célestine en a marre (elle tremble, 😤) et renvoie Patrick
-// dans sa balle. Si l'appareil refuse le son, les bulles s'affichent quand même.
-const VBPASEG = { p1: [0.36, 1.06], p2: [5.42, 6.16], k: [8.7, 9.92] };
+// attaque PATRICK de Valentin, « le disque rayé », dans l'arène (le combat ne s'arrête pas, la musique est juste
+// baissée) : l'autocollant de Patrick (image découpée, pas la vidéo) se colle à côté de Valentin et mâche ; Valentin
+// sautille et répète « PATRICK ! » / « KAPOUCHOUCHKA ! » avec sa vraie voix (VBPH.patrickVoix : 10 « Patrick » et
+// 6 « Kapouchouchka » tous différents, placés aux secondes VBPAV), de plus en plus vite ; chaque mot fait une bulle
+// qui reste, jusqu'à remplir l'écran ; Célestine se bouche les oreilles 🙉 ; elle lui lance une chaussette dans la
+// bouche 🧦 : silence d'un coup, toutes les bulles éclatent. Si l'appareil refuse le son, les bulles s'affichent quand même.
+const VBPAV = {
+  p: [[0, 0.68], [0.93, 1.61], [4.62, 5.32], [5.57, 6.29], [7.87, 8.57], [8.82, 9.54], [9.79, 10.43], [13.32, 13.98], [14.23, 14.95], [15.2, 15.86]],
+  k: [[1.86, 3.02], [3.27, 4.37], [6.54, 7.62], [10.68, 11.78], [12.03, 13.07], [16.11, 17.09]]
+};
 function vbPatrick(mu) {
   return new Promise(async res => {
     const ar = document.querySelector('#vbo .vb-ar');
     if (!ar) return res();
     const SE = ar.querySelector('#vbSE'),
       SC = ar.querySelector('#vbSC'),
-      o = document.createElement('div');
-    o.className = 'vbpa';
-    o.innerHTML = `<div class="vbpa-ball"><i></i><b>♥</b></div><div class="vbpa-flash"></div><div class="vbpa-pat"><div class="vbpa-pl"></div><div class="vbpa-cad"><video src="${VBPH.patrick}" poster="${VBPH.patrickImg}" muted loop playsinline webkit-playsinline preload="auto"></video></div><span>PATRICK</span></div><div class="vbpa-bul"></div><div class="vbpa-marre">😤</div>`;
-    ar.appendChild(o);
-    const V = o.querySelector('video'),
-      B = o.querySelector('.vbpa-bul'),
-      A = new Audio(VBPH.patrick),
+      o = document.createElement('div'),
       wait = ms => new Promise(r => setTimeout(r, ms));
-    A.preload = 'auto';
-    let son = 1;
-    const voix = async (k, i) => {
-      const [a, b] = VBPASEG[k],
-        r = Math.min(1.5, 1 + i * 0.07);
+    o.className = 'vbpa';
+    o.innerHTML = `<img class="vbpa-stk" src="${VBPH.patrickSticker}" alt=""><div class="vbpa-bulles"></div><span class="vbpa-ore">🙉</span><span class="vbpa-chau">🧦</span>`;
+    ar.appendChild(o);
+    const BU = o.querySelector('.vbpa-bulles'),
+      // trois lecteurs à tour de rôle : quand ça va vite, les mots se chevauchent (le disque rayé)
+      AU = [0, 1, 2].map(() => {
+        const a = new Audio(VBPH.patrickVoix);
+        a.preload = 'auto';
+        return a;
+      });
+    let son = 1,
+      na = 0;
+    const dit = async (k, n, r) => {
+      const [a, b] = VBPAV[k][n % VBPAV[k].length],
+        A = AU[na++ % AU.length];
       if (son)
         try {
           A.playbackRate = r;
           A.currentTime = a;
-          await A.play();
+          const p = A.play();
+          if (p && p.catch) p.catch(() => (son = 0));
+          setTimeout(() => A.pause(), ((b - a) / r) * 1000);
         } catch (_) {
           son = 0;
         }
-      await wait(((b - a) / r) * 1000);
-      try {
-        A.pause();
-      } catch (_) {}
+      return ((b - a) / r) * 1000;
     };
-    // 1 — la balle part de Valentin et s'ouvre sur sa plateforme
     try {
       mu.setVol(0.15, 300);
     } catch (_) {}
-    o.classList.add('lance');
-    try {
-      bkT(500, 0.35, 'sine', 0.04, 1200);
-    } catch (_) {}
-    await wait(650);
-    o.classList.add('ouvre');
-    try {
-      bkT(1400, 0.25, 'triangle', 0.06, 2400);
-    } catch (_) {}
-    V.play().catch(() => {});
-    await wait(800);
-    // 2 — Valentin répète, de plus en plus vite
-    const SEQ = [
-      ['p1', 'PATRICK !'],
-      ['p2', 'PATRICK !'],
-      ['k', 'KAPOUCHOUCHKA !'],
-      ['p1', 'Patrick… 🥰'],
-      ['k', 'KAPOUCHOUCHKA !'],
-      ['p2', 'PATRIIICK !'],
-      ['k', 'KAPOUCHOUCHKAAA ! 🥬']
-    ];
+    o.classList.add('on');
+    await wait(450);
+    // les mots, de plus en plus vite ; chaque mot laisse sa bulle
+    const SEQ = 'ppkpkppkpkpkpk',
+      np = { p: 0, k: 0 };
     for (let i = 0; i < SEQ.length; i++) {
-      B.textContent = SEQ[i][1];
-      B.classList.remove('on');
-      void B.offsetWidth;
-      B.classList.add('on');
+      const k = SEQ[i],
+        r = Math.min(1.35, 1 + i * 0.03),
+        d = await dit(k, np[k]++, r),
+        b = document.createElement('b');
+      b.className = 'vbpa-b' + (k == 'k' ? ' k' : '');
+      b.textContent = k == 'k' ? ['KAPOUCHOUCHKA !', 'KAPOUCHOUCHKAAA !', 'Kapouchouchka 🥬'][i % 3] : ['PATRICK !', 'Patrick !', 'PATRIIICK !'][i % 3];
+      b.style.left = 4 + Math.random() * (k == 'k' ? 26 : 50) + '%'; // les longs « Kapouchouchka » plus à gauche, pour ne pas sortir de l'écran
+      b.style.top = 4 + Math.random() * 62 + '%';
+      b.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(0) + 'deg');
+      b.style.setProperty('--s', (0.8 + i * 0.05).toFixed(2));
+      BU.appendChild(b);
       SE.classList.remove('vbpa-dit');
       void SE.offsetWidth;
       SE.classList.add('vbpa-dit');
-      await voix(SEQ[i][0], i);
-      await wait(Math.max(60, 260 - i * 35));
+      if (i == 4) SC.classList.add('vbpa-agace'), o.classList.add('ore');
+      // au début on attend la fin du mot, puis les mots se marchent dessus
+      await wait(Math.max(130, d * Math.max(0.35, 1.05 - i * 0.08)));
     }
-    B.classList.remove('on');
-    // 3 — Célestine en a marre… et renvoie Patrick dans sa balle
-    SC.classList.add('vbpa-agace');
-    o.classList.add('marre');
-    await wait(1100);
-    o.classList.add('rentre');
+    // la chaussette : silence d'un coup, toutes les bulles éclatent
+    o.classList.add('chau');
+    await wait(420);
+    AU.forEach(a => {
+      try {
+        a.pause();
+      } catch (_) {}
+    });
+    o.classList.add('fin');
     try {
-      bkT(1200, 0.3, 'sine', 0.05, 400);
+      bkT(900, 0.08, 'square', 0.05, 300);
     } catch (_) {}
     await wait(700);
     SC.classList.remove('vbpa-agace');
     SE.classList.remove('vbpa-dit');
-    try {
-      V.pause();
-      A.pause();
-    } catch (_) {}
     o.remove();
     try {
       mu.setVol(0.75, 700);
@@ -855,8 +851,8 @@ function vBoss(test, sp, so) {
     {
       k: 'patrick',
       pr: 1,
-      l: ['VALENTIN lance sa balle… PATRICK, je te choisis ! 🐇'],
-      apres: ['Il ne s’arrête plus : « Patrick ! Kapouchouchka ! » 🥬', 'CÉLESTINE renvoie Patrick dans sa balle… mais « Kapouchouchka » reste coincé dans sa tête. 💥'],
+      l: ['VALENTIN fait son disque rayé… 🐇'],
+      apres: ['« Patrick ! Kapouchouchka ! »… ça ne s’arrête JAMAIS. 🥬', 'CÉLESTINE lui colle une chaussette dans la bouche 🧦… mais « Kapouchouchka » reste coincé dans sa tête. 💥'],
       d: [12, 15]
     },
     {

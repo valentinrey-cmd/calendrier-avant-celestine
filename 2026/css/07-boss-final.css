@@ -2659,231 +2659,113 @@ body.fini h1 {
   font-weight: 400;
   opacity: 0.7;
 }
-/* attaque PATRICK de Valentin (vbPatrick dans js/boss/boss-final.js), dans l'arène : la balle, Patrick sur sa
-   plateforme, les bulles de Valentin, Célestine qui en a marre */
+/* attaque PATRICK de Valentin, « le disque rayé » (vbPatrick dans js/boss/boss-final.js), dans l'arène :
+   l'autocollant de Patrick, les bulles qui s'empilent, Célestine qui se bouche les oreilles, la chaussette */
 .vbpa {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
 }
-.vbpa-ball {
+.vbpa-stk {
   position: absolute;
-  right: 22%;
-  top: 22%;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #ff6aa8 0 47%, #3a1a2a 47% 53%, #fff6dc 53%);
-  box-shadow:
-    inset 0 -3px 0 #0002,
-    0 4px 10px #0006;
+  left: 30%;
+  top: 14%;
+  width: 20%;
+  filter: drop-shadow(0 4px 6px #0007);
   opacity: 0;
+  transform: rotate(-10deg) scale(0.2);
 }
-.vbpa-ball i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: #ffd86a;
-  box-shadow: 0 0 0 2px #3a1a2a;
-}
-.vbpa-ball b {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  margin-top: -6px;
-  font-size: 8px;
-  line-height: 12px;
-  text-align: center;
-  color: #c8285a;
-}
-.vbpa.lance .vbpa-ball {
-  animation: vbpaLance 0.65s cubic-bezier(0.3, 0.6, 0.5, 1) forwards;
-}
-@keyframes vbpaLance {
-  0% {
-    opacity: 1;
-    transform: translate(40px, 10px) rotate(0) scale(0.6);
-  }
-  55% {
-    transform: translate(-60px, -50px) rotate(-360deg) scale(1);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-110px, 20px) rotate(-640deg) scale(1);
-  }
-}
-.vbpa.ouvre .vbpa-ball {
-  animation: none;
-  opacity: 0;
-}
-.vbpa.rentre .vbpa-ball {
-  animation: vbpaRentre 0.6s ease-in forwards;
-}
-@keyframes vbpaRentre {
-  0% {
-    opacity: 1;
-    transform: translate(-110px, 20px) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(40px, 10px) scale(0.4) rotate(360deg);
-  }
-}
-.vbpa-flash {
-  position: absolute;
-  left: 24%;
-  top: 12%;
-  width: 34%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff, #ffe08a99 40%, transparent 70%);
-  opacity: 0;
-}
-.vbpa.ouvre .vbpa-flash,
-.vbpa.rentre .vbpa-flash {
-  animation: vbpaFlash 0.6s ease-out;
-}
-@keyframes vbpaFlash {
-  0% {
-    opacity: 1;
-    transform: scale(0.2);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-.vbpa-pat {
-  position: absolute;
-  left: 14%;
-  top: 12%;
-  width: 36%;
-  height: 36%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  opacity: 0;
-  transform: scale(0.2);
-  transform-origin: 50% 90%;
-}
-.vbpa.ouvre .vbpa-pat {
+.vbpa.on .vbpa-stk {
   opacity: 1;
-  transform: none;
+  transform: rotate(-10deg);
   transition:
-    transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+    transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1),
     opacity 0.2s;
+  animation: vbpaMache 0.32s ease-in-out 0.4s infinite alternate;
 }
-.vbpa.rentre .vbpa-pat {
-  opacity: 0 !important;
-  transform: scale(0.1) !important;
+@keyframes vbpaMache {
+  to {
+    transform: rotate(-7deg) scale(1.04, 0.97) translateY(2px);
+  }
+}
+.vbpa.fin .vbpa-stk {
+  opacity: 0;
+  transform: rotate(-30deg) scale(0.3) !important;
+  animation: none !important;
   transition:
     transform 0.4s ease-in,
     opacity 0.4s;
 }
-.vbpa-pl {
+.vbpa-bulles {
   position: absolute;
-  bottom: -4%;
-  left: 50%;
-  width: 120%;
-  height: 18%;
-  border-radius: 50%;
-  background: #7cc46a;
-  box-shadow: inset 0 -5px 0 #5aa04a;
-  transform: translateX(-50%);
+  inset: 0;
 }
-.vbpa-cad {
-  position: relative;
-  width: 92%;
-  flex: 1;
-  margin-bottom: 4%;
-  overflow: hidden;
-  border-radius: 40% 40% 16% 16%;
-  border: 3px solid #fff6dc;
-  box-shadow: 0 6px 14px #0006;
-  background: #000;
-}
-.vbpa-cad video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 30% 40%;
-}
-.vbpa-pat span {
+.vbpa-b {
   position: absolute;
-  top: -14px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font: 800 0.65rem system-ui;
-  letter-spacing: 0.08em;
-  color: #3a2a3a;
-  background: #fffdf6;
-  box-shadow: 0 0 0 2px #3a2a3a;
-}
-.vbpa-bul {
-  position: absolute;
-  right: 6%;
-  top: 50%;
-  max-width: 88%;
-  white-space: nowrap;
-  padding: 6px 12px;
+  padding: 4px 10px;
   border-radius: 14px;
-  font: 900 1rem system-ui;
+  font: 900 0.95rem system-ui;
+  white-space: nowrap;
   color: #3a2a3a;
   background: #fff;
   box-shadow:
     0 0 0 3px #3a2a3a,
-    0 6px 14px #0005;
-  opacity: 0;
+    0 5px 12px #0005;
+  transform: rotate(var(--r)) scale(var(--s));
+  animation: vbpaPop 0.28s cubic-bezier(0.3, 1.9, 0.5, 1) backwards;
 }
-.vbpa-bul::after {
-  content: '';
-  position: absolute;
-  right: 24%;
-  bottom: 100%;
-  border: 9px solid transparent;
-  border-bottom-color: #3a2a3a;
+.vbpa-b.k {
+  color: #fff;
+  background: #e0285a;
+  box-shadow:
+    0 0 0 3px #7a1030,
+    0 5px 12px #0005;
 }
-.vbpa-bul.on {
-  animation: vbpaBul 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) both;
-}
-@keyframes vbpaBul {
+@keyframes vbpaPop {
   from {
     opacity: 0;
-    transform: scale(0.4) rotate(-8deg);
+    transform: rotate(var(--r)) scale(0.2);
   }
-  to {
+}
+.vbpa.fin .vbpa-b {
+  animation: vbpaEclate 0.35s ease-out forwards;
+}
+@keyframes vbpaEclate {
+  60% {
     opacity: 1;
-    transform: none;
+    transform: rotate(var(--r)) scale(calc(var(--s) * 1.25));
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--r)) scale(calc(var(--s) * 1.5));
   }
 }
 .vb-spr.vbpa-dit img {
-  animation: vbpaDit 0.3s ease-out !important;
+  animation: vbpaDit 0.25s ease-out !important;
 }
 @keyframes vbpaDit {
   40% {
     transform: translateY(-10px) scale(1.06);
   }
 }
-.vbpa-marre {
+.vbpa-ore {
   position: absolute;
-  left: 18%;
-  bottom: 44%;
-  font-size: 2.4rem;
+  left: 16%;
+  bottom: 40%;
+  font-size: 2.6rem;
   opacity: 0;
 }
-.vbpa.marre .vbpa-marre {
-  animation: vbpaBul 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+.vbpa.ore .vbpa-ore {
+  opacity: 1;
+  animation: vbpaPop 0.3s cubic-bezier(0.3, 1.9, 0.5, 1) backwards;
+}
+.vbpa.fin .vbpa-ore {
+  opacity: 0;
+  transition: opacity 0.3s;
 }
 .vb-spr.vbpa-agace img {
-  animation: vbpaAgace 0.12s linear 8 !important;
+  animation: vbpaAgace 0.12s linear infinite !important;
 }
 @keyframes vbpaAgace {
   25% {
@@ -2892,4 +2774,30 @@ body.fini h1 {
   75% {
     transform: scaleX(-1) translateX(4px) rotate(3deg);
   }
+}
+/* la chaussette part de Célestine (en bas à gauche) jusqu'à la bouche de Valentin (en haut à droite) */
+.vbpa-chau {
+  position: absolute;
+  left: 22%;
+  bottom: 30%;
+  font-size: 2.4rem;
+  opacity: 0;
+}
+.vbpa.chau .vbpa-chau {
+  animation: vbpaChau 0.42s cubic-bezier(0.3, 0.4, 0.5, 1) forwards;
+}
+@keyframes vbpaChau {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(46vw, -26vh) rotate(540deg) scale(1.2);
+  }
+}
+.vbpa.fin .vbpa-chau {
+  opacity: 1;
+  animation: none;
+  transform: translate(46vw, -26vh) rotate(20deg) scale(1.3);
 }
