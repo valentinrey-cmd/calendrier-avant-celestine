@@ -471,8 +471,10 @@ const YTM = (() => {
       }
     } catch (_) {}
   };
+  let finCb = null; // musique discrète (jeu des guirlandes) : appelée à la fin de la chanson
   au.onended = () => {
     if (mode == 'list') next(1, 1);
+    else if (finCb) finCb();
   };
   let G = null,
     KZ = null, // [sans kazoo, avec kazoo] : les deux chemins du son, l'un ouvert, l'autre fermé (dé du destin)
@@ -573,6 +575,7 @@ const YTM = (() => {
     }
     const was = mode;
     mode = '';
+    finCb = null;
     if (was == 'list') {
       try {
         plMark();
@@ -1040,6 +1043,21 @@ const YTM = (() => {
       ui(sg, 0, k);
       go(URLS[k], 0.85, 1);
       return true;
+    },
+    // musique discrète, sans le lecteur à l'écran (jeu des guirlandes, qui a ses propres boutons) :
+    // fin = appelée quand la chanson se termine (sinon elle tourne en boucle)
+    discret(k, fin) {
+      k = String(k);
+      if (S.music === false || !has(k)) return false;
+      if (mode) stop();
+      mode = 'game';
+      key = k;
+      go(URLS[k], 0.8, !fin);
+      finCb = fin || null;
+      return true;
+    },
+    get paused() {
+      return !mode || au.paused;
     },
     duck(f) {
       DK = f;

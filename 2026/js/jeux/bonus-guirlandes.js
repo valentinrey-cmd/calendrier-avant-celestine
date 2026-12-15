@@ -11,11 +11,11 @@
    préparé une fois par niveau (gFond(), dessins d dans GUIRN, gSapin pour les sapins), les ampoules, leurs halos et la
    prise sont de petites images préparées une fois (gSprites()). Une case = des bits de connexion (1 haut, 2 droite,
    4 bas, 8 gauche). Le menu montre chaque décoration avec ses vrais câbles (gApercu, images en cache GAPC).
-   Musique : la place b32 du fichier mystère, sinon « Last Nite » retrouvée par son nom (GUIRMUS, gMusKey), sinon une autre chanson, jouée par YTM.boss() si
-   elle est sur l'appareil ; rien n'est ajouté au site.
+   Musique : choisie dans sa playlist, jouée en discret par YTM.discret() (sans le lecteur à l'écran), voir plus bas
+   « la musique du jeu » ; rien n'est ajouté au site.
    12 niveaux fixes : chacun est un arbre de câbles tiré avec une graine fixe (guirFab), puis chaque pièce est tournée au
    hasard. */
-// la chanson jouée pendant le jeu : « Last Nite », cherchée par son nom dans le fichier mystère (gMusKey)
+// « Last Nite », cherchée par son nom : la première chanson jouée au tout premier lancement (gLastNite)
 const GUIRMUS = /last ?nite|last ?night/;
 // couleurs des ampoules : [verre allumé, cœur clair, verre éteint]
 const GCOL = [
@@ -641,8 +641,7 @@ function guirFab(n) {
   return { M, R, ok, sol, src, rot };
 }
 let GJ = null, // la partie en cours
-  GTEST = null, // le mode test du menu triche : ses niveaux réussis, gardés seulement le temps du test
-  GMUS = 0; // la musique du jeu est lancée
+  GTEST = null; // le mode test du menu triche : ses niveaux réussis, gardés seulement le temps du test
 const gNiv = () => (GTEST ? GTEST.niv : (S.guirl && S.guirl.niv) || {});
 // l'avancement de chaque sapin (les tours de chaque morceau), gardé pour le retrouver tel quel en revenant
 function gTours() {
@@ -1206,11 +1205,13 @@ function guirMenu(test) {
   // les niveaux ont changé (des décorations différentes, plus que des sapins) : l'ancien avancement repart de zéro
   if (S.guirl && S.guirl.v != 2) ((S.guirl.niv = {}), (S.guirl.rc = {}), (S.guirl.v = 2), save());
   gStop();
+  // tout premier lancement : on lui propose de choisir sa musique (le panneau s'ouvre tout seul)
+  const premier = !gMusChoix().m && gChansons().length > 0;
   gMusique();
   const fait = gNiv(),
     nb = Object.keys(fait).length;
   guirCadre(
-    `<p class="gl-int">Chaque décoration attend sa guirlande. Tourne les morceaux de câble pour brancher toutes les ampoules sur la prise, et elle s'illumine. Pour le plaisir, à ton rythme ✨</p><div class="gl-prog"><i style="width:${(nb / GUIRN.length) * 100}%"></i><span>${nb} / ${GUIRN.length} décorations illuminées</span></div><div class="gl-niv">${GUIRN.map(
+    `<p class="gl-int">Chaque décoration attend sa guirlande. Tourne les morceaux de câble pour brancher toutes les ampoules sur la prise, et elle s'illumine. Pour le plaisir, à ton rythme ✨</p>${gMusCarte()}<div class="gl-prog"><i style="width:${(nb / GUIRN.length) * 100}%"></i><span>${nb} / ${GUIRN.length} décorations illuminées</span></div><div class="gl-niv">${GUIRN.map(
       (x, n) => {
         const F = guirFab(n),
           amp = F.sol.filter((m, i) => F.ok[i] && gBits(m) == 1 && i != F.src).length;
@@ -1221,22 +1222,172 @@ function guirMenu(test) {
       },
     ).join('')}</div>`,
   );
+  if (premier) setTimeout(() => gMusPanneau(1), 350);
 }
-// la musique du jeu : la place « Les guirlandes de Noël » (b32, importée dans 🎵 du mode admin), sinon « Last Nite »
-// retrouvée par son nom de fichier, sinon une autre chanson du fichier mystère (pour qu'il y ait toujours de la musique)
-function gMusKey() {
-  if (YTM.has('b32')) return 'b32';
-  const K = Object.keys(SONGS);
-  for (const k of K) if (YTM.has(k) && GUIRMUS.test(nrm(YTM.name(k)))) return k;
-  const J = K.filter((k) => /^\d+$/.test(k) && YTM.has(k));
-  return J.length ? J[Math.floor(Math.random() * J.length)] : '';
+/* ---------- la musique du jeu : discrète, sans le lecteur à l'écran ----------
+   Elle choisit dans sa playlist (les chansons débloquées et présentes sur l'appareil) : un petit bouton 🎵 en haut à
+   gauche (avec un égaliseur qui danse quand ça joue) ouvre un panneau en bas de l'écran ; la carte « Ta musique » du
+   menu fait pareil. Trois façons d'écouter (GMUS.m) : 'mix' = toute la playlist mélangée, chanson après chanson
+   (par défaut, en commençant par « Last Nite ») ; 'un' = une seule chanson en boucle ; 'off' = sans musique.
+   Le choix est gardé dans S.guirl.mus (en test : GTEST.mus). Au tout premier lancement, le panneau s'ouvre tout seul. */
+const GMUS = { on: 0, k: '', file: [] }; // on = lancée par le jeu ; k = chanson en cours ; file = l'ordre mélangé à venir
+// les chansons qu'elle peut choisir : sa playlist débloquée, seulement celles présentes sur l'appareil (+ b32 si importée)
+function gChansons() {
+  const u = unl(),
+    L = (CONTENU.playlist || []).filter(x => x.jour && x.jour <= u && YTM.has(x.jour)).map(x => {
+      const s = songOf(x.jour, { t: x.titre, a: x.artiste });
+      return { k: String(x.jour), t: s.t, a: s.a };
+    });
+  if (YTM.has('b32')) L.unshift({ k: 'b32', ...songOf('b32', { t: 'Ma musique des guirlandes', a: '' }) });
+  return L;
 }
+const gMusChoix = () => (GTEST ? (GTEST.mus = GTEST.mus || {}) : (S.guirl.mus = S.guirl.mus || {}));
+// « Last Nite » d'abord, si elle est là (b32 en priorité, sinon retrouvée par son nom de fichier)
+function gLastNite(L) {
+  const x = L.find(x => x.k == 'b32') || L.find(x => GUIRMUS.test(nrm(x.t + ' ' + YTM.name(x.k))));
+  return x ? x.k : '';
+}
+// lancer une chanson précise (k), ou la suivante de la file mélangée
+function gJoue(k) {
+  const C = gMusChoix(),
+    L = gChansons();
+  if (C.m == 'off' || !L.length || S.music === false) return gMusStop();
+  if (!k) {
+    if (C.m == 'un' && C.k && L.some(x => x.k == C.k)) k = C.k;
+    else {
+      if (!GMUS.file.length) GMUS.file = shuffle(L.map(x => x.k).filter(x => x != GMUS.k));
+      k = GMUS.file.shift() || L[0].k;
+    }
+  }
+  GMUS.file = GMUS.file.filter(x => x != k);
+  const ok = YTM.discret(k, C.m == 'un' ? null : () => gJoue());
+  GMUS.on = ok ? 1 : 0;
+  GMUS.k = ok ? k : '';
+  if (ok) gMusBulle(L.find(x => x.k == k));
+  gMusMaj();
+}
+// au lancement du jeu : la musique choisie démarre (la toute première fois, « Last Nite » puis toute la playlist)
 function gMusique() {
-  if (GMUS) return;
-  try {
-    const k = gMusKey();
-    GMUS = k && YTM.boss(k) ? 1 : 0;
-  } catch (_) {}
+  if (GMUS.on && !YTM.paused) return;
+  const C = gMusChoix(),
+    L = gChansons();
+  if (!C.m) {
+    C.m = 'mix';
+    if (!GTEST) save();
+    const ln = gLastNite(L);
+    if (ln) return gJoue(ln);
+  }
+  if (GMUS.on && YTM.gday == GMUS.k) return;
+  gJoue(C.m == 'un' ? C.k : '');
+}
+function gMusStop() {
+  if (GMUS.on)
+    try {
+      YTM.stopGame();
+    } catch (_) {}
+  GMUS.on = 0;
+  GMUS.k = '';
+  gMusMaj();
+}
+// le petit bouton 🎵 du haut : un égaliseur qui danse quand ça joue, barré sans musique
+function gMusBouton() {
+  return `<button class="gl-mu" id="glmu" onclick="gMusPanneau()" aria-label="Choisir la musique"><span class="gl-eq"><i></i><i></i><i></i></span><b>🎵</b></button>`;
+}
+function gMusMaj() {
+  const b = document.getElementById('glmu'),
+    joue = GMUS.on && !YTM.paused;
+  if (b) b.classList.toggle('joue', !!joue), b.classList.toggle('off', gMusChoix().m == 'off' || !GMUS.on);
+  const c = document.getElementById('glmc');
+  if (c) c.innerHTML = gMusCarteIn();
+  const p = document.getElementById('glmp');
+  if (p) p.querySelector('.gl-mp-in').innerHTML = gMusPanneauIn();
+}
+// la carte « Ta musique » en haut du menu
+function gMusCarteIn() {
+  const L = gChansons(),
+    C = gMusChoix(),
+    x = L.find(x => x.k == GMUS.k);
+  if (!L.length) return `<span class="gl-mc-ic">🎵</span><span class="gl-mc-t"><b>Pas de musique sur cet appareil</b><small>Le fichier mystère n'y est pas encore</small></span>`;
+  const ligne = C.m == 'off' ? ['Sans musique', 'Touche pour en choisir une'] : x ? [x.t, (x.a ? x.a + ' · ' : '') + (C.m == 'un' ? 'en boucle' : 'puis toute ta playlist')] : ['Ta playlist', 'Touche pour choisir'];
+  return `<span class="gl-mc-ic${GMUS.on && !YTM.paused ? ' joue' : ''}"><span class="gl-eq"><i></i><i></i><i></i></span></span><span class="gl-mc-t"><b>${esc(ligne[0])}</b><small>${esc(ligne[1])}</small></span><span class="gl-mc-ch">Changer</span>`;
+}
+function gMusCarte() {
+  return `<button class="gl-mc" id="glmc" onclick="gMusPanneau()">${gMusCarteIn()}</button>`;
+}
+// le panneau du bas : lecture / pause / suivante, la façon d'écouter, et la liste des chansons
+function gMusPanneauIn() {
+  const L = gChansons(),
+    C = gMusChoix(),
+    joue = GMUS.on && !YTM.paused,
+    x = L.find(x => x.k == GMUS.k);
+  if (!L.length) return `<p class="gl-mp-vide">Les chansons arrivent avec le fichier mystère : dès qu'il est sur cet appareil, ta playlist apparaît ici 🎶</p>`;
+  return `<div class="gl-mp-cour">${
+    x && C.m != 'off'
+      ? `<span class="gl-mc-ic${joue ? ' joue' : ''}"><span class="gl-eq"><i></i><i></i><i></i></span></span><span class="gl-mc-t"><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span><button class="gl-mp-b" onclick="gMusPause()" aria-label="${joue ? 'Pause' : 'Lecture'}">${joue ? '⏸' : '▶'}</button>${C.m != 'un' ? `<button class="gl-mp-b" onclick="gJoue()" aria-label="Chanson suivante">⏭</button>` : ''}`
+      : `<span class="gl-mc-t"><b>${C.m == 'off' ? 'Sans musique' : 'Rien ne joue'}</b><small>Choisis une chanson ci-dessous</small></span>`
+  }</div><div class="gl-mp-modes">${[
+    ['mix', '🔀', 'Toute ma playlist'],
+    ['un', '🔂', 'Une seule en boucle'],
+    ['off', '🔇', 'Sans musique']
+  ]
+    .map(([m, e, t]) => `<button class="${C.m == m ? 'on' : ''}" onclick="gMusMode('${m}')">${e}<small>${t}</small></button>`)
+    .join('')}</div><div class="gl-mp-l">${L.map(
+    y => `<button class="${y.k == GMUS.k && C.m != 'off' ? 'on' : ''}" onclick="gMusPrend('${y.k}')"><span class="gl-mp-n">${y.k == GMUS.k && joue ? '<span class="gl-eq"><i></i><i></i><i></i></span>' : y.k == 'b32' ? '✨' : '♪'}</span><span class="gl-mc-t"><b>${esc(y.t)}</b><small>${esc(y.a || '')}</small></span></button>`
+  ).join('')}</div>`;
+}
+function gMusPanneau(premier) {
+  const o = document.getElementById('guir');
+  if (!o || document.getElementById('glmp')) return;
+  const p = document.createElement('div');
+  p.id = 'glmp';
+  p.innerHTML = `<div class="gl-mp-fd" onclick="gMusFerme()"></div><div class="gl-mp-pn"><div class="gl-mp-hd"><b>${premier ? 'Choisis ta musique 🎶' : 'Ta musique'}</b><button class="gl-x" onclick="gMusFerme()" aria-label="Fermer">✕</button></div>${
+    premier ? '<p class="gl-mp-int">Le jeu est long : écoute toute ta playlist, ou ta chanson préférée. Tu pourras changer quand tu veux avec 🎵, en haut à gauche.</p>' : ''
+  }<div class="gl-mp-in">${gMusPanneauIn()}</div>${premier ? '<button class="gl-mp-go" onclick="gMusFerme()">C’est parti ✨</button>' : ''}</div>`;
+  o.appendChild(p);
+  requestAnimationFrame(() => p.classList.add('ouvert'));
+}
+function gMusFerme() {
+  const p = document.getElementById('glmp');
+  if (!p) return;
+  p.classList.remove('ouvert');
+  setTimeout(() => p.remove(), 260);
+}
+function gMusMode(m) {
+  const C = gMusChoix();
+  C.m = m;
+  if (m == 'un') C.k = GMUS.k || C.k || (gChansons()[0] || {}).k;
+  if (!GTEST) save();
+  if (m == 'off') gMusStop();
+  else if (m == 'un') gJoue(C.k);
+  else if (!GMUS.on) gJoue();
+  else gJoue(GMUS.k); // la même chanson continue… mais enchaînera ensuite
+  gMusMaj();
+}
+function gMusPrend(k) {
+  const C = gMusChoix();
+  if (C.m == 'off') C.m = 'mix';
+  if (C.m == 'un') C.k = k;
+  if (!GTEST) save();
+  if (k == GMUS.k && GMUS.on) return gMusPause();
+  gJoue(k);
+}
+function gMusPause() {
+  if (!GMUS.on) return gJoue();
+  if (YTM.paused) YTM.unhold();
+  else YTM.hold();
+  setTimeout(gMusMaj, 60);
+}
+// une petite bulle « ♪ titre » quand une chanson commence : elle ne prend aucun toucher et s'efface seule
+function gMusBulle(x) {
+  const o = document.getElementById('guir');
+  if (!o || !x) return;
+  let b = document.getElementById('glmb');
+  if (b) b.remove();
+  b = document.createElement('div');
+  b.id = 'glmb';
+  b.innerHTML = `♪ <b>${esc(x.t)}</b>${x.a ? ` · ${esc(x.a)}` : ''}`;
+  o.appendChild(b);
+  setTimeout(() => b.remove(), 3200);
 }
 // la fenêtre plein écran (une seule) : un salon la nuit, des lumières floues, la neige qui tombe derrière
 function guirCadre(h, sous) {
@@ -1251,7 +1402,15 @@ function guirCadre(h, sous) {
     document.body.appendChild(o);
   }
   o.querySelector('.gl-in').innerHTML =
-    `<div class="gl-hd"><div class="gl-tt"><b>Les guirlandes de Noël</b>${sous ? `<small>${sous}</small>` : ''}${GTEST ? '<small class="gl-test">🧪 Mode test · rien n’est enregistré</small>' : ''}</div><button class="gl-x" onclick="${sous ? 'guirMenu()' : 'guirFerme()'}" aria-label="${sous ? 'Toutes les décorations' : 'Fermer'}">${sous ? '☰' : '✕'}</button></div><div class="gl-bd">${h}</div>`;
+    `<div class="gl-hd">${gMusBouton()}<div class="gl-tt"><b>Les guirlandes de Noël</b>${sous ? `<small>${sous}</small>` : ''}${GTEST ? '<small class="gl-test">🧪 Mode test · rien n’est enregistré</small>' : ''}</div><button class="gl-x" onclick="${sous ? 'guirMenu()' : 'guirFerme()'}" aria-label="${sous ? 'Toutes les décorations' : 'Fermer'}">${sous ? '☰' : '✕'}</button></div><div class="gl-bd">${h}</div>`;
+  gMusMaj();
+  // l'égaliseur suit la musique (pause de l'appareil, fin de chanson…), sans rien redessiner d'autre
+  if (!o._mt)
+    o._mt = setInterval(() => {
+      if (!document.getElementById('guir')) return;
+      const j = GMUS.on && !YTM.paused;
+      document.querySelectorAll('#guir .gl-mc-ic, #glmu').forEach(e => e.classList.toggle('joue', !!j));
+    }, 700);
 }
 function gStop() {
   if (GJ && GJ.raf) cancelAnimationFrame(GJ.raf);
@@ -1260,13 +1419,9 @@ function gStop() {
 function guirFerme() {
   gStop();
   const o = document.getElementById('guir');
-  if (o) o.remove();
+  if (o) clearInterval(o._mt), o.remove();
   GTEST = null;
-  if (GMUS)
-    try {
-      YTM.stopGame();
-    } catch (_) {}
-  GMUS = 0;
+  gMusStop();
   try {
     render();
   } catch (_) {}

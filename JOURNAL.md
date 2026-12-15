@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : elle choisit sa musique, sans lecteur qui gêne (version 1797364765)
+- Le lecteur de musique n'apparaît plus pendant le jeu (il cachait les guirlandes et les boutons) : la musique joue en discret.
+- Petit bouton 🎵 en haut à gauche (un égaliseur danse quand ça joue, barré sans musique) et carte « Ta musique » en haut du menu : ils ouvrent un panneau en bas de l'écran avec lecture / pause, chanson suivante, 3 façons d'écouter (toute ma playlist mélangée, une seule en boucle, sans musique) et la liste de sa playlist (chansons débloquées et présentes sur l'appareil).
+- Au tout premier lancement : « Last Nite » démarre, puis toute la playlist s'enchaîne, et le panneau s'ouvre tout seul pour lui montrer qu'elle peut choisir (« C'est parti ✨ »). Son choix est gardé.
+- Quand une chanson commence, une petite bulle « ♪ titre » apparaît 3 secondes sans bloquer les touchers.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/js/musiques-jeux.js, 2026/css/02-mini-jeux.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : les décorations fermées restent une surprise (version 1797350936)
 - Dans le menu, une décoration pas encore ouverte ne montre plus ni son dessin ni son nom : juste un cadenas, « ??? » et « Surprise… ». Elle la découvre en ouvrant le niveau.
 - Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/css/02-mini-jeux.css, CLAUDE.md, 2026/index.html, 2026/version.json
