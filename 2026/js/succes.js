@@ -479,11 +479,52 @@ function achShow() {
     achShow();
   };
 }
+/* ---------- ⏱️ Temps de jeu total (affiché en haut des succès) ---------- */
+// S.tj = secondes passées sur le calendrier (appli ouverte et visible). Le compteur n'existait pas avant le 15 décembre :
+// le temps d'avant (TJAVANT ≈ 9 h 08) a été estimé une fois depuis le suivi (événements de sa vraie partie depuis le
+// 1er décembre, regroupés en séances : 15 min sans rien = fin de séance ; tests de Valentin exclus). Il n'est donné
+// qu'à sa vraie partie (pas en version de test, pas avec une date simulée, au moins une case réussie).
+const TJAVANT = 32887;
+function tjInit() {
+  if (S.tj != null) return;
+  let ok = 0;
+  try {
+    ok = !VERSION_TEST && !S.sim && Object.values(S.days || {}).some(x => x && x.done);
+  } catch (_) {}
+  S.tj = ok ? TJAVANT : 0; // pas de save() ici : la partie en ligne doit d'abord être comparée (voir nuaVerifie)
+}
+let tjDer = Date.now(),
+  tjSave = Date.now();
+function tjTic() {
+  const n = Date.now(),
+    d = n - tjDer;
+  tjDer = n;
+  try {
+    tjInit();
+    if (document.hidden || instPend() || d > 30000) return; // en veille, ou appareil endormi : on ne compte pas
+    S.tj = (+S.tj || 0) + d / 1000;
+    if (n - tjSave > 300000) (tjSave = n), save(); // gardé toutes les 5 min (et en quittant l'appli)
+  } catch (_) {}
+}
+setInterval(tjTic, 10000);
+document.addEventListener('visibilitychange', () => {
+  tjTic();
+  if (document.hidden)
+    try {
+      (tjSave = Date.now()), save();
+    } catch (_) {}
+});
+function tjTexte() {
+  tjInit();
+  const m = Math.floor((+S.tj || 0) / 60),
+    h = Math.floor(m / 60);
+  return h ? h + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
+}
 function achHTML() {
   const A = achS(),
     n = ACHS.filter(a => A[a.id]).length,
     fmt = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-  return `<h2 id="achsec">🏆 Succès <small class="muted">${n} / ${ACHS.length}</small></h2><div class="panel">${(() => {
+  return `<h2 id="achsec">🏆 Succès <small class="muted">${n} / ${ACHS.length}</small></h2><div class="panel"><p class="achtj">⏱️ Temps passé sur le calendrier : <b>${tjTexte()}</b></p>${(() => {
     const k = ACHS.filter(a => A[a.id] && !achGot(a)).length;
     return k ? `<p class="achwait">🎁 ${k} récompense${k > 1 ? 's' : ''} à collecter !</p>` : '';
   })()}<div class="bar"><i style="width:${(n / ACHS.length) * 100}%"></i></div>
