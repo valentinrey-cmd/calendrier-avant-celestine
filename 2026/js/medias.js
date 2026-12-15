@@ -44,8 +44,8 @@ const VIMG = { v: 'media/persos/valentin.webp', c: 'media/persos/celestine.webp'
 const VBPH = {
   gene: 'media/boss-final/photo-genante.jpg',
   bebe: 'media/boss-final/photo-bebe.jpg',
-  petryk: 'media/boss-final/petryk.mp4',
-  petrykImg: 'media/boss-final/petryk.jpg'
+  patrick: 'media/boss-final/patrick.mp4',
+  patrickImg: 'media/boss-final/patrick.jpg'
 };
 // vraies têtes détourées, pour les photos-indices du dossier (PH dans js/enquete/suspects-pieces.js)
 const PHTETE = {

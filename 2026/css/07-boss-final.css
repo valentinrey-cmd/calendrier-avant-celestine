@@ -2659,3 +2659,184 @@ body.fini h1 {
   font-weight: 400;
   opacity: 0.7;
 }
+/* attaque PATRICK de Valentin (vbPatrick dans js/boss/boss-final.js) : Valentin avachi dans le canapé avec son
+   téléphone, zoom dans l'écran, la vidéo du lièvre dedans */
+.vbpa {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 25%, #2a2140, #0b0914 70%);
+  animation: smIn 0.3s;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.vbpa.out {
+  animation: smOut 0.35s forwards;
+}
+.vbpa-lampe {
+  position: absolute;
+  left: -15%;
+  top: -10%;
+  width: 70%;
+  height: 55%;
+  background: radial-gradient(circle, #ffb86a26, transparent 70%);
+}
+.vbpa-perso {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(92vw, 420px, 64vh);
+  margin-left: calc(min(92vw, 420px, 64vh) / -2);
+  transform-origin: 50% 70%;
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.3, 1),
+    opacity 0.6s;
+}
+.vbpa-perso svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vbpa-lueur {
+  opacity: 0.6;
+  animation: vbpaL 0.9s ease-in-out infinite alternate;
+}
+@keyframes vbpaL {
+  to {
+    opacity: 1;
+  }
+}
+.vbpa.p1 .vbpa-perso:not(.vbpa-mains) {
+  animation: vbpaRit 0.45s ease-in-out 1s 4 alternate;
+}
+@keyframes vbpaRit {
+  to {
+    transform: translateY(-5px) rotate(0.6deg);
+  }
+}
+.vbpa.p2 .vbpa-perso {
+  opacity: 0;
+  transform: scale(1.8);
+  animation: none;
+}
+/* le téléphone : posé dans ses mains (--tx, --ty, --sc calculés à l'ouverture), puis il devient tout l'écran */
+.vbpa-tel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(300px, 72vw, 44vh);
+  aspect-ratio: 9 / 18.5;
+  padding: 10px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #3a3a44, #111116);
+  box-shadow:
+    0 20px 50px #000c,
+    inset 0 0 0 2px #55556a;
+  transform: translate(-50%, -50%);
+}
+.vbpa.pret .vbpa-tel {
+  transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(var(--sc));
+}
+.vbpa.p1 .vbpa-tel {
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.25, 1);
+}
+.vbpa.p2 .vbpa-tel {
+  transform: translate(-50%, -50%);
+}
+.vbpa-cam {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 54px;
+  height: 14px;
+  margin-left: -27px;
+  border-radius: 10px;
+  background: #000;
+}
+.vbpa-ec {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #000;
+}
+.vbpa-ec video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vbpa-son {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  display: none;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #111;
+  background: #fff;
+  transform: translateX(-50%);
+}
+.vbpa.muet .vbpa-son {
+  display: block;
+}
+.vbpa-mains {
+  pointer-events: none;
+}
+.vbpa-txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: max(24px, env(safe-area-inset-top));
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 8px #000;
+}
+.vbpa-r {
+  position: absolute;
+  font-size: 2.4rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.vbpa.p3 .vbpa-r {
+  animation: vbpaR 1.3s ease-out both;
+}
+.vbpa-r.r1 {
+  left: 14%;
+  top: 30%;
+}
+.vbpa-r.r2 {
+  right: 14%;
+  top: 36%;
+  animation-delay: 0.15s !important;
+}
+.vbpa-r.r3 {
+  left: 20%;
+  top: 58%;
+  animation-delay: 0.3s !important;
+}
+.vbpa-r.r4 {
+  right: 20%;
+  top: 62%;
+  animation-delay: 0.45s !important;
+}
+@keyframes vbpaR {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(10px);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.2) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) translateY(-40px);
+  }
+}

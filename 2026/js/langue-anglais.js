@@ -2313,7 +2313,7 @@ window.TRADUCTIONS_EN = {
   '📸 Photo gênante': '📸 Embarrassing photo',
   'CÉLESTINE poste sa pire photo dans le groupe famille !': 'CÉLESTINE posts his worst photo in the family group chat!',
   'Marie-Jo et Valérie commentent déjà ❤️❤️❤️': 'Marie-Jo and Valérie are already commenting ❤️❤️❤️',
-  'VALENTIN utilise PETRYK ! 🐇': 'VALENTIN uses PETRYK! 🐇',
+  'VALENTIN utilise PATRICK ! 🐇': 'VALENTIN uses PATRICK! 🐇',
   'Il regarde le lièvre qui mâche sa salade… pour la 847e fois. 🥬': 'He watches the hare munching its lettuce… for the 847th time. 🥬',
   'Il rit tout seul depuis dix minutes. Les nerfs de Célestine lâchent ! 💥': 'He’s been laughing on his own for ten minutes. Célestine’s nerves snap! 💥',
   '📱 Valentin regarde son téléphone…': '📱 Valentin is looking at his phone…',

@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 · Boss final : l'attaque s'appelle PATRICK, Valentin en entier (version 1797366473)
+- Le lièvre s'appelle Patrick : l'attaque devient « VALENTIN utilise PATRICK ! 🐇 » (fichiers renommés patrick.mp4 / patrick.jpg, traduction mise à jour).
+- Nouvelle mise en scène : on voit Valentin en entier (sa vraie tête sur un corps dessiné), avachi dans le canapé, le téléphone dans les deux mains qui lui éclaire le visage ; il rigole, puis on zoome dans l'écran de son téléphone et la vidéo de Patrick passe en grand. À la fin, on dézoome et il rit tout seul.
+- Corrigé : la classe utilisée pour l'attaque (.vbpk) était déjà celle des titres du menu triche, ça les cassait ; tout est maintenant en .vbpa-…, rangé dans css/07-boss-final.css.
+- Fichiers : 2026/js/boss/boss-final.js, 2026/js/medias.js, 2026/js/fichiers.js, 2026/js/langue-anglais.js, 2026/css/07-boss-final.css, 2026/css/11-menu-demarrer.css, 2026/media/boss-final/patrick.mp4, 2026/media/boss-final/patrick.jpg, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : déco gagnée à la fin + avancer dans la chanson (version 1797366278)
 - Quand les 12 décorations sont illuminées, elle gagne une décoration : « Les guirlandes lumineuses », deux festons de fil vert torsadé au-dessus du titre du calendrier, accrochés par des nœuds rouges et du houx, avec des ampoules de verre colorées qui scintillent doucement. Elle est annoncée par-dessus le jeu et s'active / se désactive dans Trésors → Mes décorations comme les autres.
 - Musique du jeu : dans le panneau 🎵, toucher le titre de la chanson ouvre une ligne du temps pour aller à n'importe quel moment (curseur + boutons −10 s, +10 s, +30 s).
