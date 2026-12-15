@@ -1058,10 +1058,10 @@ function vBoss(test, sp, so) {
         ['v', 'Pile à l’heure. Tu te souviens des quais de Trévoux ? Le bord de la Saône, nos pizzas…'],
         [
           'n',
-          'Les lumières se rallument. Il a tout recréé : une bougie, une nappe à carreaux… et des boîtes de pizza. 🍕',
+          'Les lumières se rallument : vous voilà sur les marches des quais de Trévoux, au bord de la Saône, face à la passerelle… avec des boîtes de pizza. 🍕',
           { sc: 'pizza', fx: ['both', 'boxes'] }
         ],
-        ['c', 'Des pizzas… comme à Trévoux. 🥹', { fx: 'cin' }],
+        ['c', 'Nos marches… nos pizzas… comme ce soir-là. 🥹', { fx: 'cin' }],
         ['v', 'Sauf que ce soir, le bracelet est caché sous l’une d’elles.', { fx: 'hold' }],
         ['v', 'Je mélange, tu choisis. Et je te préviens : je mélange VITE. 😏', { fx: 'shake' }]
       ]
@@ -1069,7 +1069,7 @@ function vBoss(test, sp, so) {
     4: {
       sc: 'pizza',
       l: [
-        ['n', 'Le dernier couvercle se soulève : le bracelet brille sur la nappe ! 💖', { fx: ['both', 'boxes', 'hold'] }],
+        ['n', 'Le dernier couvercle se soulève : le bracelet brille sur la marche ! 💖', { fx: ['both', 'boxes', 'hold'] }],
         ['v', 'Hop ! Pas si vite. 😇', { fx: 'halo' }],
         ['n', 'Il le glisse dans un écrin en velours… et le ferme avec un cadenas à code. 🔒', { fx: ['unhalo', 'ecrin'] }],
         ['v', 'Dernière épreuve. Le code, c’est le jour où tout a commencé entre nous.'],
@@ -1939,7 +1939,7 @@ function vBoss(test, sp, so) {
             W = r.width,
             H = r.height,
             y0 = H * 0.64,
-            need = 5; // 4 manches, puis un dernier mélange plus dur
+            need = 6; // 4 manches, un mélange de pro (4 boîtes), puis l'ultime mélange à 5 boîtes
           const V = im(VIMG.v, 'vb-pzv vv'),
             SP = el('div', 'vb-pzsay', ''),
             MSG = el('div', 'vb-pzmsg', ''),
@@ -1987,9 +1987,10 @@ function vBoss(test, sp, so) {
               setTimeout(() => done(v), v == 'ok' ? 900 : 300);
             };
             while (!stop && alive) {
-              const fin = hits == need - 1, // la dernière étape : 4 boîtes, mélange plus long et plus rapide
-                n = fin || round >= 2 ? 4 : 3,
-                bw = Math.min(W * (n == 3 ? 0.25 : 0.2), 100),
+              const fin = hits == need - 1, // la dernière étape : 5 boîtes, le mélange le plus long et le plus rapide
+                fin2 = hits == need - 2, // l'avant-dernière : 4 boîtes, mélange plus long et plus rapide
+                n = fin ? 5 : fin2 || round >= 2 ? 4 : 3,
+                bw = Math.min(W * (n == 3 ? 0.25 : n == 4 ? 0.2 : 0.165), n == 5 ? 86 : 100),
                 gp = (W - bw * n) / (n + 1),
                 sx = q => gp + q * (bw + gp);
               L.querySelectorAll('.vb-pzb,.vb-pzjunk').forEach(e => e.remove());
@@ -2012,8 +2013,15 @@ function vBoss(test, sp, so) {
                 BR.style.left = parseFloat(bx.style.left) + bw * 0.04 + 'px';
                 BR.style.top = y0 - bw * 0.22 + 'px';
               };
-              msg(fin ? `🔥 Dernier mélange ! Boîte ${need}/${need} · Regarde bien… 👀` : `🍕 Boîte ${hits + 1}/${need} · Regarde bien… 👀`);
-              if (fin) say('Dernière étape. Là, je mélange pour de vrai. 😈');
+              msg(
+                fin
+                  ? `🔥 Ultime mélange ! Boîte ${need}/${need} · Cinq boîtes… 👀`
+                  : fin2
+                    ? `🔥 Mélange de pro ! Boîte ${hits + 1}/${need} · Regarde bien… 👀`
+                    : `🍕 Boîte ${hits + 1}/${need} · Regarde bien… 👀`
+              );
+              if (fin) say('Cinq boîtes. Le tout dernier mélange… 😈');
+              else if (fin2) say('Là, je mélange pour de vrai. 😈');
               else
                 say(
                   [
@@ -2035,14 +2043,14 @@ function vBoss(test, sp, so) {
               B[prize].classList.remove('open');
               await sleep(420);
               BR.classList.remove('on');
-              const sw = fin ? 9 : Math.min(7, 4 + round),
-                dur = fin ? 0.4 : Math.max(0.42, 0.62 - round * 0.04);
+              const sw = fin ? 11 : fin2 ? 9 : Math.min(7, 4 + round),
+                dur = fin ? 0.38 : fin2 ? 0.4 : Math.max(0.42, 0.62 - round * 0.04);
               B.forEach(q => q.style.setProperty('--dur', dur + 's'));
               V.classList.add('mix');
               for (let k = 0; k < sw && !stop && alive; k++) {
                 const ix = [...Array(n).keys()].sort(() => Math.random() - 0.5),
-                  // au dernier mélange, de temps en temps, deux échanges en même temps (un sur trois)
-                  pairs = fin && k % 3 == 1 ? [[ix[0], ix[1]], [ix[2], ix[3]]] : [[ix[0], ix[1]]];
+                  // aux deux derniers mélanges, de temps en temps, deux échanges en même temps (un sur trois)
+                  pairs = (fin || fin2) && k % 3 == 1 ? [[ix[0], ix[1]], [ix[2], ix[3]]] : [[ix[0], ix[1]]];
                 for (const [a, c] of pairs) {
                   const ba = B[a],
                     bc = B[c],
@@ -2879,7 +2887,8 @@ function vCredits() {
   o.querySelector('.vc-x').onclick = close;
   try {
     o.querySelector('.vc-tx').style.animationDuration =
-      Math.max(80, Math.round(L.length * 0.62 + L.filter(x => x[0] == 'c').length * 2.6)) + 's';
+      // défilement lent, pour avoir le temps de tout lire (1,6 × plus lent qu'avant)
+      Math.max(130, Math.round((L.length * 0.62 + L.filter(x => x[0] == 'c').length * 2.6) * 1.6)) + 's';
   } catch (_) {}
   try {
     slog('🎬', 'Regarde le générique de fin');

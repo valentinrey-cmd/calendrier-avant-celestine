@@ -2314,6 +2314,11 @@ window.TRADUCTIONS_EN = {
   'CÉLESTINE poste sa pire photo dans le groupe famille !': 'CÉLESTINE posts his worst photo in the family group chat!',
   'Marie-Jo et Valérie commentent déjà ❤️❤️❤️': 'Marie-Jo and Valérie are already commenting ❤️❤️❤️',
   'VALENTIN utilise PATRICK ! 🐇': 'VALENTIN uses PATRICK! 🐇',
+  'Les lumières se rallument : vous voilà sur les marches des quais de Trévoux, au bord de la Saône, face à la passerelle… avec des boîtes de pizza. 🍕':
+    'The lights come back on: you’re on the steps of the Trévoux quays, by the Saône, facing the footbridge… with pizza boxes. 🍕',
+  'Nos marches… nos pizzas… comme ce soir-là. 🥹': 'Our steps… our pizzas… just like that evening. 🥹',
+  'Le dernier couvercle se soulève : le bracelet brille sur la marche ! 💖': 'The last lid lifts: the bracelet shines on the step! 💖',
+  'Cinq boîtes. Le tout dernier mélange… 😈': 'Five boxes. The very last shuffle… 😈',
   'Il regarde le lièvre qui mâche sa salade… pour la 847e fois. 🥬': 'He watches the hare munching its lettuce… for the 847th time. 🥬',
   'Il rit tout seul depuis dix minutes. Les nerfs de Célestine lâchent ! 💥': 'He’s been laughing on his own for ten minutes. Célestine’s nerves snap! 💥',
   '📱 Valentin regarde son téléphone…': '📱 Valentin is looking at his phone…',

@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 · Boss final : une boîte de plus, les quais de Trévoux, générique plus lent (version 1797366643)
+- Les boîtes à pizza : une étape de plus (6 au lieu de 5). Après le mélange à 4 boîtes, un ultime mélange à 5 boîtes, un peu plus long et plus rapide (11 échanges, parfois deux en même temps).
+- Le décor n'est plus un restaurant : c'est les quais de Trévoux le soir, assis sur les marches de pierre au bord de la Saône, face à la passerelle (pont suspendu à trois piles de pierre, câbles et lampions), la colline de Trévoux avec sa tour et ses maisons, les reflets dans l'eau, un réverbère, les boîtes Pizza Mario et un verre sur les marches. Textes de la scène adaptés (« vous voilà sur les marches des quais de Trévoux… », « Nos marches… nos pizzas… comme ce soir-là. 🥹 », « le bracelet brille sur la marche »).
+- Le générique de fin (remerciements) défile 1,6 fois plus lentement pour avoir le temps de lire.
+- Fichiers : 2026/js/boss/boss-final.js, 2026/js/cinematiques.js, 2026/js/langue-anglais.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : l'attaque s'appelle PATRICK, Valentin en entier (version 1797366473)
 - Le lièvre s'appelle Patrick : l'attaque devient « VALENTIN utilise PATRICK ! 🐇 » (fichiers renommés patrick.mp4 / patrick.jpg, traduction mise à jour).
 - Nouvelle mise en scène : on voit Valentin en entier (sa vraie tête sur un corps dessiné), avachi dans le canapé, le téléphone dans les deux mains qui lui éclaire le visage ; il rigole, puis on zoome dans l'écran de son téléphone et la vidéo de Patrick passe en grand. À la fin, on dézoome et il rit tout seul.
