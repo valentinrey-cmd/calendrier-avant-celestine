@@ -113,6 +113,7 @@ function admin() {
  <p><button class="${casesAnim() ? '' : 'alt'}" onclick="casesAnimToggle()">🎬 Revoir l’ouverture des cases (sans rien changer) : <b>${casesAnim() ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="alt" onclick="S.roueAm=Date.now()-ROUEAM.h*3600e3;S.roueAmVu=Date.now();S.wheel='';save();closePop();go('cal')">⚙️ Roue améliorée tout de suite</button></p>
  <p><span class="vbpk">🧪 Tester un jeu bonus (rien n'est enregistré) :</span><button class="alt sm" onclick="closePop();guirMenu(1)">✨ Les guirlandes de Noël</button></p>
+ <p><button class="alt" onclick="guirTriche()">✨ Guirlandes : les 11 premières décorations faites (il reste « Notre sapin » pour gagner la déco)</button></p>
  <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {
    const B = bossCfg(d);

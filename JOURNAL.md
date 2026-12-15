@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-15 · Menu triche : guirlandes presque finies (version 1797366739)
+- Nouveau bouton du menu triche « ✨ Guirlandes : les 11 premières décorations faites » : il débloque le jeu des guirlandes et marque les 11 premières décorations comme illuminées (dans la vraie partie de l'appareil), puis ouvre le menu du jeu. Il ne reste qu'à faire « Notre sapin » pour gagner la déco des guirlandes lumineuses.
+- Fichiers : 2026/js/admin.js, 2026/js/jeux/bonus-guirlandes.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : une boîte de plus, les quais de Trévoux, générique plus lent (version 1797366643)
 - Les boîtes à pizza : une étape de plus (6 au lieu de 5). Après le mélange à 4 boîtes, un ultime mélange à 5 boîtes, un peu plus long et plus rapide (11 échanges, parfois deux en même temps).
 - Le décor n'est plus un restaurant : c'est les quais de Trévoux le soir, assis sur les marches de pierre au bord de la Saône, face à la passerelle (pont suspendu à trois piles de pierre, câbles et lampions), la colline de Trévoux avec sa tour et ses maisons, les reflets dans l'eau, un réverbère, les boîtes Pizza Mario et un verre sur les marches. Textes de la scène adaptés (« vous voilà sur les marches des quais de Trévoux… », « Nos marches… nos pizzas… comme ce soir-là. 🥹 », « le bracelet brille sur la marche »).

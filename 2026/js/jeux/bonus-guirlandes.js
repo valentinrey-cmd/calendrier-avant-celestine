@@ -1654,3 +1654,16 @@ function gDecoGagnee() {
     SFX('win');
   } catch (_) {}
 }
+
+// triche du mode admin (js/admin.js) : le jeu débloqué et les 11 premières décorations illuminées, pour pouvoir
+// faire « Notre sapin » et gagner les guirlandes lumineuses (la vraie partie, pas le mode test)
+function guirTriche() {
+  S.guirl = S.guirl || { ok: 1 };
+  S.guirl.v = 2;
+  S.guirl.niv = S.guirl.niv || {};
+  for (let n = 1; n < GUIRN.length; n++) S.guirl.niv[n] = 1;
+  save();
+  closePop();
+  toast('✨ 11 décorations illuminées : fais « Notre sapin » pour gagner la déco');
+  guirMenu();
+}
