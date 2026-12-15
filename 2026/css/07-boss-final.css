@@ -2667,35 +2667,49 @@ body.fini h1 {
   z-index: 5;
   pointer-events: none;
 }
-.vbpa-stk {
+/* Patrick, le lièvre détouré : bande de 7 images (il mâche), qui défile par à-coups */
+.vbpa-pat {
   position: absolute;
-  left: 30%;
-  top: 14%;
-  width: 20%;
-  filter: drop-shadow(0 4px 6px #0007);
+  left: 3%;
+  top: 13%;
+  width: 29%;
+  aspect-ratio: 169 / 420;
+  overflow: hidden;
+  z-index: 2; /* devant les bulles : on le voit toujours */
   opacity: 0;
-  transform: rotate(-10deg) scale(0.2);
+  transform: translateY(60%) scale(0.4);
+  transform-origin: 50% 100%;
 }
-.vbpa.on .vbpa-stk {
+.vbpa-pat img {
+  display: block;
+  width: 700%;
+  height: 100%;
+  max-width: none;
+}
+.vbpa.on .vbpa-pat {
   opacity: 1;
-  transform: rotate(-10deg);
+  transform: none;
   transition:
-    transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1),
-    opacity 0.2s;
-  animation: vbpaMache 0.32s ease-in-out 0.4s infinite alternate;
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.15s;
+}
+.vbpa.on .vbpa-pat img {
+  animation: vbpaMache 1.2s steps(6) infinite alternate;
 }
 @keyframes vbpaMache {
   to {
-    transform: rotate(-7deg) scale(1.04, 0.97) translateY(2px);
+    transform: translateX(-85.7143%);
   }
 }
-.vbpa.fin .vbpa-stk {
+.vbpa.fin .vbpa-pat {
   opacity: 0;
-  transform: rotate(-30deg) scale(0.3) !important;
-  animation: none !important;
+  transform: translate(-80%, -40%) rotate(-25deg) scale(0.5) !important;
   transition:
-    transform 0.4s ease-in,
-    opacity 0.4s;
+    transform 0.6s ease-in,
+    opacity 0.5s 0.15s;
+}
+.vbpa.fin .vbpa-pat img {
+  animation: none !important;
 }
 .vbpa-bulles {
   position: absolute;

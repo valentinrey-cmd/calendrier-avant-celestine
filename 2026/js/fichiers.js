@@ -226,7 +226,7 @@ const FICHIERS = {
     'media/boss-final/photo-genante.jpg',
     'media/boss-final/photo-bebe.jpg',
     'media/boss-final/patrick-voix.mp3',
-    'media/boss-final/patrick-sticker.webp',
+    'media/boss-final/patrick.webp',
     'media/persos/edgar.webp',
     'media/persos/emma.webp',
     'media/persos/noemie.webp',

@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 · Boss final : Patrick bien détouré, et la voix de Valentin qui sort enfin (version 1797369131)
+- Le son : la voix de Valentin ne sortait pas (les lecteurs audio de la page étaient refusés). Elle est maintenant décodée dès le début du boss final et jouée par le même moteur son que les bruitages : chaque « Patrick » / « Kapouchouchka » sort bien.
+- Patrick : plus d'autocollant ovale (c'était la bulle noire vide). C'est le vrai lièvre de la vidéo, bien détouré (oreilles comprises), en 7 images : il mâche, arrive en sautant à côté de Valentin, reste devant les bulles, et repart en sautant quand la chaussette arrive.
+- Retiré : media/boss-final/patrick-sticker.webp ; ajouté : media/boss-final/patrick.webp.
+- Fichiers : 2026/js/boss/boss-final.js, 2026/js/medias.js, 2026/js/fichiers.js, 2026/css/07-boss-final.css, 2026/media/boss-final/, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : Patrick devient « le disque rayé », avec la voix de Valentin (version 1797367998)
 - L'attaque Patrick est refaite : plus de balle ni de vidéo. « VALENTIN fait son disque rayé… 🐇 » : un autocollant de Patrick (image ovale découpée dans la vidéo, qui mâche) se colle à côté de Valentin, et Valentin répète « PATRICK ! » / « KAPOUCHOUCHKA ! » avec sa vraie voix (son enregistrement découpé : 10 « Patrick » et 6 « Kapouchouchka », tous différents), de plus en plus vite, les mots finissent par se chevaucher. Chaque mot laisse une bulle, jusqu'à remplir l'écran. Célestine se bouche les oreilles 🙉, puis lui lance une chaussette dans la bouche 🧦 : silence d'un coup, toutes les bulles éclatent. Puis : « « Patrick ! Kapouchouchka ! »… ça ne s'arrête JAMAIS. 🥬 » et « CÉLESTINE lui colle une chaussette dans la bouche 🧦… mais « Kapouchouchka » reste coincé dans sa tête. 💥 ». Environ 8 secondes, dans le combat, musique juste baissée. Toujours la première attaque de Valentin.
 - Retirés : la vidéo patrick.mp4 et son image, la balle, l'ancien son du petit garçon ; ajoutés : media/boss-final/patrick-voix.mp3 et patrick-sticker.webp.

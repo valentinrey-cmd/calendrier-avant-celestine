@@ -45,7 +45,7 @@ const VBPH = {
   gene: 'media/boss-final/photo-genante.jpg',
   bebe: 'media/boss-final/photo-bebe.jpg',
   patrickVoix: 'media/boss-final/patrick-voix.mp3',
-  patrickSticker: 'media/boss-final/patrick-sticker.webp'
+  patrick: 'media/boss-final/patrick.webp'
 };
 // vraies têtes détourées, pour les photos-indices du dossier (PH dans js/enquete/suspects-pieces.js)
 const PHTETE = {

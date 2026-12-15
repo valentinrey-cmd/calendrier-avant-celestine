@@ -357,15 +357,34 @@ function vbPic(kind) {
   });
 }
 // attaque PATRICK de Valentin, « le disque rayé », dans l'arène (le combat ne s'arrête pas, la musique est juste
-// baissée) : l'autocollant de Patrick (image découpée, pas la vidéo) se colle à côté de Valentin et mâche ; Valentin
-// sautille et répète « PATRICK ! » / « KAPOUCHOUCHKA ! » avec sa vraie voix (VBPH.patrickVoix : 10 « Patrick » et
-// 6 « Kapouchouchka » tous différents, placés aux secondes VBPAV), de plus en plus vite ; chaque mot fait une bulle
-// qui reste, jusqu'à remplir l'écran ; Célestine se bouche les oreilles 🙉 ; elle lui lance une chaussette dans la
-// bouche 🧦 : silence d'un coup, toutes les bulles éclatent. Si l'appareil refuse le son, les bulles s'affichent quand même.
+// baissée) : Patrick, le vrai lièvre de la vidéo bien détouré (VBPH.patrick : 7 images d'une bande, il mâche),
+// arrive en sautant à côté de Valentin ; Valentin sautille et répète « PATRICK ! » / « KAPOUCHOUCHKA ! » avec sa
+// vraie voix (VBPH.patrickVoix : 10 « Patrick » et 6 « Kapouchouchka » tous différents, placés aux secondes VBPAV,
+// joués par le moteur son de la page, comme les bruitages), de plus en plus vite ; chaque mot fait une bulle qui
+// reste, jusqu'à remplir l'écran ; Célestine se bouche les oreilles 🙉 ; elle lui lance une chaussette dans la
+// bouche 🧦 : silence d'un coup, les bulles éclatent et Patrick repart en sautant.
 const VBPAV = {
   p: [[0, 0.68], [0.93, 1.61], [4.62, 5.32], [5.57, 6.29], [7.87, 8.57], [8.82, 9.54], [9.79, 10.43], [13.32, 13.98], [14.23, 14.95], [15.2, 15.86]],
   k: [[1.86, 3.02], [3.27, 4.37], [6.54, 7.62], [10.68, 11.78], [12.03, 13.07], [16.11, 17.09]]
 };
+let VBPAS = null; // la voix décodée, préparée une seule fois (vbPatPrep, appelée au début du boss final)
+function vbPatPrep() {
+  if (VBPAS) return VBPAS;
+  VBPAS = (async () => {
+    const A = eggAC();
+    if (!A) return null;
+    const r = await fetch(VBPH.patrickVoix);
+    const ab = await r.arrayBuffer();
+    return await new Promise((ok, ko) => {
+      const p = A.decodeAudioData(ab, ok, ko);
+      if (p && p.then) p.then(ok, ko);
+    });
+  })().catch(() => ((VBPAS = null), null));
+  try {
+    new Image().src = VBPH.patrick;
+  } catch (_) {}
+  return VBPAS;
+}
 function vbPatrick(mu) {
   return new Promise(async res => {
     const ar = document.querySelector('#vbo .vb-ar');
@@ -374,45 +393,51 @@ function vbPatrick(mu) {
       SC = ar.querySelector('#vbSC'),
       o = document.createElement('div'),
       wait = ms => new Promise(r => setTimeout(r, ms));
+    // la voix et l'image de Patrick sont prêtes avant de commencer (3 s au plus)
+    const tard = wait(3000).then(() => null);
+    const buf = S.sound === false ? null : await Promise.race([vbPatPrep(), tard]);
+    const im = new Image();
+    im.src = VBPH.patrick;
+    let okIm = 0;
+    try {
+      await Promise.race([im.decode().then(() => (okIm = 1)), tard]);
+    } catch (_) {}
     o.className = 'vbpa';
-    o.innerHTML = `<img class="vbpa-stk" src="${VBPH.patrickSticker}" alt=""><div class="vbpa-bulles"></div><span class="vbpa-ore">🙉</span><span class="vbpa-chau">🧦</span>`;
+    o.innerHTML = `<div class="vbpa-pat">${okIm ? `<img src="${VBPH.patrick}" alt="">` : ''}</div><div class="vbpa-bulles"></div><span class="vbpa-ore">🙉</span><span class="vbpa-chau">🧦</span>`;
     ar.appendChild(o);
     const BU = o.querySelector('.vbpa-bulles'),
-      // trois lecteurs à tour de rôle : quand ça va vite, les mots se chevauchent (le disque rayé)
-      AU = [0, 1, 2].map(() => {
-        const a = new Audio(VBPH.patrickVoix);
-        a.preload = 'auto';
-        return a;
-      });
-    let son = 1,
-      na = 0;
-    const dit = async (k, n, r) => {
-      const [a, b] = VBPAV[k][n % VBPAV[k].length],
-        A = AU[na++ % AU.length];
-      if (son)
+      A = buf ? eggAC() : null,
+      G = A ? A.createGain() : null,
+      SRC = [];
+    if (G) {
+      G.gain.value = 1;
+      G.connect(A.destination);
+    }
+    const dit = (k, n, r) => {
+      const [a, b] = VBPAV[k][n % VBPAV[k].length];
+      if (G)
         try {
-          A.playbackRate = r;
-          A.currentTime = a;
-          const p = A.play();
-          if (p && p.catch) p.catch(() => (son = 0));
-          setTimeout(() => A.pause(), ((b - a) / r) * 1000);
-        } catch (_) {
-          son = 0;
-        }
+          const x = A.createBufferSource();
+          x.buffer = buf;
+          x.playbackRate.value = r;
+          x.connect(G);
+          x.start(0, a, b - a);
+          SRC.push(x);
+        } catch (_) {}
       return ((b - a) / r) * 1000;
     };
     try {
       mu.setVol(0.15, 300);
     } catch (_) {}
     o.classList.add('on');
-    await wait(450);
+    await wait(600);
     // les mots, de plus en plus vite ; chaque mot laisse sa bulle
     const SEQ = 'ppkpkppkpkpkpk',
       np = { p: 0, k: 0 };
     for (let i = 0; i < SEQ.length; i++) {
       const k = SEQ[i],
         r = Math.min(1.35, 1 + i * 0.03),
-        d = await dit(k, np[k]++, r),
+        d = dit(k, np[k]++, r),
         b = document.createElement('b');
       b.className = 'vbpa-b' + (k == 'k' ? ' k' : '');
       b.textContent = k == 'k' ? ['KAPOUCHOUCHKA !', 'KAPOUCHOUCHKAAA !', 'Kapouchouchka 🥬'][i % 3] : ['PATRICK !', 'Patrick !', 'PATRIIICK !'][i % 3];
@@ -431,16 +456,19 @@ function vbPatrick(mu) {
     // la chaussette : silence d'un coup, toutes les bulles éclatent
     o.classList.add('chau');
     await wait(420);
-    AU.forEach(a => {
+    SRC.forEach(x => {
       try {
-        a.pause();
+        x.stop();
       } catch (_) {}
     });
+    try {
+      G && G.disconnect();
+    } catch (_) {}
     o.classList.add('fin');
     try {
       bkT(900, 0.08, 'square', 0.05, 300);
     } catch (_) {}
-    await wait(700);
+    await wait(800);
     SC.classList.remove('vbpa-agace');
     SE.classList.remove('vbpa-dit');
     o.remove();
@@ -456,6 +484,9 @@ function vBoss(test, sp, so) {
   let mu = { stop() {} };
   try {
     slog('😈', `Lance le boss final${test ? ' (test)' : ''}`);
+  } catch (_) {}
+  try {
+    vbPatPrep(); // la voix de Patrick est décodée dès le début, pendant qu'on touche l'écran (iPad / Android acceptent le son)
   } catch (_) {}
   const o = document.createElement('div');
   o.id = 'vbo';
