@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : tour Eiffel et Fourvière redessinées (version 1797350475)
+- Tour Eiffel : vraie silhouette fine aux courbes creusées (antenne, sommet, 2e et 1er étage avec ses petites arcades, quatre pieds, grande arche), treillis de fer plus léger ; illuminée, elle devient dorée et scintille. Les faisceaux du sommet sont retirés.
+- Basilique de Fourvière : redessinée avec ses tours crénelées, le fronton, la grande baie, le portique à quatre colonnes, le parvis et le clocher avec la Vierge dorée ; illuminée, elle prend une lumière dorée au lieu d'un blanc trop pâle.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : 12 décorations différentes à illuminer (version 1797350120)
 - Chaque niveau est maintenant une décoration différente, avec sa forme et son dessin : le petit sapin du bureau, la bougie de l'Avent, le cadeau de Célestine, la boule du sapin, l'étoile du berger, le bonhomme de neige, le cœur du bracelet, le chocolat chaud, notre petite maison, la tour Eiffel, la basilique de Fourvière, notre sapin.
 - Quand tout est branché, la décoration elle-même s'illumine (la flamme s'allume, les fenêtres s'éclairent, la tour Eiffel scintille…) et rayonne.
