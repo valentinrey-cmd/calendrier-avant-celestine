@@ -1214,6 +1214,8 @@ function guirMenu(test) {
       (x, n) => {
         const F = guirFab(n),
           amp = F.sol.filter((m, i) => F.ok[i] && gBits(m) == 1 && i != F.src).length;
+        if (!gOuvert(n))
+          return `<button style="--gc:${x.t}" class="lock" onclick="toast('🔒 Illumine d’abord la décoration n°${n}')">${gApercu(n, false)}<span class="gl-cad">🔒</span><span class="gl-nt"><b>${n + 1}</b><small>${esc(x.nom)}</small></span><i>🔒 Après la n°${n}</i></button>`;
         return `<button style="--gc:${x.t}" class="${fait[n + 1] ? 'ok' : ''}" onclick="guirJoue(${n})">${gApercu(n, !!fait[n + 1])}<span class="gl-nt"><b>${n + 1}</b><small>${esc(x.nom)}</small></span><i>${fait[n + 1] ? '⭐ Illuminé' : amp + ' ampoules'}</i></button>`;
       },
     ).join('')}</div>`,
@@ -1268,7 +1270,10 @@ function guirFerme() {
     render();
   } catch (_) {}
 }
+// les décorations se font dans l'ordre : la suivante s'ouvre quand la précédente est illuminée (en test, tout est ouvert)
+const gOuvert = n => !!GTEST || n == 0 || !!gNiv()[n];
 function guirJoue(n) {
+  if (!gOuvert(n)) return guirMenu();
   gStop();
   gMusique();
   const F = guirFab(n),

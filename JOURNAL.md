@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : les décorations dans l'ordre (version 1797350692)
+- Les décorations se font dans l'ordre : la suivante s'ouvre seulement quand la précédente est illuminée. Dans le menu, celles qui sont fermées sont grisées avec un cadenas et « Après la n°… ». Le mode test du menu triche garde tout ouvert.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/css/02-mini-jeux.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : tour Eiffel et Fourvière redessinées (version 1797350475)
 - Tour Eiffel : vraie silhouette fine aux courbes creusées (antenne, sommet, 2e et 1er étage avec ses petites arcades, quatre pieds, grande arche), treillis de fer plus léger ; illuminée, elle devient dorée et scintille. Les faisceaux du sommet sont retirés.
 - Basilique de Fourvière : redessinée avec ses tours crénelées, le fronton, la grande baie, le portique à quatre colonnes, le parvis et le clocher avec la Vierge dorée ; illuminée, elle prend une lumière dorée au lieu d'un blanc trop pâle.
