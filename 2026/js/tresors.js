@@ -48,6 +48,8 @@ function vitrineHTML() {
 // 🎨 Mes décorations : toutes les décos achetées (boutique, Marché de Noël…), à activer ou désactiver ici aussi (togDeco() dans js/boutique.js)
 function decosHTML() {
   const L = SHOP.filter(x => x.k == 'own' && S.own.includes(x.id));
+  // les guirlandes lumineuses : gagnées au jeu des guirlandes, pas vendues à la boutique (js/jeux/bonus-guirlandes.js)
+  if (S.own.includes('guirdeco')) L.push(GDECO);
   if (!L.length) return '';
   return `<h2>🎨 Mes décorations</h2><div class="shop">${L.map(
     x =>

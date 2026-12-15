@@ -3405,3 +3405,76 @@ h1.calh .mc-mt {
     transform: scaleY(0.75) rotate(4deg);
   }
 }
+/* les guirlandes lumineuses (gagnées au jeu des guirlandes) : deux festons au-dessus du titre du calendrier */
+html.guirdeco h1.calh {
+  position: relative;
+  padding-top: 44px;
+}
+.gd-guir {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: min(100%, 520px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.gd-guir svg,
+.gd-pop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.gd-h {
+  animation: gdTw 2.6s ease-in-out infinite alternate;
+}
+@keyframes gdTw {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.gd-pop {
+  max-width: 320px;
+  margin: 4px auto 8px;
+}
+.gd-gagne {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #05040cd0;
+  animation: smIn 0.3s;
+}
+.gd-gagne-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 380px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(180deg, #23203c, #120f22);
+  box-shadow:
+    0 20px 50px #000c,
+    inset 0 0 0 1px #ffd86a55;
+}
+.gd-gagne-in > b {
+  font-size: 1.3rem;
+  color: #ffd86a;
+}
+.gd-gagne-in p {
+  margin: 0;
+}
+.gd-gagne-in small {
+  color: #ffffffa0;
+}
+.gd-gagne-in .gl-mp-go {
+  width: 100%;
+}

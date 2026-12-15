@@ -1059,6 +1059,16 @@ const YTM = (() => {
     get paused() {
       return !mode || au.paused;
     },
+    // où en est la chanson (secondes) et sa durée, et aller à un moment précis (jeu des guirlandes)
+    pos() {
+      return { t: mode ? au.currentTime || 0 : 0, d: mode && isFinite(au.duration) ? au.duration : 0 };
+    },
+    seek(t) {
+      if (!mode) return;
+      try {
+        au.currentTime = Math.max(0, t);
+      } catch (_) {}
+    },
     duck(f) {
       DK = f;
       setV();

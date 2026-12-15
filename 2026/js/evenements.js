@@ -911,6 +911,7 @@ function evDeco() {
     if (mcOn('mcplante')) mcPlante(cal);
   }
   mcMarioTitre();
+  if (typeof guirDeco == 'function') guirDeco(); // les guirlandes lumineuses gagnées au jeu des guirlandes
 }
 
 /* ----- à chaque affichage (appelé par render()) et toutes les secondes pour la panne et le dé du destin ----- */

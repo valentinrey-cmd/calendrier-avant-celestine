@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : déco gagnée à la fin + avancer dans la chanson (version 1797366278)
+- Quand les 12 décorations sont illuminées, elle gagne une décoration : « Les guirlandes lumineuses », deux festons de fil vert torsadé au-dessus du titre du calendrier, accrochés par des nœuds rouges et du houx, avec des ampoules de verre colorées qui scintillent doucement. Elle est annoncée par-dessus le jeu et s'active / se désactive dans Trésors → Mes décorations comme les autres.
+- Musique du jeu : dans le panneau 🎵, toucher le titre de la chanson ouvre une ligne du temps pour aller à n'importe quel moment (curseur + boutons −10 s, +10 s, +30 s).
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/js/musiques-jeux.js, 2026/js/tresors.js, 2026/js/evenements.js, 2026/css/02-mini-jeux.css, 2026/css/12-gags.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : l'attaque PETRYK de Valentin (version 1797365551)
 - Nouvelle attaque de Valentin dans le combat façon Pokémon, qui tombe toujours en premier : « VALENTIN utilise PETRYK ! 🐇 ». On voit sa tête éclairée par son téléphone, puis on zoome dans l'écran et la vraie vidéo du lièvre Petryk passe dedans, avec le son (la musique du combat se met en pause). À la fin, on dézoome, il rit tout seul (😂🤣🐇🥬), puis : « Il regarde le lièvre qui mâche sa salade… pour la 847e fois. 🥬 » et « Il rit tout seul depuis dix minutes. Les nerfs de Célestine lâchent ! 💥 » (12 à 15 dégâts). Elle peut passer la vidéo en touchant l'écran après 2 secondes ; si l'appareil refuse le son, un bouton « 🔊 Touche pour le son » apparaît.
 - Vidéo ajoutée dans media/boss-final/ (petryk.mp4 + son image petryk.jpg), traductions anglaises ajoutées.

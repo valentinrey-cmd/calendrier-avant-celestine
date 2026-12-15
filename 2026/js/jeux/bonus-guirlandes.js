@@ -1323,9 +1323,9 @@ function gMusPanneauIn() {
   if (!L.length) return `<p class="gl-mp-vide">Les chansons arrivent avec le fichier mystère : dès qu'il est sur cet appareil, ta playlist apparaît ici 🎶</p>`;
   return `<div class="gl-mp-cour">${
     x && C.m != 'off'
-      ? `<span class="gl-mc-ic${joue ? ' joue' : ''}"><span class="gl-eq"><i></i><i></i><i></i></span></span><span class="gl-mc-t"><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span><button class="gl-mp-b" onclick="gMusPause()" aria-label="${joue ? 'Pause' : 'Lecture'}">${joue ? '⏸' : '▶'}</button>${C.m != 'un' ? `<button class="gl-mp-b" onclick="gJoue()" aria-label="Chanson suivante">⏭</button>` : ''}`
+      ? `<span class="gl-mc-ic${joue ? ' joue' : ''}"><span class="gl-eq"><i></i><i></i><i></i></span></span><button class="gl-mc-t gl-mp-tt" onclick="gMusLigne()" aria-label="Avancer ou reculer dans la chanson"><b>${esc(x.t)}</b><small>${esc(x.a || '')}${GMUS.tl ? '' : ' · ⏱ touche pour avancer'}</small></button><button class="gl-mp-b" onclick="gMusPause()" aria-label="${joue ? 'Pause' : 'Lecture'}">${joue ? '⏸' : '▶'}</button>${C.m != 'un' ? `<button class="gl-mp-b" onclick="gJoue()" aria-label="Chanson suivante">⏭</button>` : ''}`
       : `<span class="gl-mc-t"><b>${C.m == 'off' ? 'Sans musique' : 'Rien ne joue'}</b><small>Choisis une chanson ci-dessous</small></span>`
-  }</div><div class="gl-mp-modes">${[
+  }</div>${x && C.m != 'off' && GMUS.tl ? gMusLigneHTML() : ''}<div class="gl-mp-modes">${[
     ['mix', '🔀', 'Toute ma playlist'],
     ['un', '🔂', 'Une seule en boucle'],
     ['off', '🔇', 'Sans musique']
@@ -1377,6 +1377,40 @@ function gMusPause() {
   else YTM.hold();
   setTimeout(gMusMaj, 60);
 }
+// la ligne du temps de la chanson (touche le titre pour l'ouvrir) : glisser pour aller à n'importe quel moment
+const gMm = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+function gMusLigneHTML() {
+  const { t, d } = YTM.pos();
+  return `<div class="gl-mp-tl"><span id="glmt">${gMm(t)}</span><input type="range" id="glmr" min="0" max="${Math.max(1, Math.floor(d))}" step="1" value="${Math.floor(t)}" oninput="gMusVa(this.value, 0)" onchange="gMusVa(this.value, 1)" aria-label="Moment de la chanson"><span id="glmd">${gMm(d)}</span></div><div class="gl-mp-saut">${[-10, 10, 30].map(k => `<button onclick="gMusSaut(${k})">${k > 0 ? '+' : '−'}${Math.abs(k)} s</button>`).join('')}</div>`;
+}
+function gMusLigne() {
+  GMUS.tl = !GMUS.tl;
+  gMusMaj();
+}
+// pendant qu'elle glisse, on affiche le moment ; au lâcher, la chanson y va
+function gMusVa(v, fin) {
+  GMUS.glisse = !fin;
+  const e = document.getElementById('glmt');
+  if (e) e.textContent = gMm(+v);
+  if (fin) YTM.seek(+v);
+}
+function gMusSaut(k) {
+  const { t, d } = YTM.pos();
+  YTM.seek(Math.min(Math.max(0, t + k), Math.max(0, d - 1)));
+  gMusTemps();
+}
+// mise à jour de la ligne du temps (appelée par la petite boucle de l'égaliseur)
+function gMusTemps() {
+  const r = document.getElementById('glmr');
+  if (!r || GMUS.glisse) return;
+  const { t, d } = YTM.pos();
+  if (d) r.max = Math.floor(d);
+  r.value = Math.floor(t);
+  const a = document.getElementById('glmt'),
+    b = document.getElementById('glmd');
+  if (a) a.textContent = gMm(t);
+  if (b) b.textContent = gMm(d);
+}
 // une petite bulle « ♪ titre » quand une chanson commence : elle ne prend aucun toucher et s'efface seule
 function gMusBulle(x) {
   const o = document.getElementById('guir');
@@ -1410,7 +1444,8 @@ function guirCadre(h, sous) {
       if (!document.getElementById('guir')) return;
       const j = GMUS.on && !YTM.paused;
       document.querySelectorAll('#guir .gl-mc-ic, #glmu').forEach(e => e.classList.toggle('joue', !!j));
-    }, 700);
+      gMusTemps();
+    }, 500);
 }
 function gStop() {
   if (GJ && GJ.raf) cancelAnimationFrame(GJ.raf);
@@ -1512,6 +1547,13 @@ function guirMaj(debut) {
     deja = NV[n + 1];
   NV[n + 1] = 1;
   if (!GTEST) ((S.guirl.niv = NV), save());
+  // les 12 décorations illuminées : elle gagne les guirlandes lumineuses du calendrier
+  const cadeau = !GTEST && Object.keys(NV).length >= GUIRN.length && !S.own.includes('guirdeco');
+  if (cadeau) {
+    S.own.push('guirdeco');
+    save();
+    slog('✨', 'Guirlandes de Noël : les 12 décorations illuminées, elle gagne les guirlandes du calendrier');
+  }
   if (!deja && !GTEST) slog('✨', `Guirlandes de Noël : niveau ${n + 1} réussi (${Object.keys(NV).length}/12)`);
   const G = GJ.G,
     t0 = GJ.fini + GJ.dmax * 70 + 300;
@@ -1534,6 +1576,7 @@ function guirMaj(debut) {
       try {
         SFX('win');
       } catch (_) {}
+      if (cadeau) setTimeout(gDecoGagnee, 1600);
       const p = document.getElementById('glpied');
       if (p)
         p.innerHTML = `<p class="gl-bravo">${n == GUIRN.length - 1 ? 'Notre sapin brille ✨<br><small>Joyeux Noël 🎄</small>' : 'Illuminé ✨'}</p><div class="gl-bts">${
@@ -1542,4 +1585,72 @@ function guirMaj(debut) {
     },
     GJ.dmax * 70 + 700,
   );
+}
+
+/* ---------- la récompense : les guirlandes lumineuses du calendrier ----------
+   Gagnées quand les 12 décorations sont illuminées (S.own 'guirdeco', activées / désactivées dans Trésors →
+   « Mes décorations », comme les autres décos : S.guirdeco === false = désactivée). Deux festons de fil vert torsadé
+   tendus au-dessus du titre, accrochés par des nœuds rouges et du houx, avec des ampoules de verre qui pendent et
+   scintillent doucement (seule l'opacité de leur halo bouge). Posées par guirDeco(), appelée par evDeco(). */
+const GDECO = { id: 'guirdeco', ic: '✨', n: 'Les guirlandes lumineuses' };
+const GDECOSVG = (() => {
+  const W = 360,
+    C = ['#ff4a5a', '#ffd24a', '#5ae07a', '#5ab4ff', '#ff7ac8', '#ffa64a'],
+    pts = [8, 124, 236, 352];
+  let fil = '',
+    amp = '',
+    noeuds = '',
+    k = 0;
+  const q = (a, m, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * m + t * t * b;
+  for (let s = 0; s < 3; s++) {
+    const x0 = pts[s],
+      x1 = pts[s + 1],
+      xm = (x0 + x1) / 2,
+      y0 = 8,
+      ym = 40;
+    fil += `M${x0} ${y0}Q${xm} ${ym} ${x1} ${y0}`;
+    for (let j = 1; j <= 7; j++) {
+      const t = j / 8,
+        x = q(x0, xm, x1, t),
+        y = q(y0, ym, y0, t),
+        a = Math.atan2(2 * (1 - t) * (ym - y0) + 2 * t * (y0 - ym), 2 * (1 - t) * (xm - x0) + 2 * t * (x1 - xm)) * 57.3,
+        c = C[k % C.length];
+      amp += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 0.35).toFixed(1)})"><circle class="gd-h" cx="0" cy="9" r="9" fill="url(#gdh${k % C.length})" style="animation-delay:-${((k * 0.37) % 2.6).toFixed(2)}s"/><rect x="-1.8" y="0.5" width="3.6" height="3.4" rx="0.8" fill="#c9b37a"/><path d="M0 3.5c3.3 0 4.4 3.2 4.4 5.8 0 3.1-2.3 5.6-4.4 6.6-2.1-1-4.4-3.5-4.4-6.6 0-2.6 1.1-5.8 4.4-5.8z" fill="${c}"/><ellipse cx="-1.5" cy="7.6" rx="1" ry="2" fill="#fff" opacity=".55"/></g>`;
+      k++;
+    }
+  }
+  // les nœuds rouges et le houx aux points d'accroche
+  pts.forEach(x => {
+    noeuds += `<g transform="translate(${x} 8)"><path d="M-7 -4l7 4-7 4zM7 -4l-7 4 7 4z" fill="#d42a3c"/><circle r="2.4" fill="#a81c2c"/><path d="M-2 2l-3 7M2 2l3 7" stroke="#d42a3c" stroke-width="2" stroke-linecap="round"/><path d="M-12 -2c3-3 6-2 8 1-3 2-6 2-8-1zM12 -2c-3-3-6-2-8 1 3 2 6 2 8-1z" fill="#2e7a3c"/><circle cx="-3" cy="-6" r="1.8" fill="#e0283c"/><circle cx="0" cy="-7.4" r="1.8" fill="#e0283c"/></g>`;
+  });
+  const grad = C.map(
+    (c, i) => `<radialGradient id="gdh${i}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`
+  ).join('');
+  return `<svg viewBox="-4 -12 ${W + 8} 72" aria-hidden="true"><defs>${grad}</defs><path d="${fil}" fill="none" stroke="#173d24" stroke-width="2.6" stroke-linecap="round"/><path d="${fil}" fill="none" stroke="#2f6a3e" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round"/>${amp}${noeuds}</svg>`;
+})();
+function guirDeco() {
+  const on = typeof mcOn == 'function' && mcOn('guirdeco'),
+    h = document.querySelector('#app h1.calh');
+  document.documentElement.classList.toggle('guirdeco', !!on);
+  if (!h) return;
+  const e = h.querySelector('.gd-guir');
+  if (!on) return e && e.remove();
+  if (e) return;
+  const d = document.createElement('div');
+  d.className = 'gd-guir';
+  d.innerHTML = GDECOSVG;
+  h.prepend(d);
+}
+// annoncée par-dessus le jeu (le jeu est en plein écran, au-dessus des fenêtres habituelles)
+function gDecoGagnee() {
+  const o = document.getElementById('guir');
+  if (!o) return;
+  const c = document.createElement('div');
+  c.className = 'gd-gagne';
+  c.innerHTML = `<div class="gd-gagne-in"><div class="gd-pop">${GDECOSVG}</div><b>🎁 Nouvelle décoration !</b><p>Les 12 décorations brillent… alors le calendrier aussi : <b>les guirlandes lumineuses</b> sont maintenant accrochées au-dessus de son titre ✨</p><small>Tu peux les allumer ou les éteindre dans 🎁 Trésors → Mes décorations.</small><button class="gl-mp-go">Trop beau 😍</button></div>`;
+  c.querySelector('button').onclick = () => c.remove();
+  o.appendChild(c);
+  try {
+    SFX('win');
+  } catch (_) {}
 }
