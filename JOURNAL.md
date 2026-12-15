@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : rotation plus douce, plus de cadre bleu, bonne chanson (version 1797348271)
+- Les morceaux de câble tournent plus doucement, et le courant ne passe qu'une fois le morceau tourné (avant, tout s'allumait d'un coup au toucher).
+- Plus de cadre bleu qui clignote au toucher (surbrillance du navigateur retirée sur tout le jeu).
+- Musique : le jour 14 du fichier mystère n'est pas « Last Nite ». Le jeu cherche maintenant la chanson par son nom de fichier (« Last Nite ») dans le fichier mystère ; si elle n'y est pas, le jeu reste sans musique.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/css/02-mini-jeux.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Les guirlandes de Noël : nouveau jeu sur le thème du sapin à décorer, avec « Last Nite » (version 1797346361)
 
 - Le mini-jeu est entièrement refait sur le thème choisi par Valentin, « le sapin à décorer » :

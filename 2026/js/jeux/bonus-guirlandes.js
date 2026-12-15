@@ -9,7 +9,7 @@
    Tout le sapin est dessiné dans un seul canvas, image par image (gDessin()) : le fond (sapin, aiguilles, neige, tronc,
    tapis, cadeaux) est préparé une fois par niveau (gFond()), les ampoules, leurs halos et la prise sont de petites images
    préparées une fois (gSprites()). Une case = des bits de connexion (1 haut, 2 droite, 4 bas, 8 gauche).
-   Musique : « Last Nite » (The Strokes), la chanson du jour 14 du fichier mystère (GUIRMUS), jouée par YTM.boss() si
+   Musique : « Last Nite » (The Strokes), retrouvée par son nom dans le fichier mystère (GUIRMUS, gMusKey), jouée par YTM.boss() si
    elle est sur l'appareil ; rien n'est ajouté au site.
    12 niveaux fixes : chacun est un arbre de câbles tiré avec une graine fixe (guirFab), puis chaque pièce est tournée au
    hasard. */
@@ -27,7 +27,8 @@ const GUIRN = [
   [9, 10, 'Le grand sapin des Terreaux', '#302438'],
   [9, 11, 'Notre sapin', '#3a2030']
 ];
-const GUIRMUS = '14'; // la chanson du fichier mystère jouée pendant le jeu
+// la chanson jouée pendant le jeu : « Last Nite », cherchée par son nom dans le fichier mystère (gMusKey)
+const GUIRMUS = /last ?nite|last ?night/;
 // couleurs des ampoules : [verre allumé, cœur clair, verre éteint]
 const GCOL = [
   ['#ff3048', '#ffd0d6', '#5a1822'],
@@ -395,7 +396,7 @@ function gDessin(now) {
     if (!ok[i]) continue;
     // la rotation affichée rejoint la vraie, avec un petit rebond
     const cible = GJ.rc[i] * 90;
-    GJ.v[i] = (GJ.v[i] + (cible - GJ.a[i]) * 0.22) * 0.68;
+    GJ.v[i] = (GJ.v[i] + (cible - GJ.a[i]) * 0.09) * 0.74;
     GJ.a[i] += GJ.v[i];
     if (Math.abs(cible - GJ.a[i]) < 0.3 && Math.abs(GJ.v[i]) < 0.3) (GJ.a[i] = cible), (GJ.v[i] = 0);
     const [x, y] = gCentre(G, i),
@@ -597,11 +598,16 @@ function guirMenu(test) {
     }).join('')}</div>`
   );
 }
-// « Last Nite », la chanson du jour 14 du fichier mystère (si elle est sur l'appareil), pendant tout le jeu
+// « Last Nite », retrouvée par son nom de fichier dans le fichier mystère (si elle est sur l'appareil), pendant tout le jeu
+function gMusKey() {
+  for (const k of Object.keys(SONGS)) if (GUIRMUS.test(nrm(YTM.name(k)))) return k;
+  return '';
+}
 function gMusique() {
   if (GMUS) return;
   try {
-    GMUS = YTM.boss(GUIRMUS) ? 1 : 0;
+    const k = gMusKey();
+    GMUS = k && YTM.boss(k) ? 1 : 0;
   } catch (_) {}
 }
 // la fenêtre plein écran (une seule) : un salon la nuit, des lumières floues, la neige qui tombe derrière
@@ -675,7 +681,9 @@ function gToucher(e) {
   try {
     SFX('tap');
   } catch (_) {}
-  guirMaj();
+  // le courant ne passe qu'une fois le morceau tourné (plus doux qu'un allumage tout de suite)
+  clearTimeout(GJ.tm);
+  GJ.tm = setTimeout(() => GJ && !GJ.fini && guirMaj(), 260);
 }
 function guirMaj(debut) {
   const avant = GJ.D,

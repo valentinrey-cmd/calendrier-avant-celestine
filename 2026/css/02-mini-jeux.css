@@ -3385,6 +3385,12 @@ canvas#fx {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#guir *,
+#guir canvas {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
 }
 /* le salon : lumières floues dorées et roses, comme des guirlandes au loin, et un sol en bois chaud */
 .gl-salon {
