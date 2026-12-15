@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-15 · Guirlandes : les décorations fermées restent une surprise (version 1797350936)
+- Dans le menu, une décoration pas encore ouverte ne montre plus ni son dessin ni son nom : juste un cadenas, « ??? » et « Surprise… ». Elle la découvre en ouvrant le niveau.
+- Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/css/02-mini-jeux.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Guirlandes : les décorations dans l'ordre (version 1797350692)
 - Les décorations se font dans l'ordre : la suivante s'ouvre seulement quand la précédente est illuminée. Dans le menu, celles qui sont fermées sont grisées avec un cadenas et « Après la n°… ». Le mode test du menu triche garde tout ouvert.
 - Fichiers : 2026/js/jeux/bonus-guirlandes.js, 2026/css/02-mini-jeux.css, CLAUDE.md, 2026/index.html, 2026/version.json

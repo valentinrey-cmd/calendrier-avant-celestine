@@ -1215,7 +1215,8 @@ function guirMenu(test) {
         const F = guirFab(n),
           amp = F.sol.filter((m, i) => F.ok[i] && gBits(m) == 1 && i != F.src).length;
         if (!gOuvert(n))
-          return `<button style="--gc:${x.t}" class="lock" onclick="toast('🔒 Illumine d’abord la décoration n°${n}')">${gApercu(n, false)}<span class="gl-cad">🔒</span><span class="gl-nt"><b>${n + 1}</b><small>${esc(x.nom)}</small></span><i>🔒 Après la n°${n}</i></button>`;
+          // fermée : on ne voit ni la décoration ni son nom, c'est la surprise
+          return `<button class="lock" onclick="toast('🔒 Illumine d’abord la décoration n°${n}')"><span class="gl-ap gl-mys">🔒</span><span class="gl-nt"><b>${n + 1}</b><small>???</small></span><i>Surprise…</i></button>`;
         return `<button style="--gc:${x.t}" class="${fait[n + 1] ? 'ok' : ''}" onclick="guirJoue(${n})">${gApercu(n, !!fait[n + 1])}<span class="gl-nt"><b>${n + 1}</b><small>${esc(x.nom)}</small></span><i>${fait[n + 1] ? '⭐ Illuminé' : amp + ' ampoules'}</i></button>`;
       },
     ).join('')}</div>`,
