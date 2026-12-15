@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Boss final : l'attaque PETRYK de Valentin (version 1797365551)
+- Nouvelle attaque de Valentin dans le combat façon Pokémon, qui tombe toujours en premier : « VALENTIN utilise PETRYK ! 🐇 ». On voit sa tête éclairée par son téléphone, puis on zoome dans l'écran et la vraie vidéo du lièvre Petryk passe dedans, avec le son (la musique du combat se met en pause). À la fin, on dézoome, il rit tout seul (😂🤣🐇🥬), puis : « Il regarde le lièvre qui mâche sa salade… pour la 847e fois. 🥬 » et « Il rit tout seul depuis dix minutes. Les nerfs de Célestine lâchent ! 💥 » (12 à 15 dégâts). Elle peut passer la vidéo en touchant l'écran après 2 secondes ; si l'appareil refuse le son, un bouton « 🔊 Touche pour le son » apparaît.
+- Vidéo ajoutée dans media/boss-final/ (petryk.mp4 + son image petryk.jpg), traductions anglaises ajoutées.
+- Fichiers : 2026/js/boss/boss-final.js, 2026/js/medias.js, 2026/js/fichiers.js, 2026/js/langue-anglais.js, 2026/css/11-menu-demarrer.css, 2026/media/boss-final/petryk.mp4, 2026/media/boss-final/petryk.jpg, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-15 · Boss final : la photo gênante commentée par Valérie et Marie-Jo (version 1797364949)
 - Attaque « 📸 Photo gênante » du combat façon Pokémon : « Les tantes commentent déjà » devient « Marie-Jo et Valérie commentent déjà ❤️❤️❤️ ». Dans la conversation du groupe famille, les commentaires sont maintenant de Valérie (sa mère) et Marie-Jo (sa grand-mère) au lieu de « Tata Sophie », « Mamie » et « Tonton Gérard ». Traduction anglaise mise à jour (les anciens noms retirés du dictionnaire).
 - Fichiers : 2026/js/boss/boss-final.js, 2026/js/langue-anglais.js, 2026/index.html, 2026/version.json

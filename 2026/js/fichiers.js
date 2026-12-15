@@ -225,6 +225,8 @@ const FICHIERS = {
     'media/persos/celestine.webp',
     'media/boss-final/photo-genante.jpg',
     'media/boss-final/photo-bebe.jpg',
+    'media/boss-final/petryk.mp4',
+    'media/boss-final/petryk.jpg',
     'media/persos/edgar.webp',
     'media/persos/emma.webp',
     'media/persos/noemie.webp',

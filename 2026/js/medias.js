@@ -41,7 +41,12 @@ const COUPLE = 'media/jeux/puzzle-final-couple.jpg';
 /* ---------- 😈 Boss final : Valentin (machine secrète du 24) ---------- */
 const VFIN = 'media/boss-final/fin.webp';
 const VIMG = { v: 'media/persos/valentin.webp', c: 'media/persos/celestine.webp' };
-const VBPH = { gene: 'media/boss-final/photo-genante.jpg', bebe: 'media/boss-final/photo-bebe.jpg' };
+const VBPH = {
+  gene: 'media/boss-final/photo-genante.jpg',
+  bebe: 'media/boss-final/photo-bebe.jpg',
+  petryk: 'media/boss-final/petryk.mp4',
+  petrykImg: 'media/boss-final/petryk.jpg'
+};
 // vraies têtes détourées, pour les photos-indices du dossier (PH dans js/enquete/suspects-pieces.js)
 const PHTETE = {
   celestine: 'media/persos/detoures/celestine.webp',

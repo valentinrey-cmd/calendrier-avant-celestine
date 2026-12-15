@@ -356,6 +356,69 @@ function vbPic(kind) {
     setTimeout(end, kind == 'gene' ? 5600 : 4200);
   });
 }
+// attaque PETRYK de Valentin : sa tête éclairée par son téléphone, puis on zoome dans l'écran et la vraie vidéo du
+// lièvre Petryk passe dedans (avec le son). Touche pour passer (après 2 s) ; si l'appareil refuse le son, la vidéo
+// part sans son avec « 🔊 Touche pour le son ».
+function vbPetryk() {
+  return new Promise(res => {
+    const root = document.getElementById('vbo') || document.body;
+    const o = document.createElement('div');
+    o.className = 'vbpk';
+    o.innerHTML = `<div class="vbpk-sc"><div class="vbpk-lampe"></div><div class="vbpk-glow"></div><img class="vbpk-v" src="${VIMG.v}" alt=""><div class="vbpk-tel"><div class="vbpk-ec"><video src="${VBPH.petryk}" poster="${VBPH.petrykImg}" playsinline webkit-playsinline preload="auto"></video><button class="vbpk-son">🔊 Touche pour le son</button></div><i class="vbpk-cam"></i></div></div><div class="vbpk-txt">📱 Valentin regarde son téléphone…</div><span class="vbpk-r r1">😂</span><span class="vbpk-r r2">🤣</span><span class="vbpk-r r3">🐇</span><span class="vbpk-r r4">🥬</span>`;
+    root.appendChild(o);
+    const V = o.querySelector('video'),
+      T = o.querySelector('.vbpk-txt');
+    let fini = 0,
+      ok = 0;
+    const end = () => {
+      if (fini) return;
+      fini = 1;
+      try {
+        V.pause();
+      } catch (_) {}
+      o.classList.add('p3');
+      T.textContent = '🤣 Il rit tout seul…';
+      setTimeout(() => {
+        o.classList.add('out');
+        setTimeout(() => {
+          o.remove();
+          res();
+        }, 350);
+      }, 1300);
+    };
+    setTimeout(() => o.classList.add('p1'), 30);
+    // le zoom dans le téléphone, puis la vidéo
+    setTimeout(() => {
+      if (fini) return;
+      o.classList.add('p2');
+      T.textContent = '';
+      setTimeout(() => {
+        if (fini) return;
+        ok = 1;
+        V.currentTime = 0;
+        const p = V.play();
+        if (p && p.catch)
+          p.catch(() => {
+            V.muted = true;
+            o.classList.add('muet');
+            V.play().catch(() => {});
+          });
+      }, 650);
+    }, 1900);
+    V.onended = end;
+    o.querySelector('.vbpk-son').onclick = e => {
+      e.stopPropagation();
+      V.muted = false;
+      o.classList.remove('muet');
+      V.play().catch(() => {});
+    };
+    o.addEventListener('click', e => {
+      e.stopPropagation();
+      if (ok && V.currentTime > 2) end();
+    });
+    setTimeout(end, 17000);
+  });
+}
 function vBoss(test, sp, so) {
   if (document.getElementById('vbo')) return;
   sp = Math.max(1, Math.min(4, +sp || 1));
@@ -755,6 +818,13 @@ function vBoss(test, sp, so) {
   };
   const VMP = [
     {
+      k: 'petryk',
+      pr: 1,
+      l: ['VALENTIN utilise PETRYK ! 🐇'],
+      apres: ['Il regarde le lièvre qui mâche sa salade… pour la 847e fois. 🥬', 'Il rit tout seul depuis dix minutes. Les nerfs de Célestine lâchent ! 💥'],
+      d: [12, 15]
+    },
+    {
       l: ['VALENTIN utilise BLAGUE NULLE !', '« Que fait une fraise sur un cheval ? Tagada, tagada. »', 'C’est très efficace… de nullité.'],
       d: [9, 12]
     },
@@ -789,6 +859,8 @@ function vBoss(test, sp, so) {
     }
   ];
   let VMQ = prio(VMP).reverse();
+  // PETRYK tombe forcément en premier (la blague entre eux) ; ensuite elle revient avec les autres
+  VMQ.push(VMQ.splice(VMQ.findIndex(v => v.k == 'petryk'), 1)[0]);
   const turnV = async () => {
     if (!alive) return;
     if (st.stun) {
@@ -806,6 +878,16 @@ function vBoss(test, sp, so) {
     if (!VMQ.length) VMQ = prio(VMP).reverse();
     const v = VMQ.pop();
     for (const x of v.l) await say(x);
+    if (v.k == 'petryk') {
+      try {
+        mu.pause();
+      } catch (_) {}
+      await vbPetryk();
+      try {
+        mu.resume();
+      } catch (_) {}
+      for (const x of v.apres) await say(x);
+    }
     if (v.charm) st.charm = 1;
     let d = rnd(v.d[0], v.d[1]);
     if (st.pout && d) {
