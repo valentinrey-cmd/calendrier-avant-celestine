@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-15 · Mario : la bulle n'est plus cachée par la barre du haut (version 1797345834)
+
+- Quand on touche le titre « Calendrier de Mario », la bulle s'affichait au-dessus du titre et passait derrière la barre du haut (photo, Test, œufs, étoiles) : on ne pouvait pas lire le texte. Elle s'affiche maintenant juste sous le titre, avec sa pointe vers Mario, et passe devant tout le reste.
+- Fichiers : `2026/css/12-gags.css` (`.mc-bul`, `h1.calh .mc-mt`), `CLAUDE.md`, `2026/index.html`, `2026/version.json`.
+
+---
+
 ## 2026-12-15 · Roue de la chance : plus de clignotement (dessinée dans une image) (version 1797344606)
 
 - La roue clignotait quand elle tournait : le fond de l'écran disparaissait puis réapparaissait sur la tablette. La cause : c'était un élément de la page, avec ses étiquettes et ses emojis, qui tournait, et l'appareil redessinait tout l'écran à chaque image.
