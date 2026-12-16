@@ -3478,36 +3478,14 @@ html.guirdeco h1.calh {
     transform: translateX(-50%) scale(0.4);
   }
 }
-/* Valentin en Père Noël raté : la fausse barbe en coton, qui se décolle à chaque coup */
+/* Valentin en Père Noël raté : la fausse barbe en coton, un canvas recollé sur sa photo à chaque image (nbSuit) */
 .nl-barbe {
   position: absolute;
+  left: 0;
+  top: 0;
   z-index: 2;
   pointer-events: none;
-  transform-origin: 8% 12%;
-  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.5s;
-}
-.nl-barbe svg {
-  display: block;
-  width: 100%;
-  animation: vbbob 1.6s ease-in-out infinite;
-  filter: drop-shadow(0 3px 3px #0004);
-}
-.nl-barbe.d1 {
-  transform: rotate(-7deg);
-}
-.nl-barbe.d2 {
-  transform: rotate(-16deg) translateY(4%);
-}
-.nl-barbe.d3 {
-  transform: rotate(-28deg) translateY(10%);
-}
-.nl-barbe.d4 {
-  transform: rotate(-44deg) translate(-4%, 18%);
-}
-.nl-barbe.d5 {
-  transform: rotate(-80deg) translate(-30%, 140%);
-  opacity: 0;
-  transition: transform 1.2s ease-in, opacity 1.2s ease-in;
+  transform-origin: 0 0;
 }
 /* le gui au-dessus du titre */
 html.reveillon h1.calh {
@@ -3515,8 +3493,8 @@ html.reveillon h1.calh {
 }
 .nl-gui {
   position: absolute;
-  left: 2%;
-  top: -10px;
+  left: -4px;
+  top: -14px;
   width: 44px;
   height: 42px;
   padding: 0;
@@ -3530,6 +3508,13 @@ html.reveillon h1.calh {
 }
 html.guirdeco .nl-gui {
   top: 30px;
+}
+@media (max-width: 430px) {
+  .nl-gui {
+    width: 34px;
+    height: 33px;
+    left: -6px;
+  }
 }
 .nl-gui svg {
   width: 100%;
@@ -3578,46 +3563,63 @@ html.guirdeco .nl-gui {
 }
 .nl-chat {
   position: absolute;
-  left: -0.06em;
-  top: -0.34em;
-  width: 0.56em;
-  transform: rotate(-14deg);
+  left: 0.1em;
+  top: -0.03em;
+  width: 0.52em;
+  transform: rotate(-16deg);
   overflow: visible;
 }
-/* les onglets du bas en paquets cadeaux, qui s'ouvrent quand on les touche */
-html.reveillon #tabs button {
-  position: relative;
-  margin-top: 6px;
-  background:
-    linear-gradient(90deg, transparent 45%, #f3c64a 45% 55%, transparent 55%),
-    linear-gradient(transparent 38%, #f3c64a 38% 46%, transparent 46%),
-    linear-gradient(160deg, #d42532, #8d141c);
-  color: #fff;
-  opacity: 0.85;
-  box-shadow: inset 0 -3px 0 #0003;
-}
-html.reveillon #tabs button:nth-child(even) {
-  background:
-    linear-gradient(90deg, transparent 45%, #f3c64a 45% 55%, transparent 55%),
-    linear-gradient(transparent 38%, #f3c64a 38% 46%, transparent 46%),
-    linear-gradient(160deg, #2a9a4c, #14602d);
-}
-html.reveillon #tabs button::after {
-  content: '🎀';
+/* la barre du bas : une guirlande lumineuse le long du bord, et l'onglet ouvert devient un paquet cadeau avec son nœud */
+html.reveillon #tabs::before,
+html.reveillon #tabs::after {
+  content: '';
   position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 18px;
-  line-height: 1;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='20'%3E%3Cpath d='M0 5 Q21 13 42 5 T84 5' fill='none' stroke='%23164a26' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M0 5 Q21 13 42 5 T84 5' fill='none' stroke='%232f8a45' stroke-width='2.4' stroke-dasharray='1.5 2.5'/%3E%3Cg stroke='%23b8860b' stroke-width='.8'%3E%3Crect x='12.5' y='7.6' width='4' height='2.6' rx='.6' fill='%23f3c64a'/%3E%3Crect x='40' y='4.6' width='4' height='2.6' rx='.6' fill='%23f3c64a'/%3E%3Crect x='67.5' y='7.6' width='4' height='2.6' rx='.6' fill='%23f3c64a'/%3E%3C/g%3E%3Cellipse cx='14.5' cy='13.6' rx='3.4' ry='4.3' fill='%23ff4d5e'/%3E%3Cellipse cx='42' cy='10.6' rx='3.4' ry='4.3' fill='%23ffd23f'/%3E%3Cellipse cx='69.5' cy='13.6' rx='3.4' ry='4.3' fill='%234cc3ff'/%3E%3Cg fill='%23fff' opacity='.75'%3E%3Ccircle cx='13.3' cy='12' r='1.1'/%3E%3Ccircle cx='40.8' cy='9' r='1.1'/%3E%3Ccircle cx='68.3' cy='12' r='1.1'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 84px 20px repeat-x;
   pointer-events: none;
 }
+html.reveillon #tabs::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='20'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='14.5' cy='13.6' r='8' fill='url(%23g)'/%3E%3Ccircle cx='42' cy='10.6' r='8' fill='url(%23g)'/%3E%3Ccircle cx='69.5' cy='13.6' r='8' fill='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.25;
+  animation: nlBrille 1.8s ease-in-out infinite alternate;
+}
+@keyframes nlBrille {
+  to {
+    opacity: 0.85;
+  }
+}
+html.reveillon #tabs button {
+  position: relative;
+  margin-top: 8px;
+}
 html.reveillon #tabs button.on {
-  opacity: 1;
   color: #fff;
+  background: linear-gradient(160deg, #e23a44, #a5121f);
   box-shadow:
-    0 0 0 2px #ffe27a,
-    inset 0 -3px 0 #0003;
+    inset 0 0 0 1.5px #ffd76a,
+    inset 0 -4px 0 #0002,
+    0 4px 10px #0007;
+}
+html.reveillon #tabs button.on span {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 2px #0006);
+}
+/* le nœud doré, posé sur le haut du paquet (au-dessus de l'icône, sans la cacher) */
+html.reveillon #tabs button.on::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  width: 30px;
+  height: 18px;
+  margin-left: -15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cg stroke='%238a5a06' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M19 12 L10 21 L13 23 L20 14Z' fill='%23d9a520'/%3E%3Cpath d='M21 12 L30 21 L27 23 L20 14Z' fill='%23d9a520'/%3E%3Cpath d='M20 12 C 12 2, 2 3, 3 10 C 4 17, 14 15, 20 12Z' fill='%23ffd76a'/%3E%3Cpath d='M20 12 C 28 2, 38 3, 37 10 C 36 17, 26 15, 20 12Z' fill='%23ffd76a'/%3E%3C/g%3E%3Cpath d='M18 11 C 13 6, 8 6, 8 9' stroke='%23b8860b' stroke-width='1.2' fill='none'/%3E%3Cpath d='M22 11 C 27 6, 32 6, 32 9' stroke='%23b8860b' stroke-width='1.2' fill='none'/%3E%3Crect x='16.5' y='8.5' width='7' height='7' rx='2.5' fill='%23f3c64a' stroke='%238a5a06' stroke-width='1.3'/%3E%3Cpath d='M6 7 C 8 5, 11 5, 13 6' stroke='%23fff6cf' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #0006);
+  pointer-events: none;
 }
 html.reveillon #tabs button.nl-ouvre {
   animation: nlSecoue 0.4s ease;
@@ -3627,43 +3629,63 @@ html.reveillon #tabs button.nl-ouvre::after {
 }
 @keyframes nlSecoue {
   30% {
-    transform: rotate(-5deg) scale(1.05);
+    transform: rotate(-4deg) scale(1.05);
   }
   65% {
-    transform: rotate(4deg);
+    transform: rotate(3deg);
   }
 }
 @keyframes nlNoeud {
   50% {
-    transform: translate(-50%, -16px) rotate(-20deg) scale(1.3);
+    transform: translateY(-7px) rotate(-12deg) scale(1.2);
   }
 }
-/* les compteurs en boules de Noël qui se balancent */
+/* les compteurs en boules de Noël brillantes, suspendues à leur attache dorée */
 html.reveillon #pts,
 html.reveillon #top #eggb {
   position: relative;
-  background: radial-gradient(circle at 35% 30%, #ff8a8a, #d01c2a 55%, #7d0c14);
-  border: 2px solid #ffd76a;
+  background: radial-gradient(120% 140% at 30% 20%, #ff7a86, #d01c2a 45%, #8a0d18);
+  border: 1.5px solid #ffd76a;
   color: #fff;
-  transform-origin: 50% -12px;
+  text-shadow: 0 1px 2px #0008;
+  box-shadow:
+    inset 0 -4px 8px #0004,
+    0 3px 8px #0006;
+  transform-origin: 50% -8px;
   animation: nlBoule 2.6s ease-in-out infinite alternate;
 }
 html.reveillon #top #eggb {
-  background: radial-gradient(circle at 35% 30%, #fff3b0, #e3a91c 55%, #8a5a06);
+  background: radial-gradient(120% 140% at 30% 20%, #fff6c4, #e8b02a 45%, #8f5e07);
   color: #3b2200;
+  text-shadow: 0 1px 0 #fff8;
   animation-delay: -1.3s;
 }
+/* l'attache dorée */
 html.reveillon #pts::before,
 html.reveillon #top #eggb::before {
   content: '';
   position: absolute;
   left: 50%;
-  top: -7px;
-  width: 12px;
+  top: -6px;
+  width: 14px;
   height: 6px;
   transform: translateX(-50%);
-  border-radius: 2px;
-  background: linear-gradient(#fff3b0, #b8860b);
+  border-radius: 2px 2px 1px 1px;
+  background: repeating-linear-gradient(90deg, #fff3b0 0 2px, #c99a1e 2px 3.5px);
+  border: 1px solid #8a5a06;
+}
+/* le reflet de la boule */
+html.reveillon #pts::after,
+html.reveillon #top #eggb::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  top: 3px;
+  width: 34%;
+  height: 32%;
+  border-radius: 999px;
+  background: linear-gradient(#ffffffa0, #fff0);
+  pointer-events: none;
 }
 @keyframes nlBoule {
   from {
@@ -3675,19 +3697,18 @@ html.reveillon #top #eggb::before {
 }
 /* minuit en direct : le compte à rebours, puis le feu d'artifice */
 #nlcpt {
-  position: fixed;
-  left: 50%;
-  top: calc(env(safe-area-inset-top, 0px) + 60px);
-  transform: translateX(-50%);
-  z-index: 7;
-  padding: 4px 12px;
+  display: table;
+  margin: -2px auto 12px;
+  padding: 5px 14px;
   border-radius: 999px;
-  background: #8d141cdd;
+  background: linear-gradient(180deg, #b31b27, #7d0c14);
   border: 1px solid #ffd76a;
   color: #fff;
-  font: 600 0.8rem system-ui, sans-serif;
+  font: 600 0.82rem system-ui, sans-serif;
   pointer-events: none;
-  box-shadow: 0 4px 12px #0005;
+  box-shadow:
+    inset 0 1px 0 #ffffff30,
+    0 3px 10px #0005;
 }
 #nlcpt b {
   font-variant-numeric: tabular-nums;
@@ -3697,7 +3718,7 @@ html.reveillon #top #eggb::before {
   position: fixed;
   inset: 0;
   z-index: 10080;
-  background: #060816;
+  background: radial-gradient(120% 70% at 50% 100%, #2a1f5c, #0b0c2a 55%, #04050f);
   opacity: 0;
   transition: opacity 0.6s;
 }
@@ -3712,6 +3733,15 @@ html.reveillon #top #eggb::before {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.nlm-ville {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+  pointer-events: none;
 }
 .nlm-t {
   position: absolute;
@@ -3757,62 +3787,123 @@ html.reveillon #pop .card {
   position: relative;
 }
 .nl-pap {
+  --ny: 200px; /* hauteur du ruban horizontal et du nœud, posée par noelPapier() */
   position: absolute;
   inset: 0;
   z-index: 5;
   border-radius: inherit;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
-.nl-pap i {
+/* les deux moitiés du papier (elles s'écartent quand on déchire) */
+.nl-pap > i {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50.5%;
   background:
-    linear-gradient(90deg, transparent 46%, #f3c64a 46% 54%, transparent 54%),
-    radial-gradient(circle, #ffe9a0 18%, transparent 20%) 0 0 / 26px 26px,
-    linear-gradient(160deg, #d42532, #8d141c);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cg stroke='%23fff' stroke-opacity='.16' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12M7.8 7.8l8.4 8.4M16.2 7.8l-8.4 8.4'/%3E%3Cpath d='M34 28v10M29 33h10M30.5 29.5l7 7M37.5 29.5l-7 7'/%3E%3C/g%3E%3Ccircle cx='35' cy='10' r='1.6' fill='%23ffd76a' fill-opacity='.35'/%3E%3Ccircle cx='10' cy='36' r='1.6' fill='%23ffd76a' fill-opacity='.35'/%3E%3C/svg%3E") 0 0 / 46px 46px,
+    linear-gradient(160deg, #d52a36, #8f121d);
   transition:
-    transform 0.6s cubic-bezier(0.5, 0, 0.8, 0.6),
-    opacity 0.6s;
+    transform 0.65s cubic-bezier(0.5, 0, 0.8, 0.6),
+    opacity 0.65s;
 }
-.nl-pap i.g {
+.nl-pap > i.g {
   left: 0;
-  border-radius: 16px 0 0 16px;
-  background-position: 100% 0, 0 0, 0 0;
 }
-.nl-pap i.d {
+.nl-pap > i.d {
   right: 0;
-  border-radius: 0 16px 16px 0;
+  background-position: 23px 0, 0 0;
+}
+/* le ruban : une bande verticale au milieu (une moitié de chaque côté) et une horizontale */
+.nl-pap > i::before,
+.nl-pap > i::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, #b8860b, #ffe08a 35%, #f3c64a 60%, #a87708);
+  box-shadow: 0 0 6px #0005;
+}
+.nl-pap > i::before {
+  top: 0;
+  bottom: 0;
+  width: 13px;
+}
+.nl-pap > i.g::before {
+  right: 0;
+  background: linear-gradient(90deg, #a87708, #f3c64a 45%, #ffe08a);
+}
+.nl-pap > i.d::before {
+  left: 0;
+  background: linear-gradient(90deg, #ffe08a, #f3c64a 55%, #a87708);
+}
+.nl-pap > i::after {
+  left: 0;
+  right: 0;
+  top: calc(var(--ny) - 12px);
+  height: 24px;
+  background: linear-gradient(180deg, #a87708, #ffe08a 35%, #f3c64a 60%, #a87708);
 }
 .nl-pap .nl-noeud {
-  position: relative;
-  font-size: 54px;
-  transition: transform 0.5s, opacity 0.5s;
+  position: absolute;
+  left: 50%;
+  top: var(--ny);
+  width: 132px;
+  height: 80px;
+  transform: translate(-50%, -56%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cg stroke='%238a5a06' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M19 12 L10 21 L13 23 L20 14Z' fill='%23d9a520'/%3E%3Cpath d='M21 12 L30 21 L27 23 L20 14Z' fill='%23d9a520'/%3E%3Cpath d='M20 12 C 12 2, 2 3, 3 10 C 4 17, 14 15, 20 12Z' fill='%23ffd76a'/%3E%3Cpath d='M20 12 C 28 2, 38 3, 37 10 C 36 17, 26 15, 20 12Z' fill='%23ffd76a'/%3E%3C/g%3E%3Cpath d='M18 11 C 13 6, 8 6, 8 9' stroke='%23b8860b' stroke-width='1.2' fill='none'/%3E%3Cpath d='M22 11 C 27 6, 32 6, 32 9' stroke='%23b8860b' stroke-width='1.2' fill='none'/%3E%3Crect x='16.5' y='8.5' width='7' height='7' rx='2.5' fill='%23f3c64a' stroke='%238a5a06' stroke-width='1.3'/%3E%3Cpath d='M6 7 C 8 5, 11 5, 13 6' stroke='%23fff6cf' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 4px 5px #0006);
+  transition:
+    transform 0.5s,
+    opacity 0.5s;
 }
+/* l'étiquette cadeau, attachée au nœud par un fil */
 .nl-pap span {
   position: absolute;
-  bottom: 14%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #fff;
-  font: 700 1rem system-ui, sans-serif;
-  text-shadow: 0 2px 6px #0008;
+  left: 50%;
+  top: calc(var(--ny) + 46px);
+  transform: translateX(-50%) rotate(-4deg);
+  padding: 7px 14px 7px 22px;
+  border-radius: 4px 10px 10px 4px;
+  background: #fff8e8;
+  color: #8f121d;
+  font: 700 0.95rem Georgia, serif;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px #0006;
+  transition: opacity 0.3s;
+}
+.nl-pap span::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #d52a36;
+  box-shadow: inset 0 0 0 2px #fff8e8, 0 0 0 1px #c9a46a;
+}
+.nl-pap span::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  bottom: 100%;
+  width: 1.5px;
+  height: 84px;
+  background: #e9c46a;
+  transform-origin: 50% 100%;
+  transform: rotate(50deg);
 }
 .nl-pap.ouvre i.g {
-  transform: translateX(-70%) rotate(-12deg);
+  transform: translateX(-75%) rotate(-10deg);
   opacity: 0;
 }
 .nl-pap.ouvre i.d {
-  transform: translateX(70%) rotate(12deg);
+  transform: translateX(75%) rotate(10deg);
   opacity: 0;
 }
 .nl-pap.ouvre .nl-noeud {
-  transform: translateY(-80px) rotate(-30deg) scale(1.3);
+  transform: translate(-50%, -150%) rotate(-25deg) scale(1.2);
   opacity: 0;
 }
 .nl-pap.ouvre span {

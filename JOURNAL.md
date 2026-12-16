@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-16 · Réveillon du 24 : la barbe de Valentin sur mesure, et un graphisme propre partout (version 1797445557)
+- La fausse barbe de Valentin au boss final est refaite. Avant, elle était posée à côté de la photo et apparaissait en dessous ou sur le côté. Maintenant :
+  - elle est dessinée sur mesure à partir des mesures de sa photo (contour du visage, nez, coins de la bouche, lèvre, menton) : la moustache sous le nez, le sourire visible entre la moustache et la barbe, la barbe qui suit la mâchoire ;
+  - elle est recollée sur la photo à chaque image : elle suit le rebond, le clignotement quand il est touché et les couleurs de chaque partie, sur iPad comme sur téléphone (le combat est agrandi en entier sur tablette : c'était la cause du décalage) ;
+  - style dessin comme le bonnet : bord festonné, ombre douce, mèches ondulées, tenue par deux élastiques sous le bonnet ;
+  - au 1er coup, l'élastique droit lâche ; à chaque coup elle pivote un peu plus autour de l'élastique gauche, avec un ressort ; au 5e coup (ou quand Valentin est vaincu), elle tombe en tournoyant.
+- Barre du bas : plus de rubans dorés par-dessus les icônes et les textes. Une guirlande lumineuse court le long du bord ; l'onglet ouvert devient un paquet cadeau rouge avec un nœud doré dessiné au-dessus.
+- Compteurs (œufs, étoiles) : vraies boules de Noël brillantes, avec leur attache dorée et un reflet.
+- Compte à rebours « Noël dans… » : sous le titre du calendrier (il ne chevauche plus le titre).
+- Gui : il pend à gauche du titre sans le toucher, plus petit sur téléphone.
+- Papier cadeau des fenêtres : un seul ruban doré en croix, un nœud doré dessiné, une étiquette « Déchire le papier ! » en haut de la fenêtre (elle était hors de l'écran sur les longues fenêtres), papier rouge à flocons discrets.
+- Pépin : son bonnet ne s'affichait pas (corrigé), il est bien sur sa tête.
+- Le chat : son bonnet est posé sur sa tête (il flottait au-dessus).
+- Minuit : vrai feu d'artifice (fusées qui montent, étincelles lumineuses qui scintillent, éclats en forme de cœur, bouquet final), plus de traînées grises, et la silhouette de Lyon (Fourvière, tour métallique) en bas.
+- Fichiers : 2026/js/evenements-noel.js, 2026/css/12-gags.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-16 · Plus de jour au hasard où Gérald remplace Pépin (version 1797406846)
 - Retiré le gag « Pépin en arrêt maladie » : un jour tiré au hasard (entre le 7 et le 16), un certificat médical s'affichait et Gérald remplaçait Pépin dans les scènes en bafouillant. Il ne reste que les événements datés (Gérald à la boutique le 17, quand Valentin est en vacances, ne change pas).
 - Retirés avec lui : son certificat, ses styles, le nom « Gérald 🤧 », les répliques bafouillées, le chapeau de lutin de Gérald du réveillon (il ne servait que dans ces scènes) et leurs traductions.
