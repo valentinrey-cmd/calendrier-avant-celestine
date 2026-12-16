@@ -2223,7 +2223,7 @@ const CINE = (() => {
             ? CV && CV.classList.contains('st-shadow')
               ? 'La silhouette'
               : 'Valentin'
-            : (w == 'e' && c.classList.contains('sick') ? 'Gérald 🤧' : NAMES[w]) || '';
+            : NAMES[w] || '';
     nm.textContent = n;
     nm.className = 'cn-name ' + (n ? 'on ' : '') + 'w' + w;
     c.dataset.w = w;
@@ -2376,7 +2376,7 @@ function story(id, cb, tst) {
   const o = document.createElement('div');
   o.id = 'storyo';
   const c = document.createElement('div');
-  c.className = 'vb-cut sc-' + D.sc + (window.__sickOn ? ' sick' : '');
+  c.className = 'vb-cut sc-' + D.sc;
   o.appendChild(c);
   c.innerHTML = `<div class="vb-cdeco"></div><div class="vb-cfx"></div><img class="vb-cc off-l" src="${VIMG.c}" alt=""><img class="vb-cv off-r" src="${VIMG.v}" alt="">${D.p ? `<span class="st-boss st-pers off-r"><img src="${susSrc(SUSP.find(z => z.id == D.p))}" alt=""></span>` : D.b ? `<span class="st-boss off-r">${CINE.boss(D.b)}</span>` : ''}<span class="st-elf off-b">${CINE.elf()}</span><div class="vb-cfx2"></div><div class="st-title">📖 ${esc(D.t)}</div><div class="vb-nar"></div><div class="vb-bub"></div><button class="vb-skip">Passer ⏭</button><div class="vb-tap">👆</div>`;
   document.body.appendChild(o);
@@ -2555,9 +2555,6 @@ function story(id, cb, tst) {
     }
     const [w, t, op] = D.l[i];
     full = t;
-    try {
-      if (window.__sickOn && w == 'e' && i % 2 == 0) full = FLUB[(i / 2) % FLUB.length](t);
-    } catch (_) {}
     if (op) doFx(op.fx);
     if (w == 'c') CC.classList.remove('off-l');
     if (w == 'e') EL.classList.remove('off-b');

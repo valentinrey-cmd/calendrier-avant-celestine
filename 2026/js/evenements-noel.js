@@ -3,7 +3,7 @@
    - scène d'ouverture STORY.reveillon (Pépin en pull de Noël), lancée par storyCheck() ;
    - bonnets sur toutes les têtes : VIMG / SIMG pointent vers media/noel/ (têtes avec bonnet, bois de renne pour Célestine,
      fabriquées par outils/noel/fabrique.py) : noelTetes() ;
-   - Pépin en pull moche qui clignote + bonnet (Gérald : chapeau de lutin), dessiné dans son SVG : noelElf() ;
+   - Pépin en pull moche qui clignote + bonnet, dessiné dans son SVG : noelElf() ;
    - Valentin en Père Noël raté au boss final : fausse barbe en coton qui se décolle à chaque coup : noelBarbe() (appelée par hurt()) ;
    - gui au-dessus du titre (bisou « smack » + cœurs) : noelGui() ;
    - le chat en bonnet (funCat()) et le pickpocket déguisé en lutin qui vole des chocolats (rcRun()) : noelPk() ;
@@ -37,9 +37,7 @@ function noelTetes() {
 noelTetes();
 // un petit bonnet en SVG (sans dégradés : il est répété dans la page), bord de 0 à 100 sur y = 0
 const NBON = `<path d="M3 -4 C 5 -30, 28 -46, 55 -45 C 80 -44, 100 -32, 107 -14 C 111 -4, 112 6, 110 14 C 104 8, 101 0, 96 -5 Z" fill="#d4141f"/><path d="M22 -26 C 34 -38, 52 -41, 70 -38" stroke="#ff8f8f" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/><circle cx="109" cy="17" r="10" fill="#f6f6f6"/><rect x="-4" y="-9" width="108" height="19" rx="9.5" fill="#f6f6f6"/><path d="M2 6 H98" stroke="#d6dce3" stroke-width="3" stroke-linecap="round"/>`;
-// chapeau de lutin (Gérald) : pointu, vert, avec un grelot
-const NLUT = `<path d="M0 0 C 20 -30, 50 -60, 104 -52 C 84 -44, 72 -24, 100 0 Z" fill="#1e8f3e"/><path d="M14 -14 C 34 -36, 60 -50, 96 -50" stroke="#5fd17f" stroke-width="3" fill="none" opacity=".6"/><circle cx="106" cy="-52" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><rect x="-4" y="-6" width="108" height="12" rx="6" fill="#c0182a"/>`;
-// 🎄 Pépin en pull moche (qui clignote) + bonnet ; dans les scènes « malade », c'est Gérald : chapeau de lutin
+// 🎄 Pépin en pull moche (qui clignote) + bonnet
 function noelElf(s) {
   return s
     .replace(/#c9a66b/g, '#c3202b')
@@ -50,7 +48,7 @@ function noelElf(s) {
     )
     .replace(
       /<\/g><\/svg>$/,
-      `<g class="nl-pb" transform="translate(36 45) rotate(-7) scale(.48)">${NBON}</g><g class="nl-lh" transform="translate(36 44) rotate(-7) scale(.48)">${NLUT}</g></g></svg>`
+      `<g class="nl-pb" transform="translate(36 45) rotate(-7) scale(.48)">${NBON}</g></g></svg>`
     );
 }
 {

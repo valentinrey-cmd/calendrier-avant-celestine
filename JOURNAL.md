@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-16 · Plus de jour au hasard où Gérald remplace Pépin (version 1797406846)
+- Retiré le gag « Pépin en arrêt maladie » : un jour tiré au hasard (entre le 7 et le 16), un certificat médical s'affichait et Gérald remplaçait Pépin dans les scènes en bafouillant. Il ne reste que les événements datés (Gérald à la boutique le 17, quand Valentin est en vacances, ne change pas).
+- Retirés avec lui : son certificat, ses styles, le nom « Gérald 🤧 », les répliques bafouillées, le chapeau de lutin de Gérald du réveillon (il ne servait que dans ces scènes) et leurs traductions.
+- Fichiers : 2026/js/gags.js, 2026/js/cinematiques.js, 2026/js/evenements-noel.js, 2026/js/langue-anglais.js, 2026/css/12-gags.css, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-16 · Le réveillon du 24 : le calendrier met sa tenue de fête (version 1797376526)
 - Nouvel événement le jeudi 24 décembre (idées cochées par Valentin), tout s'ajoute aux décos existantes (Tenerife, plante, chaussettes, Mario, guirlandes… restent) :
   - une scène d'ouverture « Le réveillon au commissariat » : Pépin en pull de Noël annonce la tenue de fête ;

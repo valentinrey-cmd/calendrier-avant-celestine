@@ -306,44 +306,6 @@ function funBrand(x, go) {
     return SO(id);
   };
 }
-/* 6) Arrêt maladie de Pépin */
-function funSickDay() {
-  if (!S.sickDay) {
-    S.sickDay = 7 + Math.floor(Math.random() * 10);
-    save();
-  }
-  return S.sickDay;
-}
-function funSickNote(go) {
-  S.sickShown = 1;
-  save();
-  funLog('Pépin en arrêt maladie');
-  const o = funOv(
-    'fun-sick',
-    `<div class="fk-doc"><p class="fk-h">🤒 CERTIFICAT MÉDICAL</p><p>Je soussigné, <b>Dr Rodolphe</b> (médecin de la police), certifie que le lieutenant <b>Pépin</b> est atteint d’un <b>rhume</b> carabiné. 🤧</p><p>Repos obligatoire : <b>1 jour</b>, sous un plaid, avec un thé bien chaud.</p><p>Remplaçant pour la journée : <b>Gérald</b>, brigadier stagiaire (c’est son 2e jour).</p><p class="fk-s">Dr Rodolphe 🩺</p><span class="fk-tp">ARRÊT MALADIE</span><button class="fk-ok">Bon courage Pépin 🤧</button></div>`
-  );
-  o.querySelector('.fk-ok').onclick = () => o.__close(go);
-}
-const FLUB = [
-  t => 'Euh… ' + t,
-  t => t + ' …je crois ? 😅',
-  t => '*ATCHOUM* 🤧 Pardon. ' + t,
-  t => t + ' (Gérald lit sa fiche à l’envers.)',
-  t => t.replace(/Célestine/g, 'Céles… Célestinne… Célestine'),
-  t => 'Alors, c’est écrit que… ' + t
-];
-{
-  const ST = story;
-  story = function (id, cb, tst) {
-    try {
-      window.__sickOn = !tst && STORY[id] && !/^mode_|^acc_/.test(id) && unl() == funSickDay();
-      if (window.__sickOn && !S.sickShown) return funSickNote(() => ST(id, cb, tst));
-    } catch (_) {
-      window.__sickOn = 0;
-    }
-    return ST(id, cb, tst);
-  };
-}
 /* 7) Avis de recherche du chat */
 function funWanted() {
   funLog('Regarde l’avis de recherche du chat');
