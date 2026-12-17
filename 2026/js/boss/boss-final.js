@@ -2937,6 +2937,7 @@ function vCredits() {
       }
       if (window.__vbVid != null && vidN() > window.__vbVid) setTimeout(vidNew, 2600);
       window.__vbVid = null;
+      if (S.vbDone && !S.recapVu) setTimeout(recapInvite, 4200); // 📼 le récap « Notre année » (js/recap.js)
     }, 600);
   };
   o.querySelector('.vc-x').onclick = close;

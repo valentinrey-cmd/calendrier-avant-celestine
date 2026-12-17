@@ -263,6 +263,9 @@ const CONTENU = {
     { titre: 'Dance, Dance', artiste: 'Fall Out Boy', mot: 'La chanson du jour 23', jour: 23 },
     { titre: "I Was Made for Lovin' You", artiste: 'KISS', mot: 'La chanson du jour 24', jour: 24 }
   ],
+  // ✏️ le mot de Valentin à la fin du récap « Notre année » (js/recap.js) : une ligne par paragraphe (\n), une ligne vide = un blanc
+  recapMot:
+    'Célestine,\n\nVingt-quatre jours d’enquête, des heures de jeu, et toujours ce même sourire quand une case s’ouvre.\n\nLe vrai trésor de ce calendrier, ce n’était pas le bracelet : c’était toi, chaque soir, à côté de moi.\n\nMerci d’être ma meilleure coéquipière. J’ai hâte d’écrire la suite de notre histoire avec toi.\n\nJoyeux Noël, mon amour 💘\n\nValentin',
   coffre3: null, // ✏️ 3e surprise du coffre à souvenirs (à décider)
   recordsValentin: {}, // ✏️ tes records à battre, ex. {candy:{s:18400},flappy:{s:15,t:42}} (s = score, t = temps en secondes)
   voix: [

@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-17 · Le récap « Notre année » (version 1797537150)
+- Nouveau : une rétrospective en musique de l'aventure de Célestine, façon « récap de l'année », sur « I Feel It Coming » (The Weeknd ft. Daft Punk, envoyée par Valentin, montée à 3 min 07 avec un raccord inaudible sur le refrain).
+- 15 pages qui défilent toutes seules, chacune commence sur une mesure de la chanson : ouverture (le vrai bracelet 3D + tampon « CLASSÉ »), titre « Ton année d'enquêtrice », temps de jeu (cadran), les 24 jours (grille), jeux préférés (barres), exploits (la plus acharnée, sans faute, l'éclair), étoiles (colonnes dorées), boutique (bons en tickets), suspects (tampons « AVOUÉ », Valentin coupable), trouvailles (constellation), sa chanson la plus écoutée (vinyle), profil de détective (radar + titre officiel), 5 photos de l'album en polaroïds (une par mesure), le mot de Valentin écrit à la main sur la photo de Tenerife sous les étoiles (filigrane retiré), carte finale « Commissaire Célestine » à enregistrer en image dans Photos.
+- Fond animé qui change de couleur à chaque page et pulse sur les temps, paillettes, éclats, flash de lumière à chaque page.
+- Toucher à droite / à gauche pour avancer / reculer, appui long = pause, bouton son, ✕ ; la musique du jeu se tait puis revient.
+- Débloqué après le boss final : invitation après le générique, carte « 📼 Notre année » dans les Trésors, et triche « 📼 Voir le récap » dans le mode admin pour Valentin.
+- Ne fait que lire la partie (nouveau champ S.recapVu : vu en entier). Le mot de la fin est dans CONTENU.recapMot (js/contenu.js), à changer si Valentin veut.
+- Vérifié en image sur téléphone, iPad portrait et paysage, avec la vraie partie de Célestine (lecture seule) et une partie terminée.
+- Fichiers : 2026/js/recap.js (nouveau), 2026/css/14-recap.css (nouveau), 2026/media/recap/ (musique.mp3, bracelet.webp, mot.jpg), outils/recap/ (photo.html, fabrique.py, LISEZMOI.md), 2026/js/fichiers.js, 2026/js/medias.js, 2026/js/contenu.js, 2026/js/tresors.js, 2026/js/admin.js, 2026/js/boss/boss-final.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-17 · La partie qui suit d'un appareil à l'autre : réparée (version 1797512980)
 - Le problème (vu dans le suivi) : le 16 au soir, l'iPhone a été relié à l'iPad, mais le 17 la case 17 a été ouverte à 12 h 32 sur un appareil puis rouverte à 13 h 37 sur l'autre, et les guirlandes du 16 au soir avaient disparu. Cause : le compteur de temps de jeu (ajouté le 15) modifie la partie toutes les 10 s ; un appareil resté ouvert se croyait donc toujours « le plus récent », ne reprenait pas la partie de l'autre et renvoyait la sienne par-dessus.
 - La correction :

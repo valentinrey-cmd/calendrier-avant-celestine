@@ -40,6 +40,8 @@ const IMG_BAR = 'media/jeux/bar-1.jpg',
 const COUPLE = 'media/jeux/puzzle-final-couple.jpg';
 /* ---------- 😈 Boss final : Valentin (machine secrète du 24) ---------- */
 const VFIN = 'media/boss-final/fin.webp';
+// 📼 le récap « Notre année » (js/recap.js) : la chanson montée et le bracelet détouré (outils/recap/)
+const RECAP = { mus: 'media/recap/musique.mp3', bracelet: 'media/recap/bracelet.webp', mot: 'media/recap/mot.jpg' }; // mot.jpg = la photo de Tenerife, sans le filigrane
 const VIMG = { v: 'media/persos/valentin.webp', c: 'media/persos/celestine.webp' };
 const VBPH = {
   gene: 'media/boss-final/photo-genante.jpg',

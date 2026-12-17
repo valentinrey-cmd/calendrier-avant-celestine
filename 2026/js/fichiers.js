@@ -20,6 +20,7 @@ const FICHIERS = {
     'css/11-menu-demarrer.css',
     'css/12-gags.css',
     'css/13-tablettes.css',
+    'css/14-recap.css',
   ],
   // chargés à la fin de <body>, une fois la page en place
   corps: [
@@ -107,11 +108,15 @@ const FICHIERS = {
     'js/neige-confettis.js',
     'js/vue-3d.js',
     'js/toit-figurines-3d.js',
+    'js/recap.js',
     'js/demarrage.js',
   ],
   // images, photos et voix (gardées en cache pour marcher sans connexion)
   medias: [
     'media/scenes/cadre.webp',
+    'media/recap/musique.mp3',
+    'media/recap/bracelet.webp',
+    'media/recap/mot.jpg',
     'media/scenes/radio-dance-dance.mp3',
     'media/polices/ecriture-caveat.woff2',
     'media/sons-scenes/ailes.mp3',
