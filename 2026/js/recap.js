@@ -1,8 +1,9 @@
 /* ================= 📼 « Notre année » : le récap de l'aventure de Célestine =================
    Une rétrospective façon « récap de l'année » : 15 pages qui défilent toutes seules, calées sur la chanson
    (bande-son en 3 morceaux : « Levitating », sa chanson préférée, « Yellow » : voir recapBande() et outils/recap/LISEZMOI.md).
-   - Débloqué après le boss final (S.vbDone) : invitation après le générique (recapInvite(), appelée par vCredits()),
-     carte dans les Trésors (recapCarte(), dans meView()), et triche « 📼 Voir le récap » du mode admin.
+   - La surprise du 25 décembre (recapDispo() : après le boss final, à partir du 25 ; tout de suite en version de test) :
+     Pépin l'annonce à la fin de l'épilogue (STORY.epi), annonce le 25 à l'ouverture (recapInvite(), une fois : S.recapAnn,
+     depuis storyCheck()), carte dans les Trésors (recapCarte(), dans meView()), et triche « 📼 Voir le récap » du mode admin.
    - Ne fait que LIRE la partie (S) : rien n'est modifié, sauf S.recapVu (heure de la 1re fois qu'il a été vu en entier).
    - recapDonnees() calcule tous les chiffres ; RECAPPAGES = les 15 pages (html + animations) ;
      recapOuvre() = le lecteur plein écran (#recap) : horloge = la musique, page = RECAPT, temps = RECAPB.
@@ -2018,20 +2019,28 @@ async function recapAffiche(D) {
 }
 
 /* ---------- les entrées ---------- */
-// l'invitation, après le générique de fin (elle attend qu'aucune autre fenêtre ne soit ouverte)
+// le récap est la surprise du 25 décembre : disponible après le boss final, à partir du 25 (heure de Paris) ;
+// dans la version de test, tout de suite (sans = 1 : seulement la date, pour la scène de Pépin)
+function recapDispo(sans) {
+  if (!sans && !S.vbDone) return false;
+  if (CONTENU.modeTest) return true;
+  const [y, m, d] = today();
+  return y > YEAR || (y == YEAR && m == 12 && d >= 25);
+}
+// l'annonce de la surprise (le 25, à l'ouverture du calendrier, une seule fois : storyCheck(), js/menu-demarrer.js)
 function recapInvite(n) {
-  if (!S.vbDone || RECAPON) return;
+  if (!recapDispo() || RECAPON) return;
   n = n || 0;
   if ((document.getElementById('pop') || {}).innerHTML || document.getElementById('vidov') || document.getElementById('vcr')) {
     if (n < 90) setTimeout(() => recapInvite(n + 1), 1000);
     return;
   }
   popup(
-    `<div class="ra-inv"><img src="${RECAP.bracelet}" alt=""><h2>📼 Ton récap est prêt</h2><p class="center">Ton année d’enquêtrice, en musique : tes chiffres, tes exploits, tes suspects… et un petit mot à la fin. Monte le son 🔊</p><button onclick="closePop();recapOuvre()">▶️ Le regarder</button><button class="alt" onclick="closePop()">Plus tard (il t’attend dans tes Trésors)</button></div>`
+    `<div class="ra-inv"><img src="${RECAP.bracelet}" alt=""><h2>🎁 La surprise est arrivée !</h2><p class="center">Ton récap de décembre 2026 : ton année d’enquêtrice en musique, tes chiffres, tes exploits, tes suspects… et un dernier chiffre à la fin. Monte le son 🔊</p><button onclick="closePop();recapOuvre()">▶️ Le regarder</button><button class="alt" onclick="closePop()">Plus tard (il t’attend dans tes Trésors)</button></div>`
   );
 }
-// la carte des Trésors
+// la carte des Trésors (à partir du 25)
 function recapCarte() {
-  if (!S.vbDone) return '';
-  return `<div class="ra-carte-t" onclick="recapOuvre()"><img src="${RECAP.bracelet}" alt=""><div><b>📼 Notre année</b><small>Ton récap d’enquêtrice, en musique${S.recapVu ? '' : ' · nouveau ✨'}</small></div><span>▶</span></div>`;
+  if (!recapDispo()) return '';
+  return `<div class="ra-carte-t" onclick="recapOuvre()"><img src="${RECAP.bracelet}" alt=""><div><b>📼 Notre année</b><small>Ton récap de décembre 2026, en musique${S.recapVu ? '' : ' · nouveau ✨'}</small></div><span>▶</span></div>`;
 }

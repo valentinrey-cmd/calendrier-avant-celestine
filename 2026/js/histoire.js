@@ -13,9 +13,15 @@ Object.assign(STORY, {
         { fx: 'cin' }
       ],
       ['e', 'D’accord. Je prends votre déclaration. Vous l’avez depuis quand ? 📝', { fx: 'pop:📝' }],
-      ['c', 'C’est Valentin, mon copain, qui me l’a offert à Noël dernier. Je l’enlève tout le temps : pour la douche, les TP, les ongles…'],
+      [
+        'c',
+        'C’est Valentin, mon copain, qui me l’a offert à Noël dernier. Je l’enlève tout le temps : pour la douche, les TP, les ongles…'
+      ],
       ['e', 'Et la dernière fois que vous l’avez vu ?'],
-      ['c', 'Honnêtement ? Je ne sais plus. Vendredi matin, je crois l’avoir rangé dans ma trousse pour mon TP. Et dimanche soir… plus rien.'],
+      [
+        'c',
+        'Honnêtement ? Je ne sais plus. Vendredi matin, je crois l’avoir rangé dans ma trousse pour mon TP. Et dimanche soir… plus rien.'
+      ],
       ['e', 'Un vol ou une perte ?'],
       ['c', 'Je ne sais pas. Cette semaine, j’ai vu plein de monde.'],
       ['e', 'Alors donnez-moi des noms. Tous. Même ceux qui vous paraissent impossibles. 🖊️', { fx: 'pop:🖊️' }],
@@ -392,7 +398,10 @@ Object.assign(STORY, {
         'Justement : vendredi, il n’a jamais été dans mon sac. Sur mon selfie de 7 h 51, il est dans le vide-poche de la salle de bain. Le labo l’a agrandi : c’est bien le mien, avec la colle de Noémie.',
         { fx: 'pop:🤳' }
       ],
-      ['c', 'Je pars à 7 h 55. Toi, à 8 h 05, et tu fermes à clé. Après toi, personne n’entre jusqu’à dimanche : on est les deux seuls à avoir la clé.'],
+      [
+        'c',
+        'Je pars à 7 h 55. Toi, à 8 h 05, et tu fermes à clé. Après toi, personne n’entre jusqu’à dimanche : on est les deux seuls à avoir la clé.'
+      ],
       ['c', 'Et à midi, Eya t’a vu sortir d’une boutique à Bellecour. Toi qui « ne t’es arrêté nulle part ».'],
       ['n', 'Le fax du labo crépite : ACCUSATION VALIDÉE. ✅', { fx: 'clue' }],
       ['v', '…Bon. D’accord. C’était moi. 😇'],
@@ -451,7 +460,11 @@ Object.assign(STORY, {
         'Pas dans mon sac à moi, en tout cas. Tu peux le fouiller. Mes lunettes, ma carte du cabinet, un ticket de pizza.',
         { fx: 'pop:👜' }
       ],
-      ['e', 'Et vendredi matin à 7 h 51, votre bracelet était chez vous, dans le vide-poche. Il est bien rentré du resto, Célestine. 🧐', { fx: ['ein', 'clue'] }],
+      [
+        'e',
+        'Et vendredi matin à 7 h 51, votre bracelet était chez vous, dans le vide-poche. Il est bien rentré du resto, Célestine. 🧐',
+        { fx: ['ein', 'clue'] }
+      ],
       ['n', 'Le procureur tamponne le dossier.', { fx: 'out:emma' }],
       ['c', 'Emma… je suis la pire. 😳', { fx: 'cin' }],
       ['b', 'Je sais. Avec tes nouvelles lunettes, tu liras mieux ton prochain suspect. 😌'],
@@ -511,7 +524,11 @@ Object.assign(STORY, {
     p: 'eya',
     l: [
       ['n', 'Bellecour, la nuit. Eya sort d’une boutique, les bras chargés de sacs.', { fx: 'bin' }],
-      ['c', 'Eya. Vendredi, tu m’as dit que tu révisais à la BU. Les badges disent que tu n’y as jamais mis les pieds. Tu étais où ?', { fx: 'cin' }],
+      [
+        'c',
+        'Eya. Vendredi, tu m’as dit que tu révisais à la BU. Les badges disent que tu n’y as jamais mis les pieds. Tu étais où ?',
+        { fx: 'cin' }
+      ],
       ['b', '…À Bellecour. Faire du shopping. Oui. 🛍️'],
       ['b', 'Attends. ATTENDS. Tu m’accuses, moi ?! C’est MOI qui t’ai envoyé le message !', { fx: ['shake', 'pop:💬'] }],
       ['c', 'Quel message ?'],
@@ -596,17 +613,26 @@ Object.assign(STORY, {
       ['n', 'Le vrai coupable court toujours… Retour au dossier. 🗂️', { fx: 'shake' }]
     ]
   },
+  // l'épilogue, juste après le générique : Pépin conclut et annonce la surprise du lendemain (le récap « Notre année »,
+  // disponible à partir du 25 décembre : recapDispo() dans js/recap.js ; si on y est déjà, la surprise est pour tout de suite)
   epi: {
     t: 'Épilogue · Affaire résolue',
     sc: 'pole',
-    l: [
-      ['n', 'Le lendemain matin, au commissariat du 8e.', { fx: 'ein' }],
-      ['e', 'Alors, Célestine ? Ce bracelet ?'],
-      ['c', 'Retrouvé. Et gravé. 💖', { fx: ['cin', 'pop:💖'] }],
-      ['e', 'Affaire résolue. Dossier n°24 : classé. Et pour une fois, j’en suis content. 🕵️'],
-      ['n', 'Le brigadier Gérald essuie une larme.', { fx: 'pop:🥲' }],
-      ['e', 'Joyeux Noël, Célestine. 🎄']
-    ]
+    get l() {
+      const deja = typeof recapDispo == 'function' && recapDispo(1);
+      return [
+        ['n', 'Au commissariat du 8e, un peu plus tard…', { fx: 'ein' }],
+        ['e', 'Alors, Célestine ? Ce bracelet ?'],
+        ['c', 'Retrouvé. Et gravé. 💖', { fx: ['cin', 'pop:💖'] }],
+        ['e', 'On a enfin résolu l’enquête. Le coupable, c’était Valentin depuis le début… Je l’avais dit ! (Non.) 🕵️'],
+        ['e', 'Dossier n°24 : classé. J’espère que l’enquête t’a plu.'],
+        ['e', 'Et qui sait… peut-être à l’année prochaine, pour une nouvelle édition. 😉', { fx: 'pop:📁' }],
+        deja
+          ? ['e', 'Ah, et une dernière chose : une surprise t’attend… tout de suite. 🤫', { fx: 'pop:🎁' }]
+          : ['e', 'Ah, et une dernière chose : reviens demain. Une surprise t’attend. 🤫', { fx: 'pop:🎁' }],
+        ['e', 'Joyeux Noël, Célestine. 🎄']
+      ];
+    }
   }
 });
 const STORD = [
@@ -793,9 +819,15 @@ Object.assign(STORY, {
     sc: 'pole',
     l: [
       ['n', 'Lundi 21 décembre. Commissariat du 8e arrondissement, 8 h 02.', { fx: 'ein' }],
-      ['e', 'Ah, Célestine ! Mauvaise nouvelle : j’ai un imprévu. Une réunion très importante avec le commissaire. Très, très importante. 📋'],
+      [
+        'e',
+        'Ah, Célestine ! Mauvaise nouvelle : j’ai un imprévu. Une réunion très importante avec le commissaire. Très, très importante. 📋'
+      ],
       ['c', 'Une réunion… avec une serviette de plage sous le bras ? 🏖️', { fx: 'cin' }],
-      ['e', 'C’est… un dossier. Bref. Je ne peux pas vous laisser seule sur l’enquête, alors j’ai demandé à mon fils de me remplacer aujourd’hui.'],
+      [
+        'e',
+        'C’est… un dossier. Bref. Je ne peux pas vous laisser seule sur l’enquête, alors j’ai demandé à mon fils de me remplacer aujourd’hui.'
+      ],
       ['c', 'Votre fils ? Il a quel âge ?'],
       ['e', 'Il est très mature pour son âge. Je file ! Bon courage… à tous les deux. 🏃', { fx: 'eout' }],
       ['n', 'La porte claque. Quelques secondes plus tard, un tout petit lieutenant entre en trottinant.', { fx: ['fils', 'ein'] }],
@@ -816,10 +848,16 @@ Object.assign(STORY, {
       ['n', 'Jeudi 24 décembre. Commissariat du 8e arrondissement. Quelqu’un a mis de la musique avec des grelots. 🔔', { fx: 'ein' }],
       ['e', 'Célestine ! Joyeux réveillon ! Vous avez vu ? J’ai mis mon pull de Noël. Ma femme dit qu’il clignote trop. 🎄'],
       ['c', 'Il clignote… beaucoup, oui.', { fx: 'cin' }],
-      ['e', 'Aujourd’hui, tout le commissariat est en tenue de fête. J’ai distribué des bonnets à tout le monde : aux suspects, aux témoins… et même à Valentin. 🎅'],
+      [
+        'e',
+        'Aujourd’hui, tout le commissariat est en tenue de fête. J’ai distribué des bonnets à tout le monde : aux suspects, aux témoins… et même à Valentin. 🎅'
+      ],
       ['c', 'Et moi, j’ai droit à quoi ?'],
       ['e', 'Vous, ce sont des bois de renne. C’est vous qui tirez le traîneau de l’enquête aujourd’hui. 🦌', { fx: 'glow' }],
-      ['e', 'Le calendrier aussi s’est mis sur son trente-et-un. Regardez bien partout, il y a des surprises. Et à minuit… vous verrez. 🎆'],
+      [
+        'e',
+        'Le calendrier aussi s’est mis sur son trente-et-un. Regardez bien partout, il y a des surprises. Et à minuit… vous verrez. 🎆'
+      ],
       ['c', 'Dernier jour, dernière case. On l’attrape, ce voleur.'],
       ['e', 'Au travail, détective ! Mais en musique. Et si vous me touchez, je chante. 🎶']
     ]

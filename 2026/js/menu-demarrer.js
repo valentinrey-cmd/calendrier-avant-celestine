@@ -1083,6 +1083,12 @@ function storyCheck() {
       if (f) id = f[0];
     }
     if (S.storyQ && sd[S.storyQ]) S.storyQ = null;
+    // 📼 la surprise du 25 : le récap « Notre année » est annoncé une fois (js/recap.js)
+    if (!id && sd.epi && recapDispo() && !S.recapAnn) {
+      S.recapAnn = Date.now();
+      save();
+      setTimeout(recapInvite, 900);
+    }
     if (id) {
       if (id == S.storyQ) S.storyQ = null;
       story(id, () => {

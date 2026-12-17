@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-17 · Le récap devient la surprise du 25 décembre (version 1797544981)
+- Après le générique, l'épilogue de Pépin est réécrit : il conclut l'enquête (« le coupable, c'était Valentin depuis le début »), espère qu'elle lui a plu, parle d'une nouvelle édition l'année prochaine, puis annonce : « reviens demain, une surprise t'attend » (ou « tout de suite » si elle termine le jeu le 25 ou après).
+- Le récap n'apparaît plus juste après le générique : il est disponible à partir du 25 décembre. Ce jour-là, à l'ouverture du calendrier, une fenêtre « 🎁 La surprise est arrivée ! » le propose (une seule fois), puis il reste à revoir dans les Trésors. Valentin peut toujours le voir à tout moment par le mode admin ; la version de test l'a tout de suite.
+- Fichiers : `2026/js/histoire.js` (épilogue), `2026/js/recap.js` (`recapDispo()`, annonce, carte), `2026/js/menu-demarrer.js` (annonce du 25 dans `storyCheck()`), `2026/js/boss/boss-final.js` (plus d'invitation après le générique), `CLAUDE.md`.
+
 ## 2026-12-17 · Récap : bruitages, fondus enchaînés, photos plus douces (version 1797544840)
 - Bruitages sur toutes les animations, calés sur le moment où elles arrivent et discrets sous la musique : souffle des volets, « boum » des blocs qui s'écrasent, tampons qui claquent, petits « pop » des bulles, glissés, tic des 24 cases, compteurs qui défilent, imprimante du ticket de caisse, roulement de tambour pendant le suspense puis cymbale à la révélation, paillettes des éclats, vinyle de la chanson préférée, photos qui se posent. Fabriqués par le moteur son de la page (aucun fichier à charger).
 - Fondus enchaînés entre les musiques : sa chanson préférée monte doucement pendant que Levitating s'éteint, puis Yellow arrive en douceur pendant que sa chanson s'éteint (deux pistes qui se relaient, au lieu d'une coupure).
