@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Fabrique les médias du récap « Notre année » (2026/media/recap/) :
   - musique.mp3 : « Levitating » (Dua Lipa), de 0 à 2:42,5 (fondu sur la dernière seconde) ;
-  - musique-calme.mp3 : « Yellow » (Coldplay), de 0:00 à 1:51 (fondu final de 4,5 s) ;
+  - musique-calme.mp3 : « Those Eyes » (New West), de 0:00 à 2:00 (fondu final de 3,5 s) ;
   - bracelet.webp : le vrai bracelet 3D (2026/3d/bracelet.glb) pris en photo sur fond transparent (photo.html) ;
   - mot.jpg : la photo de Tenerife de l'album, sans le filigrane « stargazing tenerife » (en bas à gauche).
 Lancer depuis la racine du dépôt :
-  python3 outils/recap/fabrique.py <levitating.mp3> <yellow.mp3>   (ffmpeg, Pillow, numpy ; Google Chrome + playwright pour le bracelet)
+  python3 outils/recap/fabrique.py <levitating.mp3> <those-eyes.mp3>   (ffmpeg, Pillow, numpy ; Google Chrome + playwright pour le bracelet)
 Si la chanson change, il faut aussi refaire RECAPB (ses temps, mesurés avec librosa) et RECAPT (début des pages) dans 2026/js/recap.js.
 """
 import sys, subprocess, asyncio
@@ -16,10 +16,10 @@ import numpy as np
 R = Path('2026/media/recap')
 R.mkdir(parents=True, exist_ok=True)
 if len(sys.argv) > 2:
-    # sys.argv[1] = « Levitating » (Dua Lipa), sys.argv[2] = « Yellow » (Coldplay)
+    # sys.argv[1] = « Levitating » (Dua Lipa), sys.argv[2] = « Those Eyes » (New West)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1], '-t', '162.5', '-af', 'afade=t=out:st=161.3:d=1.2',
                     '-ar', '44100', '-b:a', '128k', str(R / 'musique.mp3')], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[2], '-t', '111', '-af', 'afade=t=out:st=86.5:d=4.5',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[2], '-vn', '-t', '120', '-af', 'afade=t=out:st=116.5:d=3.5',
                     '-ar', '44100', '-b:a', '128k', str(R / 'musique-calme.mp3')], check=True)
 
 # la photo du mot, sans le filigrane

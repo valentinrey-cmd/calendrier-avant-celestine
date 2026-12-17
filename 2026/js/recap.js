@@ -1,6 +1,6 @@
 /* ================= 📼 « Notre année » : le récap de l'aventure de Célestine =================
    Une rétrospective façon « récap de l'année » : 15 pages qui défilent toutes seules, calées sur la chanson
-   (bande-son en 3 morceaux : « Levitating », sa chanson préférée, « Yellow » : voir recapBande() et outils/recap/LISEZMOI.md).
+   (bande-son en 3 morceaux : « Levitating », sa chanson préférée, « Those Eyes » : voir recapBande() et outils/recap/LISEZMOI.md).
    - La surprise du 25 décembre (recapDispo() : après le boss final, à partir du 25 ; tout de suite en version de test) :
      Pépin l'annonce à la fin de l'épilogue (STORY.epi), annonce le 25 à l'ouverture (recapInvite(), une fois : S.recapAnn,
      depuis storyCheck()), carte dans les Trésors (recapCarte(), dans meView()), et triche « 📼 Voir le récap » du mode admin.
@@ -21,8 +21,8 @@
    2) la chanson préférée de Célestine (sa plus écoutée, lue dans ses musiques sur l'appareil : recapFav()), pendant
       RECAPFAVD s, à partir de son passage le plus fort (cherché dans le fichier) : la page « Ta bande-son » ;
       si elle n'est pas sur l'appareil, Levitating continue ;
-   3) « Yellow » (Coldplay, RECAP.calme), qui arrive tout doucement pendant l'interlude « Et pour finir… » : les photos,
-      (« Look at the stars… » pendant les photos), puis le dernier chiffre (photo de Tenerife sous les étoiles), puis la
+   3) « Those Eyes » (New West, RECAP.calme), qui arrive tout doucement pendant l'interlude « Et pour finir… » (l'intro à la
+      guitare) : les photos sur le 1er couplet et le 1er refrain, le dernier chiffre sur le passage calme, puis la
       carte finale jusqu'à la fin du premier refrain. */
 // les temps de Levitating (en secondes), mesurés sur le fichier (librosa), 103 battements par minute
 const RECAPBL = [
@@ -40,18 +40,24 @@ const RECAPBL = [
   125.2, 125.78, 126.36, 126.94, 127.52, 128.1, 128.71, 129.27, 129.85, 130.43, 131.03, 131.59, 132.17, 132.77, 133.35, 133.93, 134.51,
   135.09, 135.67, 136.25, 136.86, 137.44, 138.02, 138.6, 139.18, 139.76, 140.36, 140.92, 141.48, 142.08, 142.66, 143.27, 143.85, 144.4
 ];
-// les temps de Yellow (dans musique-calme.mp3 = les 1:51 du début de la chanson), 86 battements par minute
+// les temps de « Those Eyes » (dans musique-calme.mp3 = les 2:00 du début de la chanson), 117,5 battements par minute
 const RECAPBY = [
-  0.26, 0.95, 1.67, 2.35, 3.04, 3.74, 4.44, 5.13, 5.8, 6.5, 7.2, 7.87, 8.57, 9.24, 9.91, 10.61, 11.26, 11.98, 12.68, 13.37, 14.05, 14.74,
-  15.44, 16.14, 16.81, 17.51, 18.2, 18.9, 19.6, 20.29, 20.97, 21.66, 22.34, 23.06, 23.73, 24.43, 25.12, 25.8, 26.49, 27.19, 27.89, 28.58,
-  29.28, 29.95, 30.65, 31.35, 32.04, 32.74, 33.41, 34.11, 34.78, 35.48, 36.18, 36.87, 37.57, 38.24, 38.94, 39.64, 40.33, 41.03, 41.73, 42.4,
-  43.1, 43.79, 44.49, 45.16, 45.86, 46.56, 47.25, 47.93, 48.62, 49.32, 50.02, 50.71, 51.41, 52.08, 52.78, 53.48, 54.15, 54.85, 55.54, 56.24,
-  56.94, 57.61, 58.31, 59, 59.7, 60.37, 61.07, 61.77, 62.46, 63.14, 63.83, 64.53, 65.22, 65.92, 66.62, 67.29, 67.99, 68.68, 69.38, 70.05,
-  70.77, 71.45, 72.14, 72.82, 73.54, 74.21, 74.91, 75.6, 76.3, 76.97, 77.67, 78.37, 79.06, 79.74, 80.43, 81.13, 81.83, 82.52, 83.22, 83.89,
-  84.59, 85.29, 85.96, 86.66, 87.35, 88.05, 88.75, 89.44, 90.12, 90.81, 91.51, 92.18, 92.88, 93.58, 94.27, 94.97, 95.67, 96.34, 97.04,
-  97.71, 98.41, 99.08, 99.78, 100.47, 101.19, 101.87, 102.56, 103.26, 103.96, 104.65, 105.35, 106.02, 106.72, 107.42, 108.09, 108.79, 109.48
+  1.0, 1.51, 2.02, 2.53, 3.04, 3.55, 4.06, 4.57, 5.09, 5.57, 6.06, 6.55, 7.06, 7.55, 8.03, 8.52, 9.03, 9.52, 10.01, 10.52, 11.03, 11.54,
+  12.05, 12.54, 13.05, 13.54, 14.05, 14.56, 15.05, 15.53, 16.02, 16.53, 17.02, 17.51, 18.02, 18.53, 19.04, 19.55, 20.04, 20.55, 21.04,
+  21.52, 22.04, 22.52, 23.03, 23.55, 24.06, 24.54, 25.03, 25.54, 26.05, 26.56, 27.07, 27.56, 28.05, 28.56, 29.05, 29.56, 30.05, 30.53,
+  31.05, 31.56, 32.07, 32.55, 33.07, 33.55, 34.06, 34.55, 35.06, 35.55, 36.04, 36.52, 37.04, 37.55, 38.06, 38.55, 39.03, 39.54, 40.05,
+  40.54, 41.03, 41.49, 42.0, 42.49, 43.03, 43.54, 44.03, 44.54, 45.05, 45.56, 46.07, 46.56, 47.04, 47.58, 48.07, 48.58, 49.06, 49.55, 50.04,
+  50.53, 51.04, 51.55, 52.06, 52.55, 53.03, 53.52, 54.01, 54.5, 55.01, 55.52, 56.03, 56.54, 57.05, 57.54, 58.05, 58.54, 59.03, 59.54, 60.02,
+  60.53, 61.05, 61.53, 62.04, 62.53, 63.02, 63.53, 64.04, 64.55, 65.04, 65.53, 66.01, 66.53, 67.01, 67.52, 68.03, 68.55, 69.06, 69.54,
+  70.05, 70.54, 71.03, 71.54, 72.03, 72.54, 73.03, 73.51, 74.03, 74.54, 75.05, 75.53, 76.02, 76.53, 77.02, 77.51, 78.02, 78.53, 79.04,
+  79.53, 80.02, 80.53, 81.04, 81.53, 82.04, 82.52, 83.03, 83.55, 84.06, 84.57, 85.05, 85.54, 86.03, 86.54, 87.03, 87.52, 88.03, 88.54,
+  89.03, 89.51, 90.02, 90.53, 91.02, 91.53, 92.04, 92.55, 93.04, 93.53, 94.04, 94.53, 95.04, 95.55, 96.04, 96.53, 97.04, 97.52, 98.03,
+  98.52, 99.03, 99.52, 100.03, 100.52, 101.01, 101.49, 102.01, 102.52, 103.03, 103.54, 104.03, 104.54, 105.02, 105.53, 106.05, 106.53,
+  107.04, 107.53, 108.04, 108.55, 109.04, 109.55, 110.04, 110.55, 111.04, 111.55, 112.06, 112.55, 113.03, 113.55, 114.03, 114.52, 115.03,
+  115.54, 116.03, 116.54, 117.05, 117.54, 118.05, 118.54, 119.03, 119.54, 120.05, 120.53, 121.05, 121.53, 122.02, 122.53, 123.02, 123.53,
+  124.04, 124.55
 ];
-// les photos du diaporama : seulement nos « premières fois », dans l'ordre de notre histoire (une par mesure de Yellow) :
+// les photos du diaporama : seulement nos « premières fois », dans l'ordre de notre histoire (une tous les RECAPPHB temps) :
 // [photo (clé de ALIMG ou chemin de RECAP.premieres), légende, date] ; celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
 const RECAPPH = [
   ['soiree', "La première fois qu'on s'est vus", '10 mars 2025'],
@@ -73,9 +79,9 @@ const RECAPPH = [
 const RECAPFAV = 110.06, // sa chanson préférée commence ici (une mesure de Levitating, au début du refrain prolongé)
   RECAPFAVD = 14, // et dure 14 s
   RECAPINTER = RECAPFAV + RECAPFAVD, // l'interlude « Et pour finir… » : sa chanson s'éteint doucement
-  RECAPCALME = { de: RECAPFAV + RECAPFAVD + 0.6, off: 0, ph: 12 }, // Yellow démarre depuis le début, tout doux ; les photos à son temps n° ph (le riff)
-  RECAPPHB = 6; // une photo tous les 6 temps (≈ 4 s)
-const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de Yellow → l'heure du récap
+  RECAPCALME = { de: RECAPFAV + RECAPFAVD + 0.6, off: 0, ph: 14 }, // « Those Eyes » démarre depuis le début, tout doux ; les photos au temps n° ph (8,03 s : la voix entre)
+  RECAPPHB = 10; // une photo tous les 10 temps (≈ 5,1 s) : la dernière finit pile au passage calme (83,1 s)
+const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de la chanson calme → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
 let RECAPB = [];
 function recapTemps(fav) {
@@ -90,8 +96,8 @@ recapTemps();
 // Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; titre 14,51 ; les 24 jours 19,17 ; temps de jeu 30,82 → refrain
 // 35,48 (révélation du temps de jeu) ; étoiles 42,49 ; ticket 49,48 ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ;
 // exploits 68,10 ; suspects 79,76 → 2e refrain 86,75 (le vrai coupable) ; trouvailles 91,42 ; profil 100,73 (titre sur 105,37) ;
-// sa chanson préférée à 110,06 ; Yellow : les photos (une par mesure, « Look at the stars » pendant les photos), puis le
-// dernier chiffre (et « Je t'aime, mon cœur ») 6 mesures, puis la carte finale, jusqu'à la fin du premier refrain (1:45)
+// sa chanson préférée à 110,06 ; « Those Eyes » : les photos (couplet et 1er refrain), le dernier chiffre (et « Je t'aime,
+// mon cœur ») sur le passage calme (30 temps), puis la carte finale quand le grand refrain explose (98 s), jusqu'à 1:56
 const RECAPT = [
   0,
   14.51,
@@ -108,9 +114,9 @@ const RECAPT = [
   RECAPINTER,
   recapY(RECAPBY[RECAPCALME.ph]),
   recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB]),
-  recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB + 24])
+  recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB + 30])
 ];
-const RECAPFIN = recapY(107.5); // fin : Yellow s'éteint après le premier refrain
+const RECAPFIN = recapY(116.5); // fin : la chanson s'éteint pendant le grand refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
 const RECAPTB = 0.5815; // durée moyenne d'un temps de Levitating (103 battements par minute)
 // couleurs du fond de chaque page : [fond, aurore 1, aurore 2, lumière]
@@ -689,7 +695,7 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 12 · l'interlude : sa chanson s'éteint, Yellow arrive tout doucement, et on annonce la fin
+  // 12 · l'interlude : sa chanson s'éteint, « Those Eyes » arrive tout doucement, et on annonce la fin
   {
     h: D => `<div class="ra-c rk-inter">
       ${ra('ra-fondu', 0.7, '<p class="rk-it rk-it-xl">Et pour finir…</p>')}
@@ -699,7 +705,7 @@ const RECAPPAGES = [
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.6, 50, 'coeur'), 5800))
   },
-  // 13 · nos premières fois, dans l'ordre de notre histoire : une photo tous les RECAPPHB temps de Yellow, tout en douceur
+  // 13 · nos premières fois, dans l'ordre de notre histoire : une photo tous les RECAPPHB temps de « Those Eyes », tout en douceur
   {
     h: D => `<div class="ra-c rk-souv">
       ${ra('ra-up', 0.1, '<p class="rk-k">Nos premières fois</p>')}
@@ -710,7 +716,7 @@ const RECAPPAGES = [
     </div>`
   },
   // 14 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
-  //      sur la photo de Tenerife sous les étoiles
+  //      sur la photo de Tenerife sous les étoiles, pendant le passage calme de « Those Eyes » (30 temps)
   {
     h: D => {
       const e = recapEnsemble();
@@ -724,13 +730,13 @@ const RECAPPAGES = [
       </div>
       ${ra('ra-up', rb(9), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
       ${ra('ra-slam', rh(12), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
-      ${ra('ra-sign', rb(16), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}
+      ${ra('ra-sign', rb(18), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}
     </div>`;
     },
     // les secondes tournent pour de vrai ; des cœurs pour le « je t'aime »
     go: (el, f, D, P) => (
       P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250)),
-      P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(16) * 1000 + 500))
+      P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(18) * 1000 + 500))
     )
   },
   // 15 · la carte finale
@@ -1494,7 +1500,7 @@ function recapSfxPage(el, i, son, P) {
 }
 
 /* ---------- la bande-son : deux pistes audio qui se relaient (fondus enchaînés) ----------
-   Levitating → sa chanson préférée → Yellow : la suivante monte doucement pendant que la précédente s'éteint.
+   Levitating → sa chanson préférée → « Those Eyes » : la suivante monte doucement pendant que la précédente s'éteint.
    Sur iPhone / iPad : les deux pistes sont « débloquées » par le toucher qui ouvre le récap (seule une piste lancée par un
    toucher a le droit de jouer), et leur volume passe par le moteur son de la page (le volume des pistes y est ignoré). */
 function recapBande(E, ac) {
@@ -1527,7 +1533,7 @@ function recapBande(E, ac) {
   // de = l'heure du récap où le fichier serait à 0, p = la piste
   const segs = () => {
     // Levitating se coupe vite (avec un scratch : recapSfx) et sa chanson tombe direct sur son refrain ; pendant l'interlude
-    // « Et pour finir… », sa chanson s'éteint en douceur (3 s) pendant que Yellow commence tout doucement depuis son début
+    // « Et pour finir… », sa chanson s'éteint en douceur (3 s) pendant que « Those Eyes » commence tout doucement depuis son début
     const F = E.fav,
       C = RECAPCALME.de,
       L = [

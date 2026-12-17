@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-18 · Récap : « Those Eyes » remplace « Yellow » pour la fin (version 1797549325)
+- La musique de la fin du récap est maintenant « Those Eyes » (New West), envoyée par Valentin (les 2 premières minutes). Elle commence tout doucement par sa guitare pendant « Et pour finir… voici toutes nos premières fois ».
+- Calage sur la chanson (117,5 battements par minute, passages mesurés) : les 15 photos défilent du moment où la voix entre (8 s) jusqu'à la fin du 1er refrain, une toutes les 5 secondes environ (encore un peu plus lent) ; le dernier chiffre et « Je t'aime, mon cœur » tombent sur le passage calme ; la carte finale arrive quand le grand refrain explose, puis la chanson s'éteint en douceur.
+- « Yellow » est retirée du projet (remplacée dans `musique-calme.mp3`).
+- Fichiers : `2026/media/recap/musique-calme.mp3`, `2026/js/recap.js` (`RECAPBY`, `RECAPCALME`, `RECAPPHB`, `RECAPT`, `RECAPFIN`), `2026/js/medias.js`, `outils/recap/fabrique.py`, `outils/recap/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 2026-12-18 · Récap : 24 jours plus lents, interlude « Et pour finir… », photos plus douces (version 1797548514)
 - La page « 24 jours. 24 défis. » dure presque deux fois plus longtemps (environ 12 s au lieu de 7) : les cases arrivent plus lentement, puis le nombre de défis réussis du premier coup et le jour le plus coriace. Pour ça, la page du titre est un peu plus courte et le temps de jeu commence une mesure plus tard (sa révélation tombe toujours sur le refrain).
 - Nouvelle page entre sa chanson préférée et les photos : sur un ciel étoilé, « Et pour finir… voici toutes nos premières fois ❤️ ». Pendant cette page, sa chanson s'éteint doucement (3 s) et Yellow commence tout doucement depuis son tout début (plus d'effet « disque qui s'arrête »).

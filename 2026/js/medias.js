@@ -43,7 +43,7 @@ const VFIN = 'media/boss-final/fin.webp';
 // 📼 le récap « Notre année » (js/recap.js) : la chanson montée et le bracelet détouré (outils/recap/)
 const RECAP = {
   mus: 'media/recap/musique.mp3', // « Levitating » (Dua Lipa)
-  calme: 'media/recap/musique-calme.mp3', // « Yellow » (Coldplay), du riff à la fin du premier refrain
+  calme: 'media/recap/musique-calme.mp3', // « Those Eyes » (New West), les 2:00 du début (intro, couplet, refrain, passage calme, grand refrain)
   bracelet: 'media/recap/bracelet.webp',
   mot: 'media/recap/mot.jpg', // la photo de Tenerife sous les étoiles, sans le filigrane (derrière le dernier chiffre)
   // nos « premières fois » qui ne sont pas dans l'album (photos de Valentin recadrées en carré)
