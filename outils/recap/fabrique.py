@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fabrique les médias du récap « Notre année » (2026/media/recap/) :
   - musique.mp3 : « Levitating » (Dua Lipa), de 0 à 2:42,5 (fondu sur la dernière seconde) ;
-  - musique-calme.mp3 : « Yellow » (Coldplay), de 0:20 à 1:51 (fondu final de 4,5 s) ;
+  - musique-calme.mp3 : « Yellow » (Coldplay), de 0:00 à 1:51 (fondu final de 4,5 s) ;
   - bracelet.webp : le vrai bracelet 3D (2026/3d/bracelet.glb) pris en photo sur fond transparent (photo.html) ;
   - mot.jpg : la photo de Tenerife de l'album, sans le filigrane « stargazing tenerife » (en bas à gauche).
 Lancer depuis la racine du dépôt :
@@ -19,7 +19,7 @@ if len(sys.argv) > 2:
     # sys.argv[1] = « Levitating » (Dua Lipa), sys.argv[2] = « Yellow » (Coldplay)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1], '-t', '162.5', '-af', 'afade=t=out:st=161.3:d=1.2',
                     '-ar', '44100', '-b:a', '128k', str(R / 'musique.mp3')], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[2], '-ss', '20', '-t', '91', '-af', 'afade=t=out:st=86.5:d=4.5',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[2], '-t', '111', '-af', 'afade=t=out:st=86.5:d=4.5',
                     '-ar', '44100', '-b:a', '128k', str(R / 'musique-calme.mp3')], check=True)
 
 # la photo du mot, sans le filigrane

@@ -39,19 +39,20 @@ const RECAPBL = [
   125.2, 125.78, 126.36, 126.94, 127.52, 128.1, 128.71, 129.27, 129.85, 130.43, 131.03, 131.59, 132.17, 132.77, 133.35, 133.93, 134.51,
   135.09, 135.67, 136.25, 136.86, 137.44, 138.02, 138.6, 139.18, 139.76, 140.36, 140.92, 141.48, 142.08, 142.66, 143.27, 143.85, 144.4
 ];
-// les temps de Yellow (dans musique-calme.mp3 = la chanson à partir de 0:20), 86 battements par minute
+// les temps de Yellow (dans musique-calme.mp3 = les 1:51 du début de la chanson), 86 battements par minute
 const RECAPBY = [
-  1.66, 2.34, 3.06, 3.73, 4.43, 5.12, 5.8, 6.49, 7.19, 7.89, 8.58, 9.28, 9.95, 10.65, 11.35, 12.04, 12.74, 13.41, 14.11, 14.78, 15.48,
-  16.18, 16.87, 17.57, 18.24, 18.94, 19.64, 20.33, 21.03, 21.73, 22.4, 23.1, 23.79, 24.49, 25.16, 25.86, 26.56, 27.25, 27.93, 28.62, 29.32,
-  30.02, 30.71, 31.41, 32.08, 32.78, 33.48, 34.15, 34.85, 35.54, 36.24, 36.94, 37.61, 38.31, 39, 39.7, 40.37, 41.07, 41.77, 42.46, 43.14,
-  43.83, 44.53, 45.22, 45.92, 46.62, 47.29, 47.99, 48.68, 49.38, 50.05, 50.77, 51.45, 52.14, 52.82, 53.54, 54.21, 54.91, 55.6, 56.3, 56.97,
-  57.67, 58.37, 59.06, 59.74, 60.43, 61.13, 61.83, 62.52, 63.22, 63.89, 64.59, 65.29, 65.96, 66.66, 67.35, 68.05, 68.75, 69.44, 70.12,
-  70.81, 71.51, 72.18, 72.88, 73.58, 74.27, 74.97, 75.67, 76.34, 77.04, 77.71, 78.41, 79.08, 79.78, 80.47, 81.19, 81.87, 82.56, 83.26,
-  83.96, 84.65, 85.35, 86.02, 86.72, 87.42, 88.09, 88.79, 89.48
+  0.26, 0.95, 1.67, 2.35, 3.04, 3.74, 4.44, 5.13, 5.8, 6.5, 7.2, 7.87, 8.57, 9.24, 9.91, 10.61, 11.26, 11.98, 12.68, 13.37, 14.05, 14.74,
+  15.44, 16.14, 16.81, 17.51, 18.2, 18.9, 19.6, 20.29, 20.97, 21.66, 22.34, 23.06, 23.73, 24.43, 25.12, 25.8, 26.49, 27.19, 27.89, 28.58,
+  29.28, 29.95, 30.65, 31.35, 32.04, 32.74, 33.41, 34.11, 34.78, 35.48, 36.18, 36.87, 37.57, 38.24, 38.94, 39.64, 40.33, 41.03, 41.73, 42.4,
+  43.1, 43.79, 44.49, 45.16, 45.86, 46.56, 47.25, 47.93, 48.62, 49.32, 50.02, 50.71, 51.41, 52.08, 52.78, 53.48, 54.15, 54.85, 55.54, 56.24,
+  56.94, 57.61, 58.31, 59, 59.7, 60.37, 61.07, 61.77, 62.46, 63.14, 63.83, 64.53, 65.22, 65.92, 66.62, 67.29, 67.99, 68.68, 69.38, 70.05,
+  70.77, 71.45, 72.14, 72.82, 73.54, 74.21, 74.91, 75.6, 76.3, 76.97, 77.67, 78.37, 79.06, 79.74, 80.43, 81.13, 81.83, 82.52, 83.22, 83.89,
+  84.59, 85.29, 85.96, 86.66, 87.35, 88.05, 88.75, 89.44, 90.12, 90.81, 91.51, 92.18, 92.88, 93.58, 94.27, 94.97, 95.67, 96.34, 97.04,
+  97.71, 98.41, 99.08, 99.78, 100.47, 101.19, 101.87, 102.56, 103.26, 103.96, 104.65, 105.35, 106.02, 106.72, 107.42, 108.09, 108.79, 109.48
 ];
 const RECAPFAV = 144.99, // sa chanson préférée commence ici (une mesure de Levitating)
   RECAPFAVD = 16, // et dure 16 s
-  RECAPCALME = { de: 160.99, off: 2.34 }; // Yellow : à 160,99 s du récap, depuis 2,34 s dans le fichier (0:22 de la chanson : le riff, sur une mesure)
+  RECAPCALME = { de: 160.99, off: 0.26 }; // Yellow : à 160,99 s du récap, depuis son 1er temps (0,26 s : l'intro à la guitare)
 const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de Yellow → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
 let RECAPB = [];
@@ -66,8 +67,9 @@ recapTemps();
 // début de chaque page (en secondes), toujours sur une mesure, calé sur la structure des chansons :
 // Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; couplet ; montée 28,49 → refrain 35,48 (révélation du
 // temps de jeu) ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ; 2e refrain 86,75 (les étoiles) ; refrain
-// prolongé 105,37 (suspects) ; pont 126,36 (trouvailles, profil) ; sa chanson préférée à 144,99 ; Yellow : le riff (photos),
-// « Look at the stars » à 0:33 de la chanson (le dernier chiffre), la carte finale à 0:55, jusqu'à la fin du refrain (1:45)
+// prolongé 105,37 (suspects) ; pont 126,36 (trouvailles, profil) ; sa chanson préférée à 144,99 ; Yellow : l'intro à la
+// guitare puis le riff (12 photos, une par mesure), « Look at the stars » à 0:33 (le dernier chiffre), la carte finale à 0:55,
+// jusqu'à la fin du premier refrain (1:45)
 const RECAPT = [
   0,
   19.18,
@@ -81,11 +83,11 @@ const RECAPT = [
   126.36,
   135.67,
   RECAPFAV,
-  recapY(2.34),
-  recapY(13.41),
-  recapY(35.54)
+  recapY(0.26),
+  recapY(33.41),
+  recapY(55.54)
 ];
-const RECAPFIN = recapY(87.5); // fin : Yellow s'éteint après le premier refrain
+const RECAPFIN = recapY(107.5); // fin : Yellow s'éteint après le premier refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
 const RECAPTB = 0.5815; // durée moyenne d'un temps de Levitating (103 battements par minute)
 // couleurs du fond de chaque page : [fond, aurore 1, aurore 2, lumière]
@@ -103,7 +105,7 @@ const RECAPSC = [
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
   { m: 'vagues', c: ['#4e1380', '#7a1fa2', '#b44dff', '#ff8a3d'], tx: '#fff' },
   { m: 'egaliseur', c: ['#c6ff3d', '#1b1035', '#a6e22a', '#ff3d7f'], tx: '#12081f' },
-  { m: 'points', c: ['#fff1e3', '#ffd9c2', '#ffb3cf', '#ffd23f'], tx: '#3a0a26' },
+  { m: 'bokeh', c: ['#1c0e14', '#ff9e6b', '#ff6f9c', '#ffd27a'], tx: '#fff4e6' },
   { m: 'nuit', c: ['#05040c', '#1a0f2e', '#3a1a40', '#ffd76a'], tx: '#fff4e6' },
   { m: 'fleurs', c: ['#ff3d7f', '#ff6f9c', '#7a1fa2', '#ffd23f'], tx: '#fff' }
 ];
@@ -151,8 +153,8 @@ const RECAPJEU = {
   quiz: '💞',
   jigsaw: '🧩'
 };
-// les photos du diaporama ; celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
-const RECAPPH = ['eiffel', 'neige', 'halloween', 'gala', 'bisou'];
+// les photos du diaporama, dans l'ordre de notre histoire (une par mesure de Yellow) ; celle du dernier chiffre est RECAP.mot (Tenerife)
+const RECAPPH = ['soiree', 'message', 'bar', 'voiture', 'sombreros', 'eiffel', 'bisou', 'gala', 'halloween', 'resto', 'neige', 'pizza'];
 
 const recapNb = n => Math.round(n).toLocaleString('fr-FR');
 const recapPl = (n, s, p) => n + ' ' + (n > 1 ? p || s + 's' : s);
@@ -669,13 +671,13 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 12 · les photos (une par mesure)
+  // 12 · nos photos, dans l'ordre de notre histoire : une par mesure de Yellow (l'intro à la guitare puis le riff), tout en douceur
   {
-    h: D => `${rkBande('NOTRE ANNÉE ♥ NOTRE ANNÉE ♥ ', 'rk-b4', 0.3)}<div class="ra-c">
-      ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Et surtout…</p>')}
+    h: D => `<div class="ra-c rk-souv">
+      ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Et surtout… nous</p>')}
       <div class="rk-polas">${D.PH.map(
         (p, i) =>
-          `<figure class="rk-pola" style="--d:${rh(1 + i * 3, 0.45).toFixed(2)}s;--r:${[-6, 5, -3, 7, -2][i % 5]}deg;--x:${[-14, 12, -8, 10, 0][i % 5]}px"><span style="background-image:url(${p.src});background-position:${p.pos}"></span><figcaption>${esc(p.t)}</figcaption></figure>`
+          `<figure class="rk-pola" style="--d:${rb(i * 4).toFixed(2)}s;--r:${[-4, 3.5, -2.5, 4.5, -1.5, 3][i % 6]}deg;--x:${[-10, 9, -6, 8, -3, 5][i % 6]}px"><span style="background-image:url(${p.src});background-position:${p.pos}"></span><figcaption>${esc(p.t)}<small>${esc(p.dt)}</small></figcaption></figure>`
       ).join('')}</div>
     </div>`
   },
@@ -1010,21 +1012,34 @@ const RECAPM = {
     recapEtoile(x, W * 0.88, H * 0.12, 46 + p * 6, 20, 8, s * 0.5);
     x.fill();
   },
-  points(x, W, H, s, p, C) {
-    const g = 38,
-      o = (s * 14) % g;
-    for (let yy = -g; yy < H + g; yy += g)
-      for (let xx = -g; xx < W + g; xx += g) {
-        const r = (2 + 10 * Math.max(0, (yy + o) / H - 0.15)) * (1 + p * 0.2);
-        x.fillStyle = C[2];
-        x.beginPath();
-        x.arc(xx + o, yy + o, r, 0, 7);
-        x.fill();
-      }
-    x.fillStyle = C[3];
-    x.beginPath();
-    x.arc(W * 0.04, H * 0.05, Math.min(W, H) * (0.28 + p * 0.02), 0, 7);
-    x.fill();
+  bokeh(x, W, H, s, p, C, M) {
+    // de grosses lumières floues qui flottent doucement, comme une vieille photo de fête
+    if (!M.B)
+      M.B = Array.from({ length: 16 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.06 + Math.random() * 0.14,
+        v: 0.004 + Math.random() * 0.01,
+        ph: Math.random() * 7,
+        c: C[1 + (i % 3)]
+      }));
+    const g0 = x.createLinearGradient(0, 0, 0, H);
+    g0.addColorStop(0, recapRgba(C[1], 0.1));
+    g0.addColorStop(1, recapRgba(C[2], 0.16));
+    x.fillStyle = g0;
+    x.fillRect(0, 0, W, H);
+    const m = Math.max(W, H);
+    for (const b of M.B) {
+      const cx = (b.x + Math.sin(s * 0.1 + b.ph) * 0.05) * W,
+        cy = ((((b.y - s * b.v) % 1.2) + 1.2) % 1.2) * H - 0.1 * H,
+        r = b.r * m * (1 + p * 0.05),
+        g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, recapRgba(b.c, 0.22 + 0.08 * Math.sin(s * 0.7 + b.ph)));
+      g.addColorStop(0.6, recapRgba(b.c, 0.1));
+      g.addColorStop(1, recapRgba(b.c, 0));
+      x.fillStyle = g;
+      x.fillRect(cx - r, cy - r, r * 2, r * 2);
+    }
   },
   fleurs(x, W, H, s, p, C) {
     RECAPM.anneaux(x, W, H, s * 0.6, p * 0.6, [C[0], C[1], C[0], C[1]]);
@@ -1309,76 +1324,237 @@ async function recapFav(D) {
   }
 }
 
-/* ---------- la bande-son : UNE seule piste audio qui enchaîne Levitating, sa chanson préférée et Yellow ----------
-   (sur iPhone / iPad, seule une piste lancée par un toucher a le droit de jouer ; et le volume ne s'y règle que par
-   le moteur son de la page : les fondus passent par lui là-bas, ailleurs par le volume de la piste) */
-function recapBande(E) {
-  const a = new Audio(RECAP.mus),
-    U = { lev: RECAP.mus, calme: RECAP.calme, fav: null },
-    liens = [];
-  a.preload = 'auto';
-  let g = null,
-    ac = null,
-    cur = null,
-    pend = 0,
-    veut = 0,
-    vol = -1;
-  if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1))
-    try {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
+/* ---------- les bruitages du récap : fabriqués par le moteur son de la page (aucun fichier), calés sur les animations ----------
+   recapSfx(ac) rend jouer(nom, force) ; les noms : boum (un bloc qui s'écrase), tampon, pop (une bulle, une pastille), swish
+   (un élément qui glisse), whoosh (le volet d'une page), tic (une case), roule (un compteur qui défile), imprime (le ticket
+   de caisse), tambour (le roulement du suspense), crash (la cymbale de la révélation), paillettes (les éclats), photo (une
+   photo qui se pose), vinyle (le diamant qui se pose sur le disque). Discrets : ils restent sous la musique. */
+function recapSfx(ac) {
+  if (!ac) return () => {};
+  const M = ac.createGain();
+  M.gain.value = 0.42;
+  M.connect(ac.destination);
+  const bruit = (() => {
+    const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate),
+      d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  })();
+  // un souffle filtré (type de filtre, fréquence de départ → d'arrivée, durée, volume, attaque)
+  const souffle = (t, ty, f0, f1, du, v, at, q) => {
+    const n = ac.createBufferSource(),
+      f = ac.createBiquadFilter(),
       g = ac.createGain();
-      ac.createMediaElementSource(a).connect(g);
-      g.connect(ac.destination);
-    } catch (_) {
-      g = null;
+    n.buffer = bruit;
+    f.type = ty;
+    f.Q.value = q || 0.9;
+    f.frequency.setValueAtTime(f0, t);
+    f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + du);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + (at || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + du);
+    n.connect(f).connect(g).connect(M);
+    n.start(t, Math.random());
+    n.stop(t + du + 0.05);
+  };
+  // une note (forme d'onde, fréquence de départ → d'arrivée, durée, volume)
+  const note = (t, ty, f0, f1, du, v, at) => {
+    const o = ac.createOscillator(),
+      g = ac.createGain();
+    o.type = ty;
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + du);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + (at || 0.005));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + du);
+    o.connect(g).connect(M);
+    o.start(t);
+    o.stop(t + du + 0.05);
+  };
+  const SON = {
+    boum: (t, k) => (note(t, 'sine', 150, 42, 0.42, 0.9 * k), souffle(t, 'lowpass', 900, 120, 0.22, 0.35 * k)),
+    tampon: (t, k) => (souffle(t, 'bandpass', 1800, 500, 0.09, 0.7 * k, 0.002, 1.4), note(t, 'sine', 110, 55, 0.2, 0.7 * k)),
+    pop: (t, k) => note(t, 'sine', 520 + Math.random() * 160, 1100, 0.09, 0.35 * k),
+    swish: (t, k) => souffle(t, 'bandpass', 900, 4200, 0.22, 0.16 * k, 0.06, 1.2),
+    whoosh: (t, k) => souffle(t, 'bandpass', 300, 2600, 0.55, 0.22 * k, 0.25, 0.8),
+    tic: (t, k) => note(t, 'triangle', 1500 + Math.random() * 500, 1400, 0.035, 0.12 * k),
+    roule: (t, k) => {
+      for (let i = 0; i < 16; i++) note(t + 1.5 * Math.pow(i / 16, 1.7), 'triangle', 2100 - i * 40, 2000 - i * 40, 0.03, 0.07 * k);
+    },
+    imprime: (t, k) => {
+      for (let i = 0; i < 26; i++) souffle(t + i * 0.1, 'bandpass', 2600, 2200, 0.06, 0.1 * k, 0.003, 3);
+    },
+    tambour: (t, k, du) => {
+      const n = Math.floor((du || 3) * 16);
+      for (let i = 0; i < n; i++) souffle(t + i / 16, 'bandpass', 2200, 1500, 0.07, (0.04 + 0.22 * (i / n)) * k, 0.003, 0.8);
+    },
+    crash: (t, k) => souffle(t, 'highpass', 6000, 3500, 1.6, 0.3 * k, 0.005, 0.6),
+    paillettes: (t, k) => {
+      for (let i = 0; i < 7; i++)
+        note(t + i * 0.045 + Math.random() * 0.03, 'sine', 2400 + Math.random() * 2600, 3000 + Math.random() * 2000, 0.35, 0.05 * k);
+    },
+    photo: (t, k) => (souffle(t, 'lowpass', 2500, 600, 0.5, 0.12 * k, 0.12), note(t + 0.05, 'sine', 880, 860, 0.6, 0.035 * k, 0.05)),
+    vinyle: (t, k) => {
+      souffle(t, 'bandpass', 1200, 300, 0.25, 0.2 * k, 0.01, 2);
+      for (let i = 0; i < 14; i++) souffle(t + 0.1 + Math.random() * 1.2, 'highpass', 3500, 3000, 0.01, 0.08 * k, 0.001);
     }
-  const gain = v => {
-    v = Math.max(0, Math.min(1, v));
-    if (Math.abs(v - vol) < 0.01) return;
-    vol = v;
-    if (g) g.gain.value = v;
-    else a.volume = v;
   };
-  // quel morceau à l'heure t du récap : [début, fin] dans le récap, dé = heure du récap où le fichier serait à 0
-  const seg = t => {
-    if (t < RECAPFAV) return { k: 'lev', id: 'lev', s0: 0, s1: E.fav ? RECAPFAV : RECAPCALME.de, de: 0, fo: 0.45 };
-    if (t < RECAPCALME.de)
-      return E.fav
-        ? { k: 'fav', id: 'fav', s0: RECAPFAV, s1: RECAPCALME.de, de: RECAPFAV - E.fav.off, fi: 0.04, fo: 1.1 }
-        : { k: 'lev', id: 'lev', s0: 0, s1: RECAPCALME.de, de: 0, fo: 1.1 };
-    return { k: 'calme', id: 'calme', s0: RECAPCALME.de, s1: RECAPFIN, de: RECAPCALME.de - RECAPCALME.off, fi: 1.4, fo: 3 };
-  };
-  const pose = t => {
+  return (nom, k, du) => {
     try {
-      a.currentTime = Math.max(0, t - cur.de);
+      if (ac.state != 'running') return;
+      SON[nom] && SON[nom](ac.currentTime + 0.005, k == null ? 1 : k, du);
     } catch (_) {}
   };
-  const charge = (sg, t) => {
-    cur = sg;
-    const u = U[sg.k] || RECAP.mus;
-    if (a._u !== u) {
-      a._u = u;
-      pend = 1;
-      a.src = u;
-      a.addEventListener(
-        'loadedmetadata',
-        () => {
-          if (a._u !== u) return;
-          pend = 0;
-          pose(E.t);
-          if (veut) joue();
-        },
-        { once: true }
-      );
-    } else pose(t);
+}
+// les bruitages d'une page, déduits de ses animations (classe → bruitage, et le moment où l'animation arrive)
+const RECAPSFXCL = [
+  ['ra-slam', 'boum', 0.3],
+  ['ra-tampon', 'tampon', 0.42],
+  ['rk-st', 'tampon', 0.4],
+  ['ra-drop', 'swish', 0.15],
+  ['ra-pop', 'pop', 0.12],
+  ['ra-left', 'swish', 0.02],
+  ['ra-right', 'swish', 0.02],
+  ['rk-j', 'tic', 0.15],
+  ['ra-flipin', 'whoosh', 0.1]
+];
+function recapSfxPage(el, i, son, P) {
+  const quand = (x, dt) => {
+    const d = parseFloat(x.style.getPropertyValue('--d'));
+    return isNaN(d) ? null : d + dt;
   };
-  const joue = () => {
+  const vu = new Set();
+  RECAPSFXCL.forEach(([cl, nom, dt]) =>
+    el.querySelectorAll('.' + cl).forEach(x => {
+      const t = quand(x, dt);
+      // (un seul bruitage par moment : les éléments qui arrivent ensemble ne s'additionnent pas)
+      const cle = nom + Math.round((t || 0) * 10);
+      if (t == null || vu.has(cle)) return;
+      vu.add(cle);
+      P.push(setTimeout(() => son(nom, nom == 'swish' || nom == 'tic' ? 0.8 : 1), t * 1000));
+    })
+  );
+  el.querySelectorAll('.rk-roll').forEach(r => P.push(setTimeout(() => son('roule', 0.9), (+r.dataset.at || 0) * 1000)));
+  // le roulement de tambour du suspense, jusqu'à la révélation (puis la cymbale)
+  el.querySelectorAll('.ra-part').forEach(q => {
+    const fin = parseFloat(q.style.getPropertyValue('--d')) + 0.12,
+      de = Math.max(0.3, fin - 3.2);
+    P.push(setTimeout(() => son('tambour', 1, fin - de), de * 1000));
+    P.push(setTimeout(() => son('crash', 1), fin * 1000));
+  });
+  if (el.querySelector('.rk-tki')) P.push(setTimeout(() => son('imprime', 1), 1100));
+  el.querySelectorAll('.rk-pola').forEach(p =>
+    P.push(setTimeout(() => son('photo', 1), parseFloat(p.style.getPropertyValue('--d')) * 1000))
+  );
+  if (el.querySelector('.rk-disque')) P.push(setTimeout(() => son('vinyle', 0.8), 200));
+}
+
+/* ---------- la bande-son : deux pistes audio qui se relaient (fondus enchaînés) ----------
+   Levitating → sa chanson préférée → Yellow : la suivante monte doucement pendant que la précédente s'éteint.
+   Sur iPhone / iPad : les deux pistes sont « débloquées » par le toucher qui ouvre le récap (seule une piste lancée par un
+   toucher a le droit de jouer), et leur volume passe par le moteur son de la page (le volume des pistes y est ignoré). */
+function recapBande(E, ac) {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1),
+    U = { lev: RECAP.mus, calme: RECAP.calme, fav: null },
+    liens = [];
+  const P = [0, 1].map(() => {
+    const a = new Audio(RECAP.mus),
+      d = { a, g: null, u: RECAP.mus, pend: 0, vol: -1, sg: null };
+    a.preload = 'auto';
+    if (ios && ac)
+      try {
+        d.g = ac.createGain();
+        ac.createMediaElementSource(a).connect(d.g);
+        d.g.connect(ac.destination);
+      } catch (_) {
+        d.g = null;
+      }
+    return d;
+  });
+  const gain = (d, v) => {
+    v = Math.max(0, Math.min(1, v));
+    if (Math.abs(v - d.vol) < 0.01) return;
+    d.vol = v;
+    if (d.g) d.g.gain.value = v;
+    else d.a.volume = v;
+  };
+  P.forEach(d => gain(d, 0));
+  // les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
+  // de = l'heure du récap où le fichier serait à 0, p = la piste
+  const segs = () => {
+    const F = E.fav,
+      L = [
+        {
+          k: 'lev',
+          s0: 0,
+          s1: F ? RECAPFAV : RECAPCALME.de,
+          w0: -1,
+          w1: F ? RECAPFAV + 0.35 : RECAPCALME.de + 0.6,
+          de: 0,
+          fi: 0,
+          fo: F ? 2.6 : 3,
+          p: 0
+        }
+      ];
+    if (F)
+      L.push({
+        k: 'fav',
+        s0: RECAPFAV,
+        s1: RECAPCALME.de,
+        w0: RECAPFAV - 1.1,
+        w1: RECAPCALME.de + 0.9,
+        de: RECAPFAV - F.off,
+        fi: 1.6,
+        fo: 3.4,
+        p: 1
+      });
+    L.push({
+      k: 'calme',
+      s0: RECAPCALME.de,
+      s1: RECAPFIN,
+      w0: RECAPCALME.de - 0.26,
+      w1: RECAPFIN,
+      de: RECAPCALME.de - RECAPCALME.off,
+      fi: 2.4,
+      fo: 3,
+      p: F ? 0 : 1
+    });
+    return L;
+  };
+  const env = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t) / sg.fo);
+  let veut = 0;
+  const lance = d => {
     try {
       if (ac && ac.state != 'running') ac.resume();
     } catch (_) {}
-    const p = a.play();
+    const p = d.a.play();
     // (une lecture interrompue par un changement de fichier n'est pas un refus : seul « NotAllowed » coupe le son)
     if (p && p.catch) p.catch(e => e && e.name == 'NotAllowedError' && E.refus && E.refus());
+  };
+  const pose = (d, t) => {
+    try {
+      d.a.currentTime = Math.max(0, t - d.sg.de);
+    } catch (_) {}
+  };
+  // met le morceau sg sur sa piste, à l'heure t du récap
+  const charge = (d, sg, t) => {
+    d.sg = sg;
+    const u = U[sg.k] || RECAP.mus;
+    if (d.u !== u) {
+      d.u = u;
+      d.pend = 1;
+      d.a.src = u;
+      d.a.addEventListener(
+        'loadedmetadata',
+        () => {
+          if (d.u !== u) return;
+          d.pend = 0;
+          pose(d, E.t);
+          if (veut) lance(d);
+        },
+        { once: true }
+      );
+    } else pose(d, t);
   };
   // chaque morceau est chargé en entier en mémoire : on peut avancer / reculer partout, même hors ligne
   const garde = (k, b) => {
@@ -1393,54 +1569,68 @@ function recapBande(E) {
       .then(b => garde(k, b))
       .catch(() => {})
   );
+  // le morceau qui tient l'horloge à l'heure t, et ceux qu'on entend
+  const maitre = t => segs().find(sg => t >= sg.s0 && t < sg.s1) || segs()[segs().length - 1];
   return {
-    // (pour les tests : ce qui joue)
-    etat: () => ({ k: cur && cur.k, ft: +a.currentTime.toFixed(2), vol: +vol.toFixed(2), pause: a.paused }),
-    // sa chanson préférée est prête (seulement si on n'y est pas encore)
+    // sa chanson préférée est prête
     fav(F) {
       if (F && F.url) (liens.push(F.url), (U.fav = F.url));
     },
-    // l'heure du récap d'après la musique, ou null si elle ne joue pas (l'horloge du récap prend alors le relais)
+    // (pour les tests : ce qui joue)
+    etat: () => P.map(d => ({ k: d.sg && d.sg.k, ft: +d.a.currentTime.toFixed(2), vol: +d.vol.toFixed(2), pause: d.a.paused })),
+    // l'heure du récap d'après la musique, ou null (l'horloge du récap prend alors le relais)
     heure() {
-      if (!cur || pend || a.paused || a.readyState < 2 || a.seeking || a.ended) return null;
-      return cur.de + a.currentTime;
+      const m = maitre(E.t),
+        d = P[m.p];
+      if (!d.sg || d.sg.k != m.k || d.pend || d.a.paused || d.a.readyState < 2 || d.a.seeking || d.a.ended) return null;
+      return d.sg.de + d.a.currentTime;
     },
     tic(t) {
-      const sg = seg(t);
-      // (un morceau joué depuis le réseau passe sur sa copie en mémoire dès qu'elle est prête)
-      if (!cur || sg.id != cur.id || (!pend && U[sg.k] && a._u !== U[sg.k])) charge(sg, t);
-      gain(Math.min(sg.fi ? (t - sg.s0) / sg.fi : 1, (sg.s1 - t) / sg.fo));
-      if (veut && a.paused && !pend && t < RECAPFIN) joue();
-      if (t >= RECAPFIN && !a.paused) a.pause();
+      const L = segs();
+      P.forEach((d, i) => {
+        // le morceau de cette piste qu'on doit entendre maintenant (s'il y en a un)
+        const sg = L.find(x => x.p == i && t >= x.w0 && t < x.w1);
+        if (!sg) {
+          gain(d, 0);
+          if (!d.a.paused) d.a.pause();
+          // la piste se prépare déjà pour son prochain morceau
+          const nx = L.find(x => x.p == i && x.w0 > t);
+          if (nx && (!d.sg || d.sg.k != nx.k)) charge(d, nx, nx.w0);
+          return;
+        }
+        // (un morceau joué depuis le réseau passe sur sa copie en mémoire dès qu'elle est prête)
+        if (!d.sg || d.sg.k != sg.k || (!d.pend && U[sg.k] && d.u !== U[sg.k])) charge(d, sg, t);
+        else if (!d.pend && !d.a.paused && Math.abs(d.sg.de + d.a.currentTime - t) > 0.35) pose(d, t); // (recalée si elle dérive)
+        gain(d, env(sg, t));
+        if (veut && d.a.paused && !d.pend && t < RECAPFIN) lance(d);
+        if (t >= RECAPFIN && !d.a.paused) d.a.pause();
+      });
     },
     va(t) {
-      const sg = seg(t);
-      if (cur && sg.id == cur.id && !pend) pose(t);
-      else charge(sg, t);
+      P.forEach(d => d.sg && !d.pend && pose(d, t));
     },
+    // toutes les pistes sont lancées par le même toucher (iPhone / iPad), puis seules celles qu'on entend continuent
     joue() {
       veut = 1;
-      if (!pend) joue();
+      P.forEach(d => !d.pend && lance(d));
     },
     pause() {
       veut = 0;
-      a.pause();
+      P.forEach(d => d.a.pause());
     },
     // la musique s'éteint en douceur, puis tout est libéré
     stop() {
       veut = 0;
-      let v = Math.max(0, vol);
-      const fd = setInterval(() => {
-        v -= 0.08;
-        if (v <= 0) {
-          clearInterval(fd);
-          a.pause();
-          liens.forEach(u => URL.revokeObjectURL(u));
-          try {
-            ac && ac.close();
-          } catch (_) {}
-        } else gain(v);
-      }, 50);
+      let k = 1;
+      const v0 = P.map(d => Math.max(0, d.vol)),
+        fd = setInterval(() => {
+          k -= 0.08;
+          if (k <= 0) {
+            clearInterval(fd);
+            P.forEach(d => d.a.pause());
+            liens.forEach(u => URL.revokeObjectURL(u));
+          } else P.forEach((d, i) => gain(d, v0[i] * k));
+        }, 50);
     }
   };
 }
@@ -1480,7 +1670,16 @@ function recapOuvre() {
   RECAPON = E;
   // la bande-son démarre tout de suite (sur le toucher qui a ouvert le récap, sinon iPhone / iPad refusent le son)
   E.refus = () => ((E.son = 0), majSon(), o.classList.add('muet'));
-  const A = recapBande(E);
+  // le moteur son de la page (créé sur ce toucher) : les bruitages, et les fondus de la musique sur iPhone / iPad
+  let ac = null;
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+  } catch (_) {}
+  const sfx = recapSfx(ac);
+  E.sfx = (n, k, du) => E.son && E.jeu && sfx(n, k, du);
+  const ecl = f.eclat;
+  f.eclat = (...a) => (E.sfx('paillettes'), ecl(...a));
+  const A = recapBande(E, ac);
   E.A = A; // (pour les tests)
   // sa chanson préférée est cherchée pendant ce temps (elle passe à RECAPFAV, si elle est prête avant)
   recapTemps();
@@ -1531,6 +1730,7 @@ function recapOuvre() {
   };
   // le décor change par un volet, depuis l'endroit touché (s'il vient d'être touché), et l'ancienne page s'efface
   const volet = i => {
+    E.sfx('whoosh', 0.9);
     const tap = performance.now() - E.tapT < 500;
     f.page(i, tap ? E.tapX : null, tap ? E.tapY : null);
     o.style.setProperty('--tx', RECAPSC[i].tx);
@@ -1552,6 +1752,7 @@ function recapOuvre() {
     el.className = 'ra-p ra-p' + i;
     el.innerHTML = RECAPPAGES[i].h(D);
     PG.appendChild(el);
+    recapSfxPage(el, i, E.sfx, E.P);
     el.offsetWidth;
     el.classList.add('on');
     // les chiffres qui roulent
@@ -1595,7 +1796,7 @@ function recapOuvre() {
       el.querySelectorAll('.rk-pola').forEach((p, k, L) =>
         E.P.push(
           setTimeout(
-            () => (L.forEach((q, j) => q.classList.toggle('loin', j < k)), p.classList.add('vu')),
+            () => (L.forEach((q, j) => (q.classList.toggle('loin', j < k), q.classList.toggle('parti', j < k - 2))), p.classList.add('vu')),
             parseFloat(p.style.getPropertyValue('--d')) * 1000
           )
         )
@@ -1678,6 +1879,11 @@ function recapOuvre() {
     E.P.forEach(clearTimeout);
     removeEventListener('keydown', clav);
     A.stop();
+    setTimeout(() => {
+      try {
+        ac && ac.close();
+      } catch (_) {}
+    }, 1200);
     o.classList.add('out');
     setTimeout(() => {
       f.stop();

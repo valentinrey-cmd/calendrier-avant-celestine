@@ -598,12 +598,6 @@ html.recap-on #pop .modal {
   color: #c6ff3d;
   font-size: calc(var(--u) * 11);
 }
-.rk-b4 {
-  top: 9%;
-  transform: rotate(-3deg);
-  background: #ff3d7f;
-  color: #fff1e3;
-}
 /* les formes */
 .rk-f {
   display: block;
@@ -1598,33 +1592,57 @@ html.recap-on #pop .modal {
 }
 
 /* ---- 12 · les photos ---- */
+.rk-souv {
+  gap: calc(var(--u) * 5);
+}
 .rk-polas {
   position: relative;
   width: calc(var(--u) * 78);
-  height: calc(var(--u) * 100);
-  max-height: 60vh;
+  height: calc(var(--u) * 106);
+  max-height: 64vh;
 }
+/* chaque photo se pose doucement ; la précédente glisse en arrière ; les plus anciennes s'effacent */
 .rk-pola {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(var(--u) * 66);
+  width: calc(var(--u) * 68);
   margin: 0;
   padding: calc(var(--u) * 3) calc(var(--u) * 3) 0;
-  background: #fff;
-  box-shadow: 0 16px 34px rgba(58, 10, 38, 0.35);
+  background: #fffaf2;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
   opacity: 0;
-  transform: translate(-50%, -50%) translateX(120vw) rotate(40deg);
+  transform: translate(-50%, -44%) scale(1.08) rotate(calc(var(--r) * -1));
   transition:
-    transform 0.9s cubic-bezier(0.2, 1.1, 0.3, 1),
-    opacity 0.5s;
+    transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.5s ease;
+}
+/* (la photo d'avant s'assombrit au lieu de devenir transparente : on ne voit pas à travers) */
+.rk-pola::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1c0e14;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.8s ease;
+}
+.rk-pola.loin::after {
+  opacity: 0.5;
 }
 .rk-pola.vu {
   opacity: 1;
   transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--r));
 }
 .rk-pola.loin {
-  transform: translate(-50%, -50%) translateX(var(--x)) translateY(-6px) rotate(var(--r)) scale(0.94);
+  opacity: 1;
+  transform: translate(-50%, -50%) translateX(calc(var(--x) * -2)) translateY(calc(var(--u) * -3)) rotate(calc(var(--r) * -1.6)) scale(0.9);
+}
+.rk-pola.parti {
+  opacity: 0;
+  transition:
+    transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 1.6s ease;
 }
 .rk-pola span {
   display: block;
@@ -1632,24 +1650,33 @@ html.recap-on #pop .modal {
   background: center / cover no-repeat #ddd;
 }
 .rk-pola.vu span {
-  animation: rkKen 7s ease-out both;
+  animation: rkKen 9s ease-out both;
 }
 @keyframes rkKen {
   from {
-    background-size: 125%;
+    background-size: 118%;
   }
   to {
-    background-size: 108%;
+    background-size: 104%;
   }
 }
 .rk-pola figcaption {
-  padding: calc(var(--u) * 2.2) 4px calc(var(--u) * 3);
+  padding: calc(var(--u) * 2.2) 4px calc(var(--u) * 2.4);
   text-align: center;
   color: #3a0a26;
   font:
     600 calc(var(--u) * 6) / 1.1 'EgMain',
     'Caveat',
     cursive;
+}
+.rk-pola figcaption small {
+  display: block;
+  margin-top: 2px;
+  font:
+    italic 400 calc(var(--u) * 3.6) 'RkSerif',
+    Georgia,
+    serif;
+  color: #9a5a6e;
 }
 
 /* ---- 13 · le dernier chiffre (photo de Tenerife sous les étoiles) ---- */

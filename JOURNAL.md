@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-17 · Récap : bruitages, fondus enchaînés, photos plus douces (version 1797544840)
+- Bruitages sur toutes les animations, calés sur le moment où elles arrivent et discrets sous la musique : souffle des volets, « boum » des blocs qui s'écrasent, tampons qui claquent, petits « pop » des bulles, glissés, tic des 24 cases, compteurs qui défilent, imprimante du ticket de caisse, roulement de tambour pendant le suspense puis cymbale à la révélation, paillettes des éclats, vinyle de la chanson préférée, photos qui se posent. Fabriqués par le moteur son de la page (aucun fichier à charger).
+- Fondus enchaînés entre les musiques : sa chanson préférée monte doucement pendant que Levitating s'éteint, puis Yellow arrive en douceur pendant que sa chanson s'éteint (deux pistes qui se relaient, au lieu d'une coupure).
+- Photos : 12 photos au lieu de 5, dans l'ordre de notre histoire (la première soirée, le premier message, le bar, le premier date… jusqu'à nos 1 an), une par mesure (environ 2,8 s chacune au lieu d'un défilé rapide), avec leur légende et leur date ; chacune se pose doucement, la précédente glisse derrière en s'assombrissant ; décor chaud de lumières floues (« Et surtout… nous »). Yellow commence maintenant à son intro à la guitare (douce), et « Look at the stars… » tombe toujours sur le dernier chiffre.
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/media/recap/musique-calme.mp3`, `outils/recap/fabrique.py`, `outils/recap/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 2026-12-17 · Récap : bande-son en 3 chansons (Levitating, sa chanson préférée, Yellow) et nouvelle fin (version 1797543354)
 - La bande-son du récap est maintenant en trois morceaux qui s'enchaînent : « Levitating » pour toutes les pages de chiffres (même calage qu'avant), puis **sa vraie chanson préférée** (sa plus écoutée du calendrier, lue dans ses musiques sur l'appareil) pile sur la page « Ta bande-son », à partir de son passage le plus fort (cherché tout seul dans le fichier), puis « Yellow » (Coldplay, envoyée par Valentin) pour la fin : le riff sur les photos, « Look at the stars… » pile sur la photo de Tenerife sous les étoiles, la carte finale jusqu'à la fin du premier refrain. Si sa chanson préférée n'est pas sur l'appareil, Levitating continue.
 - Le profil de détective passe avant la musique ; la page musique affiche « En écoute : ta chanson n°1 » pendant qu'elle passe.
