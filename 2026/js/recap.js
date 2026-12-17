@@ -2022,8 +2022,10 @@ async function recapAffiche(D) {
 // le récap est la surprise du 25 décembre : disponible après le boss final, à partir du 25 (heure de Paris) ;
 // dans la version de test, tout de suite (sans = 1 : seulement la date, pour la scène de Pépin)
 function recapDispo(sans) {
-  if (!sans && !S.vbDone) return false;
-  if (CONTENU.modeTest) return true;
+  // (menu triche → « 🎉 Événements spéciaux » → 25 : le récap est forcé sur cet appareil, même sans avoir fini le jeu)
+  const force = typeof evt == 'function' && evt('recap');
+  if (!sans && !S.vbDone && !force) return false;
+  if (CONTENU.modeTest || force) return true;
   const [y, m, d] = today();
   return y > YEAR || (y == YEAR && m == 12 && d >= 25);
 }

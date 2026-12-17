@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-12-17 · Menu triche : la surprise du 25 dans le calendrier des événements (version 1797545227)
+- Dans le menu triche → « 🎉 Événements spéciaux », une nouvelle case **25 📼 « Le récap Notre année (la surprise du 25) »** : touchée, l'appli redémarre comme le 25, l'annonce « 🎁 La surprise est arrivée ! » s'affiche (même sans avoir fini le jeu), puis le récap est dans les Trésors. « ↩️ Revenir à la date réelle » remet tout comme avant.
+- Fichiers : `2026/js/evenements.js` (`EVCAL`, `evForce()`), `2026/js/recap.js` (`recapDispo()`), `2026/js/menu-demarrer.js` (`storyCheck()`), `CLAUDE.md`.
+
 ## 2026-12-17 · Le récap devient la surprise du 25 décembre (version 1797544981)
 - Après le générique, l'épilogue de Pépin est réécrit : il conclut l'enquête (« le coupable, c'était Valentin depuis le début »), espère qu'elle lui a plu, parle d'une nouvelle édition l'année prochaine, puis annonce : « reviens demain, une surprise t'attend » (ou « tout de suite » si elle termine le jeu le 25 ou après).
 - Le récap n'apparaît plus juste après le générique : il est disponible à partir du 25 décembre. Ce jour-là, à l'ouverture du calendrier, une fenêtre « 🎁 La surprise est arrivée ! » le propose (une seule fois), puis il reste à revoir dans les Trésors. Valentin peut toujours le voir à tout moment par le mode admin ; la version de test l'a tout de suite.

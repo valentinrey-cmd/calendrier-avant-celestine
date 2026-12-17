@@ -210,19 +210,31 @@ function evGerald(x) {
 }
 const evBoutiqueBan = () =>
   (evt('vacances')
-    ? evBandeau('vacances', '🏖️', 'Valentin est en vacances', 'Aujourd’hui, la boutique est tenue par le brigadier Gérald. Il ne connaît pas les prix.')
+    ? evBandeau(
+        'vacances',
+        '🏖️',
+        'Valentin est en vacances',
+        'Aujourd’hui, la boutique est tenue par le brigadier Gérald. Il ne connaît pas les prix.'
+      )
     : '') +
   (evDePrix() < 1
     ? evBandeau('de', '🎲', 'Dé du destin : -30 % sur les bons', 'Jusqu’à ton prochain achat' + evDeSuite())
     : evDePrix() > 1
       ? evBandeau('piege', '🎲', 'Dé du destin : prix +30 %', 'Jusqu’à ton prochain achat… courage' + evDeSuite())
       : evInverse()
-        ? evBandeau('piege', '🔄', 'Dé du destin : boutique inversée', 'Ton prochain bon, c’est toi qui le dois à Valentin 😈' + evDeSuite())
+        ? evBandeau(
+            'piege',
+            '🔄',
+            'Dé du destin : boutique inversée',
+            'Ton prochain bon, c’est toi qui le dois à Valentin 😈' + evDeSuite()
+          )
         : '');
 // ce qui attend son tour dans la file de la boutique
 const evDeSuite = () => {
   const F = evDeFile().slice(1);
-  return F.length ? ' · ensuite : ' + F.map(id => ({ moins30: '-30 %', plus30: '+30 %', inverse: 'boutique inversée' })[id]).join(', puis ') : '';
+  return F.length
+    ? ' · ensuite : ' + F.map(id => ({ moins30: '-30 %', plus30: '+30 %', inverse: 'boutique inversée' })[id]).join(', puis ')
+    : '';
 };
 
 /* ----- 🎲 le dé du destin : un dé à 20 faces, 10 bonus et 10 malus, tous affichés avant le lancer
@@ -318,11 +330,15 @@ function evDeCarte() {
       'de',
       '🎲',
       'Le dé du destin',
-      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber. Si un effet de la boutique est déjà en cours, le nouveau attend son tour.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(x => x[1])
+      `<p>${gr ? 'Aujourd’hui, c’est le dé qui décide de ta journée. ' : ''}Il a <b>20 faces</b> : 10 porte-bonheur… et 10 pièges. Une face déjà tombée est barrée : elle ne peut plus tomber. Si un effet de la boutique est déjà en cours, le nouveau attend son tour.</p><div class="evd20" id="evde"><b>${n}</b></div><div class="evdls"><h4 class="eok">🍀 Porte-bonheur</h4>${EVDE.filter(
+        x => x[1]
+      )
         .map(evDeLigne)
         .join('')}<h4 class="pg">💀 Pièges</h4>${EVDE.filter(x => !x[1])
         .map(evDeLigne)
-        .join('')}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, un lancer par jour s’achète à la boutique (${EVDEPX} ⭐).` : 'Un lancer par jour.'}${S.evTrefle ? ' <b>🍀 Trèfle : ce lancer tombera sur un porte-bonheur !</b>' : ''}</p>`,
+        .join(
+          ''
+        )}</div><p id="evdet" class="muted">${n < 20 ? `Il reste <b>${n} face${n > 1 ? 's' : ''}</b> sur 20. ` : ''}${gr ? `Ce lancer est offert. Ensuite, un lancer par jour s’achète à la boutique (${EVDEPX} ⭐).` : 'Un lancer par jour.'}${S.evTrefle ? ' <b>🍀 Trèfle : ce lancer tombera sur un porte-bonheur !</b>' : ''}</p>`,
       '<button id="evdeb" onclick="evDeLance()">🎲 Lancer le dé</button>',
       gr ? '' : 'Lancer en réserve'
     )
@@ -350,8 +366,11 @@ function evDeShopItem() {
     : evDeAuj()
       ? ['Déjà lancé aujourd’hui. Un lancer par jour : reviens demain.', '<button class="alt sm" disabled>Demain</button>']
       : evDeGratuit() || j
-      ? [`Ton lancer ${evDeGratuit() ? 'gratuit' : 'en réserve'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`, '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>']
-      : [
+        ? [
+            `Ton lancer ${evDeGratuit() ? 'gratuit' : 'en réserve'} t’attend. Il reste ${n} face${n > 1 ? 's' : ''} sur 20.`,
+            '<button class="sm" onclick="evDeCarte()">🎲 Lancer</button>'
+          ]
+        : [
             `Un lancer : porte-bonheur… ou piège. Les faces déjà tombées sont barrées : il en reste ${n} sur 20.`,
             `<button class="sm" ${S.pts < EVDEPX ? 'disabled' : ''} onclick="evDeShop()">${EVDEPX} ⭐</button>`
           ];
@@ -463,7 +482,13 @@ function evDeApplique(id) {
       if (m.job && m.job.end > t) m.job.end = t;
     }
   if (id == 'raison')
-    S.bons.push({ id: 'jairaison', ic: '🏆', n: 'Bon « J’ai raison » : tu gagnes automatiquement notre prochaine dispute', used: false, at: t });
+    S.bons.push({
+      id: 'jairaison',
+      ic: '🏆',
+      n: 'Bon « J’ai raison » : tu gagnes automatiquement notre prochaine dispute',
+      used: false,
+      at: t
+    });
   if (id == 'amende') S.pts = Math.max(0, S.pts - 50);
   if (id == 'cadenas') S.evCad = { code: String(1000 + Math.floor(Math.random() * 9000)), ok: 0, t };
   if (id == 'pieds') S.evPieds = { t, ok: 0 };
@@ -483,8 +508,10 @@ function evDeApplique(id) {
       bgm();
     } catch (_) {}
   if (id == 'bon') return '<button onclick="evBonChoix()">🎟️ Choisir mon bon</button>';
-  if (id == 'picross') return `<button onclick="closePop();go('day',10)">🧩 Voir les niveaux</button><button class="alt" onclick="closePop()">Plus tard</button>`;
-  if (id == 'colony') return `<button onclick="closePop();go('day',2)">🐜 Voir les niveaux</button><button class="alt" onclick="closePop()">Plus tard</button>`;
+  if (id == 'picross')
+    return `<button onclick="closePop();go('day',10)">🧩 Voir les niveaux</button><button class="alt" onclick="closePop()">Plus tard</button>`;
+  if (id == 'colony')
+    return `<button onclick="closePop();go('day',2)">🐜 Voir les niveaux</button><button class="alt" onclick="closePop()">Plus tard</button>`;
   return '';
 }
 // 🎟️ le bon gratuit : n'importe quel bon de la boutique (sauf le cadeau de Noël), une seule fois
@@ -551,8 +578,13 @@ function evCadChiffre() {
   a.appendChild(e);
 }
 const evCadEcran = () =>
-  `<h1>Boutique</h1><div class="panel center evcad"><div class="evcad-cad">🔐</div><h3>Fermé par le brigadier Gérald</h3><p>« J’ai mis un cadenas, par sécurité. Le code ? Je l’ai noté quelque part dans l’appli… en tout petit. Un chiffre par endroit. »</p><div class="evcad-in">${[0, 1, 2, 3]
-    .map(i => `<input inputmode="numeric" maxlength="1" id="evc${i}" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value&&this.nextElementSibling)this.nextElementSibling.focus()">`)
+  `<h1>Boutique</h1><div class="panel center evcad"><div class="evcad-cad">🔐</div><h3>Fermé par le brigadier Gérald</h3><p>« J’ai mis un cadenas, par sécurité. Le code ? Je l’ai noté quelque part dans l’appli… en tout petit. Un chiffre par endroit. »</p><div class="evcad-in">${[
+    0, 1, 2, 3
+  ]
+    .map(
+      i =>
+        `<input inputmode="numeric" maxlength="1" id="evc${i}" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value&&this.nextElementSibling)this.nextElementSibling.focus()">`
+    )
     .join('')}</div><button onclick="evCadEssai()">🔓 Ouvrir</button></div>`;
 function evCadEssai() {
   const v = [0, 1, 2, 3].map(i => (document.getElementById('evc' + i) || {}).value || '').join('');
@@ -687,10 +719,20 @@ const MCTEN = (() => {
         [-6, 8, 26],
         [26, 10, 22]
       ]
-        .map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${c2}"/><circle cx="${a - r * 0.12}" cy="${b - r * 0.16}" r="${r * 0.86}" fill="${c1}"/>`)
+        .map(
+          ([a, b, r]) =>
+            `<circle cx="${a}" cy="${b}" r="${r}" fill="${c2}"/><circle cx="${a - r * 0.12}" cy="${b - r * 0.16}" r="${r * 0.86}" fill="${c1}"/>`
+        )
         .join('')}</g>`,
-    etoiles = Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 67 + 13) % 400}" cy="${(i * 113 + 7) % 360}" r="${i % 9 ? 0.8 : 1.7}" fill="#fff" opacity="${0.35 + (i % 4) * 0.17}"/>`).join(''),
-    scin = Array.from({ length: 14 }, (_, i) => `<path d="M${(i * 97 + 40) % 400} ${(i * 61 + 30) % 300} m-4 0 h8 m-4 -4 v8" stroke="#fff" stroke-width=".9" opacity=".8"/>`).join('');
+    etoiles = Array.from(
+      { length: 70 },
+      (_, i) =>
+        `<circle cx="${(i * 67 + 13) % 400}" cy="${(i * 113 + 7) % 360}" r="${i % 9 ? 0.8 : 1.7}" fill="#fff" opacity="${0.35 + (i % 4) * 0.17}"/>`
+    ).join(''),
+    scin = Array.from(
+      { length: 14 },
+      (_, i) => `<path d="M${(i * 97 + 40) % 400} ${(i * 61 + 30) % 300} m-4 0 h8 m-4 -4 v8" stroke="#fff" stroke-width=".9" opacity=".8"/>`
+    ).join('');
   return `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"><defs>
 <linearGradient id="mtC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f36"/><stop offset=".32" stop-color="#2c2470"/><stop offset=".52" stop-color="#8a3c8a"/><stop offset=".64" stop-color="#e2607a"/><stop offset=".72" stop-color="#ff9a52"/><stop offset=".78" stop-color="#ffd27a"/></linearGradient>
 <radialGradient id="mtS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".18" stop-color="#ffe7a0"/><stop offset=".45" stop-color="#ffb060" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
@@ -727,7 +769,10 @@ const MTIC = [
   `<rect x="7" y="12" width="14" height="16" fill="#f4efe3"/><path d="M5 12 L14 4 L23 12Z" fill="#c2507a"/><rect x="12" y="20" width="4" height="8" rx="2" fill="#6b4527"/><path d="M14 1 V5 M12 2.5 H16" stroke="#3a2a4a" stroke-width="1.2"/>`,
   `<path d="M0 28 L6 8 L11 18 L16 4 L22 16 L28 10 V28Z" fill="#8a5a4a"/><path d="M0 28 L6 8 L11 18 L16 4" stroke="#c2884a" stroke-width="1.2" fill="none"/><path d="M14 28 Q15 20 13 14" stroke="#2bb5c8" stroke-width="1.6" fill="none"/>`,
   `<path d="M2 10 Q14 -2 26 10" fill="#ff5a7a" stroke="#c2304a" stroke-width="1.2"/><path d="M3 11 L13 22 M25 11 L15 22" stroke="#3a2a4a" stroke-width=".8"/><circle cx="14" cy="24" r="3" fill="#3a2a4a"/>`
-].map(p => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 30'>${p.replace(/"/g, "'")}</svg>`)}")`);
+].map(
+  p =>
+    `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 30'>${p.replace(/"/g, "'")}</svg>`)}")`
+);
 // 🪴 la plante : un pot en bas à gauche de la grille, une tige qui monte puis longe le haut, 2 feuilles par jour réussi
 function mcPlante(cal) {
   let p = cal.querySelector('.mc-pl');
@@ -776,7 +821,11 @@ function mcRouePizza(A, W) {
       [x1, y1] = P(112, a1),
       g = G[i % G.length];
     let top = '';
-    [[50, -0.18], [78, 0.2], [96, -0.12]].forEach(([r, d], j) => {
+    [
+      [50, -0.18],
+      [78, 0.2],
+      [96, -0.12]
+    ].forEach(([r, d], j) => {
       const [x, y] = P(r, am + d * (a1 - a0) * 1.6);
       top +=
         g == 'pep'
@@ -800,7 +849,12 @@ const MCROULETTE = `<svg viewBox="0 0 40 70"><rect x="16" y="0" width="8" height
 function mcFour(f) {
   const t = f ? Math.min(450, 60 + f * 30) : 0,
     k = !f ? 0 : f < 3 ? 1 : f < 7 ? 2 : 3,
-    fl = ['', 'M14 20 Q11 16 13 13 Q15 15 15 12 Q18 15 16 20Z', 'M12 21 Q7 16 11 11 Q13 14 14 9 Q19 13 18 21Z', 'M11 21 Q4 15 9 8 Q11 12 13 6 Q16 10 17 6 Q23 13 19 21Z'][k];
+    fl = [
+      '',
+      'M14 20 Q11 16 13 13 Q15 15 15 12 Q18 15 16 20Z',
+      'M12 21 Q7 16 11 11 Q13 14 14 9 Q19 13 18 21Z',
+      'M11 21 Q4 15 9 8 Q11 12 13 6 Q16 10 17 6 Q23 13 19 21Z'
+    ][k];
   return `<span class="mc-four" title="${f} jour${f > 1 ? 's' : ''} d’affilée" onclick="toast('🍕 ${f ? `${f} jour${f > 1 ? 's' : ''} d’affilée : le four à pizza est à ${t} °C` : 'Le four est éteint : ouvre une case chaque jour pour le rallumer'}')"><svg viewBox="0 0 30 24"><path d="M2 23 V12 Q2 2 15 2 Q28 2 28 12 V23Z" fill="#a85a3a"/><path d="M7 23 V15 Q7 9 15 9 Q23 9 23 15 V23Z" fill="${k ? '#3a0e06' : '#2a2a2a'}"/>${k ? `<path d="${fl}" fill="#ffb02a"/><path d="${fl}" fill="#ffe27a" transform="translate(15 23) scale(.55) translate(-15 -23)"/>` : ''}<rect x="1" y="22" width="28" height="2" fill="#6e3a22"/></svg>${f ? `${t} °C` : 'Four éteint'}</span>`;
 }
 // 👨 Paris avec « Mario » : le titre du calendrier
@@ -984,12 +1038,21 @@ const EVCAL = [
   [18, 'cadeau', '🎁', 'Le cadeau de Noël arrive dans la boutique'],
   [21, 'bebe', '👶', 'Mode bébé (Pépin junior)'],
   [22, 'panne', '⚡', 'Panne de courant (21 h → minuit)'],
-  [24, 'reveillon', '🎅', 'Le réveillon (tenue de fête)']
+  [24, 'reveillon', '🎅', 'Le réveillon (tenue de fête)'],
+  [25, 'recap', '📼', 'Le récap « Notre année » (la surprise du 25)'] // annoncé puis visible même sans avoir fini le jeu (recapDispo(), js/recap.js)
 ];
 function evAdmin() {
   const [, , j] = today(),
     ev = d => EVCAL.find(x => x[0] == d);
-  return `<div class="evadm"><div class="evadm-h"><b>🎉 Événements spéciaux</b><small>${EVF ? `Forcé sur cet appareil : <b>${EVF}</b>` : 'Date réelle'}</small></div><div class="evadm-cal">${['L', 'M', 'M', 'J', 'V', 'S', 'D']
+  return `<div class="evadm"><div class="evadm-h"><b>🎉 Événements spéciaux</b><small>${EVF ? `Forcé sur cet appareil : <b>${EVF}</b>` : 'Date réelle'}</small></div><div class="evadm-cal">${[
+    'L',
+    'M',
+    'M',
+    'J',
+    'V',
+    'S',
+    'D'
+  ]
     .map(x => `<span class="evadm-j">${x}</span>`)
     .join('')}${Array.from({ length: 21 }, (_, i) => {
     const d = 7 + i,
@@ -997,9 +1060,14 @@ function evAdmin() {
     return `<button class="evadm-c${e ? ' ev' : ''}${d == j ? ' auj' : ''}${e && EVF == e[1] ? ' on' : ''}" ${e ? `onclick="evForce('${e[1]}')"` : 'disabled'}><small>${d}</small>${e ? `<i>${e[2]}</i>` : ''}</button>`;
   }).join('')}</div><div class="evadm-l">${EVCAL.filter(x => x[3])
     .map(([d, id, ic, n]) => `<button class="sm ${EVF == id ? '' : 'alt'}" onclick="evForce('${id}')">${ic} ${n}</button>`)
-    .join('')}</div>${EVF == 'reveillon' ? `<button onclick="closePop();noelMinuit(1)">🎆 Tester minuit (le feu d’artifice)</button>` : ''}${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeEnCours().length ? `En cours : <b>${evDeEnCours().join(', ')}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
-    ([id, b, ic, t]) =>  `<button class="sm ${evDeEnCours().includes(id) ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
-  ).join('')}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…) et le remettre à neuf</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus (elle s’ajoute à celles en cours). Les packs de niveaux gagnés restent débloqués.</p></div>`;
+    .join(
+      ''
+    )}</div>${EVF == 'reveillon' ? `<button onclick="closePop();noelMinuit(1)">🎆 Tester minuit (le feu d’artifice)</button>` : ''}${EVF ? `<button onclick="evForce('')">↩️ Revenir à la date réelle</button>` : ''}<p class="muted" style="font-size:.78rem;margin:6px 0 0">Touche un jour pour lancer l’événement sur cet appareil (l’appli redémarre). Il est remis à zéro pour pouvoir le revoir.</p><div class="evadm-h" style="margin-top:12px"><b>🎲 Tester une face du dé</b><small>${evDeEnCours().length ? `En cours : <b>${evDeEnCours().join(', ')}</b>` : 'Aucune'}</small></div><div class="evadm-l">${EVDE.map(
+    ([id, b, ic, t]) =>
+      `<button class="sm ${evDeEnCours().includes(id) ? '' : 'alt'}" style="${b ? '' : 'color:#c8203a'}" onclick="evDeForce('${id}')">${ic} ${t}</button>`
+  ).join(
+    ''
+  )}</div><button onclick="evDeForce('')">🧹 Annuler les effets du dé (cadenas, pieds…) et le remettre à neuf</button><p class="muted" style="font-size:.78rem;margin:6px 0 0">Sur cet appareil seulement : l’appli redémarre sur le jour du dé avec la face choisie, comme si le dé était tombé dessus (elle s’ajoute à celles en cours). Les packs de niveaux gagnés restent débloqués.</p></div>`;
 }
 // menu triche : appliquer une face précise du dé (l'effet est appliqué au redémarrage, par evDeTic()), ou tout annuler
 function evDeForce(id) {
@@ -1042,11 +1110,12 @@ function evForce(id) {
   if (id) {
     S.evVu = (S.evVu || []).filter(k => !k.startsWith(id));
     if (id == 'neige') S.evNg = 0;
-    if (id == 'panne') (S.evPanne = 0), (EVPJ = null);
-    if (id == 'de') (S.evDe = null), (S.evDeGr = '');
+    if (id == 'panne') ((S.evPanne = 0), (EVPJ = null));
+    if (id == 'de') ((S.evDe = null), (S.evDeGr = ''));
     if (id == 'bebe' && S.story) S.story.bebe = 0;
-    if (id == 'reveillon') (S.story && (S.story.reveillon = 0)), (S.noelPap = []), (S.noelMin = 0);
+    if (id == 'reveillon') (S.story && (S.story.reveillon = 0), (S.noelPap = []), (S.noelMin = 0));
     if (id == 'soldes') S.solVu = [];
+    if (id == 'recap') S.recapAnn = 0;
   }
   save();
   try {
