@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-17 · Le récap « Notre année » refait façon Wrapped (version 1797540266)
+- Valentin trouvait le récap trop plat : tout le visuel est refait, en gardant la musique, le calage sur les mesures et les chiffres.
+- Chaque page a son propre décor géométrique animé qui pulse sur la musique (anneaux, rayons, soleil, grille de points, blobs, rayures, confettis d'étoiles, losanges, toise de police avec projecteurs, ciel étoilé avec étoiles filantes, égaliseur, vagues, pois, fleurs), dans des couleurs franches (rose, jaune, bleu électrique, vert sapin, citron vert…).
+- Nouvelles transitions : un volet en deux couleurs fait entrer chaque page (cercle qui part de l'endroit touché, rayures, pastilles, stores, losange, balayage).
+- Nouvelle typographie : titres géants (police Unbounded), mots doux en italique élégante (Instrument Serif), mots qui montent derrière un cache, titres en écho, chiffres qui roulent comme un compteur, bandeaux qui défilent, formes qui tournent, éléments qui battent la mesure, écran qui tremble quand un tampon tombe.
+- Pages repensées : temps de jeu dans une grosse fleur, « Ton jeu préféré… » puis le top 5, exploits en bandes colorées, colonnes d'étoiles qui dansent, vrai ticket de caisse qui s'imprime, suspects sur la toise de police puis « Et le vrai coupable… » en gros plan, trouvailles en bulles, pochette + vinyle qui sort, carte finale façon Wrapped.
+- L'image à garder et la carte des Trésors suivent le nouveau style. Vérifié en images sur téléphone et iPad (portrait et paysage), gestes testés, 60 images/s.
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/media/polices/recap-titres-unbounded.woff2` et `recap-italique-instrument.woff2` (nouveaux, licence libre OFL), `2026/js/fichiers.js`, `CLAUDE.md`.
+
 ## 2026-12-17 · Le récap « Notre année » (version 1797537150)
 - Nouveau : une rétrospective en musique de l'aventure de Célestine, façon « récap de l'année », sur « I Feel It Coming » (The Weeknd ft. Daft Punk, envoyée par Valentin, montée à 3 min 07 avec un raccord inaudible sur le refrain).
 - 15 pages qui défilent toutes seules, chacune commence sur une mesure de la chanson : ouverture (le vrai bracelet 3D + tampon « CLASSÉ »), titre « Ton année d'enquêtrice », temps de jeu (cadran), les 24 jours (grille), jeux préférés (barres), exploits (la plus acharnée, sans faute, l'éclair), étoiles (colonnes dorées), boutique (bons en tickets), suspects (tampons « AVOUÉ », Valentin coupable), trouvailles (constellation), sa chanson la plus écoutée (vinyle), profil de détective (radar + titre officiel), 5 photos de l'album en polaroïds (une par mesure), le mot de Valentin écrit à la main sur la photo de Tenerife sous les étoiles (filigrane retiré), carte finale « Commissaire Célestine » à enregistrer en image dans Photos.

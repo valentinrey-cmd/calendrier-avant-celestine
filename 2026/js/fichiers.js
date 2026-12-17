@@ -117,6 +117,8 @@ const FICHIERS = {
     'media/recap/musique.mp3',
     'media/recap/bracelet.webp',
     'media/recap/mot.jpg',
+    'media/polices/recap-titres-unbounded.woff2',
+    'media/polices/recap-italique-instrument.woff2',
     'media/scenes/radio-dance-dance.mp3',
     'media/polices/ecriture-caveat.woff2',
     'media/sons-scenes/ailes.mp3',
