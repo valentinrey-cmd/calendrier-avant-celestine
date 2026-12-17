@@ -512,12 +512,6 @@ document.addEventListener('visibilitychange', () => {
       (tjSave = Date.now()), save();
     } catch (_) {}
 });
-function tjTexte() {
-  tjInit();
-  const m = Math.floor((+S.tj || 0) / 60),
-    h = Math.floor(m / 60);
-  return h ? h + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
-}
 function achHTML() {
   const A = achS(),
     n = ACHS.filter(a => A[a.id]).length,

@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-17 · Récap sur « Levitating », mot de la fin plus drôle, générique sans statistiques (version 1797541776)
+- Nouvelle musique du récap : « Levitating » (Dua Lipa, envoyée par Valentin), en entier (3 min 22), à la place de « I Feel It Coming » (supprimée).
+- Tout le récap est recalé sur la structure de la chanson, mesurée temps par temps : le tampon « CLASSÉ » tombe quand la batterie entre (9,85 s), « Au total, tu as passé ? » pendant la montée puis le temps de jeu explose sur le refrain, « Ton jeu préféré… » + 🥁 pendant la cassure puis révélation quand la musique repart, les étoiles sur le 2e refrain, un suspect par mesure (tampon « AVOUÉ » sur le 3e temps), le coupable sur la fin du refrain, les photos sur la cassure, le mot sur le dernier refrain, la carte finale jusqu'à la fin. Chaque animation est placée sur un vrai temps de la chanson (et plus sur un tempo moyen), et le volet de chaque page part un peu avant pour que la page arrive pile sur la mesure. Vérifié en mesurant : moins de 0,2 s d'écart.
+- Mot de la fin réécrit, plus drôle et moins « cucu » (« Rapport final : le coupable, c’était moi… »).
+- Générique de fin : les statistiques du début (temps de jeu, défis, œufs, boss, étoiles, succès) sont retirées, puisqu'elles sont dans le récap (code, style `p.vc-s`, traductions et `tjTexte()` supprimés).
+- Fichiers : `2026/media/recap/musique.mp3`, `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/js/contenu.js`, `2026/js/boss/boss-final.js`, `2026/js/succes.js`, `2026/css/06-boss-playlist.css`, `2026/js/langue-anglais.js`, `outils/recap/fabrique.py`, `outils/recap/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 2026-12-17 · Le récap « Notre année » refait façon Wrapped (version 1797540266)
 - Valentin trouvait le récap trop plat : tout le visuel est refait, en gardant la musique, le calage sur les mesures et les chiffres.
 - Chaque page a son propre décor géométrique animé qui pulse sur la musique (anneaux, rayons, soleil, grille de points, blobs, rayures, confettis d'étoiles, losanges, toise de police avec projecteurs, ciel étoilé avec étoiles filantes, égaliseur, vagues, pois, fleurs), dans des couleurs franches (rose, jaune, bleu électrique, vert sapin, citron vert…).

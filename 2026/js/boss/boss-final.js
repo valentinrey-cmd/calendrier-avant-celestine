@@ -372,8 +372,26 @@ function vbPic(kind) {
 // reste, jusqu'à remplir l'écran ; Célestine se bouche les oreilles 🙉 ; elle lui lance une chaussette dans la
 // bouche 🧦 : silence d'un coup, les bulles éclatent et Patrick repart en sautant.
 const VBPAV = {
-  p: [[0, 0.68], [0.93, 1.61], [4.62, 5.32], [5.57, 6.29], [7.87, 8.57], [8.82, 9.54], [9.79, 10.43], [13.32, 13.98], [14.23, 14.95], [15.2, 15.86]],
-  k: [[1.86, 3.02], [3.27, 4.37], [6.54, 7.62], [10.68, 11.78], [12.03, 13.07], [16.11, 17.09]]
+  p: [
+    [0, 0.68],
+    [0.93, 1.61],
+    [4.62, 5.32],
+    [5.57, 6.29],
+    [7.87, 8.57],
+    [8.82, 9.54],
+    [9.79, 10.43],
+    [13.32, 13.98],
+    [14.23, 14.95],
+    [15.2, 15.86]
+  ],
+  k: [
+    [1.86, 3.02],
+    [3.27, 4.37],
+    [6.54, 7.62],
+    [10.68, 11.78],
+    [12.03, 13.07],
+    [16.11, 17.09]
+  ]
 };
 let VBPAS = null; // la voix décodée, préparée une seule fois (vbPatPrep, appelée au début du boss final)
 function vbPatPrep() {
@@ -448,7 +466,8 @@ function vbPatrick(mu) {
         d = dit(k, np[k]++, r),
         b = document.createElement('b');
       b.className = 'vbpa-b' + (k == 'k' ? ' k' : '');
-      b.textContent = k == 'k' ? ['KAPOUCHOUCHKA !', 'KAPOUCHOUCHKAAA !', 'Kapouchouchka 🥬'][i % 3] : ['PATRICK !', 'Patrick !', 'PATRIIICK !'][i % 3];
+      b.textContent =
+        k == 'k' ? ['KAPOUCHOUCHKA !', 'KAPOUCHOUCHKAAA !', 'Kapouchouchka 🥬'][i % 3] : ['PATRICK !', 'Patrick !', 'PATRIIICK !'][i % 3];
       b.style.left = 4 + Math.random() * (k == 'k' ? 26 : 50) + '%'; // les longs « Kapouchouchka » plus à gauche, pour ne pas sortir de l'écran
       b.style.top = 4 + Math.random() * 62 + '%';
       b.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(0) + 'deg');
@@ -457,7 +476,7 @@ function vbPatrick(mu) {
       SE.classList.remove('vbpa-dit');
       void SE.offsetWidth;
       SE.classList.add('vbpa-dit');
-      if (i == 4) SC.classList.add('vbpa-agace'), o.classList.add('ore');
+      if (i == 4) (SC.classList.add('vbpa-agace'), o.classList.add('ore'));
       // au début on attend la fin du mot, puis les mots se marchent dessus
       await wait(Math.max(130, d * Math.max(0.35, 1.05 - i * 0.08)));
     }
@@ -898,7 +917,10 @@ function vBoss(test, sp, so) {
       k: 'patrick',
       pr: 1,
       l: ['VALENTIN fait son disque rayé… 🐇'],
-      apres: ['« Patrick ! Kapouchouchka ! »… ça ne s’arrête JAMAIS. 🥬', 'CÉLESTINE lui colle une chaussette dans la bouche 🧦… mais « Kapouchouchka » reste coincé dans sa tête. 💥'],
+      apres: [
+        '« Patrick ! Kapouchouchka ! »… ça ne s’arrête JAMAIS. 🥬',
+        'CÉLESTINE lui colle une chaussette dans la bouche 🧦… mais « Kapouchouchka » reste coincé dans sa tête. 💥'
+      ],
       d: [12, 15]
     },
     {
@@ -915,7 +937,11 @@ function vBoss(test, sp, so) {
       ],
       d: [7, 9]
     },
-    { pr: 1, l: ['VALENTIN tourne le dos à Célestine pour dormir !', 'Célestine met 40 minutes de plus à trouver le sommeil. 😴'], d: [11, 14] },
+    {
+      pr: 1,
+      l: ['VALENTIN tourne le dos à Célestine pour dormir !', 'Célestine met 40 minutes de plus à trouver le sommeil. 😴'],
+      d: [11, 14]
+    },
     { l: ['VALENTIN utilise REGARD DE CHIEN BATTU 🥺', 'Célestine fond… sa prochaine attaque sera moins forte.'], d: [0, 0], charm: 1 },
     { l: ['VALENTIN utilise MANSPLAINING !', 'Il explique à Célestine ce qu’elle sait déjà.'], d: [10, 12] },
     { l: ['VALENTIN chante faux sous la douche 🎤', 'C’est une attaque sonore. Ça pique.'], d: [9, 13] },
@@ -924,7 +950,11 @@ function vBoss(test, sp, so) {
     { l: ['VALENTIN utilise CÂLIN ÉTOUFFANT !', 'Célestine ne respire plus… mais c’est mignon.'], d: [9, 12] },
     { l: ['VALENTIN laisse traîner une chaussette…', 'Célestine marche dessus. Elle est mouillée. 🤢'], d: [10, 13] },
     { l: ['VALENTIN répond « Hmm » à un long message.', 'Dégâts émotionnels critiques.'], d: [11, 14] },
-    { pr: 1, l: ['VALENTIN ne remet pas les épices dans le bon ordre…', 'Pour lui, ce n’est rien. Pour Célestine, c’est un COUP CRITIQUE ! 💥'], d: [12, 15] },
+    {
+      pr: 1,
+      l: ['VALENTIN ne remet pas les épices dans le bon ordre…', 'Pour lui, ce n’est rien. Pour Célestine, c’est un COUP CRITIQUE ! 💥'],
+      d: [12, 15]
+    },
     {
       pr: 1,
       l: [
@@ -937,7 +967,12 @@ function vBoss(test, sp, so) {
   ];
   let VMQ = prio(VMP).reverse();
   // PATRICK tombe forcément en premier (la blague entre eux) ; ensuite elle revient avec les autres
-  VMQ.push(VMQ.splice(VMQ.findIndex(v => v.k == 'patrick'), 1)[0]);
+  VMQ.push(
+    VMQ.splice(
+      VMQ.findIndex(v => v.k == 'patrick'),
+      1
+    )[0]
+  );
   const turnV = async () => {
     if (!alive) return;
     if (st.stun) {
@@ -2098,7 +2133,13 @@ function vBoss(test, sp, so) {
               for (let k = 0; k < sw && !stop && alive; k++) {
                 const ix = [...Array(n).keys()].sort(() => Math.random() - 0.5),
                   // aux deux derniers mélanges, de temps en temps, deux échanges en même temps (un sur trois)
-                  pairs = (fin || fin2) && k % 3 == 1 ? [[ix[0], ix[1]], [ix[2], ix[3]]] : [[ix[0], ix[1]]];
+                  pairs =
+                    (fin || fin2) && k % 3 == 1
+                      ? [
+                          [ix[0], ix[1]],
+                          [ix[2], ix[3]]
+                        ]
+                      : [[ix[0], ix[1]]];
                 for (const [a, c] of pairs) {
                   const ba = B[a],
                     bc = B[c],
@@ -2335,11 +2376,7 @@ function vBoss(test, sp, so) {
                 flash = 1;
                 flashOk = 0;
                 word(['Clac ! Mauvais chiffre', 'Non, pas celui-là !', 'Raté ! 🔒'][Math.floor(Math.random() * 3)], 'b');
-                say(
-                  ['Tu as oublié notre date ?! 😱', 'Hmm… réfléchis bien. 😏', 'Concentre-toi… 🤭'][
-                    Math.floor(Math.random() * 3)
-                  ]
-                );
+                say(['Tu as oublié notre date ?! 😱', 'Hmm… réfléchis bien. 😏', 'Concentre-toi… 🤭'][Math.floor(Math.random() * 3)]);
                 busy = 1;
                 setTimeout(() => (busy = 0), 450);
                 tl = 0;
@@ -2761,44 +2798,12 @@ function vcCard(t) {
 function vCredits() {
   if (document.getElementById('vcr')) return;
   const mu = vMusic(['b25', 'b11', 'b24']);
-  const D = Object.values(S.days || {}),
-    won = D.filter(x => x && x.done && !x.lost).length,
-    eggs = (() => {
-      try {
-        return achEggs();
-      } catch (_) {
-        return 0;
-      }
-    })(),
-    bo = Object.keys(S.boss || {}).length,
-    ach = Object.keys(
-      (() => {
-        try {
-          return achS();
-        } catch (_) {
-          return {};
-        }
-      })()
-    ).length;
   const L = [
     ['h', 'Merci d’avoir joué,'],
     ['h', 'mon amour 💖'],
     ['', ''],
     ['p', '24 jours. 24 mini-jeux. 6 boss.'],
     ['p', 'Et un Valentin vaincu… par amour.'],
-    ['', ''],
-    ['s', '⏱️ Temps de jeu : ' + (() => {
-      try {
-        return tjTexte();
-      } catch (_) {
-        return '?';
-      }
-    })()],
-    ['s', '📅 Défis réussis : ' + won + ' / 24'],
-    ['s', '🥚 Œufs trouvés : ' + eggs + ' / 24'],
-    ['s', '⚔️ Boss vaincus : ' + (bo + 1) + ' / 7'],
-    ['s', '⭐ Étoiles gagnées : ' + (S.earned || 0)],
-    ['s', '🏆 Succès débloqués : ' + ach],
     ['', ''],
     ['p', 'Merci d’avoir supporté mes blagues nulles.'],
     ['p', 'Merci de m’aimer et de me soutenir au quotidien.'],

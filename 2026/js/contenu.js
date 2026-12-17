@@ -265,7 +265,7 @@ const CONTENU = {
   ],
   // ✏️ le mot de Valentin à la fin du récap « Notre année » (js/recap.js) : une ligne par paragraphe (\n), une ligne vide = un blanc
   recapMot:
-    'Célestine,\n\nVingt-quatre jours d’enquête, des heures de jeu, et toujours ce même sourire quand une case s’ouvre.\n\nLe vrai trésor de ce calendrier, ce n’était pas le bracelet : c’était toi, chaque soir, à côté de moi.\n\nMerci d’être ma meilleure coéquipière. J’ai hâte d’écrire la suite de notre histoire avec toi.\n\nJoyeux Noël, mon amour 💘\n\nValentin',
+    'Célestine,\n\nRapport final : le coupable, c’était moi. J’avoue tout, sauf le prix du bracelet.\n\nVingt-quatre jours à cuisiner nos amis, à râler sur Pépin (à raison) et à appuyer sur des cases fermées (oui, on t’a vue).\n\nTa récompense : un Valentin à vie. Ni repris, ni échangé, ni remboursé.\n\nJoyeux Noël, commissaire 💘\n\nValentin, qui fera la vaisselle. Promis. Demain.',
   coffre3: null, // ✏️ 3e surprise du coffre à souvenirs (à décider)
   recordsValentin: {}, // ✏️ tes records à battre, ex. {candy:{s:18400},flappy:{s:15,t:42}} (s = score, t = temps en secondes)
   voix: [

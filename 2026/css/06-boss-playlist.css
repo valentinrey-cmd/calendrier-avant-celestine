@@ -1280,9 +1280,6 @@ p.vc-t {
   opacity: 0.85;
   margin-top: 1.4em;
 }
-p.vc-s {
-  font: 700 1rem system-ui;
-}
 .vc-c {
   margin: 1.3em auto 1.6em;
   display: flex;

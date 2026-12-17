@@ -361,7 +361,7 @@ html.recap-on #pop .modal {
 }
 .rk-geant {
   font:
-    800 calc(var(--u) * 21) / 0.95 'RkTitre',
+    800 calc(var(--u) * 18) / 0.95 'RkTitre',
     system-ui,
     sans-serif;
   letter-spacing: -0.04em;
@@ -836,6 +836,48 @@ html.recap-on #pop .modal {
     system-ui,
     sans-serif;
   letter-spacing: -0.04em;
+}
+.rk-tn > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.05em;
+}
+/* le point d'interrogation (ou le tambour) du suspense, qui s'efface au moment de la révélation */
+.rk-q {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font:
+    800 calc(var(--u) * 26) / 1 'RkTitre',
+    system-ui;
+  color: #1e2bd6;
+}
+.ra-p.on .rk-q {
+  animation: rkTic 0.58s ease-in-out infinite alternate;
+}
+.ra-p.on .ra-part {
+  animation:
+    rkTic 0.58s ease-in-out infinite alternate,
+    raPart 0.22s ease-in var(--d) forwards;
+}
+@keyframes rkTic {
+  from {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.94);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(8deg) scale(1.06);
+  }
+}
+@keyframes raPart {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.rk-un .rk-tambour {
+  position: absolute;
+  font-size: calc(var(--u) * 20);
 }
 .rk-tn small {
   font-size: 0.4em;

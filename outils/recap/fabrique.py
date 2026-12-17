@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Fabrique les médias du récap « Notre année » (2026/media/recap/) :
-  - musique.mp3 : « I Feel It Coming » (The Weeknd ft. Daft Punk) montée à 3 min 07 :
-    du début jusqu'à 2:35.18, puis raccord sur 3:57.77 (même passage du refrain, 32 mesures plus loin)
-    jusqu'à la fin de la chanson, fondu final de 3,4 s ;
+  - musique.mp3 : « Levitating » (Dua Lipa) en entier, avec un fondu sur la dernière seconde ;
   - bracelet.webp : le vrai bracelet 3D (2026/3d/bracelet.glb) pris en photo sur fond transparent (photo.html) ;
   - mot.jpg : la photo de Tenerife de l'album, sans le filigrane « stargazing tenerife » (en bas à gauche).
 Lancer depuis la racine du dépôt :
@@ -16,13 +14,10 @@ import numpy as np
 
 R = Path('2026/media/recap')
 R.mkdir(parents=True, exist_ok=True)
-A, B = 155.24, 237.71  # le raccord (sur un temps, ± 60 ms de fondu de chaque côté)
-
 if len(sys.argv) > 1:
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1], '-filter_complex',
-                    f'[0:a]asplit[a1][a2];[a1]atrim=0:{A},asetpts=PTS-STARTPTS[x];[a2]atrim={B},asetpts=PTS-STARTPTS[z];'
-                    '[x][z]acrossfade=d=0.12:c1=tri:c2=tri,afade=t=out:st=183.4:d=3.4[o]',
-                    '-map', '[o]', '-ar', '44100', '-b:a', '128k', str(R / 'musique.mp3')], check=True)
+    # « Levitating » (Dua Lipa) en entier, juste un petit fondu sur la dernière seconde
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1], '-af', 'afade=t=out:st=200.6:d=1.4',
+                    '-ar', '44100', '-b:a', '128k', str(R / 'musique.mp3')], check=True)
 
 # la photo du mot, sans le filigrane
 im = Image.open('2026/media/album/tenerife.jpg').convert('RGB')
