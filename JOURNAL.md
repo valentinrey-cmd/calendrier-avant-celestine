@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-17 · La partie qui suit d'un appareil à l'autre : réparée (version 1797512980)
+- Le problème (vu dans le suivi) : le 16 au soir, l'iPhone a été relié à l'iPad, mais le 17 la case 17 a été ouverte à 12 h 32 sur un appareil puis rouverte à 13 h 37 sur l'autre, et les guirlandes du 16 au soir avaient disparu. Cause : le compteur de temps de jeu (ajouté le 15) modifie la partie toutes les 10 s ; un appareil resté ouvert se croyait donc toujours « le plus récent », ne reprenait pas la partie de l'autre et renvoyait la sienne par-dessus.
+- La correction :
+  - le temps de jeu ne compte plus comme une modification ;
+  - chaque appareil retient la version qu'il a échangée en dernier avec le serveur (sa « base ») : si la partie en ligne a changé depuis, c'est que l'autre appareil a joué → il la reprend ; si les deux ont joué chacun de leur côté (par exemple sans Internet), la plus avancée gagne ; on ne dépend plus de l'heure des appareils ;
+  - avant d'envoyer sa partie, un appareil relit celle en ligne : il n'écrase jamais celle de l'autre ;
+  - un envoi n'est compté qu'une fois vraiment reçu par le serveur ;
+  - en reprenant la partie de l'autre appareil, les guirlandes de Noël allumées sur celui-ci sont gardées ;
+  - le code de 6 lettres tapé par erreur dans « 📥 Coller un code » (17 fois le 16 au soir) relie quand même les appareils ;
+  - le suivi indique le type d'appareil sur « Partie reprise depuis un autre appareil ».
+- Pour Célestine : rien à refaire, ses appareils restent reliés. À la première ouverture avec cette version, l'appareil en retard reprend la partie la plus avancée (17 cases).
+- Testé en local avec deux appareils simulés et un faux serveur (rien envoyé au vrai) : appareil resté ouvert, appareil rouvert, sans Internet de chaque côté, code tapé au mauvais endroit, première ouverture après la mise à jour.
+- Fichiers : 2026/js/etat.js, 2026/js/records-missions-transfert.js, CLAUDE.md, 2026/index.html, 2026/version.json
+
+---
+
 ## 2026-12-16 · Réveillon du 24 : la barbe de Valentin sur mesure, et un graphisme propre partout (version 1797445557)
 - La fausse barbe de Valentin au boss final est refaite. Avant, elle était posée à côté de la photo et apparaissait en dessous ou sur le côté. Maintenant :
   - elle est dessinée sur mesure à partir des mesures de sa photo (contour du visage, nez, coins de la bouche, lèvre, menton) : la moustache sous le nez, le sourire visible entre la moustache et la barbe, la barbe qui suit la mâchoire ;

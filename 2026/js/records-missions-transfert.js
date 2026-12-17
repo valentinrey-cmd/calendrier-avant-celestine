@@ -499,7 +499,7 @@ async function lienCode() {
   NUA = 1;
   S._at = at;
   save();
-  nuaPousse();
+  nuaPousse(1);
   slog('🔗', `Code pour relier un appareil affiché (${casesOk(S)} cases réussies) · ${appareil()}`);
   popup(
     `<h2>🔗 Relier un autre appareil</h2><p>Sur ton autre appareil, ouvre <b>⚙️ Paramètres → ⌨️ Entrer un code</b> et tape :</p><p class="lienc">${c}</p><p class="muted" style="font-size:.8rem">Valable 15 minutes. Ta partie (${casesOk(S)} cases réussies) arrivera sur l’autre appareil. Ensuite, elle te suivra toute seule d’un appareil à l’autre.</p><button onclick="closePop();render()">OK</button>`
@@ -563,6 +563,7 @@ async function lienDo(garde) {
     localStorage.setItem(slotKey(n), JSON.stringify(o));
     localStorage.setItem('avent_slot', n);
     localStorage.setItem('avent_lien', r.l);
+    if (!garde) nuaBaseMet(r.at, r.l, n);
     sessionStorage.setItem('nuaToast', '3');
   } catch (_) {}
   slog('🔗', `Nouvel appareil relié · ${appareil()} · ${garde ? 'garde sa partie' : 'reprend celle de l’autre'} (${casesOk(o)} cases réussies)`);
@@ -604,6 +605,16 @@ function syncImport() {
 }
 async function syncDo() {
   const v = (($('#syncin') || {}).value || '').trim();
+  // c'est le code de 6 lettres pour relier ses appareils (tapé ici par erreur) : on relie quand même
+  if (/^[A-Za-z0-9]{6}$/.test(v)) {
+    closePop();
+    lienEntre();
+    setTimeout(() => {
+      const i = $('#lienin');
+      if (i) ((i.value = v.toUpperCase()), lienDo());
+    }, 250);
+    return;
+  }
   try {
     const r = /^AVENT-/.test(v)
       ? { kind: 'AV1', data: { ...S, ...JSON.parse(decodeURIComponent(escape(atob(v.slice(6))))), sim: 0 } }
@@ -619,6 +630,7 @@ async function syncDo() {
     if (!o || !Array.isArray(o.opened)) throw new Error('bad');
     for (const k in S) if (typeof S[k] == 'string' && S[k].startsWith('data:') && !(k in o)) o[k] = S[k];
     // plus aucune sauvegarde avant le redémarrage (sinon l'ancienne partie écraserait celle qu'on vient de coller)
+    o._at = Date.now();
     window.__noSave = 1;
     localStorage.setItem(KEY, JSON.stringify(o));
     closePop();

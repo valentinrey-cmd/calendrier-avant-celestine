@@ -68,10 +68,10 @@ try {
 function save() {
   if (window.__noSave) return;
   // heure de la dernière vraie modification (pas avant d'avoir comparé avec la partie en ligne : voir nuaVerifie())
-  const a = S._at;
-  S._at = 0;
-  const j = JSON.stringify(S);
-  S._at = NUA && j !== nuaDer ? Date.now() : a;
+  // le temps de jeu (S.tj, qui avance tout seul) n'est pas une modification : sinon un appareil resté ouvert
+  // se croirait toujours le plus récent et écraserait la partie jouée sur l'autre
+  const j = nuaJ();
+  if (NUA && j !== nuaDer) S._at = Date.now();
   nuaDer = j;
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
@@ -212,49 +212,87 @@ function slog(ic, txt) {
 // la partie en ligne : si elle est plus récente (faite sur un autre appareil), il la reprend et se recharge.
 // NUA : 0 = pas encore comparée (on ne date pas et on n'envoie rien : un appareil neuf n'écrase pas la vraie partie),
 // 1 = comparée, 2 = pas de connexion (on continue à dater, la partie partira au retour d'Internet).
+// La « base » (avent_nuab_<lien>_<emplacement>) = l'heure de la version que CET appareil a échangée en dernier avec le
+// serveur (envoyée avec succès ou reprise). Si la partie en ligne n'a plus cette heure-là, c'est que l'autre appareil a
+// joué depuis : on la reprend (ou, si les deux ont joué chacun de leur côté, on garde la plus avancée). On ne se fie
+// donc plus aux horloges des appareils, et un appareil n'envoie jamais sa partie par-dessus celle d'un autre.
 let NUA = 0,
   nuaT = 0,
-  nuaDer = (() => {
-    const a = S._at;
-    S._at = 0;
-    const j = JSON.stringify(S);
-    S._at = a;
-    return j;
-  })();
+  nuaDer = '';
 let LIEN = '';
 try {
   LIEN = localStorage.getItem('avent_lien') || '';
 } catch (_) {}
+// la partie, sans ce qui change tout seul (heure de la dernière modification, temps de jeu)
+function nuaJ() {
+  const { _at, tj, ...r } = S;
+  return JSON.stringify(r);
+}
+nuaDer = nuaJ();
 const nuaP = n => SYNCU + '-partie/' + LIEN + '/s' + n,
-  nuaScore = o => (o ? Object.values(o.days || {}).filter(x => x && x.done).length * 1000 + (o.earned || 0) + (o.opened || []).length : 0);
+  nuaScore = o => (o ? Object.values(o.days || {}).filter(x => x && x.done).length * 1000 + (o.earned || 0) + (o.opened || []).length : 0),
+  nuaBK = (l, n) => 'avent_nuab_' + l + '_' + n;
+function nuaBase() {
+  try {
+    return +localStorage.getItem(nuaBK(LIEN, SVSL)) || 0;
+  } catch (_) {
+    return 0;
+  }
+}
+function nuaBaseMet(at, l, n) {
+  try {
+    localStorage.setItem(nuaBK(l || LIEN, n || SVSL), String(at || 0));
+  } catch (_) {}
+}
 function nuaEnvoie() {
   if (NUA != 1 || !S._at || !LIEN) return;
   clearTimeout(nuaT);
   nuaT = setTimeout(nuaPousse, 1500);
 }
-async function nuaPousse() {
+// envoie la partie de cet appareil, seulement si personne d'autre n'a envoyé la sienne depuis notre dernier échange
+async function nuaPousse(force) {
   clearTimeout(nuaT);
   nuaT = 0;
   try {
     if (!/^https?:/.test(location.protocol) || NUA != 1 || !LIEN) return;
-    const o = { ...S };
+    const base = nuaBase();
+    if (!force) {
+      const x = await fetch(nuaP(SVSL) + '/m.json', { cache: 'no-store' });
+      if (!x.ok) return;
+      const m = await x.json();
+      // l'autre appareil a joué depuis : on ne l'écrase pas, on compare (et on reprend sa partie si besoin)
+      if (m && m.raz === REMISE_A_ZERO && m.at !== base && m.at !== S._at) return nuaVerifie();
+    }
+    const at = S._at,
+      o = { ...S };
     for (const k in o) if (typeof o[k] == 'string' && o[k].startsWith('data:') && o[k].length > 20000) delete o[k];
-    const b = JSON.stringify({ m: { at: S._at, raz: REMISE_A_ZERO, sc: nuaScore(S) }, c: await packCode(o, 'AV1') });
-    fetch(nuaP(SVSL) + '.json?x-http-method-override=PUT', { method: 'POST', body: b, keepalive: b.length < 60000, mode: 'no-cors' }).catch(
-      () => {}
-    );
+    const b = JSON.stringify({ m: { at, raz: REMISE_A_ZERO, sc: nuaScore(S) }, c: await packCode(o, 'AV1') });
+    const r = await fetch(nuaP(SVSL) + '.json?x-http-method-override=PUT', { method: 'POST', body: b, keepalive: b.length < 60000 });
+    if (r.ok) nuaBaseMet(at); // seulement une fois que le serveur l'a vraiment reçue
   } catch (_) {}
 }
 // emplacement effacé par Célestine : on l'efface aussi en ligne (sinon l'autre appareil le ferait revenir)
 function nuaEfface(n) {
   if (!LIEN) return;
+  const at = Date.now();
   try {
     fetch(nuaP(n) + '.json?x-http-method-override=PUT', {
       method: 'POST',
-      body: JSON.stringify({ m: { at: Date.now(), raz: REMISE_A_ZERO, del: 1 } }),
-      keepalive: true,
-      mode: 'no-cors'
-    }).catch(() => {});
+      body: JSON.stringify({ m: { at, raz: REMISE_A_ZERO, del: 1 } }),
+      keepalive: true
+    })
+      .then(r => r.ok && nuaBaseMet(at, LIEN, n))
+      .catch(() => {});
+  } catch (_) {}
+}
+// en reprenant la partie de l'autre appareil, on garde les guirlandes de Noël allumées sur celui-ci (jeu bonus, sans étoiles)
+function nuaFusion(o) {
+  try {
+    const g = S.guirl;
+    if (!g) return;
+    if (!o.guirl) return (o.guirl = g);
+    o.guirl.niv = { ...(g.niv || {}), ...(o.guirl.niv || {}) };
+    o.guirl.rc = { ...(g.rc || {}), ...(o.guirl.rc || {}) };
   } catch (_) {}
 }
 let nuaEnCours = 0;
@@ -272,21 +310,42 @@ async function nuaVerifie() {
       if (!NUA) NUA = 2;
       return;
     }
-    const la = S._at || 0;
+    const la = S._at || 0,
+      base = nuaBase();
     // rien en ligne (ou une partie d'avant la remise à zéro) : c'est cet appareil qui fait foi
     if (!m || m.raz !== REMISE_A_ZERO || (m.del && !la)) {
       NUA = 1;
       if (nuaScore(S)) {
         if (!la) S._at = Date.now();
         save();
-        nuaPousse();
+        nuaPousse(1);
       }
       return;
     }
-    if (m.at <= la) {
+    // autre = l'autre appareil a envoyé une partie depuis notre dernier échange ; moi = on a joué depuis
+    let autre, moi;
+    if (base) ((autre = m.at !== base), (moi = la > base));
+    else if (m.del) ((autre = m.at > la), (moi = !autre));
+    else {
+      // pas encore de base (1re fois avec cette version) : la plus avancée gagne, à égalité la plus récente
+      const a = nuaScore(S),
+        b = m.sc || 0;
+      autre = b > a || (b == a && m.at > la);
+      moi = !autre && (a > b || la > m.at);
+    }
+    if (autre && moi && !m.del && nuaScore(S) > (m.sc || 0)) autre = 0; // les deux ont joué : la plus avancée gagne
+    if (!autre) {
       NUA = 1;
-      if (m.at < la) nuaPousse();
+      if (moi) {
+        if (la <= m.at) S._at = m.at + 1;
+        nuaPousse(1);
+      } else nuaBaseMet(m.at);
       return;
+    }
+    if (m.at === la) {
+      // c'est déjà notre version (elle est partie, mais la base n'avait pas été notée)
+      NUA = 1;
+      return nuaBaseMet(m.at);
     }
     let o = null;
     if (!m.del) {
@@ -296,12 +355,14 @@ async function nuaVerifie() {
       o = r.data;
       if (!o || !Array.isArray(o.opened)) throw 0;
       for (const k in S) if (typeof S[k] == 'string' && S[k].startsWith('data:') && !(k in o)) o[k] = S[k];
+      nuaFusion(o);
       o._at = m.at;
     }
     window.__noSave = 1;
     try {
       if (o) localStorage.setItem(KEY, JSON.stringify(o));
       else localStorage.removeItem(KEY);
+      nuaBaseMet(m.at);
       sessionStorage.setItem('nuaToast', o ? '1' : '2');
     } catch (_) {}
     location.reload();
@@ -316,7 +377,11 @@ setTimeout(() => {
     const t = sessionStorage.getItem('nuaToast');
     if (t) {
       sessionStorage.removeItem('nuaToast');
-      if (t != '3') slog('🔄', t == '1' ? 'Partie reprise depuis un autre appareil' : 'Emplacement effacé sur un autre appareil');
+      if (t != '3')
+        slog(
+          '🔄',
+          (t == '1' ? 'Partie reprise depuis un autre appareil' : 'Emplacement effacé sur un autre appareil') + ' · ' + appareil()
+        );
       // le message attend que l'écran titre soit fermé, pour qu'elle le voie
       const dit = setInterval(() => {
         if (document.getElementById('smo') || document.getElementById('inst')) return;
