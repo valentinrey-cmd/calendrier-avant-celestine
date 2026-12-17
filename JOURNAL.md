@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-17 · Récap plus punchy, bruitages plus forts, « Je t'aime, mon cœur » (version 1797547045)
+- Plus rapide : les pages sont réordonnées et raccourcies (titre, les 24 jours, temps de jeu, étoiles, ticket de caisse, jeu préféré, exploits, suspects, trouvailles, profil, sa chanson, photos, dernier chiffre, carte finale) et toutes les animations arrivent plus tôt, sur les temps de la musique.
+- Bruitages bien plus forts (volume général ×2,4 et chaque son remonté).
+- Bugs : changer de page pendant un volet ne fait plus de saut ni de flash (l'image du moment est figée et le nouveau volet part de là). Le récap entier a été filmé image par image : aucun clignotement trouvé.
+- Musique : Levitating se coupe d'un coup avec un scratch de DJ et sa chanson préférée tombe direct sur son refrain ; à la fin de sa chanson, effet « disque qui s'arrête » (elle ralentit et descend), puis Yellow commence seule, proprement, sur les photos (plus de chansons qui se mélangent).
+- Photos : seulement nos « premières fois » (la première fois qu'on s'est vus, mon premier message, notre premier vrai date, premier double date, premier voyage, premier gala, premier Halloween, première Saint-Valentin, première cousinade). Yellow se cale tout seul sur leur nombre.
+- Tout à la fin, après la date et « Prochain épisode : 2027 » : « Je t'aime, mon cœur ❤️ » écrit à la main, avec des cœurs.
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `CLAUDE.md`.
+
 ## 2026-12-17 · Menu triche : la surprise du 25 dans le calendrier des événements (version 1797545227)
 - Dans le menu triche → « 🎉 Événements spéciaux », une nouvelle case **25 📼 « Le récap Notre année (la surprise du 25) »** : touchée, l'appli redémarre comme le 25, l'annonce « 🎁 La surprise est arrivée ! » s'affiche (même sans avoir fini le jeu), puis le récap est dans les Trésors. « ↩️ Revenir à la date réelle » remet tout comme avant.
 - Fichiers : `2026/js/evenements.js` (`EVCAL`, `evForce()`), `2026/js/recap.js` (`recapDispo()`), `2026/js/menu-demarrer.js` (`storyCheck()`), `CLAUDE.md`.

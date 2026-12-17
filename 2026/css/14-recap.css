@@ -1131,10 +1131,10 @@ html.recap-on #pop .modal {
 .rk-cols i.vide u {
   background: rgba(255, 255, 255, 0.15);
 }
-#recap[data-b='a'] .ra-p6 .rk-cols i {
+#recap[data-b='a'] .rk-cols i {
   animation: rkColA 0.5s ease-out calc(var(--k) * 12ms);
 }
-#recap[data-b='b'] .ra-p6 .rk-cols i {
+#recap[data-b='b'] .rk-cols i {
   animation: rkColB 0.5s ease-out calc(var(--k) * 12ms);
 }
 @keyframes rkColA {
@@ -1737,6 +1737,12 @@ html.recap-on #pop .modal {
     system-ui;
   color: #ffd76a;
   margin-right: 0.2em;
+}
+.rk-taime {
+  margin-top: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 10) !important;
+  color: #ffb3cf;
+  white-space: nowrap;
 }
 .rk-sec {
   font-variant-numeric: tabular-nums;

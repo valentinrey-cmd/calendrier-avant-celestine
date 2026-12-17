@@ -51,42 +51,45 @@ const RECAPBY = [
   84.59, 85.29, 85.96, 86.66, 87.35, 88.05, 88.75, 89.44, 90.12, 90.81, 91.51, 92.18, 92.88, 93.58, 94.27, 94.97, 95.67, 96.34, 97.04,
   97.71, 98.41, 99.08, 99.78, 100.47, 101.19, 101.87, 102.56, 103.26, 103.96, 104.65, 105.35, 106.02, 106.72, 107.42, 108.09, 108.79, 109.48
 ];
-const RECAPFAV = 144.99, // sa chanson préférée commence ici (une mesure de Levitating)
-  RECAPFAVD = 16, // et dure 16 s
-  RECAPCALME = { de: 160.99, off: 0.26 }; // Yellow : à 160,99 s du récap, depuis son 1er temps (0,26 s : l'intro à la guitare)
+// les photos du diaporama : seulement nos « premières fois », dans l'ordre (une par mesure de Yellow) ;
+// celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
+const RECAPPH = ['soiree', 'message', 'voiture', 'sombreros', 'eiffel', 'gala', 'halloween', 'neige', 'costume'];
+const RECAPFAV = 110.06, // sa chanson préférée commence ici (une mesure de Levitating, au début du refrain prolongé)
+  RECAPFAVD = 14, // et dure 14 s
+  RECAPCALME = { de: RECAPFAV + RECAPFAVD, off: RECAPBY[Math.max(0, 12 - RECAPPH.length) * 4] }; // Yellow : les photos finissent pile sur « Look at the stars » (12e mesure)
 const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de Yellow → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
 let RECAPB = [];
 function recapTemps(fav) {
   const F = fav || Array.from({ length: 40 }, (_, i) => RECAPFAV + i * 0.5).filter(t => t < RECAPFAV + RECAPFAVD);
-  RECAPB = RECAPBL.concat(
+  RECAPB = RECAPBL.filter(t => t < RECAPFAV).concat(
     F.filter(t => t >= RECAPFAV && t < RECAPCALME.de),
     RECAPBY.map(recapY).filter(t => t >= RECAPCALME.de)
   );
 }
 recapTemps();
 // début de chaque page (en secondes), toujours sur une mesure, calé sur la structure des chansons :
-// Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; couplet ; montée 28,49 → refrain 35,48 (révélation du
-// temps de jeu) ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ; 2e refrain 86,75 (les étoiles) ; refrain
-// prolongé 105,37 (suspects) ; pont 126,36 (trouvailles, profil) ; sa chanson préférée à 144,99 ; Yellow : l'intro à la
-// guitare puis le riff (12 photos, une par mesure), « Look at the stars » à 0:33 (le dernier chiffre), la carte finale à 0:55,
-// jusqu'à la fin du premier refrain (1:45)
+// Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; titre 14,51 ; les 24 jours 21,52 ; montée 28,49 → refrain
+// 35,48 (révélation du temps de jeu) ; étoiles 42,49 ; ticket 49,48 ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ;
+// exploits 68,10 ; suspects 79,76 → 2e refrain 86,75 (le vrai coupable) ; trouvailles 91,42 ; profil 100,73 (titre sur 105,37) ;
+// sa chanson préférée à 110,06 ; Yellow : les photos (une par mesure), « Look at the stars » à 0:33 (le dernier chiffre, puis
+// « Je t'aime, mon cœur »), la carte finale à 0:50, jusqu'à la fin du premier refrain (1:45)
 const RECAPT = [
   0,
-  19.18,
+  14.51,
+  21.52,
   28.49,
   42.49,
+  49.48,
   56.47,
-  70.43,
-  86.75,
-  96.06,
-  105.37,
-  126.36,
-  135.67,
+  68.1,
+  79.76,
+  91.42,
+  100.73,
   RECAPFAV,
-  recapY(0.26),
+  RECAPCALME.de,
   recapY(33.41),
-  recapY(55.54)
+  recapY(50.02)
 ];
 const RECAPFIN = recapY(107.5); // fin : Yellow s'éteint après le premier refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
@@ -96,12 +99,12 @@ const RECAPTB = 0.5815; // durée moyenne d'un temps de Levitating (103 battemen
 const RECAPSC = [
   { m: 'rayons', c: ['#0d0614', '#22102a', '#5e1a4a', '#ffcf6b'], tx: '#fff2e0' },
   { m: 'anneaux', c: ['#ff3d7f', '#ff8a3d', '#7a1fa2', '#ffd23f'], tx: '#fff' },
-  { m: 'soleil', c: ['#1e2bd6', '#2f43ff', '#ff5ca8', '#c6ff3d'], tx: '#fff' },
   { m: 'grille', c: ['#0d5c44', '#1f8f63', '#f6e7c1', '#ffd23f'], tx: '#f8f1de' },
-  { m: 'blobs', c: ['#ffd23f', '#ff8a3d', '#ff3d7f', '#fff1a8'], tx: '#1b1035' },
-  { m: 'rayures', c: ['#1b1035', '#251747', '#ff3d7f', '#3dd6ff'], tx: '#fff' },
+  { m: 'soleil', c: ['#1e2bd6', '#2f43ff', '#ff5ca8', '#c6ff3d'], tx: '#fff' },
   { m: 'confettis', c: ['#241300', '#f0a020', '#ffd23f', '#fff1b8'], tx: '#fff3d6' },
   { m: 'losanges', c: ['#ff8fb8', '#ff74a6', '#ffb3cf', '#7a1fa2'], tx: '#3a0a26' },
+  { m: 'blobs', c: ['#ffd23f', '#ff8a3d', '#ff3d7f', '#fff1a8'], tx: '#1b1035' },
+  { m: 'rayures', c: ['#1b1035', '#251747', '#ff3d7f', '#3dd6ff'], tx: '#fff' },
   { m: 'toise', c: ['#b3122e', '#8f0d24', '#ff5a6e', '#ffe3e8'], tx: '#fff' },
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
   { m: 'vagues', c: ['#4e1380', '#7a1fa2', '#b44dff', '#ff8a3d'], tx: '#fff' },
@@ -114,12 +117,12 @@ const RECAPSC = [
 const RECAPTR = [
   'cercle',
   'cercle',
-  'rayures',
   'pastilles',
-  'stores',
-  'losange',
+  'rayures',
   'balayage',
   'rayures',
+  'stores',
+  'losange',
   'stores',
   'pastilles',
   'balayage',
@@ -154,8 +157,6 @@ const RECAPJEU = {
   quiz: '💞',
   jigsaw: '🧩'
 };
-// les photos du diaporama, dans l'ordre de notre histoire (une par mesure de Yellow) ; celle du dernier chiffre est RECAP.mot (Tenerife)
-const RECAPPH = ['soiree', 'message', 'bar', 'voiture', 'sombreros', 'eiffel', 'bisou', 'gala', 'halloween', 'resto', 'neige', 'pizza'];
 
 const recapNb = n => Math.round(n).toLocaleString('fr-FR');
 const recapPl = (n, s, p) => n + ' ' + (n > 1 ? p || s + 's' : s);
@@ -415,8 +416,8 @@ const RECAPPAGES = [
       ${ra('ra-slam', rh(8), '<p class="rk-n24 rk-bat">N°24</p>')}
       ${ra('ra-up', rb(10), '<p class="rk-it rk-it-l">Le bracelet au cœur rose</p>')}
       ${ra('ra-tampon', rh(16, 0.42), '<b>CLASSÉ</b>')}
-      ${rkMots('L’enquête est terminée.', rb(20), 'rk-lead')}
-      ${ra('ra-up', rb(26), '<p class="rk-it">Mais avant de refermer le dossier…</p>')}
+      ${rkMots('L’enquête est terminée.', rb(18), 'rk-lead')}
+      ${ra('ra-up', rb(20.5), '<p class="rk-it">Mais avant de refermer le dossier…</p>')}
     </div>`,
     go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.32, 90)), rb(16) * 1000)) // la batterie entre
   },
@@ -435,13 +436,26 @@ const RECAPPAGES = [
         [D.BO.filter(b => b.ok).length + (D.fin ? 1 : 0), 'suspects', '#ff8a3d']
       ]
         .map((x, i) =>
-          ra('ra-slam', rh(8 + i), `<div class="rk-puce" style="--c:${x[2]}"><b>${recapNb(x[0])}</b><small>${x[1]}</small></div>`)
+          ra('ra-slam', rh(6 + i), `<div class="rk-puce" style="--c:${x[2]}"><b>${recapNb(x[0])}</b><small>${x[1]}</small></div>`)
         )
         .join('')}</div>
     </div>`,
     go: (el, f) => f.eclat(0.5, 0.4, 80)
   },
-  // 2 · le temps de jeu
+  // 2 · les 24 jours
+  {
+    h: D => `<div class="ra-c">
+      <div class="rk-ligne2">${rkMots('24 jours.', 0.1, 'rk-h2')}${rkMots('24 défis.', rh(1), 'rk-h2 rk-or')}</div>
+      <div class="rk-jours">${D.J.map(
+        (x, i) =>
+          `<i class="rk-j rk-${x.k}" style="--d:${rb(1.5 + i / 4).toFixed(2)}s"><b>${x.d}</b><em>${{ top: '★', ok: '✓', perdu: '♥', cours: '…', ferme: '🔒' }[x.k]}</em></i>`
+      ).join('')}</div>
+      ${ra('ra-pop', rh(8), `<p class="rk-gros rk-bat">${rkRoll(D.top, rb(8))}</p><p class="rk-it rk-it-l">défis réussis du premier coup</p>`)}
+      ${D.dur ? ra('ra-slam', rh(10), `<p class="rk-bloc" style="--c:#ff4f5e;--r:-2deg">😤 Le plus coriace : <b>jour ${D.dur.d} · ${esc(recapNomJeu(DAYS[D.dur.d].g).n)}</b> (${recapPl(D.dur.f + (D.dur.k == 'perdu' ? 0 : 1), 'essai')})</p>`) : ''}
+      ${ra('ra-up', rb(10.5), '<p class="rk-leg"><span><i class="rk-top"></i>du premier coup</span><span><i class="rk-ok"></i>réussi</span><span><i class="rk-perdu"></i>perdu</span></p>')}
+    </div>`
+  },
+  // 3 · le temps de jeu
   {
     h: D => {
       const t = recapDuree(D.tj),
@@ -453,26 +467,56 @@ const RECAPPAGES = [
         <span class="rk-q ra-part" style="--d:${(rb(12) - 0.12).toFixed(2)}s">?</span>
         <div class="rk-tn ra-a ra-slam" style="--d:${rh(12).toFixed(2)}s"><div class="rk-bat">${t.h ? `${rkRoll(t.h, rb(12))}<small>h</small>${rkRoll(t.m, rb(12) + 0.3)}` : `${rkRoll(t.m, rb(12))}<small>min</small>`}</div></div></div>
       ${ra('ra-up', rb(14), '<p class="rk-it rk-it-l">à mener l’enquête</p>')}
-      ${ra('ra-slam', rh(16), `<p class="rk-bloc" style="--c:#ff5ca8;--r:-3deg">🎬 Soit <b>${recapPl(films, 'film')}</b> de Noël d’affilée</p>`)}
-      ${ra('ra-slam', rh(20), `<p class="rk-bloc rk-fonce" style="--c:#c6ff3d;--r:2deg">🚄 Ou <b>${recapPl(tgv, 'aller-retour', 'allers-retours')}</b> Lyon ⇄ Paris</p>`)}
+      ${ra('ra-slam', rh(15), `<p class="rk-bloc" style="--c:#ff5ca8;--r:-3deg">🎬 Soit <b>${recapPl(films, 'film')}</b> de Noël d’affilée</p>`)}
+      ${ra('ra-slam', rh(17), `<p class="rk-bloc rk-fonce" style="--c:#c6ff3d;--r:2deg">🚄 Ou <b>${recapPl(tgv, 'aller-retour', 'allers-retours')}</b> Lyon ⇄ Paris</p>`)}
     </div>`;
     },
     go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.42, 90)), rb(12) * 1000)) // le refrain
   },
-  // 3 · les 24 jours
+  // 4 · les étoiles
   {
-    h: D => `<div class="ra-c">
-      <div class="rk-ligne2">${rkMots('24 jours.', 0.1, 'rk-h2')}${rkMots('24 défis.', rh(2), 'rk-h2 rk-or')}</div>
-      <div class="rk-jours">${D.J.map(
-        (x, i) =>
-          `<i class="rk-j rk-${x.k}" style="--d:${rb(2 + i / 3).toFixed(2)}s"><b>${x.d}</b><em>${{ top: '★', ok: '✓', perdu: '♥', cours: '…', ferme: '🔒' }[x.k]}</em></i>`
-      ).join('')}</div>
-      ${ra('ra-pop', rh(12), `<p class="rk-gros rk-bat">${rkRoll(D.top, rb(12))}</p><p class="rk-it rk-it-l">défis réussis du premier coup</p>`)}
-      ${D.dur ? ra('ra-slam', rh(16), `<p class="rk-bloc" style="--c:#ff4f5e;--r:-2deg">😤 Le plus coriace : <b>jour ${D.dur.d} · ${esc(recapNomJeu(DAYS[D.dur.d].g).n)}</b> (${recapPl(D.dur.f + (D.dur.k == 'perdu' ? 0 : 1), 'essai')})</p>`) : ''}
-      ${ra('ra-up', rb(20), '<p class="rk-leg"><span><i class="rk-top"></i>du premier coup</span><span><i class="rk-ok"></i>réussi</span><span><i class="rk-perdu"></i>perdu</span></p>')}
-    </div>`
+    h: D => {
+      const mx = Math.max(40, ...D.J.map(x => x.sc));
+      return `<div class="ra-c">
+      ${rkMots('Ta fortune', 0.05, 'rk-lead')}
+      ${ra('ra-slam', 0, `<p class="rk-geant rk-or rk-etoiles">${rkRoll(D.earned, 0.05)}</p><p class="rk-it rk-it-l">étoiles gagnées</p>`)}
+      <div class="rk-cols">${D.J.map((x, i) => `<i style="--h:${Math.max(0.04, x.sc / mx).toFixed(3)};--d:${rb(2 + i / 8).toFixed(2)}s;--k:${i}" class="${x.sc ? '' : 'vide'}"><u></u></i>`).join('')}</div>
+      ${ra('ra-up', rb(3), '<p class="rk-leg"><span>Les étoiles de chaque jour, du 1er au 24</span></p>')}
+      <div class="rk-puces">${ra('ra-slam', rh(7), `<div class="rk-puce" style="--c:#7ae8ff"><b>${D.gem}</b><small>💎 ${D.gem > 1 ? 'gemmes' : 'gemme'}</small></div>`)}${D.de ? ra('ra-slam', rh(8), `<div class="rk-puce" style="--c:#ffd23f"><b>${D.de}</b><small>🎲 ${D.de > 1 ? 'lancers de dé' : 'lancer de dé'}</small></div>`) : ''}</div>
+    </div>`;
+    },
+    go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 120, 2)), 260))
   },
-  // 4 · le jeu préféré, puis le top
+  // 5 · la boutique : le ticket de caisse
+  {
+    h: D => {
+      const n = (S.bons || []).length,
+        dt = b => {
+          const d = new Date(b.at || Date.now());
+          return String(d.getDate()).padStart(2, '0') + '/12';
+        };
+      return `<div class="ra-c">
+      ${rkMots('Ton ticket de caisse', 0.1, 'rk-lead')}
+      <div class="rk-caisse ra-a ra-pop" style="--d:${rb(1).toFixed(2)}s"><i class="rk-fente"></i><div class="rk-tk"><div class="rk-tki">
+        <p class="rk-tkh">★ BOUTIQUE DE VALENTIN ★</p><p class="rk-tks">Lyon · Décembre 2026 · Caisse n°24</p><hr>
+        ${
+          (S.bons || [])
+            .slice(0, 7)
+            .map(
+              b =>
+                `<p class="rk-tkl"><span>${dt(b)}</span><b>${b.ic} ${esc(b.n)}</b><em>${b.used ? 'UTILISÉ' : b.offert ? 'OFFERT' : 'À RÉCLAMER'}</em></p>`
+            )
+            .join('') || '<p class="rk-tkl"><b>Rien pour l’instant… des économies ?</b></p>'
+        }
+        ${n > 7 ? `<p class="rk-tkl"><b>… et ${n - 7} de plus</b></p>` : ''}<hr>
+        <p class="rk-tkt"><span>TOTAL</span><b>${recapPl(n, 'bon')}</b></p>
+        <p class="rk-tks">Payé en étoiles ⭐ · aucun remboursement</p><i class="rk-code"></i><p class="rk-tks">Merci de votre visite 💘</p>
+      </div></div></div>
+      ${D.deco ? ra('ra-slam', rh(8.5), `<p class="rk-bloc" style="--c:#7a1fa2;--r:-2deg">🎨 Et <b>${recapPl(D.deco, 'trésor')}</b> pour décorer ton calendrier</p>`) : ''}
+    </div>`;
+    }
+  },
+  // 6 · le jeu préféré, puis le top
   {
     h: D => {
       const L = D.parTemps.slice(0, 5),
@@ -485,15 +529,15 @@ const RECAPPAGES = [
       <div class="rk-top5">${L.slice(1)
         .map(
           (x, i) =>
-            `<div class="rk-rang ra-a ra-left" style="--d:${rh(12 + i * 2).toFixed(2)}s"><span class="rk-num">${i + 2}</span><div><b>${x.ic} ${esc(x.n)}</b><i><u data-w="${(x.tt / mx).toFixed(3)}" data-at="${(rb(12 + i * 2) + 0.2).toFixed(2)}"></u></i></div><small>${Math.max(1, Math.round(x.tt / 60))} min</small></div>`
+            `<div class="rk-rang ra-a ra-left" style="--d:${rh(10 + i * 1.5).toFixed(2)}s"><span class="rk-num">${i + 2}</span><div><b>${x.ic} ${esc(x.n)}</b><i><u data-w="${(x.tt / mx).toFixed(3)}" data-at="${(rb(10 + i * 1.5) + 0.2).toFixed(2)}"></u></i></div><small>${Math.max(1, Math.round(x.tt / 60))} min</small></div>`
         )
         .join('')}</div>
-      ${ra('ra-pop', rh(20), `<p class="rk-pill rk-pill-f">🎮 ${recapNb(D.parties)} parties jouées en tout</p>`)}
+      ${ra('ra-pop', rh(16.5), `<p class="rk-pill rk-pill-f">🎮 ${recapNb(D.parties)} parties jouées en tout</p>`)}
     </div>`;
     },
     go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.34, 80)), rb(8) * 1000)) // la musique repart
   },
-  // 5 · les exploits
+  // 7 · les exploits
   {
     h: D => {
       const C = [];
@@ -519,53 +563,10 @@ const RECAPPAGES = [
       <div class="rk-exploits">${C.map((c, i) =>
         ra(
           i % 2 ? 'ra-right' : 'ra-left',
-          rh([4, 10, 16][i]),
+          rh([2, 7, 12][i]),
           `<div class="rk-ex" style="--c:${coul[i]};--r:${[-3, 2.5, -1.5][i]}deg"><div class="rk-exi">${rkForme('etoile', '#1b1035', 'rk-tourne')}<span>${c[0]}</span></div><div><small>${c[1]}</small><b>${c[2]}</b><p>${c[3]}</p></div></div>`
         )
       ).join('')}</div>
-    </div>`;
-    }
-  },
-  // 6 · les étoiles
-  {
-    h: D => {
-      const mx = Math.max(40, ...D.J.map(x => x.sc));
-      return `<div class="ra-c">
-      ${rkMots('Ta fortune', 0.05, 'rk-lead')}
-      ${ra('ra-slam', 0, `<p class="rk-geant rk-or rk-etoiles">${rkRoll(D.earned, 0.05)}</p><p class="rk-it rk-it-l">étoiles gagnées</p>`)}
-      <div class="rk-cols">${D.J.map((x, i) => `<i style="--h:${Math.max(0.04, x.sc / mx).toFixed(3)};--d:${rb(4 + i / 6).toFixed(2)}s;--k:${i}" class="${x.sc ? '' : 'vide'}"><u></u></i>`).join('')}</div>
-      ${ra('ra-up', rb(5), '<p class="rk-leg"><span>Les étoiles de chaque jour, du 1er au 24</span></p>')}
-      <div class="rk-puces">${ra('ra-slam', rh(12), `<div class="rk-puce" style="--c:#7ae8ff"><b>${D.gem}</b><small>💎 ${D.gem > 1 ? 'gemmes' : 'gemme'}</small></div>`)}${D.de ? ra('ra-slam', rh(13), `<div class="rk-puce" style="--c:#ffd23f"><b>${D.de}</b><small>🎲 ${D.de > 1 ? 'lancers de dé' : 'lancer de dé'}</small></div>`) : ''}</div>
-    </div>`;
-    },
-    go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 120, 2)), 260))
-  },
-  // 7 · la boutique : le ticket de caisse
-  {
-    h: D => {
-      const n = (S.bons || []).length,
-        dt = b => {
-          const d = new Date(b.at || Date.now());
-          return String(d.getDate()).padStart(2, '0') + '/12';
-        };
-      return `<div class="ra-c">
-      ${rkMots('Ton ticket de caisse', 0.1, 'rk-lead')}
-      <div class="rk-caisse ra-a ra-pop" style="--d:${rb(1).toFixed(2)}s"><i class="rk-fente"></i><div class="rk-tk"><div class="rk-tki">
-        <p class="rk-tkh">★ BOUTIQUE DE VALENTIN ★</p><p class="rk-tks">Lyon · Décembre 2026 · Caisse n°24</p><hr>
-        ${
-          (S.bons || [])
-            .slice(0, 7)
-            .map(
-              b =>
-                `<p class="rk-tkl"><span>${dt(b)}</span><b>${b.ic} ${esc(b.n)}</b><em>${b.used ? 'UTILISÉ' : b.offert ? 'OFFERT' : 'À RÉCLAMER'}</em></p>`
-            )
-            .join('') || '<p class="rk-tkl"><b>Rien pour l’instant… des économies ?</b></p>'
-        }
-        ${n > 7 ? `<p class="rk-tkl"><b>… et ${n - 7} de plus</b></p>` : ''}<hr>
-        <p class="rk-tkt"><span>TOTAL</span><b>${recapPl(n, 'bon')}</b></p>
-        <p class="rk-tks">Payé en étoiles ⭐ · aucun remboursement</p><i class="rk-code"></i><p class="rk-tks">Merci de votre visite 💘</p>
-      </div></div></div>
-      ${D.deco ? ra('ra-slam', rh(12), `<p class="rk-bloc" style="--c:#7a1fa2;--r:-2deg">🎨 Et <b>${recapPl(D.deco, 'trésor')}</b> pour décorer ton calendrier</p>`) : ''}
     </div>`;
     }
   },
@@ -576,18 +577,18 @@ const RECAPPAGES = [
       ${rkMots(D.BO.every(b => b.ok) ? 'Tu les as tous fait craquer' : 'Tes auditions, une par une', rb(1), 'rk-it rk-it-l')}
       <div class="rk-sus">${D.BO.map(
         (b, i) =>
-          `<div class="rk-s1 ra-a ra-drop" style="--d:${rh(4 + i * 4, 0.42).toFixed(2)}s"><span class="rk-ph" style="background-image:url(${b.img})"></span><p class="rk-plaque"><b>${esc(b.n)}</b><small>${b.ok ? (b.e > 1 ? recapPl(b.e, 'essai') : 'du 1er coup') : 'pas encore…'}</small></p>${b.ok ? `<i class="rk-st" style="--d:${rh(6 + i * 4, 0.4).toFixed(2)}s">AVOUÉ</i>` : ''}</div>`
+          `<div class="rk-s1 ra-a ra-drop" style="--d:${rh(1.5 + i * 1.5, 0.42).toFixed(2)}s"><span class="rk-ph" style="background-image:url(${b.img})"></span><p class="rk-plaque"><b>${esc(b.n)}</b><small>${b.ok ? (b.e > 1 ? recapPl(b.e, 'essai') : 'du 1er coup') : 'pas encore…'}</small></p>${b.ok ? `<i class="rk-st" style="--d:${rh(2.5 + i * 1.5, 0.4).toFixed(2)}s">AVOUÉ</i>` : ''}</div>`
       ).join('')}</div>
-      <div class="rk-coup ra-a ra-fondu" style="--d:${rb(28).toFixed(2)}s">
-        ${rkMots('Et le vrai coupable…', rb(28) + 0.15, 'rk-lead')}
-        ${ra('ra-slam', rh(32), `<div class="rk-val">${rkForme('eclat', '#ffd23f', 'rk-tourne')}<span style="background-image:url(${VIMG.v})"></span><i class="rk-st rk-st2">${D.fin ? 'COUPABLE' : 'EN FUITE'}</i></div>`)}
-        ${ra('ra-up', rb(33), `<p class="rk-h2">Valentin</p><p class="rk-it">${D.fin ? 'vaincu le 24 décembre, et pardonné 💘' : 'court toujours… 👀'}</p>`)}
+      <div class="rk-coup ra-a ra-fondu" style="--d:${rb(10.5).toFixed(2)}s">
+        ${rkMots('Et le vrai coupable…', rb(10.5) + 0.1, 'rk-lead')}
+        ${ra('ra-slam', rh(12), `<div class="rk-val">${rkForme('eclat', '#ffd23f', 'rk-tourne')}<span style="background-image:url(${VIMG.v})"></span><i class="rk-st rk-st2">${D.fin ? 'COUPABLE' : 'EN FUITE'}</i></div>`)}
+        ${ra('ra-up', rb(13), `<p class="rk-h2">Valentin</p><p class="rk-it">${D.fin ? 'vaincu le 24 décembre, et pardonné 💘' : 'court toujours… 👀'}</p>`)}
       </div>
     </div>`,
     go: (el, f, D, P, E) => {
-      D.BO.forEach((b, i) => b.ok && P.push(setTimeout(() => E.secoue(1), rb(6 + i * 4) * 1000)));
-      P.push(setTimeout(() => el.classList.add('coup'), rb(28) * 1000));
-      P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.5, 110, 'coeur')), rb(32) * 1000));
+      D.BO.forEach((b, i) => b.ok && P.push(setTimeout(() => E.secoue(1), rb(2.5 + i * 1.5) * 1000)));
+      P.push(setTimeout(() => el.classList.add('coup'), rb(10.5) * 1000));
+      P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.5, 110, 'coeur')), rb(12) * 1000)); // le 2e refrain
     }
   },
   // 9 · les trouvailles
@@ -607,14 +608,14 @@ const RECAPPAGES = [
       <div class="rk-const"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${P.slice(0, D.TR.length - 1)
         .map(
           (p, i) =>
-            `<line x1="${p[0]}" y1="${p[1]}" x2="${P[i + 1][0]}" y2="${P[i + 1][1]}" pathLength="1" style="--d:${rb(2 + (i + 1) * 2).toFixed(2)}s"/>`
+            `<line x1="${p[0]}" y1="${p[1]}" x2="${P[i + 1][0]}" y2="${P[i + 1][1]}" pathLength="1" style="--d:${rb(1 + (i + 1) * 1.5).toFixed(2)}s"/>`
         )
         .join('')}</svg>
       ${D.TR.map((t, i) => {
         const z = (0.62 + 0.38 * Math.sqrt(Math.min(1, t.v / (t.m || 1)))).toFixed(2);
-        return `<div class="rk-bul ra-a ra-pop" style="left:${P[i][0]}%;top:${P[i][1]}%;--d:${rh(2 + i * 2).toFixed(2)}s;--c:${coul[i]};--z:${z}"><div><span>${t.ic}</span><b>${rkRoll(t.v, rb(2 + i * 2))}<small>/${t.m}</small></b></div><em>${t.n}</em></div>`;
+        return `<div class="rk-bul ra-a ra-pop" style="left:${P[i][0]}%;top:${P[i][1]}%;--d:${rh(1 + i * 1.5).toFixed(2)}s;--c:${coul[i]};--z:${z}"><div><span>${t.ic}</span><b>${rkRoll(t.v, rb(1 + i * 1.5))}<small>/${t.m}</small></b></div><em>${t.n}</em></div>`;
       }).join('')}</div>
-      ${D.lock > 5 ? ra('ra-slam', rh(14), `<p class="rk-bloc" style="--c:#6f5bff;--r:-2deg">🔒 Tu as touché <b>${D.lock} fois</b> des cases encore fermées. On t’a vue 😏</p>`) : ''}
+      ${D.lock > 5 ? ra('ra-slam', rh(11), `<p class="rk-bloc" style="--c:#6f5bff;--r:-2deg">🔒 Tu as touché <b>${D.lock} fois</b> des cases encore fermées. On t’a vue 😏</p>`) : ''}
     </div>`;
     }
   },
@@ -689,19 +690,22 @@ const RECAPPAGES = [
       const e = recapEnsemble();
       return `<div class="rk-mot" style="background-image:url(${RECAP.mot})"></div><div class="ra-c rk-chiffre">
       ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Et un dernier chiffre…</p>')}
-      ${ra('ra-pop', rh(4), `<p class="rk-geant rk-or">${rkRoll(e.j, rb(4))}</p><p class="rk-main">jours ensemble</p>`)}
+      ${ra('ra-pop', rh(2), `<p class="rk-geant rk-or">${rkRoll(e.j, rb(2))}</p><p class="rk-main">jours ensemble</p>`)}
       <div class="rk-ens">
-        ${ra('ra-left', rh(10), `<p><b>${rkRoll(e.h, rb(10))}</b> heures</p>`)}
-        ${ra('ra-right', rh(12), `<p><b>${rkRoll(e.m, rb(12))}</b> minutes</p>`)}
-        ${ra('ra-left', rh(14), `<p><b class="rk-sec">${recapNb(e.s)}</b> secondes ⏳</p>`)}
+        ${ra('ra-left', rh(5), `<p><b>${rkRoll(e.h, rb(5))}</b> heures</p>`)}
+        ${ra('ra-right', rh(6), `<p><b>${rkRoll(e.m, rb(6))}</b> minutes</p>`)}
+        ${ra('ra-left', rh(7), `<p><b class="rk-sec">${recapNb(e.s)}</b> secondes ⏳</p>`)}
       </div>
-      ${ra('ra-up', rb(18), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
-      ${ra('ra-slam', rh(24), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
+      ${ra('ra-up', rb(9), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
+      ${ra('ra-slam', rh(12), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
+      ${ra('ra-sign', rb(16), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}
     </div>`;
     },
-    // les secondes tournent pour de vrai
-    go: (el, f, D, P) =>
-      P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250))
+    // les secondes tournent pour de vrai ; des cœurs pour le « je t'aime »
+    go: (el, f, D, P) => (
+      P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250)),
+      P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(16) * 1000 + 500))
+    )
   },
   // 14 · la carte finale
   {
@@ -1128,6 +1132,7 @@ function recapScene(cv) {
   addEventListener('resize', taille);
   const E = []; // éclats
   const dessine = (sc, s, dt) => {
+    if (sc.img) return x.drawImage(sc.img, 0, 0, W, H);
     x.fillStyle = sc.c.c[0];
     x.fillRect(0, 0, W, H);
     RECAPM[sc.c.m](x, W, H, s - sc.t0, pul, sc.c.c, sc.M, dt);
@@ -1210,7 +1215,14 @@ function recapScene(cv) {
       const n = { c: RECAPSC[i % RECAPSC.length], M: {}, t0: performance.now() / 1000 };
       if (!cur) cur = n;
       else {
-        old = cur;
+        if (tr) {
+          // (un volet était en cours : on fige l'image telle qu'elle est, et le nouveau volet part de là)
+          const im = document.createElement('canvas');
+          im.width = cv.width;
+          im.height = cv.height;
+          im.getContext('2d').drawImage(cv, 0, 0);
+          old = { img: im };
+        } else old = cur;
         cur = n;
         tr = { t0: performance.now(), ty: RECAPTR[i % RECAPTR.length], ox: (ox == null ? 0.5 : ox) * W, oy: (oy == null ? 0.5 : oy) * H };
       }
@@ -1333,7 +1345,7 @@ async function recapFav(D) {
 function recapSfx(ac) {
   if (!ac) return () => {};
   const M = ac.createGain();
-  M.gain.value = 0.42;
+  M.gain.value = 1;
   M.connect(ac.destination);
   const bruit = (() => {
     const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate),
@@ -1373,30 +1385,35 @@ function recapSfx(ac) {
     o.stop(t + du + 0.05);
   };
   const SON = {
-    boum: (t, k) => (note(t, 'sine', 150, 42, 0.42, 0.9 * k), souffle(t, 'lowpass', 900, 120, 0.22, 0.35 * k)),
-    tampon: (t, k) => (souffle(t, 'bandpass', 1800, 500, 0.09, 0.7 * k, 0.002, 1.4), note(t, 'sine', 110, 55, 0.2, 0.7 * k)),
-    pop: (t, k) => note(t, 'sine', 520 + Math.random() * 160, 1100, 0.09, 0.35 * k),
-    swish: (t, k) => souffle(t, 'bandpass', 900, 4200, 0.22, 0.16 * k, 0.06, 1.2),
-    whoosh: (t, k) => souffle(t, 'bandpass', 300, 2600, 0.55, 0.22 * k, 0.25, 0.8),
-    tic: (t, k) => note(t, 'triangle', 1500 + Math.random() * 500, 1400, 0.035, 0.12 * k),
+    boum: (t, k) => (note(t, 'sine', 160, 42, 0.45, 1 * k), souffle(t, 'lowpass', 1200, 120, 0.25, 0.55 * k)),
+    tampon: (t, k) => (souffle(t, 'bandpass', 1800, 500, 0.1, 1 * k, 0.002, 1.4), note(t, 'sine', 120, 55, 0.22, 0.9 * k)),
+    pop: (t, k) => note(t, 'sine', 520 + Math.random() * 160, 1100, 0.1, 0.6 * k),
+    swish: (t, k) => souffle(t, 'bandpass', 900, 4200, 0.24, 0.38 * k, 0.05, 1.2),
+    whoosh: (t, k) => souffle(t, 'bandpass', 300, 3000, 0.5, 0.5 * k, 0.22, 0.8),
+    tic: (t, k) => note(t, 'triangle', 1500 + Math.random() * 500, 1400, 0.04, 0.22 * k),
     roule: (t, k) => {
-      for (let i = 0; i < 16; i++) note(t + 1.5 * Math.pow(i / 16, 1.7), 'triangle', 2100 - i * 40, 2000 - i * 40, 0.03, 0.07 * k);
+      for (let i = 0; i < 16; i++) note(t + 1.5 * Math.pow(i / 16, 1.7), 'triangle', 2100 - i * 40, 2000 - i * 40, 0.035, 0.16 * k);
     },
     imprime: (t, k) => {
-      for (let i = 0; i < 26; i++) souffle(t + i * 0.1, 'bandpass', 2600, 2200, 0.06, 0.1 * k, 0.003, 3);
+      for (let i = 0; i < 26; i++) souffle(t + i * 0.1, 'bandpass', 2600, 2200, 0.06, 0.22 * k, 0.003, 3);
     },
     tambour: (t, k, du) => {
       const n = Math.floor((du || 3) * 16);
-      for (let i = 0; i < n; i++) souffle(t + i / 16, 'bandpass', 2200, 1500, 0.07, (0.04 + 0.22 * (i / n)) * k, 0.003, 0.8);
+      for (let i = 0; i < n; i++) souffle(t + i / 16, 'bandpass', 2200, 1500, 0.07, (0.08 + 0.42 * (i / n)) * k, 0.003, 0.8);
     },
-    crash: (t, k) => souffle(t, 'highpass', 6000, 3500, 1.6, 0.3 * k, 0.005, 0.6),
+    crash: (t, k) => souffle(t, 'highpass', 6000, 3500, 1.6, 0.5 * k, 0.005, 0.6),
     paillettes: (t, k) => {
       for (let i = 0; i < 7; i++)
-        note(t + i * 0.045 + Math.random() * 0.03, 'sine', 2400 + Math.random() * 2600, 3000 + Math.random() * 2000, 0.35, 0.05 * k);
+        note(t + i * 0.045 + Math.random() * 0.03, 'sine', 2400 + Math.random() * 2600, 3000 + Math.random() * 2000, 0.35, 0.1 * k);
     },
-    photo: (t, k) => (souffle(t, 'lowpass', 2500, 600, 0.5, 0.12 * k, 0.12), note(t + 0.05, 'sine', 880, 860, 0.6, 0.035 * k, 0.05)),
+    photo: (t, k) => (souffle(t, 'lowpass', 2500, 600, 0.5, 0.25 * k, 0.12), note(t + 0.05, 'sine', 880, 860, 0.6, 0.07 * k, 0.05)),
+    // le scratch du DJ (Levitating → sa chanson) : aller-retour rapide d'un son filtré
+    scratch: (t, k) => {
+      souffle(t, 'bandpass', 500, 2600, 0.12, 0.7 * k, 0.01, 4);
+      souffle(t + 0.13, 'bandpass', 2600, 400, 0.16, 0.6 * k, 0.01, 4);
+    },
     vinyle: (t, k) => {
-      souffle(t, 'bandpass', 1200, 300, 0.25, 0.2 * k, 0.01, 2);
+      souffle(t, 'bandpass', 1200, 300, 0.25, 0.3 * k, 0.01, 2);
       for (let i = 0; i < 14; i++) souffle(t + 0.1 + Math.random() * 1.2, 'highpass', 3500, 3000, 0.01, 0.08 * k, 0.001);
     }
   };
@@ -1483,46 +1500,49 @@ function recapBande(E, ac) {
   // les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
   // de = l'heure du récap où le fichier serait à 0, p = la piste
   const segs = () => {
+    // Levitating se coupe vite (avec un scratch : recapSfx) et sa chanson tombe direct sur son refrain ;
+    // à la fin de sa chanson, le disque s'arrête (stop : elle ralentit et descend dans les graves), puis Yellow entre seule
     const F = E.fav,
       L = [
-        {
-          k: 'lev',
-          s0: 0,
-          s1: F ? RECAPFAV : RECAPCALME.de,
-          w0: -1,
-          w1: F ? RECAPFAV + 0.35 : RECAPCALME.de + 0.6,
-          de: 0,
-          fi: 0,
-          fo: F ? 2.6 : 3,
-          p: 0
-        }
+        F
+          ? { k: 'lev', s0: 0, s1: RECAPFAV, w0: -1, w1: RECAPFAV + 0.05, de: 0, fi: 0, fo: 0.55, p: 0 }
+          : { k: 'lev', s0: 0, s1: RECAPCALME.de, w0: -1, w1: RECAPCALME.de, de: 0, fi: 0, fo: 0.05, stop: 1.3, p: 0 }
       ];
     if (F)
       L.push({
         k: 'fav',
         s0: RECAPFAV,
         s1: RECAPCALME.de,
-        w0: RECAPFAV - 1.1,
-        w1: RECAPCALME.de + 0.9,
+        w0: RECAPFAV - 0.05,
+        w1: RECAPCALME.de,
         de: RECAPFAV - F.off,
-        fi: 1.6,
-        fo: 3.4,
+        fi: 0.15,
+        fo: 0.05,
+        stop: 1.3,
         p: 1
       });
     L.push({
       k: 'calme',
       s0: RECAPCALME.de,
       s1: RECAPFIN,
-      w0: RECAPCALME.de - 0.26,
+      w0: RECAPCALME.de,
       w1: RECAPFIN,
       de: RECAPCALME.de - RECAPCALME.off,
-      fi: 2.4,
+      fi: 0.9,
       fo: 3,
       p: F ? 0 : 1
     });
     return L;
   };
   const env = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t) / sg.fo);
+  // le disque qui s'arrête : vitesse (et hauteur du son) qui tombe pendant les stop dernières secondes
+  const vitesse = (d, r) => {
+    if (Math.abs(d.a.playbackRate - r) < 0.005) return;
+    try {
+      d.a.preservesPitch = d.a.webkitPreservesPitch = d.a.mozPreservesPitch = false;
+      d.a.playbackRate = r;
+    } catch (_) {}
+  };
   let veut = 0;
   const lance = d => {
     try {
@@ -1583,7 +1603,8 @@ function recapBande(E, ac) {
     heure() {
       const m = maitre(E.t),
         d = P[m.p];
-      if (!d.sg || d.sg.k != m.k || d.pend || d.a.paused || d.a.readyState < 2 || d.a.seeking || d.a.ended) return null;
+      if (!d.sg || d.sg.k != m.k || d.pend || d.a.paused || d.a.readyState < 2 || d.a.seeking || d.a.ended || d.a.playbackRate != 1)
+        return null;
       return d.sg.de + d.a.currentTime;
     },
     tic(t) {
@@ -1593,6 +1614,7 @@ function recapBande(E, ac) {
         const sg = L.find(x => x.p == i && t >= x.w0 && t < x.w1);
         if (!sg) {
           gain(d, 0);
+          vitesse(d, 1);
           if (!d.a.paused) d.a.pause();
           // la piste se prépare déjà pour son prochain morceau
           const nx = L.find(x => x.p == i && x.w0 > t);
@@ -1601,8 +1623,13 @@ function recapBande(E, ac) {
         }
         // (un morceau joué depuis le réseau passe sur sa copie en mémoire dès qu'elle est prête)
         if (!d.sg || d.sg.k != sg.k || (!d.pend && U[sg.k] && d.u !== U[sg.k])) charge(d, sg, t);
-        else if (!d.pend && !d.a.paused && Math.abs(d.sg.de + d.a.currentTime - t) > 0.35) pose(d, t); // (recalée si elle dérive)
-        gain(d, env(sg, t));
+        const k = sg.stop ? Math.max(0, Math.min(1, (t - (sg.w1 - sg.stop)) / sg.stop)) : 0;
+        if (k > 0) vitesse(d, 1 - 0.78 * k);
+        else {
+          vitesse(d, 1);
+          if (!d.pend && !d.a.paused && Math.abs(d.sg.de + d.a.currentTime - t) > 0.35) pose(d, t); // (recalée si elle dérive)
+        }
+        gain(d, env(sg, t) * (1 - k * k));
         if (veut && d.a.paused && !d.pend && t < RECAPFIN) lance(d);
         if (t >= RECAPFIN && !d.a.paused) d.a.pause();
       });
@@ -1731,7 +1758,8 @@ function recapOuvre() {
   };
   // le décor change par un volet, depuis l'endroit touché (s'il vient d'être touché), et l'ancienne page s'efface
   const volet = i => {
-    E.sfx('whoosh', 0.9);
+    // (le passage à sa chanson préférée : un scratch de DJ ; vers les photos, un souffle tout doux)
+    E.sfx(RECAPT[i] == RECAPFAV && E.favOk ? 'scratch' : 'whoosh', RECAPT[i] == RECAPCALME.de ? 0.4 : 0.9);
     const tap = performance.now() - E.tapT < 500;
     f.page(i, tap ? E.tapX : null, tap ? E.tapY : null);
     o.style.setProperty('--tx', RECAPSC[i].tx);
