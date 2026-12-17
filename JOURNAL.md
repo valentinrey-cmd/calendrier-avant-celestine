@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-18 · Récap : 24 jours plus lents, interlude « Et pour finir… », photos plus douces (version 1797548514)
+- La page « 24 jours. 24 défis. » dure presque deux fois plus longtemps (environ 12 s au lieu de 7) : les cases arrivent plus lentement, puis le nombre de défis réussis du premier coup et le jour le plus coriace. Pour ça, la page du titre est un peu plus courte et le temps de jeu commence une mesure plus tard (sa révélation tombe toujours sur le refrain).
+- Nouvelle page entre sa chanson préférée et les photos : sur un ciel étoilé, « Et pour finir… voici toutes nos premières fois ❤️ ». Pendant cette page, sa chanson s'éteint doucement (3 s) et Yellow commence tout doucement depuis son tout début (plus d'effet « disque qui s'arrête »).
+- Les photos passent plus lentement : une toutes les 4 secondes environ (au lieu de 2,8).
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `CLAUDE.md`.
+
 ## 2026-12-17 · Récap : toutes nos premières fois (version 1797547780)
 - La page des photos s'appelle maintenant « Toutes nos premières fois… » et passe 15 photos, une par mesure de Yellow, dans l'ordre : la première fois qu'on s'est vus, mon premier message, notre premier date, premier double date, premier voyage ensemble (Paris), **premier appartement**, premier gala, premier Halloween, **premier escape game**, **premier Nouvel An**, **son premier anniversaire fêté ensemble**, **premier voyage en voiture**, première Saint-Valentin, première cousinade, **premier grand voyage (Tenerife)**. Les 5 nouvelles photos (envoyées par Valentin) sont recadrées en carré et ne sont pas ajoutées à l'album.
 - Yellow commence toujours sur son riff ; le dernier chiffre (« Je t'aime, mon cœur ») et la carte finale se placent tout seuls après la dernière photo.

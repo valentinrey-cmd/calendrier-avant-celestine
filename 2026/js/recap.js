@@ -21,7 +21,7 @@
    2) la chanson préférée de Célestine (sa plus écoutée, lue dans ses musiques sur l'appareil : recapFav()), pendant
       RECAPFAVD s, à partir de son passage le plus fort (cherché dans le fichier) : la page « Ta bande-son » ;
       si elle n'est pas sur l'appareil, Levitating continue ;
-   3) « Yellow » (Coldplay, RECAP.calme) à partir de RECAPCALME.de, lue depuis RECAPCALME.off (le riff) : les photos,
+   3) « Yellow » (Coldplay, RECAP.calme), qui arrive tout doucement pendant l'interlude « Et pour finir… » : les photos,
       (« Look at the stars… » pendant les photos), puis le dernier chiffre (photo de Tenerife sous les étoiles), puis la
       carte finale jusqu'à la fin du premier refrain. */
 // les temps de Levitating (en secondes), mesurés sur le fichier (librosa), 103 battements par minute
@@ -72,7 +72,9 @@ const RECAPPH = [
 ];
 const RECAPFAV = 110.06, // sa chanson préférée commence ici (une mesure de Levitating, au début du refrain prolongé)
   RECAPFAVD = 14, // et dure 14 s
-  RECAPCALME = { de: RECAPFAV + RECAPFAVD, off: RECAPBY[12] }; // Yellow commence à sa 3e mesure (le riff), une photo par mesure
+  RECAPINTER = RECAPFAV + RECAPFAVD, // l'interlude « Et pour finir… » : sa chanson s'éteint doucement
+  RECAPCALME = { de: RECAPFAV + RECAPFAVD + 0.6, off: 0, ph: 12 }, // Yellow démarre depuis le début, tout doux ; les photos à son temps n° ph (le riff)
+  RECAPPHB = 6; // une photo tous les 6 temps (≈ 4 s)
 const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de Yellow → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
 let RECAPB = [];
@@ -85,7 +87,7 @@ function recapTemps(fav) {
 }
 recapTemps();
 // début de chaque page (en secondes), toujours sur une mesure, calé sur la structure des chansons :
-// Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; titre 14,51 ; les 24 jours 21,52 ; montée 28,49 → refrain
+// Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; titre 14,51 ; les 24 jours 19,17 ; temps de jeu 30,82 → refrain
 // 35,48 (révélation du temps de jeu) ; étoiles 42,49 ; ticket 49,48 ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ;
 // exploits 68,10 ; suspects 79,76 → 2e refrain 86,75 (le vrai coupable) ; trouvailles 91,42 ; profil 100,73 (titre sur 105,37) ;
 // sa chanson préférée à 110,06 ; Yellow : les photos (une par mesure, « Look at the stars » pendant les photos), puis le
@@ -93,8 +95,8 @@ recapTemps();
 const RECAPT = [
   0,
   14.51,
-  21.52,
-  28.49,
+  19.17,
+  30.82,
   42.49,
   49.48,
   56.47,
@@ -103,9 +105,10 @@ const RECAPT = [
   91.42,
   100.73,
   RECAPFAV,
-  RECAPCALME.de,
-  recapY(RECAPBY[(3 + RECAPPH.length) * 4]),
-  recapY(RECAPBY[(9 + RECAPPH.length) * 4])
+  RECAPINTER,
+  recapY(RECAPBY[RECAPCALME.ph]),
+  recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB]),
+  recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB + 24])
 ];
 const RECAPFIN = recapY(107.5); // fin : Yellow s'éteint après le premier refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
@@ -125,6 +128,7 @@ const RECAPSC = [
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
   { m: 'vagues', c: ['#4e1380', '#7a1fa2', '#b44dff', '#ff8a3d'], tx: '#fff' },
   { m: 'egaliseur', c: ['#c6ff3d', '#1b1035', '#a6e22a', '#ff3d7f'], tx: '#12081f' },
+  { m: 'nuit', c: ['#0b0612', '#1d0f26', '#4a1d3c', '#ffd27a'], tx: '#fff4e6' },
   { m: 'bokeh', c: ['#1c0e14', '#ff9e6b', '#ff6f9c', '#ffd27a'], tx: '#fff4e6' },
   { m: 'nuit', c: ['#05040c', '#1a0f2e', '#3a1a40', '#ffd76a'], tx: '#fff4e6' },
   { m: 'fleurs', c: ['#ff3d7f', '#ff6f9c', '#7a1fa2', '#ffd23f'], tx: '#fff' }
@@ -143,6 +147,7 @@ const RECAPTR = [
   'pastilles',
   'balayage',
   'cercle',
+  'balayage',
   'losange',
   'cercle',
   'pastilles'
@@ -439,15 +444,15 @@ const RECAPPAGES = [
       ${ra('ra-pop', 0.1, '<p class="rk-pill">Récap · Décembre 2026</p>')}
       ${ra('ra-left', 0.05, '<p class="rk-geant">TON</p>')}
       ${ra('ra-right', rh(1), '<p class="rk-geant rk-jaune rk-bat">ANNÉE</p>')}
-      ${ra('ra-up', rb(2), '<p class="rk-it rk-it-xl">d’enquêtrice</p>')}
-      ${ra('ra-sign', rb(4), '<p class="rk-main">Célestine</p><svg class="rk-trait" viewBox="0 0 300 30"><path d="M6 20C70 4 150 30 294 10" pathLength="1"/></svg>')}
+      ${ra('ra-up', rb(1.5), '<p class="rk-it rk-it-xl">d’enquêtrice</p>')}
+      ${ra('ra-sign', rb(2.5), '<p class="rk-main">Célestine</p><svg class="rk-trait" viewBox="0 0 300 30"><path d="M6 20C70 4 150 30 294 10" pathLength="1"/></svg>')}
       <div class="rk-puces">${[
         [D.reussis, 'défis', '#ffd23f'],
         [D.earned, 'étoiles', '#fff'],
         [D.BO.filter(b => b.ok).length + (D.fin ? 1 : 0), 'suspects', '#ff8a3d']
       ]
         .map((x, i) =>
-          ra('ra-slam', rh(6 + i), `<div class="rk-puce" style="--c:${x[2]}"><b>${recapNb(x[0])}</b><small>${x[1]}</small></div>`)
+          ra('ra-slam', rh(4 + i), `<div class="rk-puce" style="--c:${x[2]}"><b>${recapNb(x[0])}</b><small>${x[1]}</small></div>`)
         )
         .join('')}</div>
     </div>`,
@@ -459,11 +464,11 @@ const RECAPPAGES = [
       <div class="rk-ligne2">${rkMots('24 jours.', 0.1, 'rk-h2')}${rkMots('24 défis.', rh(1), 'rk-h2 rk-or')}</div>
       <div class="rk-jours">${D.J.map(
         (x, i) =>
-          `<i class="rk-j rk-${x.k}" style="--d:${rb(1.5 + i / 4).toFixed(2)}s"><b>${x.d}</b><em>${{ top: '★', ok: '✓', perdu: '♥', cours: '…', ferme: '🔒' }[x.k]}</em></i>`
+          `<i class="rk-j rk-${x.k}" style="--d:${rb(2 + i / 3).toFixed(2)}s"><b>${x.d}</b><em>${{ top: '★', ok: '✓', perdu: '♥', cours: '…', ferme: '🔒' }[x.k]}</em></i>`
       ).join('')}</div>
-      ${ra('ra-pop', rh(8), `<p class="rk-gros rk-bat">${rkRoll(D.top, rb(8))}</p><p class="rk-it rk-it-l">défis réussis du premier coup</p>`)}
-      ${D.dur ? ra('ra-slam', rh(10), `<p class="rk-bloc" style="--c:#ff4f5e;--r:-2deg">😤 Le plus coriace : <b>jour ${D.dur.d} · ${esc(recapNomJeu(DAYS[D.dur.d].g).n)}</b> (${recapPl(D.dur.f + (D.dur.k == 'perdu' ? 0 : 1), 'essai')})</p>`) : ''}
-      ${ra('ra-up', rb(10.5), '<p class="rk-leg"><span><i class="rk-top"></i>du premier coup</span><span><i class="rk-ok"></i>réussi</span><span><i class="rk-perdu"></i>perdu</span></p>')}
+      ${ra('ra-pop', rh(11), `<p class="rk-gros rk-bat">${rkRoll(D.top, rb(11))}</p><p class="rk-it rk-it-l">défis réussis du premier coup</p>`)}
+      ${D.dur ? ra('ra-slam', rh(14), `<p class="rk-bloc" style="--c:#ff4f5e;--r:-2deg">😤 Le plus coriace : <b>jour ${D.dur.d} · ${esc(recapNomJeu(DAYS[D.dur.d].g).n)}</b> (${recapPl(D.dur.f + (D.dur.k == 'perdu' ? 0 : 1), 'essai')})</p>`) : ''}
+      ${ra('ra-up', rb(12), '<p class="rk-leg"><span><i class="rk-top"></i>du premier coup</span><span><i class="rk-ok"></i>réussi</span><span><i class="rk-perdu"></i>perdu</span></p>')}
     </div>`
   },
   // 3 · le temps de jeu
@@ -474,15 +479,15 @@ const RECAPPAGES = [
         tgv = Math.max(1, Math.round(D.tj / 7200 / 2));
       return `<div class="ra-c">
       ${rkMots('Au total, tu as passé', 0.1, 'rk-lead')}
-      <div class="rk-temps ra-a ra-pop" style="--d:${rb(4).toFixed(2)}s">${rkForme('fleur', '#c6ff3d', 'rk-tourne rk-fond-f')}
-        <span class="rk-q ra-part" style="--d:${(rb(12) - 0.12).toFixed(2)}s">?</span>
-        <div class="rk-tn ra-a ra-slam" style="--d:${rh(12).toFixed(2)}s"><div class="rk-bat">${t.h ? `${rkRoll(t.h, rb(12))}<small>h</small>${rkRoll(t.m, rb(12) + 0.3)}` : `${rkRoll(t.m, rb(12))}<small>min</small>`}</div></div></div>
-      ${ra('ra-up', rb(14), '<p class="rk-it rk-it-l">à mener l’enquête</p>')}
-      ${ra('ra-slam', rh(15), `<p class="rk-bloc" style="--c:#ff5ca8;--r:-3deg">🎬 Soit <b>${recapPl(films, 'film')}</b> de Noël d’affilée</p>`)}
-      ${ra('ra-slam', rh(17), `<p class="rk-bloc rk-fonce" style="--c:#c6ff3d;--r:2deg">🚄 Ou <b>${recapPl(tgv, 'aller-retour', 'allers-retours')}</b> Lyon ⇄ Paris</p>`)}
+      <div class="rk-temps ra-a ra-pop" style="--d:${rb(2).toFixed(2)}s">${rkForme('fleur', '#c6ff3d', 'rk-tourne rk-fond-f')}
+        <span class="rk-q ra-part" style="--d:${(rb(8) - 0.12).toFixed(2)}s">?</span>
+        <div class="rk-tn ra-a ra-slam" style="--d:${rh(8).toFixed(2)}s"><div class="rk-bat">${t.h ? `${rkRoll(t.h, rb(8))}<small>h</small>${rkRoll(t.m, rb(8) + 0.3)}` : `${rkRoll(t.m, rb(8))}<small>min</small>`}</div></div></div>
+      ${ra('ra-up', rb(10), '<p class="rk-it rk-it-l">à mener l’enquête</p>')}
+      ${ra('ra-slam', rh(12), `<p class="rk-bloc" style="--c:#ff5ca8;--r:-3deg">🎬 Soit <b>${recapPl(films, 'film')}</b> de Noël d’affilée</p>`)}
+      ${ra('ra-slam', rh(14), `<p class="rk-bloc rk-fonce" style="--c:#c6ff3d;--r:2deg">🚄 Ou <b>${recapPl(tgv, 'aller-retour', 'allers-retours')}</b> Lyon ⇄ Paris</p>`)}
     </div>`;
     },
-    go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.42, 90)), rb(12) * 1000)) // le refrain
+    go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.42, 90)), rb(8) * 1000)) // le refrain
   },
   // 4 · les étoiles
   {
@@ -684,17 +689,27 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 12 · nos premières fois, dans l'ordre de notre histoire : une photo par mesure de Yellow, tout en douceur
+  // 12 · l'interlude : sa chanson s'éteint, Yellow arrive tout doucement, et on annonce la fin
+  {
+    h: D => `<div class="ra-c rk-inter">
+      ${ra('ra-fondu', 0.7, '<p class="rk-it rk-it-xl">Et pour finir…</p>')}
+      ${ra('ra-fondu', 3.2, '<p class="rk-k">voici</p>')}
+      ${ra('ra-blur', 3.9, '<p class="rk-h2 rk-or">toutes nos premières fois</p>')}
+      ${ra('ra-pop', 5.6, '<p class="rk-coeur">❤️</p>')}
+    </div>`,
+    go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.6, 50, 'coeur'), 5800))
+  },
+  // 13 · nos premières fois, dans l'ordre de notre histoire : une photo tous les RECAPPHB temps de Yellow, tout en douceur
   {
     h: D => `<div class="ra-c rk-souv">
-      ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Toutes nos premières fois…</p>')}
+      ${ra('ra-up', 0.1, '<p class="rk-k">Nos premières fois</p>')}
       <div class="rk-polas">${D.PH.map(
         (p, i) =>
-          `<figure class="rk-pola" style="--d:${rb(i * 4).toFixed(2)}s;--r:${[-4, 3.5, -2.5, 4.5, -1.5, 3][i % 6]}deg;--x:${[-10, 9, -6, 8, -3, 5][i % 6]}px"><span style="background-image:url(${p.src});background-position:${p.pos}"></span><figcaption>${esc(p.t)}<small>${esc(p.dt)}</small></figcaption></figure>`
+          `<figure class="rk-pola" style="--d:${rb(i * RECAPPHB).toFixed(2)}s;--r:${[-4, 3.5, -2.5, 4.5, -1.5, 3][i % 6]}deg;--x:${[-10, 9, -6, 8, -3, 5][i % 6]}px"><span style="background-image:url(${p.src});background-position:${p.pos}"></span><figcaption>${esc(p.t)}<small>${esc(p.dt)}</small></figcaption></figure>`
       ).join('')}</div>
     </div>`
   },
-  // 13 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
+  // 14 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
   //      sur la photo de Tenerife sous les étoiles
   {
     h: D => {
@@ -718,7 +733,7 @@ const RECAPPAGES = [
       P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(16) * 1000 + 500))
     )
   },
-  // 14 · la carte finale
+  // 15 · la carte finale
   {
     h: D => `<div class="ra-c">
       <div class="rk-fin ra-a ra-flipin" style="--d:.5s">
@@ -1511,49 +1526,20 @@ function recapBande(E, ac) {
   // les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
   // de = l'heure du récap où le fichier serait à 0, p = la piste
   const segs = () => {
-    // Levitating se coupe vite (avec un scratch : recapSfx) et sa chanson tombe direct sur son refrain ;
-    // à la fin de sa chanson, le disque s'arrête (stop : elle ralentit et descend dans les graves), puis Yellow entre seule
+    // Levitating se coupe vite (avec un scratch : recapSfx) et sa chanson tombe direct sur son refrain ; pendant l'interlude
+    // « Et pour finir… », sa chanson s'éteint en douceur (3 s) pendant que Yellow commence tout doucement depuis son début
     const F = E.fav,
+      C = RECAPCALME.de,
       L = [
         F
           ? { k: 'lev', s0: 0, s1: RECAPFAV, w0: -1, w1: RECAPFAV + 0.05, de: 0, fi: 0, fo: 0.55, p: 0 }
-          : { k: 'lev', s0: 0, s1: RECAPCALME.de, w0: -1, w1: RECAPCALME.de, de: 0, fi: 0, fo: 0.05, stop: 1.3, p: 0 }
+          : { k: 'lev', s0: 0, s1: C, w0: -1, w1: C + 2.4, de: 0, fi: 0, fo: 3.2, p: 0 }
       ];
-    if (F)
-      L.push({
-        k: 'fav',
-        s0: RECAPFAV,
-        s1: RECAPCALME.de,
-        w0: RECAPFAV - 0.05,
-        w1: RECAPCALME.de,
-        de: RECAPFAV - F.off,
-        fi: 0.15,
-        fo: 0.05,
-        stop: 1.3,
-        p: 1
-      });
-    L.push({
-      k: 'calme',
-      s0: RECAPCALME.de,
-      s1: RECAPFIN,
-      w0: RECAPCALME.de,
-      w1: RECAPFIN,
-      de: RECAPCALME.de - RECAPCALME.off,
-      fi: 0.9,
-      fo: 3,
-      p: F ? 0 : 1
-    });
+    if (F) L.push({ k: 'fav', s0: RECAPFAV, s1: C, w0: RECAPFAV - 0.05, w1: C + 2.4, de: RECAPFAV - F.off, fi: 0.15, fo: 3.2, p: 1 });
+    L.push({ k: 'calme', s0: C, s1: RECAPFIN, w0: C, w1: RECAPFIN, de: C - RECAPCALME.off, fi: 2.5, fo: 3, p: F ? 0 : 1 });
     return L;
   };
   const env = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t) / sg.fo);
-  // le disque qui s'arrête : vitesse (et hauteur du son) qui tombe pendant les stop dernières secondes
-  const vitesse = (d, r) => {
-    if (Math.abs(d.a.playbackRate - r) < 0.005) return;
-    try {
-      d.a.preservesPitch = d.a.webkitPreservesPitch = d.a.mozPreservesPitch = false;
-      d.a.playbackRate = r;
-    } catch (_) {}
-  };
   let veut = 0;
   const lance = d => {
     try {
@@ -1614,8 +1600,7 @@ function recapBande(E, ac) {
     heure() {
       const m = maitre(E.t),
         d = P[m.p];
-      if (!d.sg || d.sg.k != m.k || d.pend || d.a.paused || d.a.readyState < 2 || d.a.seeking || d.a.ended || d.a.playbackRate != 1)
-        return null;
+      if (!d.sg || d.sg.k != m.k || d.pend || d.a.paused || d.a.readyState < 2 || d.a.seeking || d.a.ended) return null;
       return d.sg.de + d.a.currentTime;
     },
     tic(t) {
@@ -1625,7 +1610,6 @@ function recapBande(E, ac) {
         const sg = L.find(x => x.p == i && t >= x.w0 && t < x.w1);
         if (!sg) {
           gain(d, 0);
-          vitesse(d, 1);
           if (!d.a.paused) d.a.pause();
           // la piste se prépare déjà pour son prochain morceau
           const nx = L.find(x => x.p == i && x.w0 > t);
@@ -1634,13 +1618,8 @@ function recapBande(E, ac) {
         }
         // (un morceau joué depuis le réseau passe sur sa copie en mémoire dès qu'elle est prête)
         if (!d.sg || d.sg.k != sg.k || (!d.pend && U[sg.k] && d.u !== U[sg.k])) charge(d, sg, t);
-        const k = sg.stop ? Math.max(0, Math.min(1, (t - (sg.w1 - sg.stop)) / sg.stop)) : 0;
-        if (k > 0) vitesse(d, 1 - 0.78 * k);
-        else {
-          vitesse(d, 1);
-          if (!d.pend && !d.a.paused && Math.abs(d.sg.de + d.a.currentTime - t) > 0.35) pose(d, t); // (recalée si elle dérive)
-        }
-        gain(d, env(sg, t) * (1 - k * k));
+        if (!d.pend && !d.a.paused && Math.abs(d.sg.de + d.a.currentTime - t) > 0.35) pose(d, t); // (recalée si elle dérive)
+        gain(d, env(sg, t));
         if (veut && d.a.paused && !d.pend && t < RECAPFIN) lance(d);
         if (t >= RECAPFIN && !d.a.paused) d.a.pause();
       });
@@ -1770,7 +1749,7 @@ function recapOuvre() {
   // le décor change par un volet, depuis l'endroit touché (s'il vient d'être touché), et l'ancienne page s'efface
   const volet = i => {
     // (le passage à sa chanson préférée : un scratch de DJ ; vers les photos, un souffle tout doux)
-    E.sfx(RECAPT[i] == RECAPFAV && E.favOk ? 'scratch' : 'whoosh', RECAPT[i] == RECAPCALME.de ? 0.4 : 0.9);
+    E.sfx(RECAPT[i] == RECAPFAV && E.favOk ? 'scratch' : 'whoosh', RECAPT[i] >= RECAPINTER ? 0.35 : 0.9);
     const tap = performance.now() - E.tapT < 500;
     f.page(i, tap ? E.tapX : null, tap ? E.tapY : null);
     o.style.setProperty('--tx', RECAPSC[i].tx);
@@ -1832,7 +1811,7 @@ function recapOuvre() {
       E.P.push(setTimeout(() => (u.style.transform = `scaleX(${Math.max(0.03, +u.dataset.w)})`), (+u.dataset.at || 0) * 1000))
     );
     // les photos, une par mesure
-    if (i == 12)
+    if (el.querySelector('.rk-polas'))
       el.querySelectorAll('.rk-pola').forEach((p, k, L) =>
         E.P.push(
           setTimeout(
@@ -1967,7 +1946,7 @@ async function recapAffiche(D) {
     // le fond : rose, anneaux, fleurs (comme la dernière page)
     x.fillStyle = '#ff3d7f';
     x.fillRect(0, 0, W, H);
-    RECAPM.fleurs(x, W, H, 2.2, 0, RECAPSC[14].c);
+    RECAPM.fleurs(x, W, H, 2.2, 0, RECAPSC[RECAPSC.length - 1].c);
     const img = await new Promise(r => {
       const i = new Image();
       i.onload = () => r(i);

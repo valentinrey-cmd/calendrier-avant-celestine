@@ -1703,13 +1703,13 @@ html.recap-on #pop .modal {
     transform: scale(1);
   }
 }
-.ra-p13::before {
+.ra-p14::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(3, 4, 12, 0.8), rgba(3, 4, 12, 0.6) 50%, rgba(3, 4, 12, 0.2) 78%, rgba(3, 4, 12, 0.5));
 }
-.ra-p13 {
+.ra-p14 {
   align-items: flex-start;
 }
 .rk-chiffre {
@@ -1749,7 +1749,7 @@ html.recap-on #pop .modal {
 }
 
 /* ---- 14 · la carte finale ---- */
-.ra-p14 .ra-c {
+.ra-p15 .ra-c {
   gap: calc(var(--u) * 4);
 }
 .rk-fin {
@@ -2040,4 +2040,21 @@ html.recap-on #pop .modal {
   background: #1b1035;
   color: #ffd23f;
   font-size: 16px;
+}
+
+/* l'interlude « Et pour finir… voici toutes nos premières fois » */
+.rk-inter {
+  gap: calc(var(--u) * 3);
+}
+.rk-inter .rk-h2 {
+  font-family: RkSerif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  font-size: calc(var(--u) * 13);
+  line-height: 1;
+}
+.rk-coeur {
+  font-size: calc(var(--u) * 12);
+  margin: 0;
 }
