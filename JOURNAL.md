@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-17 · Récap : toutes nos premières fois (version 1797547780)
+- La page des photos s'appelle maintenant « Toutes nos premières fois… » et passe 15 photos, une par mesure de Yellow, dans l'ordre : la première fois qu'on s'est vus, mon premier message, notre premier date, premier double date, premier voyage ensemble (Paris), **premier appartement**, premier gala, premier Halloween, **premier escape game**, **premier Nouvel An**, **son premier anniversaire fêté ensemble**, **premier voyage en voiture**, première Saint-Valentin, première cousinade, **premier grand voyage (Tenerife)**. Les 5 nouvelles photos (envoyées par Valentin) sont recadrées en carré et ne sont pas ajoutées à l'album.
+- Yellow commence toujours sur son riff ; le dernier chiffre (« Je t'aime, mon cœur ») et la carte finale se placent tout seuls après la dernière photo.
+- Fichiers : `2026/js/recap.js` (`RECAPPH`, `RECAPCALME`, `RECAPT`), `2026/js/medias.js` (`RECAP.premieres`), `2026/js/fichiers.js`, `2026/media/recap/premieres/` (5 photos), `outils/recap/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 2026-12-17 · Récap plus punchy, bruitages plus forts, « Je t'aime, mon cœur » (version 1797547045)
 - Plus rapide : les pages sont réordonnées et raccourcies (titre, les 24 jours, temps de jeu, étoiles, ticket de caisse, jeu préféré, exploits, suspects, trouvailles, profil, sa chanson, photos, dernier chiffre, carte finale) et toutes les animations arrivent plus tôt, sur les temps de la musique.
 - Bruitages bien plus forts (volume général ×2,4 et chaque son remonté).

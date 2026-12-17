@@ -16,3 +16,11 @@ Si on change de chanson : mesurer ses temps (librosa `beat_track`) pour remplace
 
 
 - **Les bruitages** ne sont pas des fichiers : ils sont fabriqués par le moteur son de la page (`recapSfx()` dans `recap.js`) et déclenchés au moment où chaque animation arrive (`recapSfxPage()` : la classe de l'animation donne le bruitage, voir `RECAPSFXCL`).
+
+## Les photos des « premières fois » (`2026/media/recap/premieres/`)
+
+Cinq photos envoyées par Valentin qui ne sont pas dans l'album (premier appartement, premier escape game, premier Nouvel An,
+son premier anniversaire fêté ensemble, premier voyage en voiture). Chacune est recadrée à la main en carré (le cadre des
+polaroïds du récap) autour des visages, puis réduite en 900 × 900 px (JPEG qualité 82), avec Pillow :
+`ImageOps.exif_transpose(im).crop((x, y, x + côté, y + côté)).resize((900, 900))`. La liste, les légendes et les dates sont
+dans `RECAPPH` (`2026/js/recap.js`).

@@ -22,8 +22,8 @@
       RECAPFAVD s, à partir de son passage le plus fort (cherché dans le fichier) : la page « Ta bande-son » ;
       si elle n'est pas sur l'appareil, Levitating continue ;
    3) « Yellow » (Coldplay, RECAP.calme) à partir de RECAPCALME.de, lue depuis RECAPCALME.off (le riff) : les photos,
-      puis « Look at the stars… » pile sur le dernier chiffre (photo de Tenerife sous les étoiles), puis la carte finale
-      jusqu'à la fin du premier refrain. */
+      (« Look at the stars… » pendant les photos), puis le dernier chiffre (photo de Tenerife sous les étoiles), puis la
+      carte finale jusqu'à la fin du premier refrain. */
 // les temps de Levitating (en secondes), mesurés sur le fichier (librosa), 103 battements par minute
 const RECAPBL = [
   0.56, 1.16, 1.72, 2.32, 2.9, 3.48, 4.06, 4.64, 5.22, 5.8, 6.41, 6.99, 7.57, 8.15, 8.73, 9.26, 9.85, 10.43, 11.03, 11.59, 12.19, 12.77,
@@ -51,12 +51,28 @@ const RECAPBY = [
   84.59, 85.29, 85.96, 86.66, 87.35, 88.05, 88.75, 89.44, 90.12, 90.81, 91.51, 92.18, 92.88, 93.58, 94.27, 94.97, 95.67, 96.34, 97.04,
   97.71, 98.41, 99.08, 99.78, 100.47, 101.19, 101.87, 102.56, 103.26, 103.96, 104.65, 105.35, 106.02, 106.72, 107.42, 108.09, 108.79, 109.48
 ];
-// les photos du diaporama : seulement nos « premières fois », dans l'ordre (une par mesure de Yellow) ;
-// celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
-const RECAPPH = ['soiree', 'message', 'voiture', 'sombreros', 'eiffel', 'gala', 'halloween', 'neige', 'costume'];
+// les photos du diaporama : seulement nos « premières fois », dans l'ordre de notre histoire (une par mesure de Yellow) :
+// [photo (clé de ALIMG ou chemin de RECAP.premieres), légende, date] ; celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
+const RECAPPH = [
+  ['soiree', "La première fois qu'on s'est vus", '10 mars 2025'],
+  ['message', 'Mon premier message', '1er mai 2025'],
+  ['voiture', 'Notre premier date', 'Printemps 2025'],
+  ['sombreros', 'Notre premier double date', '11 juin 2025'],
+  ['eiffel', 'Notre premier voyage ensemble', '13 août 2025'],
+  [RECAP.premieres.appartement, 'Notre premier appartement', '18 septembre 2025'],
+  ['gala', 'Notre premier gala de pharmacie', 'Automne 2025'],
+  ['halloween', 'Notre premier Halloween', '31 octobre 2025'],
+  [RECAP.premieres.escape, 'Notre premier escape game', 'Décembre 2025'],
+  [RECAP.premieres.nouvelAn, 'Notre premier Nouvel An', '31 décembre 2025'],
+  [RECAP.premieres.anniversaire, 'Ton premier anniversaire fêté ensemble', 'Janvier 2026'],
+  [RECAP.premieres.roadTrip, 'Notre premier voyage en voiture', '31 janvier 2026'],
+  ['neige', 'Notre première Saint-Valentin', '15 février 2026'],
+  ['costume', 'Notre première cousinade', '24 mai 2026'],
+  ['tenerife', 'Notre premier grand voyage', 'Août 2026']
+];
 const RECAPFAV = 110.06, // sa chanson préférée commence ici (une mesure de Levitating, au début du refrain prolongé)
   RECAPFAVD = 14, // et dure 14 s
-  RECAPCALME = { de: RECAPFAV + RECAPFAVD, off: RECAPBY[Math.max(0, 12 - RECAPPH.length) * 4] }; // Yellow : les photos finissent pile sur « Look at the stars » (12e mesure)
+  RECAPCALME = { de: RECAPFAV + RECAPFAVD, off: RECAPBY[12] }; // Yellow commence à sa 3e mesure (le riff), une photo par mesure
 const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de Yellow → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
 let RECAPB = [];
@@ -72,8 +88,8 @@ recapTemps();
 // Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; titre 14,51 ; les 24 jours 21,52 ; montée 28,49 → refrain
 // 35,48 (révélation du temps de jeu) ; étoiles 42,49 ; ticket 49,48 ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ;
 // exploits 68,10 ; suspects 79,76 → 2e refrain 86,75 (le vrai coupable) ; trouvailles 91,42 ; profil 100,73 (titre sur 105,37) ;
-// sa chanson préférée à 110,06 ; Yellow : les photos (une par mesure), « Look at the stars » à 0:33 (le dernier chiffre, puis
-// « Je t'aime, mon cœur »), la carte finale à 0:50, jusqu'à la fin du premier refrain (1:45)
+// sa chanson préférée à 110,06 ; Yellow : les photos (une par mesure, « Look at the stars » pendant les photos), puis le
+// dernier chiffre (et « Je t'aime, mon cœur ») 6 mesures, puis la carte finale, jusqu'à la fin du premier refrain (1:45)
 const RECAPT = [
   0,
   14.51,
@@ -88,8 +104,8 @@ const RECAPT = [
   100.73,
   RECAPFAV,
   RECAPCALME.de,
-  recapY(33.41),
-  recapY(50.02)
+  recapY(RECAPBY[(3 + RECAPPH.length) * 4]),
+  recapY(RECAPBY[(9 + RECAPPH.length) * 4])
 ];
 const RECAPFIN = recapY(107.5); // fin : Yellow s'éteint après le premier refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
@@ -287,17 +303,12 @@ function recapDonnees() {
     }
   ];
   const domi = AX.slice().sort((a, b) => b.v - a.v)[0];
-  // les photos et leurs légendes (celles de l'album)
-  const leg = k => {
-    for (const c of (CONTENU.album || {}).chapitres || []) for (const p of c.photos || []) if (p.src == ALIMG[k]) return p;
+  // les photos et leurs légendes (cadrage de l'album)
+  const leg = src => {
+    for (const c of (CONTENU.album || {}).chapitres || []) for (const p of c.photos || []) if (p.src == src) return p;
     return {};
   };
-  const PH = RECAPPH.filter(k => ALIMG[k]).map(k => ({
-    src: ALIMG[k],
-    t: leg(k).titre || '',
-    dt: leg(k).date || '',
-    pos: leg(k).pos || 'center'
-  }));
+  const PH = RECAPPH.map(([k, t, dt]) => ({ src: ALIMG[k] || k, t, dt, pos: leg(ALIMG[k]).pos || 'center' }));
   // (le temps d'avant le compteur est estimé une fois : tjInit(), js/succes.js)
   try {
     tjInit();
@@ -673,10 +684,10 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 12 · nos photos, dans l'ordre de notre histoire : une par mesure de Yellow (l'intro à la guitare puis le riff), tout en douceur
+  // 12 · nos premières fois, dans l'ordre de notre histoire : une photo par mesure de Yellow, tout en douceur
   {
     h: D => `<div class="ra-c rk-souv">
-      ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Et surtout… nous</p>')}
+      ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Toutes nos premières fois…</p>')}
       <div class="rk-polas">${D.PH.map(
         (p, i) =>
           `<figure class="rk-pola" style="--d:${rb(i * 4).toFixed(2)}s;--r:${[-4, 3.5, -2.5, 4.5, -1.5, 3][i % 6]}deg;--x:${[-10, 9, -6, 8, -3, 5][i % 6]}px"><span style="background-image:url(${p.src});background-position:${p.pos}"></span><figcaption>${esc(p.t)}<small>${esc(p.dt)}</small></figcaption></figure>`
@@ -684,7 +695,7 @@ const RECAPPAGES = [
     </div>`
   },
   // 13 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
-  //      sur « Look at the stars… » de Yellow et la photo de Tenerife sous les étoiles
+  //      sur la photo de Tenerife sous les étoiles
   {
     h: D => {
       const e = recapEnsemble();

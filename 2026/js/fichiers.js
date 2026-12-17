@@ -20,7 +20,7 @@ const FICHIERS = {
     'css/11-menu-demarrer.css',
     'css/12-gags.css',
     'css/13-tablettes.css',
-    'css/14-recap.css',
+    'css/14-recap.css'
   ],
   // chargés à la fin de <body>, une fois la page en place
   corps: [
@@ -109,7 +109,7 @@ const FICHIERS = {
     'js/vue-3d.js',
     'js/toit-figurines-3d.js',
     'js/recap.js',
-    'js/demarrage.js',
+    'js/demarrage.js'
   ],
   // images, photos et voix (gardées en cache pour marcher sans connexion)
   medias: [
@@ -118,6 +118,11 @@ const FICHIERS = {
     'media/recap/musique-calme.mp3',
     'media/recap/bracelet.webp',
     'media/recap/mot.jpg',
+    'media/recap/premieres/appartement.jpg',
+    'media/recap/premieres/escape-game.jpg',
+    'media/recap/premieres/nouvel-an.jpg',
+    'media/recap/premieres/anniversaire.jpg',
+    'media/recap/premieres/road-trip.jpg',
     'media/polices/recap-titres-unbounded.woff2',
     'media/polices/recap-italique-instrument.woff2',
     'media/scenes/radio-dance-dance.mp3',
@@ -259,7 +264,7 @@ const FICHIERS = {
     'media/persos/detoures/emma.webp',
     'media/persos/detoures/nora.webp',
     'media/persos/detoures/erika.webp',
-    'media/persos/detoures/eya.webp',
+    'media/persos/detoures/eya.webp'
   ],
   // 🧊 objets 3D (faits avec Meshy) et leur afficheur model-viewer : chargés seulement quand on ouvre un objet
   // (js/vue-3d.js), pas au démarrage ; mis en cache à la première ouverture. Le 1er fichier doit rester l'afficheur.
@@ -290,8 +295,8 @@ const FICHIERS = {
     '3d/toit-trampoline.glb',
     '3d/toit-luge.glb',
     '3d/toit-feux.glb',
-    '3d/toit-ballon.glb',
-  ],
+    '3d/toit-ballon.glb'
+  ]
 };
 
 // Ajoute les fichiers à la page. "?v=" force le navigateur à prendre la dernière version.

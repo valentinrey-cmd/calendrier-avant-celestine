@@ -45,7 +45,15 @@ const RECAP = {
   mus: 'media/recap/musique.mp3', // « Levitating » (Dua Lipa)
   calme: 'media/recap/musique-calme.mp3', // « Yellow » (Coldplay), du riff à la fin du premier refrain
   bracelet: 'media/recap/bracelet.webp',
-  mot: 'media/recap/mot.jpg' // la photo de Tenerife sous les étoiles, sans le filigrane (derrière le dernier chiffre)
+  mot: 'media/recap/mot.jpg', // la photo de Tenerife sous les étoiles, sans le filigrane (derrière le dernier chiffre)
+  // nos « premières fois » qui ne sont pas dans l'album (photos de Valentin recadrées en carré)
+  premieres: {
+    appartement: 'media/recap/premieres/appartement.jpg',
+    escape: 'media/recap/premieres/escape-game.jpg',
+    nouvelAn: 'media/recap/premieres/nouvel-an.jpg',
+    anniversaire: 'media/recap/premieres/anniversaire.jpg',
+    roadTrip: 'media/recap/premieres/road-trip.jpg'
+  }
 };
 const VIMG = { v: 'media/persos/valentin.webp', c: 'media/persos/celestine.webp' };
 const VBPH = {
