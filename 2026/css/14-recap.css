@@ -1518,6 +1518,39 @@ html.recap-on #pop .modal {
     transparent 76%
   );
 }
+.rk-titre-ch {
+  font-size: calc(var(--u) * 10);
+}
+/* le petit égaliseur « en écoute » */
+.rk-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9em;
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+}
+.rk-eq u {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: rkEq 0.7s ease-in-out infinite alternate;
+}
+.rk-eq u:nth-child(2) {
+  animation-delay: -0.35s;
+}
+.rk-eq u:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes rkEq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
 .rk-top3 .rk-rang {
   font-size: calc(var(--u) * 3.6);
 }
@@ -1619,7 +1652,7 @@ html.recap-on #pop .modal {
     cursive;
 }
 
-/* ---- 13 · le mot ---- */
+/* ---- 13 · le dernier chiffre (photo de Tenerife sous les étoiles) ---- */
 .rk-mot {
   position: absolute;
   inset: 0;
@@ -1647,54 +1680,39 @@ html.recap-on #pop .modal {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(3, 4, 12, 0.72), rgba(3, 4, 12, 0.5) 45%, rgba(3, 4, 12, 0.15) 75%, rgba(3, 4, 12, 0.55));
+  background: linear-gradient(180deg, rgba(3, 4, 12, 0.8), rgba(3, 4, 12, 0.6) 50%, rgba(3, 4, 12, 0.2) 78%, rgba(3, 4, 12, 0.5));
 }
 .ra-p13 {
   align-items: flex-start;
 }
-.rk-lettre {
-  align-items: stretch;
-  text-align: left;
-  gap: 0;
-  max-width: calc(var(--u) * 92);
+.rk-chiffre {
+  gap: calc(var(--u) * 2);
+  color: #fff4e6;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 }
-.rk-lettre p {
+.rk-chiffre .rk-geant {
+  font-size: calc(var(--u) * 26);
+  text-shadow: 0 0.05em 0 #a85a00;
+}
+.rk-chiffre .rk-main {
+  font-size: calc(var(--u) * 9);
+  margin-top: calc(var(--u) * -1);
+}
+.rk-ens {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1);
+  font: 600 calc(var(--u) * 4.2) system-ui;
+}
+.rk-ens b {
   font:
-    600 calc(var(--u) * 6.6) / 1.22 'EgMain',
-    'Caveat',
-    cursive;
-  color: #fff4e4;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-}
-.rk-lettre .rk-cher {
-  font-size: calc(var(--u) * 10);
+    800 calc(var(--u) * 6.4) 'RkTitre',
+    system-ui;
   color: #ffd76a;
+  margin-right: 0.2em;
 }
-.rk-lettre p:last-child {
-  text-align: right;
-  color: #ffc9dc;
-}
-.rk-lettre .rk-vide {
-  height: 0.55em;
-}
-.rk-lettre span {
-  display: inline-block;
-  opacity: 0;
-}
-.ra-p.on .rk-lettre span {
-  animation: rkMot 0.7s ease var(--d) both;
-}
-@keyframes rkMot {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
+.rk-sec {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- 14 · la carte finale ---- */

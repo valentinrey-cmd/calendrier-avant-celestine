@@ -115,6 +115,7 @@ const FICHIERS = {
   medias: [
     'media/scenes/cadre.webp',
     'media/recap/musique.mp3',
+    'media/recap/musique-calme.mp3',
     'media/recap/bracelet.webp',
     'media/recap/mot.jpg',
     'media/polices/recap-titres-unbounded.woff2',

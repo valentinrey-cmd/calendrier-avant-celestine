@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-17 · Récap : bande-son en 3 chansons (Levitating, sa chanson préférée, Yellow) et nouvelle fin (version 1797543354)
+- La bande-son du récap est maintenant en trois morceaux qui s'enchaînent : « Levitating » pour toutes les pages de chiffres (même calage qu'avant), puis **sa vraie chanson préférée** (sa plus écoutée du calendrier, lue dans ses musiques sur l'appareil) pile sur la page « Ta bande-son », à partir de son passage le plus fort (cherché tout seul dans le fichier), puis « Yellow » (Coldplay, envoyée par Valentin) pour la fin : le riff sur les photos, « Look at the stars… » pile sur la photo de Tenerife sous les étoiles, la carte finale jusqu'à la fin du premier refrain. Si sa chanson préférée n'est pas sur l'appareil, Levitating continue.
+- Le profil de détective passe avant la musique ; la page musique affiche « En écoute : ta chanson n°1 » pendant qu'elle passe.
+- Le mot de la fin est supprimé (il faisait doublon avec les remerciements du générique) : à la place, « Et un dernier chiffre… » : les jours passés ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), puis les heures, les minutes et les secondes qui tournent en direct, et « Prochain épisode : 2027 ».
+- Levitating est coupée à 2:42 (la suite ne sert plus) ; Yellow est gardée de 0:20 à 1:51.
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/js/contenu.js` (texte du mot retiré), `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/media/recap/musique.mp3`, `2026/media/recap/musique-calme.mp3` (nouveau), `outils/recap/fabrique.py`, `outils/recap/LISEZMOI.md`, `CLAUDE.md`.
+
 ## 2026-12-17 · Récap sur « Levitating », mot de la fin plus drôle, générique sans statistiques (version 1797541776)
 - Nouvelle musique du récap : « Levitating » (Dua Lipa, envoyée par Valentin), en entier (3 min 22), à la place de « I Feel It Coming » (supprimée).
 - Tout le récap est recalé sur la structure de la chanson, mesurée temps par temps : le tampon « CLASSÉ » tombe quand la batterie entre (9,85 s), « Au total, tu as passé ? » pendant la montée puis le temps de jeu explose sur le refrain, « Ton jeu préféré… » + 🥁 pendant la cassure puis révélation quand la musique repart, les étoiles sur le 2e refrain, un suspect par mesure (tampon « AVOUÉ » sur le 3e temps), le coupable sur la fin du refrain, les photos sur la cassure, le mot sur le dernier refrain, la carte finale jusqu'à la fin. Chaque animation est placée sur un vrai temps de la chanson (et plus sur un tempo moyen), et le volet de chaque page part un peu avant pour que la page arrive pile sur la mesure. Vérifié en mesurant : moins de 0,2 s d'écart.

@@ -41,7 +41,12 @@ const COUPLE = 'media/jeux/puzzle-final-couple.jpg';
 /* ---------- 😈 Boss final : Valentin (machine secrète du 24) ---------- */
 const VFIN = 'media/boss-final/fin.webp';
 // 📼 le récap « Notre année » (js/recap.js) : la chanson montée et le bracelet détouré (outils/recap/)
-const RECAP = { mus: 'media/recap/musique.mp3', bracelet: 'media/recap/bracelet.webp', mot: 'media/recap/mot.jpg' }; // mot.jpg = la photo de Tenerife, sans le filigrane
+const RECAP = {
+  mus: 'media/recap/musique.mp3', // « Levitating » (Dua Lipa)
+  calme: 'media/recap/musique-calme.mp3', // « Yellow » (Coldplay), du riff à la fin du premier refrain
+  bracelet: 'media/recap/bracelet.webp',
+  mot: 'media/recap/mot.jpg' // la photo de Tenerife sous les étoiles, sans le filigrane (derrière le dernier chiffre)
+};
 const VIMG = { v: 'media/persos/valentin.webp', c: 'media/persos/celestine.webp' };
 const VBPH = {
   gene: 'media/boss-final/photo-genante.jpg',
@@ -59,14 +64,14 @@ const PHTETE = {
   eya: 'media/persos/detoures/eya.webp'
 };
 const SIMG = {
-  'edgar': 'media/persos/edgar.webp',
-  'emma': 'media/persos/emma.webp',
-  'noemie': 'media/persos/noemie.webp',
-  'nora': 'media/persos/nora.webp',
-  'eya': 'media/persos/eya.webp',
-  'erika': 'media/persos/erika.webp',
-  'parents': 'media/persos/valerie.webp',
-  'sandrine': 'media/persos/sandrine.webp'
+  edgar: 'media/persos/edgar.webp',
+  emma: 'media/persos/emma.webp',
+  noemie: 'media/persos/noemie.webp',
+  nora: 'media/persos/nora.webp',
+  eya: 'media/persos/eya.webp',
+  erika: 'media/persos/erika.webp',
+  parents: 'media/persos/valerie.webp',
+  sandrine: 'media/persos/sandrine.webp'
 };
 // secrets cachés dans les décors des scènes (js/cinematiques.js)
 // bruitages des objets des scènes (un fichier par son : media/sons-scenes/<nom>.mp3)

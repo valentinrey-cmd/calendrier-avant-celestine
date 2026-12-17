@@ -1,6 +1,6 @@
 /* ================= 📼 « Notre année » : le récap de l'aventure de Célestine =================
    Une rétrospective façon « récap de l'année » : 15 pages qui défilent toutes seules, calées sur la chanson
-   (RECAP.mus = « Levitating », Dua Lipa, en entier : 3 min 22, voir outils/recap/LISEZMOI.md).
+   (bande-son en 3 morceaux : « Levitating », sa chanson préférée, « Yellow » : voir recapBande() et outils/recap/LISEZMOI.md).
    - Débloqué après le boss final (S.vbDone) : invitation après le générique (recapInvite(), appelée par vCredits()),
      carte dans les Trésors (recapCarte(), dans meView()), et triche « 📼 Voir le récap » du mode admin.
    - Ne fait que LIRE la partie (S) : rien n'est modifié, sauf S.recapVu (heure de la 1re fois qu'il a été vu en entier).
@@ -15,8 +15,16 @@
    - Toucher à droite = page suivante, à gauche = précédente, appui long = pause, ✕ = fermer.
    - Styles .ra-… et .rk-… dans css/14-recap.css. */
 
-// les temps de la chanson (en secondes), mesurés sur le fichier (librosa), 103 battements par minute
-const RECAPB = [
+/* la bande-son : trois morceaux à la suite, sur la même horloge (les secondes du récap)
+   1) « Levitating » (Dua Lipa, RECAP.mus) de 0 à RECAPFAV : toutes les pages de chiffres ;
+   2) la chanson préférée de Célestine (sa plus écoutée, lue dans ses musiques sur l'appareil : recapFav()), pendant
+      RECAPFAVD s, à partir de son passage le plus fort (cherché dans le fichier) : la page « Ta bande-son » ;
+      si elle n'est pas sur l'appareil, Levitating continue ;
+   3) « Yellow » (Coldplay, RECAP.calme) à partir de RECAPCALME.de, lue depuis RECAPCALME.off (le riff) : les photos,
+      puis « Look at the stars… » pile sur le dernier chiffre (photo de Tenerife sous les étoiles), puis la carte finale
+      jusqu'à la fin du premier refrain. */
+// les temps de Levitating (en secondes), mesurés sur le fichier (librosa), 103 battements par minute
+const RECAPBL = [
   0.56, 1.16, 1.72, 2.32, 2.9, 3.48, 4.06, 4.64, 5.22, 5.8, 6.41, 6.99, 7.57, 8.15, 8.73, 9.26, 9.85, 10.43, 11.03, 11.59, 12.19, 12.77,
   13.35, 13.91, 14.51, 15.09, 15.67, 16.25, 16.83, 17.41, 18.02, 18.58, 19.18, 19.76, 20.34, 20.92, 21.52, 22.08, 22.66, 23.24, 23.85, 24.4,
   25.01, 25.57, 26.17, 26.75, 27.33, 27.89, 28.49, 29.07, 29.68, 30.23, 30.84, 31.42, 32, 32.58, 33.16, 33.74, 34.32, 34.9, 35.48, 36.08,
@@ -29,22 +37,57 @@ const RECAPB = [
   105.37, 105.98, 106.56, 107.14, 107.74, 108.3, 108.9, 109.46, 110.06, 110.64, 111.22, 111.8, 112.38, 112.97, 113.55, 114.13, 114.71,
   115.29, 115.89, 116.45, 117.05, 117.61, 118.21, 118.79, 119.37, 119.95, 120.53, 121.12, 121.72, 122.28, 122.86, 123.44, 124.04, 124.62,
   125.2, 125.78, 126.36, 126.94, 127.52, 128.1, 128.71, 129.27, 129.85, 130.43, 131.03, 131.59, 132.17, 132.77, 133.35, 133.93, 134.51,
-  135.09, 135.67, 136.25, 136.86, 137.44, 138.02, 138.6, 139.18, 139.76, 140.36, 140.92, 141.48, 142.08, 142.66, 143.27, 143.85, 144.4,
-  144.99, 145.57, 146.16, 146.74, 147.32, 147.91, 148.49, 149.1, 149.68, 150.26, 150.84, 151.42, 152, 152.6, 153.16, 153.76, 154.32, 154.9,
-  155.48, 156.08, 156.67, 157.25, 157.83, 158.41, 158.99, 159.57, 160.15, 160.73, 161.29, 161.89, 162.47, 163.07, 163.65, 164.23, 164.82,
-  165.4, 165.98, 166.56, 167.14, 167.72, 168.32, 168.88, 169.48, 170.04, 170.64, 171.22, 171.8, 172.38, 172.97, 173.55, 174.15, 174.71,
-  175.31, 175.87, 176.47, 177.03, 177.63, 178.21, 178.79, 179.37, 179.95, 180.54, 181.14, 181.7, 182.28, 182.86, 183.46, 184.04, 184.62,
-  185.2, 185.78, 186.36, 186.94, 187.52, 188.1, 188.69, 189.27, 189.87, 190.45, 191.03, 191.61, 192.19, 192.77, 193.35, 193.93, 194.51,
-  195.12, 195.67, 196.26, 196.84, 197.44, 198.02, 198.58, 199.18, 199.76
+  135.09, 135.67, 136.25, 136.86, 137.44, 138.02, 138.6, 139.18, 139.76, 140.36, 140.92, 141.48, 142.08, 142.66, 143.27, 143.85, 144.4
 ];
-// début de chaque page (en secondes), toujours sur une mesure de la chanson, calé sur sa structure :
-// intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; couplet ; montée 28,49 → refrain 35,48 (révélation du temps de jeu) ;
-// cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ; 2e refrain 86,75 (les étoiles) ; refrain prolongé 105,37 (suspects) ;
-// pont 126,36 ; cassure 154,32 (photos) ; dernier refrain 163,65 (le mot) ; carte finale 182,28 jusqu'à la fin
-const RECAPT = [0, 19.18, 28.49, 42.49, 56.47, 70.43, 86.75, 96.06, 105.37, 126.36, 135.67, 144.99, 154.32, 163.65, 182.28];
-const RECAPFIN = 202; // fin de la chanson
+// les temps de Yellow (dans musique-calme.mp3 = la chanson à partir de 0:20), 86 battements par minute
+const RECAPBY = [
+  1.66, 2.34, 3.06, 3.73, 4.43, 5.12, 5.8, 6.49, 7.19, 7.89, 8.58, 9.28, 9.95, 10.65, 11.35, 12.04, 12.74, 13.41, 14.11, 14.78, 15.48,
+  16.18, 16.87, 17.57, 18.24, 18.94, 19.64, 20.33, 21.03, 21.73, 22.4, 23.1, 23.79, 24.49, 25.16, 25.86, 26.56, 27.25, 27.93, 28.62, 29.32,
+  30.02, 30.71, 31.41, 32.08, 32.78, 33.48, 34.15, 34.85, 35.54, 36.24, 36.94, 37.61, 38.31, 39, 39.7, 40.37, 41.07, 41.77, 42.46, 43.14,
+  43.83, 44.53, 45.22, 45.92, 46.62, 47.29, 47.99, 48.68, 49.38, 50.05, 50.77, 51.45, 52.14, 52.82, 53.54, 54.21, 54.91, 55.6, 56.3, 56.97,
+  57.67, 58.37, 59.06, 59.74, 60.43, 61.13, 61.83, 62.52, 63.22, 63.89, 64.59, 65.29, 65.96, 66.66, 67.35, 68.05, 68.75, 69.44, 70.12,
+  70.81, 71.51, 72.18, 72.88, 73.58, 74.27, 74.97, 75.67, 76.34, 77.04, 77.71, 78.41, 79.08, 79.78, 80.47, 81.19, 81.87, 82.56, 83.26,
+  83.96, 84.65, 85.35, 86.02, 86.72, 87.42, 88.09, 88.79, 89.48
+];
+const RECAPFAV = 144.99, // sa chanson préférée commence ici (une mesure de Levitating)
+  RECAPFAVD = 16, // et dure 16 s
+  RECAPCALME = { de: 160.99, off: 2.34 }; // Yellow : à 160,99 s du récap, depuis 2,34 s dans le fichier (0:22 de la chanson : le riff, sur une mesure)
+const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de Yellow → l'heure du récap
+// tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
+let RECAPB = [];
+function recapTemps(fav) {
+  const F = fav || Array.from({ length: 40 }, (_, i) => RECAPFAV + i * 0.5).filter(t => t < RECAPFAV + RECAPFAVD);
+  RECAPB = RECAPBL.concat(
+    F.filter(t => t >= RECAPFAV && t < RECAPCALME.de),
+    RECAPBY.map(recapY).filter(t => t >= RECAPCALME.de)
+  );
+}
+recapTemps();
+// début de chaque page (en secondes), toujours sur une mesure, calé sur la structure des chansons :
+// Levitating : intro 0 → la batterie entre à 9,85 (tampon CLASSÉ) ; couplet ; montée 28,49 → refrain 35,48 (révélation du
+// temps de jeu) ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ; 2e refrain 86,75 (les étoiles) ; refrain
+// prolongé 105,37 (suspects) ; pont 126,36 (trouvailles, profil) ; sa chanson préférée à 144,99 ; Yellow : le riff (photos),
+// « Look at the stars » à 0:33 de la chanson (le dernier chiffre), la carte finale à 0:55, jusqu'à la fin du refrain (1:45)
+const RECAPT = [
+  0,
+  19.18,
+  28.49,
+  42.49,
+  56.47,
+  70.43,
+  86.75,
+  96.06,
+  105.37,
+  126.36,
+  135.67,
+  RECAPFAV,
+  recapY(2.34),
+  recapY(13.41),
+  recapY(35.54)
+];
+const RECAPFIN = recapY(87.5); // fin : Yellow s'éteint après le premier refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
-const RECAPTB = 0.5815; // durée moyenne d'un temps (103 battements par minute)
+const RECAPTB = 0.5815; // durée moyenne d'un temps de Levitating (103 battements par minute)
 // couleurs du fond de chaque page : [fond, aurore 1, aurore 2, lumière]
 // le décor de chaque page : motif (RECAPM) et couleurs [fond, 1, 2, 3], tx = couleur du texte (clair ou foncé)
 const RECAPSC = [
@@ -58,8 +101,8 @@ const RECAPSC = [
   { m: 'losanges', c: ['#ff8fb8', '#ff74a6', '#ffb3cf', '#7a1fa2'], tx: '#3a0a26' },
   { m: 'toise', c: ['#b3122e', '#8f0d24', '#ff5a6e', '#ffe3e8'], tx: '#fff' },
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
-  { m: 'egaliseur', c: ['#c6ff3d', '#1b1035', '#a6e22a', '#ff3d7f'], tx: '#12081f' },
   { m: 'vagues', c: ['#4e1380', '#7a1fa2', '#b44dff', '#ff8a3d'], tx: '#fff' },
+  { m: 'egaliseur', c: ['#c6ff3d', '#1b1035', '#a6e22a', '#ff3d7f'], tx: '#12081f' },
   { m: 'points', c: ['#fff1e3', '#ffd9c2', '#ffb3cf', '#ffd23f'], tx: '#3a0a26' },
   { m: 'nuit', c: ['#05040c', '#1a0f2e', '#3a1a40', '#ffd76a'], tx: '#fff4e6' },
   { m: 'fleurs', c: ['#ff3d7f', '#ff6f9c', '#7a1fa2', '#ffd23f'], tx: '#fff' }
@@ -76,8 +119,8 @@ const RECAPTR = [
   'rayures',
   'stores',
   'pastilles',
-  'cercle',
   'balayage',
+  'cercle',
   'losange',
   'cercle',
   'pastilles'
@@ -108,7 +151,7 @@ const RECAPJEU = {
   quiz: '💞',
   jigsaw: '🧩'
 };
-// les photos du diaporama (une par mesure) ; celle du mot de la fin est RECAP.mot (Tenerife sous les étoiles)
+// les photos du diaporama ; celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
 const RECAPPH = ['eiffel', 'neige', 'halloween', 'gala', 'bisou'];
 
 const recapNb = n => Math.round(n).toLocaleString('fr-FR');
@@ -572,29 +615,7 @@ const RECAPPAGES = [
     </div>`;
     }
   },
-  // 10 · la musique
-  {
-    h: D => {
-      const f = D.PL[0];
-      return `${f ? rkBande(esc(f.titre).toUpperCase() + ' ● ', 'rk-b3', rb(4)) : ''}<div class="ra-c">
-      ${rkMots('Ta bande-son', 0.1, 'rk-lead')}
-      <div class="rk-vinyle ra-a ra-pop" style="--d:${rb(1).toFixed(2)}s"><div class="rk-pochette rk-bat">${rkForme('fleur', '#ff3d7f', 'rk-tourne-l')}<b>24</b><small>chansons</small></div><div class="rk-disque"><i></i></div></div>
-      ${f ? ra('ra-up', rb(4), `<p class="rk-k">Ta chanson la plus écoutée</p><p class="rk-h2">${esc(f.titre)}</p><p class="rk-it rk-it-l">${esc(f.artiste)}</p>`) : ra('ra-up', rb(4), '<p class="rk-h2">24 chansons, une par jour</p>')}
-      ${f ? ra('ra-slam', rh(8), `<p class="rk-pill rk-pill-f">🎧 ${recapPl(f.x, 'écoute')} · chanson du jour ${f.j}</p>`) : ''}
-      ${
-        D.PL.length > 1
-          ? `<div class="rk-top5 rk-top3">${D.PL.slice(1, 4)
-              .map(
-                (c, i) =>
-                  `<div class="rk-rang ra-a ra-left" style="--d:${rh(10 + i).toFixed(2)}s"><span class="rk-num">${i + 2}</span><div><b>${esc(c.titre)}</b><small>${esc(c.artiste)}</small></div><small>${c.x}×</small></div>`
-              )
-              .join('')}</div>`
-          : ''
-      }
-    </div>`;
-    }
-  },
-  // 11 · le profil de détective
+  // 10 · le profil de détective
   {
     h: D => `<div class="ra-c">
       ${rkMots('Ton profil de détective', 0.1, 'rk-lead')}
@@ -624,6 +645,30 @@ const RECAPPAGES = [
       P.push(setTimeout(() => f.eclat(0.5, 0.66, 80), rb(8) * 1000));
     }
   },
+  // 11 · sa chanson préférée (elle passe pour de vrai : recapFav() ; sinon Levitating continue)
+  {
+    h: D => {
+      const f = D.PL[0],
+        joue = f && RECAPON && RECAPON.favOk;
+      return `${f ? rkBande(esc(f.titre).toUpperCase() + ' ● ', 'rk-b3', rb(2)) : ''}<div class="ra-c">
+      ${ra('ra-pop', 0, `<p class="rk-pill rk-pill-f">${joue ? '<i class="rk-eq"><u></u><u></u><u></u></i> En écoute : ta chanson n°1' : '🎧 Ta bande-son'}</p>`)}
+      <div class="rk-vinyle ra-a ra-pop" style="--d:.05s"><div class="rk-pochette rk-bat">${rkForme('fleur', '#ff3d7f', 'rk-tourne-l')}<b>${f ? f.j : 24}</b><small>${f ? 'jour' : 'chansons'}</small></div><div class="rk-disque"><i></i></div></div>
+      ${f ? ra('ra-slam', 0.1, `<p class="rk-h2 rk-titre-ch">${esc(f.titre)}</p>`) + ra('ra-up', rb(1), `<p class="rk-it rk-it-l">${esc(f.artiste)}</p>`) : ra('ra-up', rb(1), '<p class="rk-h2">24 chansons, une par jour</p>')}
+      ${f ? ra('ra-slam', rh(4), `<p class="rk-bloc rk-fonce" style="--c:#fff;--r:-2deg">🎧 <b>${recapPl(f.x, 'écoute')}</b> : ta plus écoutée du calendrier</p>`) : ''}
+      ${
+        D.PL.length > 1
+          ? `<div class="rk-top5 rk-top3">${D.PL.slice(1, 4)
+              .map(
+                (c, i) =>
+                  `<div class="rk-rang ra-a ra-left" style="--d:${rh(8 + i * 2).toFixed(2)}s"><span class="rk-num">${i + 2}</span><div><b>${esc(c.titre)}</b><small>${esc(c.artiste)}</small></div><small>${c.x}×</small></div>`
+              )
+              .join('')}</div>`
+          : ''
+      }
+    </div>`;
+    },
+    go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
+  },
   // 12 · les photos (une par mesure)
   {
     h: D => `${rkBande('NOTRE ANNÉE ♥ NOTRE ANNÉE ♥ ', 'rk-b4', 0.3)}<div class="ra-c">
@@ -634,32 +679,26 @@ const RECAPPAGES = [
       ).join('')}</div>
     </div>`
   },
-  // 13 · le mot de Valentin
+  // 13 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
+  //      sur « Look at the stars… » de Yellow et la photo de Tenerife sous les étoiles
   {
     h: D => {
-      const M = String(CONTENU.recapMot || '').split('\n');
-      // chaque paragraphe commence sur un temps fort (tous les 2 temps, après la fin du précédent), puis un mot tous les 0,17 s
-      let t = rb(0) + 0.15,
-        m = 0;
-      const mesure = a => {
-        while (rb(m * 2) < a) m++;
-        return rb(m * 2);
-      };
-      return `<div class="rk-mot" style="background-image:url(${RECAP.mot})"></div><div class="ra-c rk-lettre">
-      ${M.map((l, j) =>
-        l.trim()
-          ? `<p class="${j ? '' : 'rk-cher'}">${(() => {
-              const h = l
-                .split(' ')
-                .map((w, i) => `<span style="--d:${(t + i * 0.17).toFixed(2)}s">${esc(w)}</span>`)
-                .join(' ');
-              t = mesure(t + l.split(' ').length * 0.17 + 0.3) + 0.15;
-              return h;
-            })()}</p>`
-          : '<p class="rk-vide"></p>'
-      ).join('')}
+      const e = recapEnsemble();
+      return `<div class="rk-mot" style="background-image:url(${RECAP.mot})"></div><div class="ra-c rk-chiffre">
+      ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Et un dernier chiffre…</p>')}
+      ${ra('ra-pop', rh(4), `<p class="rk-geant rk-or">${rkRoll(e.j, rb(4))}</p><p class="rk-main">jours ensemble</p>`)}
+      <div class="rk-ens">
+        ${ra('ra-left', rh(10), `<p><b>${rkRoll(e.h, rb(10))}</b> heures</p>`)}
+        ${ra('ra-right', rh(12), `<p><b>${rkRoll(e.m, rb(12))}</b> minutes</p>`)}
+        ${ra('ra-left', rh(14), `<p><b class="rk-sec">${recapNb(e.s)}</b> secondes ⏳</p>`)}
+      </div>
+      ${ra('ra-up', rb(18), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
+      ${ra('ra-slam', rh(24), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
     </div>`;
-    }
+    },
+    // les secondes tournent pour de vrai
+    go: (el, f, D, P) =>
+      P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250))
   },
   // 14 · la carte finale
   {
@@ -685,6 +724,11 @@ const RECAPPAGES = [
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.35, 140), 900))
   }
 ];
+// le temps passé ensemble depuis le 3 juin 2025 (jours, heures, minutes, secondes)
+function recapEnsemble() {
+  const ms = Math.max(0, Date.now() - new Date(2025, 5, 3).getTime());
+  return { j: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5), m: Math.floor(ms / 6e4), s: Math.floor(ms / 1e3) };
+}
 // un point du radar (axe i sur n, à la distance r)
 function recapPt(i, n, r) {
   const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
@@ -1184,6 +1228,223 @@ function recapScene(cv) {
     }
   };
 }
+/* ---------- sa chanson préférée : retrouvée dans ses musiques, puis son passage le plus fort et ses temps ---------- */
+// rend { url, off: où commencer dans le fichier (sur un temps), temps: [temps après off] }, ou null si elle n'est pas sur l'appareil
+async function recapFav(D) {
+  const f = D.PL[0];
+  if (!f || typeof MDB == 'undefined') return null;
+  const o = await MDB.all(),
+    v = o[String(f.j)];
+  if (!v || !v.blob) return null;
+  const url = URL.createObjectURL(v.blob);
+  try {
+    // décodée en petit (11 025 Hz) : assez pour sentir l'énergie et les temps, sans remplir la mémoire
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext,
+      oc = new OAC(1, 11025, 11025),
+      buf = await v.blob.arrayBuffer(),
+      ab = await new Promise((res, rej) => {
+        const p = oc.decodeAudioData(buf, res, rej);
+        if (p && p.then) p.then(res, rej);
+      });
+    const R = ab.sampleRate,
+      c0 = ab.getChannelData(0),
+      c1 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : c0,
+      hop = Math.round(R / 100), // une mesure d'énergie toutes les 10 ms
+      n = Math.floor(c0.length / hop),
+      en = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let e = 0;
+      for (let j = i * hop, J = j + hop; j < J; j++) {
+        const x = (c0[j] + c1[j]) / 2;
+        e += x * x;
+      }
+      en[i] = Math.sqrt(e / hop);
+    }
+    const cum = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) cum[i + 1] = cum[i] + en[i];
+    const moy = (a, b) => (cum[Math.min(n, b)] - cum[Math.max(0, a)]) / Math.max(1, Math.min(n, b) - Math.max(0, a)),
+      W = RECAPFAVD * 100,
+      dur = n / 100;
+    // le passage le plus fort (souvent le refrain), pas tout au début ni tout à la fin
+    let best = -1,
+      d0 = 0;
+    for (
+      let i = Math.round(Math.max(8, dur * 0.15) * 100), I = Math.round(Math.min(dur - RECAPFAVD - 2, dur * 0.8) * 100);
+      i <= I;
+      i += 10
+    ) {
+      const m = moy(i, i + W);
+      if (m > best) ((best = m), (d0 = i));
+    }
+    // … qui commence là où le son monte d'un coup (le début du refrain)
+    let saut = -1;
+    for (let i = Math.max(100, d0 - 500); i <= d0 + 100 && i < n - 100; i += 5) {
+      const r = moy(i, i + 100) - moy(i - 100, i);
+      if (r > saut) ((saut = r), (d0 = i));
+    }
+    // les temps : là où le son attaque, et leur écart (de 70 à 180 battements par minute)
+    const on = new Float32Array(W + 400);
+    for (let k = 1; k < on.length && d0 + k < n; k++) on[k] = Math.max(0, Math.log(en[d0 + k] + 1e-4) - Math.log(en[d0 + k - 1] + 1e-4));
+    let lag = 50,
+      bl = -1;
+    for (let L = 33; L <= 86; L++) {
+      let ac = 0;
+      for (let k = 0; k + L < on.length; k++) ac += on[k] * on[k + L];
+      ac *= Math.exp(-0.5 * Math.pow(Math.log2(L / 50) / 0.6, 2)); // de préférence autour de 120 battements par minute
+      if (ac > bl) ((bl = ac), (lag = L));
+    }
+    let ph = 0,
+      bp = -1;
+    for (let p = 0; p < lag; p++) {
+      let sm = 0;
+      for (let k = p; k < on.length; k += lag) sm += on[k] + 0.5 * (on[k - 1] || 0) + 0.5 * (on[k + 1] || 0);
+      if (sm > bp) ((bp = sm), (ph = p));
+    }
+    const off = (d0 + ph) / 100,
+      temps = [];
+    for (let t = 0; t < RECAPFAVD + 1; t += lag / 100) temps.push(+t.toFixed(3));
+    return { url, off, temps };
+  } catch (_) {
+    return { url, off: 45, temps: null };
+  }
+}
+
+/* ---------- la bande-son : UNE seule piste audio qui enchaîne Levitating, sa chanson préférée et Yellow ----------
+   (sur iPhone / iPad, seule une piste lancée par un toucher a le droit de jouer ; et le volume ne s'y règle que par
+   le moteur son de la page : les fondus passent par lui là-bas, ailleurs par le volume de la piste) */
+function recapBande(E) {
+  const a = new Audio(RECAP.mus),
+    U = { lev: RECAP.mus, calme: RECAP.calme, fav: null },
+    liens = [];
+  a.preload = 'auto';
+  let g = null,
+    ac = null,
+    cur = null,
+    pend = 0,
+    veut = 0,
+    vol = -1;
+  if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1))
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      g = ac.createGain();
+      ac.createMediaElementSource(a).connect(g);
+      g.connect(ac.destination);
+    } catch (_) {
+      g = null;
+    }
+  const gain = v => {
+    v = Math.max(0, Math.min(1, v));
+    if (Math.abs(v - vol) < 0.01) return;
+    vol = v;
+    if (g) g.gain.value = v;
+    else a.volume = v;
+  };
+  // quel morceau à l'heure t du récap : [début, fin] dans le récap, dé = heure du récap où le fichier serait à 0
+  const seg = t => {
+    if (t < RECAPFAV) return { k: 'lev', id: 'lev', s0: 0, s1: E.fav ? RECAPFAV : RECAPCALME.de, de: 0, fo: 0.45 };
+    if (t < RECAPCALME.de)
+      return E.fav
+        ? { k: 'fav', id: 'fav', s0: RECAPFAV, s1: RECAPCALME.de, de: RECAPFAV - E.fav.off, fi: 0.04, fo: 1.1 }
+        : { k: 'lev', id: 'lev', s0: 0, s1: RECAPCALME.de, de: 0, fo: 1.1 };
+    return { k: 'calme', id: 'calme', s0: RECAPCALME.de, s1: RECAPFIN, de: RECAPCALME.de - RECAPCALME.off, fi: 1.4, fo: 3 };
+  };
+  const pose = t => {
+    try {
+      a.currentTime = Math.max(0, t - cur.de);
+    } catch (_) {}
+  };
+  const charge = (sg, t) => {
+    cur = sg;
+    const u = U[sg.k] || RECAP.mus;
+    if (a._u !== u) {
+      a._u = u;
+      pend = 1;
+      a.src = u;
+      a.addEventListener(
+        'loadedmetadata',
+        () => {
+          if (a._u !== u) return;
+          pend = 0;
+          pose(E.t);
+          if (veut) joue();
+        },
+        { once: true }
+      );
+    } else pose(t);
+  };
+  const joue = () => {
+    try {
+      if (ac && ac.state != 'running') ac.resume();
+    } catch (_) {}
+    const p = a.play();
+    // (une lecture interrompue par un changement de fichier n'est pas un refus : seul « NotAllowed » coupe le son)
+    if (p && p.catch) p.catch(e => e && e.name == 'NotAllowedError' && E.refus && E.refus());
+  };
+  // chaque morceau est chargé en entier en mémoire : on peut avancer / reculer partout, même hors ligne
+  const garde = (k, b) => {
+    if (!b || E.fin) return;
+    const u = URL.createObjectURL(b);
+    liens.push(u);
+    U[k] = u;
+  };
+  ['lev', 'calme'].forEach(k =>
+    fetch(k == 'lev' ? RECAP.mus : RECAP.calme)
+      .then(r => (r.ok ? r.blob() : null))
+      .then(b => garde(k, b))
+      .catch(() => {})
+  );
+  return {
+    // (pour les tests : ce qui joue)
+    etat: () => ({ k: cur && cur.k, ft: +a.currentTime.toFixed(2), vol: +vol.toFixed(2), pause: a.paused }),
+    // sa chanson préférée est prête (seulement si on n'y est pas encore)
+    fav(F) {
+      if (F && F.url) (liens.push(F.url), (U.fav = F.url));
+    },
+    // l'heure du récap d'après la musique, ou null si elle ne joue pas (l'horloge du récap prend alors le relais)
+    heure() {
+      if (!cur || pend || a.paused || a.readyState < 2 || a.seeking || a.ended) return null;
+      return cur.de + a.currentTime;
+    },
+    tic(t) {
+      const sg = seg(t);
+      // (un morceau joué depuis le réseau passe sur sa copie en mémoire dès qu'elle est prête)
+      if (!cur || sg.id != cur.id || (!pend && U[sg.k] && a._u !== U[sg.k])) charge(sg, t);
+      gain(Math.min(sg.fi ? (t - sg.s0) / sg.fi : 1, (sg.s1 - t) / sg.fo));
+      if (veut && a.paused && !pend && t < RECAPFIN) joue();
+      if (t >= RECAPFIN && !a.paused) a.pause();
+    },
+    va(t) {
+      const sg = seg(t);
+      if (cur && sg.id == cur.id && !pend) pose(t);
+      else charge(sg, t);
+    },
+    joue() {
+      veut = 1;
+      if (!pend) joue();
+    },
+    pause() {
+      veut = 0;
+      a.pause();
+    },
+    // la musique s'éteint en douceur, puis tout est libéré
+    stop() {
+      veut = 0;
+      let v = Math.max(0, vol);
+      const fd = setInterval(() => {
+        v -= 0.08;
+        if (v <= 0) {
+          clearInterval(fd);
+          a.pause();
+          liens.forEach(u => URL.revokeObjectURL(u));
+          try {
+            ac && ac.close();
+          } catch (_) {}
+        } else gain(v);
+      }, 50);
+    }
+  };
+}
+
 /* ---------- le lecteur ---------- */
 let RECAPON = null;
 function recapOuvre() {
@@ -1215,32 +1476,27 @@ function recapOuvre() {
   const f = recapScene(o.querySelector('.ra-fond')),
     PG = o.querySelector('.ra-pages'),
     BH = [...o.querySelectorAll('.ra-barres-h b')];
-  // la chanson démarre tout de suite (sur le toucher qui a ouvert le récap, sinon iPhone / iPad refusent le son),
-  // puis elle est chargée en entier en mémoire : on peut alors avancer / reculer partout, même hors ligne
-  const A = new Audio(RECAP.mus);
-  A.preload = 'auto';
-  fetch(RECAP.mus)
-    .then(r => (r.ok ? r.blob() : null))
-    .then(b => {
-      if (!b || E.fin) return;
-      const u = URL.createObjectURL(b),
-        t = E.t;
-      E.blob = u;
-      A.src = u;
-      A.addEventListener(
-        'loadedmetadata',
-        () => {
-          try {
-            A.currentTime = E.t;
-          } catch (_) {}
-          if (E.son && E.jeu) A.play().catch(() => {});
-        },
-        { once: true }
+  const E = { t: 0, last: performance.now(), jeu: 1, son: !(S.sound === false || S.music === false), i: -1, bi: 0, P: [], fin: 0, vu: 0 };
+  RECAPON = E;
+  // la bande-son démarre tout de suite (sur le toucher qui a ouvert le récap, sinon iPhone / iPad refusent le son)
+  E.refus = () => ((E.son = 0), majSon(), o.classList.add('muet'));
+  const A = recapBande(E);
+  E.A = A; // (pour les tests)
+  // sa chanson préférée est cherchée pendant ce temps (elle passe à RECAPFAV, si elle est prête avant)
+  recapTemps();
+  recapFav(D)
+    .then(F => {
+      if (!F || E.fin || E.t > RECAPFAV - 1.5) return;
+      E.fav = F;
+      E.favOk = 1;
+      A.fav(F);
+      if (F.temps) recapTemps(F.temps.map(x => +(RECAPFAV + x).toFixed(3)));
+      E.bi = Math.max(
+        0,
+        RECAPB.findIndex(b => b > E.t)
       );
     })
     .catch(() => {});
-  const E = { t: 0, last: performance.now(), jeu: 1, son: !(S.sound === false || S.music === false), i: -1, bi: 0, P: [], fin: 0, vu: 0 };
-  RECAPON = E;
   E.va = t => va(t); // (pour les tests : aller à un moment précis)
   E.tapT = 0;
   E.pre = -1;
@@ -1250,22 +1506,17 @@ function recapOuvre() {
     o.offsetWidth;
     o.classList.add(petit ? 'secoue2' : 'secoue');
   };
-  const jouer = () => {
-    if (!E.son || !E.jeu) return;
-    try {
-      if (Math.abs(A.currentTime - E.t) > 0.25) A.currentTime = E.t;
-    } catch (_) {}
-    const p = A.play();
-    // (une lecture interrompue par un changement de fichier n'est pas un refus : seul « NotAllowed » coupe le son)
-    if (p && p.catch) p.catch(e => e && e.name == 'NotAllowedError' && ((E.son = 0), majSon(), o.classList.add('muet')));
-  };
-  const majSon = () => (o.querySelector('.ra-son').textContent = E.son ? '🔊' : '🔇');
-  A.addEventListener('error', () => !E.blob && ((E.son = 0), majSon()));
+  const jouer = () => E.son && E.jeu && A.joue();
+  function majSon() {
+    o.querySelector('.ra-son').textContent = E.son ? '🔊' : '🔇';
+  }
   majSon();
+  A.tic(0);
   jouer();
   // l'heure du récap : celle de la musique quand elle joue, sinon une horloge à nous
   const heure = now => {
-    if (E.son && E.jeu && !A.paused && A.readyState >= 2 && !A.seeking) E.t = A.currentTime;
+    const h = E.son && E.jeu ? A.heure() : null;
+    if (h != null && Math.abs(h - E.t) < 2) E.t = h;
     else if (E.jeu) E.t += (now - E.last) / 1000;
     E.last = now;
     if (E.t > RECAPFIN) E.t = RECAPFIN;
@@ -1275,10 +1526,8 @@ function recapOuvre() {
     E.t = Math.max(0, Math.min(RECAPFIN, t));
     E.bi = RECAPB.findIndex(b => b > E.t);
     if (E.bi < 0) E.bi = RECAPB.length;
-    try {
-      A.currentTime = E.t;
-    } catch (_) {}
-    if (E.son && E.jeu && A.paused) jouer();
+    A.va(E.t);
+    jouer();
   };
   // le décor change par un volet, depuis l'endroit touché (s'il vient d'être touché), et l'ancienne page s'efface
   const volet = i => {
@@ -1365,6 +1614,7 @@ function recapOuvre() {
   const boucle = now => {
     if (E.fin) return;
     const t = heure(now);
+    A.tic(t);
     let i = 0;
     while (i + 1 < RECAPT.length && t >= RECAPT[i + 1]) i++;
     // le volet de la page suivante part RECAPAV s avant sa mesure
@@ -1427,18 +1677,11 @@ function recapOuvre() {
     RECAPON = null;
     E.P.forEach(clearTimeout);
     removeEventListener('keydown', clav);
-    // la musique s'éteint en douceur
-    let v = A.volume;
-    const fd = setInterval(() => {
-      v -= 0.08;
-      if (v <= 0) (clearInterval(fd), A.pause());
-      else A.volume = v;
-    }, 50);
+    A.stop();
     o.classList.add('out');
     setTimeout(() => {
       f.stop();
       o.remove();
-      if (E.blob) URL.revokeObjectURL(E.blob);
       document.documentElement.classList.remove('recap-on');
       window.__vidOn = 0;
       if (was.ytm) {
