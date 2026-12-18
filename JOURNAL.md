@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-12-18 · Grosse mise à jour de fond : appli plus légère et plus fluide (version 1797577668)
+Rien ne change dans ce que Célestine voit (mêmes contenus), tout est allégé :
+- **Stockage de l'appareil** (la place où l'iPhone n'arrivait plus à écrire) : la photo choisie pour le puzzle était gardée en très grand (1200 × 1800, qualité 0,92) ; elle est maintenant gardée en 1000 × 1500, qualité 0,82, environ 2 fois plus léger ; une photo déjà choisie est réenregistrée automatiquement au démarrage (`imgAllege()`).
+- **Démarrage plus rapide** : le dictionnaire anglais (240 Ko, presque 10 % de tout le code) n'est plus chargé quand la partie est en français ; s'il est chargé, ses mots ne sont triés qu'au premier besoin. La date du jour, demandée des dizaines de fois par seconde, ne recrée plus un outil de date à chaque fois.
+- **Moins de travail en continu** : le petit réglage d'orientation, relancé toutes les 0,7 s, ne réécrit plus la page quand rien n'a changé (ça forçait le navigateur à tout recalculer). Le minuteur des soldes, qui tournait toutes les secondes depuis le 8 décembre, est supprimé.
+- **Code mort supprimé** : tout le code des soldes de Noël (finies le 10 décembre) : boutique, pastille de l'onglet, styles, traductions, cases 8-10 du calendrier triche. Les bons achetés pendant les soldes restent.
+- **Mises à jour plus légères** : le mode hors-ligne ne télécharge plus les grosses musiques (récap, radio de Pépin, 5 Mo) à chaque mise à jour ; elles sont gardées la première fois qu'on les écoute. Musiques du récap réencodées en 96 kb/s (-1,2 Mo, même calage).
+- **Toit (fichier mystère) plus fluide** : les 12 objets 3D du toit ont des textures 512 px au lieu de 1024 (4 fois moins de mémoire graphique chacun, environ 50 Mo de moins quand le toit est ouvert, ce qui fait souvent ramer ou planter Safari) ; les figurines de Célestine et Valentin gardent leur qualité.
+- Testé : tous les onglets avec sa vraie partie en français et en anglais, la boutique, l'allègement de la photo, la partie partagée entre deux appareils.
+- Fichiers : `2026/js/etat.js`, `fichiers.js`, `langue.js`, `langue-anglais.js`, `puzzle.js`, `demarrage.js`, `boutique.js`, `interface.js`, `evenements.js`, `jeux/j22-sauve-celestine-moteur.js`, `2026/css/01-base.css`, `02-mini-jeux.css`, `2026/index.html`, `2026/sw.js`, `2026/3d/toit-*.glb` (12 objets), `2026/media/recap/musique*.mp3`, `outils/recap/fabrique.py`, `CLAUDE.md`.
+
 ## 2026-12-18 · Partie partagée iPhone ↔ tablette : elle marche même si le stockage de l'iPhone est plein (version 1797576931)
 - Si l'appareil n'arrive plus à écrire sa sauvegarde (stockage plein), la partie est gardée dans une réserve de la session (`sessionStorage`, clé `avent_secours_<clé de sauvegarde>`), lue au rechargement, et elle part quand même en ligne. Une partie reprise depuis l'autre appareil passe aussi par cette réserve : la progression suit dans les deux sens.
 - Le garde-fou n'est plus « 3 minutes » (il pouvait empêcher la tablette de reprendre la partie si on changeait vite d'appareil) : il bloque seulement la reprise de la même version en ligne deux fois de suite, ce qui serait une boucle.

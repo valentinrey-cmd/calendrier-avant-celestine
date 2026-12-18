@@ -152,7 +152,6 @@ function render() {
     me: meView
   })[view]();
   if (typeof updBadge == 'function') updBadge();
-  if (typeof solOnglet == 'function') solOnglet();
   if (typeof evRender == 'function') evRender();
   clearTimeout(window.__stT);
   window.__stT = setTimeout(storyCheck, 1200);

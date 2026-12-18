@@ -535,9 +535,16 @@ if (S.map.length != 24) {
   save();
 }
 /* ---------- Date (heure de Paris) ---------- */
+// (le format est créé une seule fois : le recréer à chaque appel coûtait cher, today() est appelée très souvent)
+const TODAYF = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' });
 function today() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()).split('-').map(Number);
+  return TODAYF.format(new Date()).split('-').map(Number);
 }
+// la date d'aujourd'hui (heure de Paris) en un nombre AAAAMMJJ, pour comparer facilement (événements spéciaux, roue)
+const solDate = () => {
+  const [y, m, d] = today();
+  return y * 10000 + m * 100 + d;
+};
 function unl() {
   if (S.sim) return Math.min(S.sim, 24);
   if (CONTENU.modeTest || S.casesTout) return 24; // S.casesTout : triche du mode admin (casesToggle() dans js/admin.js)

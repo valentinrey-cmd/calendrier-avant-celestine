@@ -441,6 +441,33 @@ addEventListener('change', e => {
   const c = e.target.classList;
   if (e.target.type == 'file' && !c.contains('mpick') && !c.contains('mysmk')) onPick(e);
 });
+// la photo du puzzle est gardée dans le stockage de l'appareil (petit : 5 Mo en tout sur iPhone / iPad) :
+// 1000 × 1500 en JPEG 0,82 suffit pour l'écran, et prend 4 à 5 fois moins de place qu'avant (1200 × 1800, 0,92)
+const PIMGW = 1000,
+  PIMGH = 1500,
+  PIMGQ = 0.82;
+// une photo déjà choisie avec l'ancien réglage (trop lourde) est réenregistrée une fois au nouveau, au démarrage
+function imgAllege() {
+  try {
+    const o = localStorage.getItem('avent_img');
+    if (!o || o.length < 450000) return;
+    const i = new Image();
+    i.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = PIMGW;
+        c.height = PIMGH;
+        c.getContext('2d').drawImage(i, 0, 0, PIMGW, PIMGH);
+        const u = c.toDataURL('image/jpeg', PIMGQ);
+        if (u.length < o.length) {
+          localStorage.setItem('avent_img', u);
+          IMG = u;
+        }
+      } catch (_) {}
+    };
+    i.src = o;
+  } catch (_) {}
+}
 function onPick(e) {
   const f = e.target.files[0];
   e.target.value = '';
@@ -464,14 +491,14 @@ function onPick(e) {
       i,
       (sx, sy, sw, sh) => {
         closePop();
-        const W = 1200,
-          H = 1800,
+        const W = PIMGW,
+          H = PIMGH,
           c = document.createElement('canvas');
         c.width = W;
         c.height = H;
         draw(i, c, sx, sy, sw, sh, W, H);
         URL.revokeObjectURL(u);
-        IMG = c.toDataURL('image/jpeg', 0.92);
+        IMG = c.toDataURL('image/jpeg', PIMGQ);
         try {
           localStorage.setItem('avent_img', IMG);
         } catch (x) {

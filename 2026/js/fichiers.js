@@ -300,8 +300,20 @@ const FICHIERS = {
 };
 
 // Ajoute les fichiers à la page. "?v=" force le navigateur à prendre la dernière version.
+// Le dictionnaire anglais (240 Ko) n'est chargé que si la partie est en anglais (ou en braille) : sinon il ne sert à rien.
+function enAnglais() {
+  try {
+    const k = /[?&]test(?:[=&]|$)/.test(location.search) ? 'avent_test' : 'avent_v5';
+    const s = sessionStorage.getItem('avent_secours_' + k) || localStorage.getItem(k) || '{}';
+    return /"lang":\s*"(en|br)"/.test(s);
+  } catch (_) {
+    return true;
+  }
+}
 function charger(liste) {
   const v = location.protocol == 'file:' ? '' : '?v=' + APPV;
-  for (const f of liste)
+  for (const f of liste) {
+    if (f == 'js/langue-anglais.js' && !enAnglais()) continue;
     document.write(f.endsWith('.css') ? '<link rel="stylesheet" href="' + f + v + '">' : '<script src="' + f + v + '"><\/script>');
+  }
 }

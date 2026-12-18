@@ -1155,7 +1155,7 @@ body.playing main {
   font-size: 0;
 }
 .car.veh span::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 7%;
   right: 7%;
@@ -1174,7 +1174,7 @@ body.playing main {
   background: repeating-linear-gradient(180deg, #1f2d36 0 13%, transparent 13% 17%);
 }
 .car.veh span::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -1413,7 +1413,7 @@ body {
   box-shadow: 0 0 12px #d9b45f66;
 }
 .tube.ltube::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 7px;
   top: 8px;
@@ -1928,7 +1928,7 @@ html.gl body {
   position: relative;
 }
 .pcx2 button.x::after {
-  content: "✕";
+  content: '✕';
   position: absolute;
   inset: 0;
   display: grid;
@@ -1957,7 +1957,7 @@ html.gl body {
   background: #f6efdc;
 }
 .pcx2.won button.x::after {
-  content: "";
+  content: '';
 }
 .pcx2.won button.on {
   animation: pcfl 0.8s ease;
@@ -2314,7 +2314,7 @@ html.gl body {
   pointer-events: none;
 }
 .spx::before {
-  content: "✕";
+  content: '✕';
   color: #ff3b5c;
   font: 900 30px/30px system-ui;
   text-shadow: 0 0 4px #fff;
@@ -3118,7 +3118,7 @@ body.playing #vbtn {
   pointer-events: none;
 }
 .rball::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   top: 6px;
@@ -3291,30 +3291,6 @@ canvas#fx {
   box-shadow: 0 0 0 2px #000a;
   animation: bdgp 1.2s ease-in-out infinite;
 }
-/* pastille « SOLDES » de l'onglet Boutique (soldes de Noël, js/boutique.js) */
-#tabs .solbdg {
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%) rotate(-8deg);
-  top: -6px;
-  width: auto;
-  padding: 0 5px;
-  border-radius: 6px;
-  font-size: 0.55rem;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  background: linear-gradient(90deg, #e8213f, #ff4d6a);
-  color: #fff;
-  box-shadow: 0 0 0 1.5px #ffd76a;
-  font-style: normal;
-  line-height: 1.4;
-  animation: solbdg 1.4s ease-in-out infinite;
-}
-@keyframes solbdg {
-  50% {
-    transform: translateX(-50%) rotate(-8deg) scale(1.15);
-  }
-}
 @keyframes bdgp {
   50% {
     transform: scale(1.25);
@@ -3403,8 +3379,7 @@ canvas#fx {
     radial-gradient(circle at 22% 46%, #ff6a5a22 0 16px, transparent 60px),
     radial-gradient(circle at 92% 58%, #ffcf6a2a 0 20px, transparent 70px),
     radial-gradient(circle at 6% 70%, #a8ffb81f 0 14px, transparent 54px),
-    radial-gradient(ellipse at 50% 112%, #6a3a1c 0 30%, transparent 62%),
-    radial-gradient(ellipse at 50% 40%, #ffb84a14, transparent 70%);
+    radial-gradient(ellipse at 50% 112%, #6a3a1c 0 30%, transparent 62%), radial-gradient(ellipse at 50% 40%, #ffb84a14, transparent 70%);
 }
 .gl-neige {
   position: absolute;
@@ -3548,8 +3523,7 @@ canvas#fx {
   justify-content: center;
   font-size: 2.2rem;
   background:
-    radial-gradient(circle at 50% 45%, #ffffff10, transparent 60%),
-    repeating-linear-gradient(45deg, #ffffff06 0 8px, transparent 8px 16px);
+    radial-gradient(circle at 50% 45%, #ffffff10, transparent 60%), repeating-linear-gradient(45deg, #ffffff06 0 8px, transparent 8px 16px);
 }
 .gl-niv button.ok {
   box-shadow:

@@ -18,9 +18,9 @@ R.mkdir(parents=True, exist_ok=True)
 if len(sys.argv) > 2:
     # sys.argv[1] = « Levitating » (Dua Lipa), sys.argv[2] = « Those Eyes » (New West)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1], '-t', '162.5', '-af', 'afade=t=out:st=161.3:d=1.2',
-                    '-ar', '44100', '-b:a', '128k', str(R / 'musique.mp3')], check=True)
+                    '-ar', '44100', '-b:a', '96k', str(R / 'musique.mp3')], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[2], '-vn', '-t', '120', '-af', 'afade=t=out:st=116.5:d=3.5',
-                    '-ar', '44100', '-b:a', '128k', str(R / 'musique-calme.mp3')], check=True)
+                    '-ar', '44100', '-b:a', '96k', str(R / 'musique-calme.mp3')], check=True)
 
 # la photo du mot, sans le filigrane
 im = Image.open('2026/media/album/tenerife.jpg').convert('RGB')

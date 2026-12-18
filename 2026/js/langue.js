@@ -36,10 +36,15 @@ window.I18N = (() => {
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[a-z]/gi, c => BM[c.toLowerCase().charCodeAt(0) - 97])
         .replace(/[0-9]/g, d => BM[(+d + 9) % 10]);
-  const D = window.TRADUCTIONS_EN;
-  const keys = Object.keys(D)
-    .filter(k => k.length >= 3)
-    .sort((a, b) => b.length - a.length);
+  const D = window.TRADUCTIONS_EN || {}; // (chargé seulement en anglais / braille : enAnglais() dans js/fichiers.js)
+  if (!window.TRADUCTIONS_EN && !BR) on = false; // (sans le dictionnaire, on reste en français plutôt que d'abîmer les textes)
+  // les mots du dictionnaire, du plus long au plus court : triés seulement la première fois qu'on en a besoin
+  let keys = null;
+  const cles = () =>
+    keys ||
+    (keys = Object.keys(D)
+      .filter(k => k.length >= 3)
+      .sort((a, b) => b.length - a.length));
   const LT = /\p{L}/u,
     rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   let RE = null;
@@ -65,7 +70,7 @@ window.I18N = (() => {
     if (t && D[t] !== undefined) r = s.replace(t, D[t]);
     else if (/[A-Za-zÀ-ÿ]{2}/.test(s)) {
       try {
-        RE = RE || new RegExp(keys.map(rx).join('|'), 'g');
+        RE = RE || new RegExp(cles().map(rx).join('|'), 'g');
         r = s.replace(RE, (m, o, x) => {
           if (LT.test(m[0]) && o > 0 && LT.test(x[o - 1])) return m;
           const e = o + m.length;
@@ -118,12 +123,13 @@ window.I18N = (() => {
       }
     }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: AT });
     const fx = l => (!BR && typeof l == 'string' && /^fr/i.test(l) ? 'en-GB' : l);
-    if (on) for (const f of ['toLocaleDateString', 'toLocaleString', 'toLocaleTimeString']) {
-      const o = Date.prototype[f];
-      Date.prototype[f] = function (l, ...a) {
-        return o.call(this, fx(l), ...a);
-      };
-    }
+    if (on)
+      for (const f of ['toLocaleDateString', 'toLocaleString', 'toLocaleTimeString']) {
+        const o = Date.prototype[f];
+        Date.prototype[f] = function (l, ...a) {
+          return o.call(this, fx(l), ...a);
+        };
+      }
     if (on) {
       const o = Number.prototype.toLocaleString;
       Number.prototype.toLocaleString = function (l, ...a) {

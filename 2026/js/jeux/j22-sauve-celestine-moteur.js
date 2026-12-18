@@ -527,6 +527,10 @@ function orientFix() {
       Math.min(innerWidth, innerHeight) < 600 &&
       (matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window),
     on = !!gw && land && (a == 90 || a == 270);
+  // (seulement si quelque chose a changé : réécrire les mêmes valeurs toutes les 0,7 s faisait recalculer toute la page)
+  const k = innerWidth + 'x' + innerHeight + (on ? a : '');
+  if (k == orientFix.k) return;
+  orientFix.k = k;
   R.style.setProperty('--vw', innerWidth + 'px');
   R.style.setProperty('--vh', innerHeight + 'px');
   R.classList.toggle('rotL', on && a == 90);

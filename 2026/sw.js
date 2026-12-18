@@ -3,7 +3,10 @@
 importScripts('js/fichiers.js');
 const C = 'avent-v12';
 const CORE = ['./', 'index.html', 'js/fichiers.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon.svg', 'icone-bracelet.svg',
-  ...FICHIERS.tete, ...FICHIERS.corps, ...FICHIERS.medias];
+  ...FICHIERS.tete, ...FICHIERS.corps,
+  // les grosses musiques (récap, radio du bureau de Pépin) ne sont pas téléchargées à l'installation : elles sont gardées
+  // la première fois qu'on les écoute (c'est 5 Mo de moins à chaque mise à jour)
+  ...FICHIERS.medias.filter(f => !/recap\/musique|radio-dance/.test(f))];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

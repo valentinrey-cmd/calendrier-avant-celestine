@@ -1027,9 +1027,6 @@ function evBoutonJeu() {
 
 /* ----- menu triche : petit calendrier des événements, et bouton pour en forcer un sur cet appareil ----- */
 const EVCAL = [
-  [8, 'soldes', '🏷️', 'Soldes de Noël (8 au 10)'],
-  [9, 'soldes', '🏷️'],
-  [10, 'soldes', '🏷️'],
   [11, 'neige', '❄️', 'Tempête de neige'],
   [13, 'casino', '🍸', 'Happy Hour au casino'],
   [15, 'de', '🎲', 'Dé du destin'],
@@ -1114,7 +1111,6 @@ function evForce(id) {
     if (id == 'de') ((S.evDe = null), (S.evDeGr = ''));
     if (id == 'bebe' && S.story) S.story.bebe = 0;
     if (id == 'reveillon') (S.story && (S.story.reveillon = 0), (S.noelPap = []), (S.noelMin = 0));
-    if (id == 'soldes') S.solVu = [];
     if (id == 'recap') S.recapAnn = 0;
   }
   save();

@@ -8,25 +8,24 @@
   --ok: #2f8f5b;
   --ko: #b3263e;
 }
-:root[data-bg="rose"] {
+:root[data-bg='rose'] {
   --g: #7c1d4f;
   --g2: #ff8cc0;
   --r: #c41f63;
 }
-:root[data-txt="or"] {
+:root[data-txt='or'] {
   --c: #ffd977;
   --o: #ffe9a8;
 }
-:root[data-txt="or"] body {
+:root[data-txt='or'] body {
   text-shadow: 0 1px 1px #0005;
 }
 /* ===== 🌸 Boudoir rose (déco « Fond rose » de l'atelier) : dégradé rose, lumières floues roses et dorées, verre nacré, coffrets à ruban doré ===== */
-:root[data-bg="rose"] body::after {
+:root[data-bg='rose'] body::after {
   background:
-    radial-gradient(circle at 50% -10%, #ffd3e6 0, transparent 45%),
-    radial-gradient(circle at 50% 0, var(--g2), #e0558f 40%, var(--g) 85%);
+    radial-gradient(circle at 50% -10%, #ffd3e6 0, transparent 45%), radial-gradient(circle at 50% 0, var(--g2), #e0558f 40%, var(--g) 85%);
 }
-:root[data-bg="rose"] body::before {
+:root[data-bg='rose'] body::before {
   content: '';
   position: fixed;
   inset: -20%;
@@ -39,8 +38,7 @@
     radial-gradient(circle at 22% 56%, #ffe9a84d 0 1.8%, transparent 2.8%),
     radial-gradient(circle at 88% 64%, #ff8cc04d 0 3.4%, transparent 5%),
     radial-gradient(circle at 40% 82%, #ffd97a44 0 2.4%, transparent 3.6%),
-    radial-gradient(circle at 8% 88%, #ffffff40 0 1.4%, transparent 2.4%),
-    radial-gradient(circle at 58% 8%, #ffb3d644 0 2%, transparent 3%);
+    radial-gradient(circle at 8% 88%, #ffffff40 0 1.4%, transparent 2.4%), radial-gradient(circle at 58% 8%, #ffb3d644 0 2%, transparent 3%);
   filter: blur(6px);
   will-change: transform;
   animation: boudoir 26s ease-in-out infinite alternate;
@@ -50,30 +48,29 @@
     transform: translate(4%, -5%) scale(1.06);
   }
 }
-:root[data-bg="rose"] .panel {
+:root[data-bg='rose'] .panel {
   background: linear-gradient(150deg, #ffffff2e, #ffb3d61f 55%, #7c1d4f33);
   border: 1px solid #ffe3ef55;
   box-shadow:
     inset 0 1px 0 #ffffff55,
     0 6px 18px #5a0f3333;
 }
-:root[data-bg="rose"] #top,
-:root[data-bg="rose"] #tabs {
+:root[data-bg='rose'] #top,
+:root[data-bg='rose'] #tabs {
   background: #7c1d4f99;
 }
 /* les cases à ouvrir deviennent de petits coffrets roses avec un ruban doré et un nœud 🎀 */
-:root[data-bg="rose"] .day.ok {
+:root[data-bg='rose'] .day.ok {
   background:
     linear-gradient(90deg, transparent 43%, #f6d77a 43% 57%, transparent 57%),
-    linear-gradient(0deg, transparent 43%, #f6d77a 43% 57%, transparent 57%),
-    linear-gradient(145deg, #ff9cc8, #e0457f 60%, #b8235a);
+    linear-gradient(0deg, transparent 43%, #f6d77a 43% 57%, transparent 57%), linear-gradient(145deg, #ff9cc8, #e0457f 60%, #b8235a);
   border-color: #ffe9a8;
   text-shadow:
     0 0 4px #7c1d4f,
     0 2px 3px #7c1d4f;
   overflow: visible;
 }
-:root[data-bg="rose"] .day.ok::after {
+:root[data-bg='rose'] .day.ok::after {
   content: '🎀';
   position: absolute;
   top: -11px;
@@ -88,25 +85,25 @@
     transform: translateX(-50%) rotate(-8deg) scale(1.12);
   }
 }
-:root[data-bg="rose"] .day.ok:active::after {
+:root[data-bg='rose'] .day.ok:active::after {
   transform: translateX(-50%) translateY(-6px) rotate(25deg) scale(1.3);
   opacity: 0;
   transition: 0.25s;
 }
 /* ===== ✨ Or véritable (déco « Écriture dorée ») : titres dorés qui brillent, reflet qui passe, liserés dorés ===== */
-:root[data-txt="or"] h1,
-:root[data-txt="or"] h2 {
+:root[data-txt='or'] h1,
+:root[data-txt='or'] h2 {
   color: #ffe08a;
   text-shadow:
     0 1px 0 #a8730f,
     0 2px 2px #0006,
     0 0 12px #ffd97a88;
 }
-:root[data-txt="or"] h1 {
+:root[data-txt='or'] h1 {
   position: relative;
   overflow: hidden;
 }
-:root[data-txt="or"] h1::after {
+:root[data-txt='or'] h1::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -122,24 +119,24 @@
     transform: translateX(120%);
   }
 }
-:root[data-txt="or"] button:not(.day):not(#logo) {
+:root[data-txt='or'] button:not(.day):not(#logo) {
   border-color: #f6d77a;
   box-shadow:
     0 3px 10px #0006,
     inset 0 0 0 1px #fff2,
     0 0 10px #ffd97a44;
 }
-:root[data-txt="or"] .panel {
+:root[data-txt='or'] .panel {
   border: 1px solid #f6d77a77;
   box-shadow:
     inset 0 0 0 1px #ffffff14,
     0 0 16px #ffd97a26;
 }
-:root[data-txt="or"] .day:not(.lock) {
+:root[data-txt='or'] .day:not(.lock) {
   color: #ffe9a8;
   border-color: #ffe08a;
 }
-:root[data-txt="or"] .bar i {
+:root[data-txt='or'] .bar i {
   background: linear-gradient(90deg, #c8901c, #ffe08a 50%, #fff3c4);
 }
 /* ===== 💗✨ Rose & Or : les trois décos réunies ===== */
@@ -524,7 +521,7 @@ main {
   border-color: #fff;
 }
 textarea,
-input[type="text"] {
+input[type='text'] {
   width: 100%;
   font: inherit;
   border-radius: 12px;
@@ -600,142 +597,7 @@ textarea {
 .item .tx small {
   opacity: 0.8;
 }
-/* soldes de Noël de la boutique (SOLDES dans js/boutique.js) */
-.solban {
-  position: relative;
-  margin: 12px 0 6px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #e8213f, #a3001b 70%, #7a0014);
-  color: #fff;
-  text-align: center;
-  box-shadow:
-    inset 0 0 0 2px #ffd76a,
-    inset 0 0 0 5px #a3001b,
-    inset 0 0 0 6px #ffd76a88,
-    0 8px 22px #a3001b66;
-}
-.solsuc {
-  height: 9px;
-  background: repeating-linear-gradient(-45deg, #fff 0 8px, #e8213f 8px 16px);
-  opacity: 0.95;
-}
-.solhd {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px 10px 6px;
-}
-.soldeco {
-  font-size: 2.2rem;
-}
-.soltt small {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #ffe9a8;
-}
-.soltt b {
-  display: block;
-  font: 900 1.75rem/1.05 Georgia, 'Times New Roman', serif;
-  letter-spacing: 1px;
-  background: linear-gradient(180deg, #fff6cf, #ffd23f 55%, #e0a100);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 0 #6b0010);
-}
-.soltt em {
-  display: block;
-  margin-top: 3px;
-  font-style: normal;
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-.solet {
-  position: absolute;
-  font-style: normal;
-  color: #ffe58a;
-  font-size: 0.9rem;
-  opacity: 0;
-  animation: solet 2.6s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes solet {
-  50% {
-    opacity: 1;
-  }
-}
-.solfin {
-  padding: 4px 8px 10px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #ffe9a8;
-}
-.solcpt {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 5px;
-}
-.solbx {
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
-  padding: 4px 8px;
-  border-radius: 9px;
-  background: #fff;
-  color: #a3001b;
-  box-shadow: 0 2px 0 #6b0010;
-}
-.solbx b {
-  font: 900 1.15rem system-ui;
-  font-variant-numeric: tabular-nums;
-}
-.solbx i {
-  font-style: normal;
-  font-size: 0.7rem;
-  font-weight: 800;
-}
-.solmq {
-  display: flex;
-  width: max-content;
-  padding: 6px 0;
-  background: #0003;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-  animation: solmq 16s linear infinite;
-}
-.solmq span {
-  padding-right: 6px;
-}
-@keyframes solmq {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.solpop {
-  margin: 0 0 12px;
-}
-.solpop .soltt b {
-  font-size: 1.4rem;
-}
-.solpop .soldeco {
-  font-size: 1.8rem;
-}
-.soltag.solhaut {
-  background: #ffd23f;
-  color: #7a0014;
-}
-.item.solon {
-  box-shadow: inset 0 0 0 2px #ff4d6a88;
-}
+/* étiquettes de prix (les prix de Gérald, événement « Valentin en vacances ») */
 .soltag {
   display: inline-block;
   margin-right: 6px;
@@ -757,12 +619,6 @@ textarea {
   color: #ffe066;
   font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
   transform: rotate(-8deg);
-}
-.solvu {
-  font-weight: 900;
-}
-.item.solko {
-  opacity: 0.55;
 }
 .bon {
   background: linear-gradient(135deg, var(--c), #f3e3c0);
@@ -1026,7 +882,7 @@ textarea {
   pointer-events: none;
 }
 .crop::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
