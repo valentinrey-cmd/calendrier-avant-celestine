@@ -232,15 +232,41 @@ nuaDer = nuaJ();
 const nuaP = n => SYNCU + '-partie/' + LIEN + '/s' + n,
   nuaScore = o => (o ? Object.values(o.days || {}).filter(x => x && x.done).length * 1000 + (o.earned || 0) + (o.opened || []).length : 0),
   nuaBK = (l, n) => 'avent_nuab_' + l + '_' + n;
+// la base est aussi gardée en mémoire : si l'appareil n'arrive plus à écrire dans son stockage (plein), la comparaison
+// reste juste pendant la session (sinon l'appareil reprenait sa propre partie en boucle)
+const NUAB = {};
 function nuaBase() {
+  const k = nuaBK(LIEN, SVSL);
+  if (k in NUAB) return NUAB[k];
   try {
-    return +localStorage.getItem(nuaBK(LIEN, SVSL)) || 0;
+    return +localStorage.getItem(k) || 0;
   } catch (_) {
     return 0;
   }
 }
+// ce qui prend de la place dans le stockage de l'appareil (pour le suivi) : total et les 3 plus grosses clés, en Ko
+function nuaPlace() {
+  try {
+    const t = Object.keys(localStorage)
+      .map(k => [k, (k.length + (localStorage.getItem(k) || '').length) * 2])
+      .sort((a, b) => b[1] - a[1]);
+    const ko = n => Math.round(n / 1024);
+    return (
+      ko(t.reduce((a, x) => a + x[1], 0)) +
+      ' Ko (' +
+      t
+        .slice(0, 3)
+        .map(x => x[0] + ' ' + ko(x[1]))
+        .join(', ') +
+      ')'
+    );
+  } catch (_) {
+    return '?';
+  }
+}
 function nuaBaseMet(at, l, n) {
   const k = nuaBK(l || LIEN, n || SVSL);
+  NUAB[k] = at || 0;
   try {
     localStorage.setItem(k, String(at || 0));
   } catch (_) {}
@@ -248,7 +274,7 @@ function nuaBaseMet(at, l, n) {
   try {
     if (localStorage.getItem(k) !== String(at || 0) && !nuaBaseMet.dit) {
       nuaBaseMet.dit = 1;
-      slog('⚠️', 'Partie en ligne : impossible d’écrire sur l’appareil (stockage plein ?) · ' + appareil());
+      slog('⚠️', 'Partie en ligne : impossible d’écrire sur l’appareil (stockage plein ?) · ' + nuaPlace() + ' · ' + appareil());
     }
   } catch (_) {}
 }
@@ -371,10 +397,12 @@ async function nuaVerifie() {
     // dans ce cas, c'est la partie de cet appareil qui fait foi : elle repart en ligne
     if (Date.now() - nuaRepDer() < 180000) {
       NUA = 1;
-      slog(
-        '⚠️',
-        `Partie en ligne : reprise bloquée (déjà une il y a moins de 3 min) · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`
-      );
+      if (!nuaRepDer.dit)
+        slog(
+          '⚠️',
+          `Partie en ligne : reprise bloquée (déjà une il y a moins de 3 min) · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`
+        );
+      nuaRepDer.dit = 1;
       if (la <= m.at) S._at = m.at + 1;
       nuaBaseMet(m.at);
       return nuaPousse(1);
@@ -403,7 +431,10 @@ async function nuaVerifie() {
       NUA = 1;
       slog(
         '⚠️',
-        'Partie en ligne : reprise impossible, la partie n’a pas pu être écrite sur l’appareil (stockage plein ?) · ' + appareil()
+        'Partie en ligne : reprise impossible, la partie n’a pas pu être écrite sur l’appareil (stockage plein ?) · ' +
+          nuaPlace() +
+          ' · ' +
+          appareil()
       );
       return;
     }

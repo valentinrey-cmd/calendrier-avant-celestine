@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-18 · Correctif : la vraie cause de la boucle (version 1797576205)
+- Cause trouvée (reproduite en local) : sur l'iPhone, l'appli n'arrive plus à écrire certaines petites infos dans le stockage de l'appareil (probablement plein). Elle oubliait donc qu'elle venait elle-même d'envoyer sa partie en ligne, croyait qu'un autre appareil avait joué, la « reprenait » et se rechargeait, à chaque lancement.
+- Maintenant, cette info est aussi gardée en mémoire pendant la session : plus aucune reprise de sa propre partie, plus de rechargement (testé avec un stockage plein simulé). Le garde-fou de 3 minutes reste, et le suivi reçoit une seule alerte avec la place prise par chaque donnée sur l'appareil.
+- Fichiers : `2026/js/etat.js`.
+
 ## 2026-12-18 · Correctif urgent : l'appli se rechargeait en boucle (version 1797575726)
 - Sur l'iPhone de Célestine, la partie en ligne était « reprise » à chaque lancement, l'appli se rechargeait et revenait à l'écran titre (on aurait dit qu'elle se refermait). Le suivi montrait « Partie reprise depuis un autre appareil · iPhone » en boucle juste après l'annonce du colis.
 - Garde-fou : jamais deux reprises de la partie en ligne en moins de 3 minutes (sinon c'est la partie de l'appareil qui fait foi et elle repart en ligne). La partie reprise est relue avant de recharger : si elle n'a pas pu être écrite sur l'appareil, pas de rechargement. Messages de diagnostic envoyés au suivi (heures des versions, stockage plein).
