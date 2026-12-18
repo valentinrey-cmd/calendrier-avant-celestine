@@ -1792,20 +1792,37 @@ html.recap-on #pop .modal {
   background: url(../media/recap/mosaique.jpg) 0 0 / 700% 600% no-repeat;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   opacity: 0;
-  transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(2.4);
 }
+/* chaque photo se retourne comme une carte, en montant un peu, avec un éclat de lumière qui s'éteint */
 .ra-p16.mosa .rk-mo i {
-  animation: rkMoVol 1.3s cubic-bezier(0.2, 0.9, 0.25, 1.08) var(--d) backwards;
+  animation: rkMoCarte 0.9s cubic-bezier(0.25, 0.8, 0.3, 1.15) var(--d) backwards;
   opacity: 1;
   transform: none;
 }
-@keyframes rkMoVol {
+.ra-p16.mosa .rk-mo i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff4e6;
+  opacity: 0;
+  animation: rkMoLueur 0.9s ease-out var(--d) backwards;
+}
+@keyframes rkMoCarte {
   from {
     opacity: 0;
-    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(2.4);
+    transform: perspective(300px) translateY(14px) rotateY(var(--r)) rotateX(80deg) scale(0.6);
   }
-  30% {
+  40% {
     opacity: 1;
+  }
+}
+@keyframes rkMoLueur {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
   }
 }
 .ra-p16.bat .rk-mo {
@@ -2143,6 +2160,61 @@ html.recap-on #pop .modal {
 .rk-coeur {
   font-size: calc(var(--u) * 12);
   margin: 0;
+}
+/* « le dessin devient réel » : le croquis se dessine de gauche à droite, la couleur arrive, puis la vraie photo s'ouvre en cercle */
+.rk-dess {
+  position: relative;
+  width: min(68vw, 42vh, 340px);
+  aspect-ratio: 1;
+  padding: calc(var(--u) * 2.2);
+  background: #fffaf2;
+  border-radius: 4px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+}
+.rk-dess img {
+  position: absolute;
+  inset: calc(var(--u) * 2.2);
+  width: calc(100% - var(--u) * 4.4);
+  height: calc(100% - var(--u) * 4.4);
+  object-fit: cover;
+}
+.rk-dess-t {
+  clip-path: inset(0 100% 0 0);
+}
+.rk-dess-c,
+.rk-dess-p {
+  opacity: 0;
+}
+.ra-p.on .rk-dess-t {
+  animation: rkDessTrait 2.3s cubic-bezier(0.45, 0, 0.4, 1) 1s forwards;
+}
+.ra-p.on .rk-dess-c {
+  animation: rkDessFondu 1s ease 3.4s forwards;
+}
+.ra-p.on .rk-dess-p {
+  clip-path: circle(0% at 50% 42%);
+  animation: rkDessReel 1.4s cubic-bezier(0.5, 0, 0.3, 1) 4.5s forwards;
+}
+@keyframes rkDessTrait {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes rkDessFondu {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rkDessReel {
+  from {
+    opacity: 1;
+    clip-path: circle(0% at 50% 42%);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(75% at 50% 42%);
+  }
 }
 
 /* page 11 : l'aura de l'année (deux couleurs en halos flous qui tournent : on n'anime que transform) */

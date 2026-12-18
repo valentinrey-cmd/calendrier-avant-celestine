@@ -27,9 +27,17 @@ dans `RECAPPH` (`2026/js/recap.js`).
 
 ## La mosaïque en cœur (`2026/media/recap/mosaique.jpg`)
 
-À la fin du dernier chiffre, les chiffres s'effacent et nos photos volent une à une se ranger en cœur, puis « Je t'aime, mon cœur ».
+À la fin du dernier chiffre, les chiffres s'effacent et nos photos se retournent une à une comme des cartes, en remplissant un cœur depuis sa pointe (sans bruitage), puis « Je t'aime, mon cœur ».
 Les 42 photos envoyées par Valentin (doublons retirés) sont dans `outils/recap/mosaique/photo-XX.jpg` (réduites à 640 px).
 `python3 outils/recap/mosaique.py [haarcascade_frontalface_default.xml]` les recadre en carré autour des visages (détecteur de
 visages d'OpenCV, fichier du dépôt opencv/opencv `data/haarcascades/`), en 128 × 128 px, et les range 7 par ligne dans une seule
 image (`mosaique.jpg`, ~160 Ko). Dans le récap, `recapMosa()` les place dans une grille de 9 × 8 cases en forme de cœur
 (51 cases : quelques photos reviennent, au hasard). Si on ajoute ou retire des photos : relancer le script et changer `RECAPMN`.
+
+## « Le dessin devient réel » (interlude, `2026/media/recap/dessin-*.jpg`)
+
+Pendant « Et pour finir… », notre selfie de Tenerife (face à la mer, `outils/recap/dessin/photo.jpg`, choisi parmi les photos
+envoyées par Valentin) se dessine au trait sur du papier crème, se colorie en aplats, puis devient la vraie photo.
+`python3 outils/recap/dessin.py` fabrique les trois images (720 × 720, même cadrage) : `dessin-trait.jpg` (traits trouvés par une
+différence de flous sur la photo lissée, petits points retirés), `dessin-couleur.jpg` (couleurs lissées puis réduites à 16 teintes)
+et `dessin-photo.jpg`. Les étapes sont des animations CSS (`.rk-dess-t`, `.rk-dess-c`, `.rk-dess-p` dans `14-recap.css`).

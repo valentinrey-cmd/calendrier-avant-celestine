@@ -46,6 +46,12 @@ const RECAP = {
   calme: 'media/recap/musique-calme.mp3', // « Those Eyes » (New West), les 2:00 du début (intro, couplet, refrain, passage calme, grand refrain)
   bracelet: 'media/recap/bracelet.webp',
   mot: 'media/recap/mot.jpg', // la photo de Tenerife sous les étoiles, sans le filigrane (derrière le dernier chiffre)
+  dessin: {
+    // « le dessin devient réel » (interlude) : notre photo de Tenerife en croquis, en couleurs, puis en vrai (outils/recap/dessin.py)
+    trait: 'media/recap/dessin-trait.jpg',
+    couleur: 'media/recap/dessin-couleur.jpg',
+    photo: 'media/recap/dessin-photo.jpg'
+  },
   mosaique: 'media/recap/mosaique.jpg', // nos 42 photos en petites cases (la mosaïque en cœur du dernier chiffre, outils/recap/mosaique.py)
   // nos « premières fois » qui ne sont pas dans l'album (photos de Valentin recadrées en carré)
   premieres: {

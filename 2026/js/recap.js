@@ -772,15 +772,18 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 14 · l'interlude : sa chanson s'éteint, « Those Eyes » arrive tout doucement, et on annonce la fin
+  // 14 · l'interlude : sa chanson s'éteint, « Those Eyes » arrive tout doucement, et on annonce la fin ;
+  //      « le dessin devient réel » : notre croquis se dessine, se colorie, puis devient la vraie photo (RECAP.dessin,
+  //      faits par outils/recap/dessin.py), juste avant les photos de nos premières fois
   {
     h: D => `<div class="ra-c rk-inter">
-      ${ra('ra-fondu', 0.7, '<p class="rk-it rk-it-xl">Et pour finir…</p>')}
-      ${ra('ra-fondu', 3.2, '<p class="rk-k">voici</p>')}
-      ${ra('ra-blur', 3.9, '<p class="rk-h2 rk-or">toutes nos premières fois</p>')}
-      ${ra('ra-pop', 5.6, '<p class="rk-coeur">❤️</p>')}
+      ${ra('ra-fondu', 0.4, '<p class="rk-it rk-it-xl">Et pour finir…</p>')}
+      <div class="rk-dess ra-a ra-fondu" style="--d:.8s">
+        <img class="rk-dess-t" src="${RECAP.dessin.trait}" alt=""><img class="rk-dess-c" src="${RECAP.dessin.couleur}" alt=""><img class="rk-dess-p" src="${RECAP.dessin.photo}" alt="">
+      </div>
+      ${ra('ra-blur', 5.2, '<p class="rk-h2 rk-or">voici toutes nos premières fois ❤️</p>')}
     </div>`,
-    go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.6, 50, 'coeur'), 5800))
+    go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.45, 40, 'coeur'), 4900))
   },
   // 15 · nos premières fois, dans l'ordre de notre histoire : une photo tous les RECAPPHB temps de « Those Eyes », tout en douceur
   {
@@ -813,14 +816,10 @@ const RECAPPAGES = [
     ${ra('ra-sign rk-taimep', rb(RECAPMT + 2), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}`;
     },
     // les secondes tournent pour de vrai ; les chiffres s'effacent, les photos arrivent, le cœur bat, des cœurs pour le « je t'aime »
-    go: (el, f, D, P, E) => {
+    go: (el, f, D, P) => {
       P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250));
       P.push(setTimeout(() => el.classList.add('mosa'), rb(RECAPM0) * 1000));
-      [...el.querySelectorAll('.rk-mo i')].forEach(
-        (t, k) =>
-          k % 4 == 0 && P.push(setTimeout(() => E.sfx('photo'), (rb(RECAPM0) + parseFloat(t.style.getPropertyValue('--d'))) * 1000 + 650))
-      );
-      P.push(setTimeout(() => (el.classList.add('bat'), E.sfx('paillettes'), f.eclat(0.5, 0.42, 70)), rb(RECAPMT) * 1000));
+      P.push(setTimeout(() => (el.classList.add('bat'), f.eclat(0.5, 0.42, 70)), rb(RECAPMT) * 1000));
       P.push(setTimeout(() => f.eclat(0.5, 0.84, 90, 'coeur'), rb(RECAPMT + 2) * 1000 + 500));
     }
   },
@@ -869,8 +868,8 @@ function recapQuizChoix(D) {
 }
 // la mosaïque en cœur du dernier chiffre : nos 42 photos (media/recap/mosaique.jpg, 7 par ligne, faite par
 // outils/recap/mosaique.py) rangées dans une grille de 9 × 8 cases en forme de cœur (51 cases : quelques photos reviennent) ;
-// elles arrivent une à une, dans le désordre, entre les temps RECAPM0 et RECAPMT de la page (--d compte depuis la classe mosa,
-// posée au temps RECAPM0), le cœur bat au temps RECAPMT
+// elles se retournent une à une comme des cartes, en remplissant le cœur depuis sa pointe, entre les temps RECAPM0 et RECAPMT
+// de la page (--d compte depuis la classe mosa, posée au temps RECAPM0), sans bruitage ; le cœur bat au temps RECAPMT
 const RECAPMN = 42,
   RECAPM0 = 20,
   RECAPMT = 28;
@@ -884,13 +883,15 @@ function recapMosa() {
         y = 1.25 - ((r + 0.5) * 2.3) / L;
       if ((x * x + y * y - 1) ** 3 - x * x * y ** 3 <= 0) cases.push([c, r]);
     }
-  const ordre = cases.map((_, k) => k).sort(() => Math.random() - 0.5),
+  // le cœur se remplit depuis sa pointe : rangée par rangée vers le haut, du milieu vers les bords
+  const rang = cases.map((_, k) => k).sort((a, b) => cases[b][1] - cases[a][1] || Math.abs(cases[a][0] - 4) - Math.abs(cases[b][0] - 4)),
+    ordre = [],
     ph = [...Array(RECAPMN).keys()].sort(() => Math.random() - 0.5);
+  rang.forEach((k, i) => (ordre[k] = i));
   return `<div class="rk-mo">${cases
     .map(([c, r], k) => {
-      const n = ph[k % RECAPMN],
-        a = Math.random() * Math.PI * 2;
-      return `<i style="left:${((c * 100) / C).toFixed(2)}%;top:${((r * 100) / L).toFixed(2)}%;background-position:${((n % 7) * 100) / 6}% ${(Math.floor(n / 7) * 100) / (Math.ceil(RECAPMN / 7) - 1)}%;--d:${(rb(RECAPM0 + 0.5) - rb(RECAPM0) + (ordre[k] / cases.length) * (rb(RECAPMT) - rb(RECAPM0 + 0.5) - 0.7)).toFixed(2)}s;--x:${(Math.cos(a) * 140).toFixed(0)}vw;--y:${(Math.sin(a) * 120).toFixed(0)}vh;--r:${(Math.random() * 80 - 40).toFixed(0)}deg"></i>`;
+      const n = ph[k % RECAPMN];
+      return `<i style="left:${((c * 100) / C).toFixed(2)}%;top:${((r * 100) / L).toFixed(2)}%;background-position:${((n % 7) * 100) / 6}% ${(Math.floor(n / 7) * 100) / (Math.ceil(RECAPMN / 7) - 1)}%;--d:${(rb(RECAPM0 + 0.5) - rb(RECAPM0) + (ordre[k] / cases.length) * (rb(RECAPMT) - rb(RECAPM0 + 0.5) - 0.7)).toFixed(2)}s;--r:${(c - 4) * 6}deg"></i>`;
     })
     .join('')}</div>`;
 }

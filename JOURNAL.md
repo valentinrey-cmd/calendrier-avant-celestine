@@ -4,6 +4,11 @@
 
 ---
 
+## 18/12/2026 · Récap : le cœur en photos arrive autrement, sans bruit + « le dessin devient réel » (v1797600052)
+- Le cœur en photos : les photos ne volent plus de partout ; elles se retournent une à une comme des cartes (avec un petit éclat de lumière) et remplissent le cœur depuis sa pointe jusqu'en haut. Le bruitage à chaque photo est supprimé (il était trop fort).
+- Nouveau « le dessin devient réel » pendant « Et pour finir… » : notre selfie de Tenerife face à la mer se dessine au trait, se colorie, puis devient la vraie photo ; puis « voici toutes nos premières fois ❤️ ».
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/media/recap/dessin-trait.jpg`, `dessin-couleur.jpg`, `dessin-photo.jpg` (nouveaux), `outils/recap/dessin.py` + `outils/recap/dessin/photo.jpg` (nouveaux), `outils/recap/LISEZMOI.md`, `CLAUDE.md`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.
+
 ## 18/12/2026 · Récap : nos photos forment un cœur avant « Je t'aime » (v1797599098)
 - À la fin du dernier chiffre (le temps passé ensemble), les chiffres s'effacent, la photo de Tenerife s'assombrit, et les 42 photos envoyées par Valentin arrivent une à une de partout pour former un grand cœur ; le cœur bat, puis « Je t'aime, mon cœur ❤️ » apparaît en dessous avec des cœurs.
 - Les photos sont recadrées autour des visages et réunies dans une seule petite image (~160 Ko) ; doublons retirés (miroir de la salle de bain envoyé deux fois, capture de l'écran verrouillé, fond d'écran en cœur).
