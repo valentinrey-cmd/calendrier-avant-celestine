@@ -4,6 +4,10 @@
 
 ---
 
+## 18/12/2026 · Récap : plus de petits bruits aigus quand ça scintille (v1797600634)
+- Le bruitage des éclats (cœurs et paillettes, dont celui du cœur en photos) faisait plein de petits « ding » très aigus : il est remplacé par un souffle doux et un accord grave qui monte puis s'éteint.
+- Fichiers : `2026/js/recap.js`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.
+
 ## 18/12/2026 · Récap : le cœur en photos arrive autrement, sans bruit + « le dessin devient réel » (v1797600052)
 - Le cœur en photos : les photos ne volent plus de partout ; elles se retournent une à une comme des cartes (avec un petit éclat de lumière) et remplissent le cœur depuis sa pointe jusqu'en haut. Le bruitage à chaque photo est supprimé (il était trop fort).
 - Nouveau « le dessin devient réel » pendant « Et pour finir… » : notre selfie de Tenerife face à la mer se dessine au trait, se colorie, puis devient la vraie photo ; puis « voici toutes nos premières fois ❤️ ».

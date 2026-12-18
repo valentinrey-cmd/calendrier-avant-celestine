@@ -1504,7 +1504,7 @@ async function recapFav(D) {
 /* ---------- les bruitages du récap : fabriqués par le moteur son de la page (aucun fichier), calés sur les animations ----------
    recapSfx(ac) rend jouer(nom, force) ; les noms : boum (un bloc qui s'écrase), tampon, pop (une bulle, une pastille), swish
    (un élément qui glisse), whoosh (le volet d'une page), tic (une case), roule (un compteur qui défile), imprime (le ticket
-   de caisse), tambour (le roulement du suspense), crash (la cymbale de la révélation), paillettes (les éclats), photo (une
+   de caisse), tambour (le roulement du suspense), crash (la cymbale de la révélation), paillettes (les éclats : un souffle doux et un accord grave, rien d'aigu), photo (une
    photo qui se pose), vinyle (le diamant qui se pose sur le disque). Discrets : ils restent sous la musique. */
 function recapSfx(ac) {
   if (!ac) return () => {};
@@ -1566,9 +1566,10 @@ function recapSfx(ac) {
       for (let i = 0; i < n; i++) souffle(t + i / 16, 'bandpass', 2200, 1500, 0.07, (0.08 + 0.42 * (i / n)) * k, 0.003, 0.8);
     },
     crash: (t, k) => souffle(t, 'highpass', 6000, 3500, 1.6, 0.5 * k, 0.005, 0.6),
+    // les éclats (cœurs, paillettes) : plus de petits « ding » aigus, juste un souffle doux et un accord grave qui monte et s'éteint
     paillettes: (t, k) => {
-      for (let i = 0; i < 7; i++)
-        note(t + i * 0.045 + Math.random() * 0.03, 'sine', 2400 + Math.random() * 2600, 3000 + Math.random() * 2000, 0.35, 0.1 * k);
+      souffle(t, 'lowpass', 700, 180, 0.7, 0.16 * k, 0.12, 0.7);
+      [196, 247, 294].forEach((f, i) => note(t + i * 0.04, 'sine', f, f, 1, 0.07 * k, 0.15));
     },
     photo: (t, k) => (souffle(t, 'lowpass', 2500, 600, 0.5, 0.25 * k, 0.12), note(t + 0.05, 'sine', 880, 860, 0.6, 0.07 * k, 0.05)),
     // le scratch du DJ (Levitating → sa chanson) : aller-retour rapide d'un son filtré
