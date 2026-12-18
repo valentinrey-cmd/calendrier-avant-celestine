@@ -116,6 +116,7 @@ function admin() {
  <p><button class="alt" onclick="guirTriche()">✨ Guirlandes : les 11 premières décorations faites (il reste « Notre sapin » pour gagner la déco)</button></p>
  <p><button class="${S.vitTout ? '' : 'alt'}" onclick="vitToggle()">🧊 Toute la vitrine 3D (triche) : <b>${S.vitTout ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="alt" onclick="closePop();recapOuvre()">📼 Voir le récap « Notre année » (avec la partie actuelle)</button></p>
+ <p><button class="alt" onclick="closePop();recapDemo()">🎬 Voir le récap avec une partie complète simulée (chanson préférée au hasard, rien n'est enregistré)</button></p>
  <p><span class="vbpk">👹 Tester un boss :</span>${BOSSD.map(d => {
    const B = bossCfg(d);
    return `<button class="alt sm" onclick="bossTest(${d})">${B.ic} Jour ${d}</button>`;

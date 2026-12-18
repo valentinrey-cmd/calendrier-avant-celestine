@@ -79,8 +79,10 @@ const RECAPPH = [
 const RECAPFAV = 110.06, // sa chanson préférée commence ici (une mesure de Levitating, au début du refrain prolongé)
   RECAPFAVD = 14, // et dure 14 s
   RECAPINTER = RECAPFAV + RECAPFAVD, // l'interlude « Et pour finir… » : sa chanson s'éteint doucement
-  RECAPCALME = { de: RECAPFAV + RECAPFAVD + 0.6, off: 0, ph: 14 }, // « Those Eyes » démarre depuis le début, tout doux ; les photos au temps n° ph (8,03 s : la voix entre)
-  RECAPPHB = 10; // une photo tous les 10 temps (≈ 5,1 s) : la dernière finit pile au passage calme (83,1 s)
+  // « Those Eyes » démarre depuis le début, tout doux ; les photos au temps n° ph (8,03 s : la voix entre), la carte finale
+  // au temps n° fin (98 s : le grand refrain)
+  RECAPCALME = { de: RECAPFAV + RECAPFAVD + 0.6, off: 0, ph: 14, fin: 194 },
+  RECAPPHB = 9; // une photo tous les 9 temps (≈ 4,6 s) : la dernière finit quand le passage calme commence (75 s)
 const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de la chanson calme → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
 let RECAPB = [];
@@ -97,7 +99,7 @@ recapTemps();
 // 35,48 (révélation du temps de jeu) ; étoiles 42,49 ; ticket 49,48 ; cassure 56,47 → reprise 61,11 (révélation du jeu préféré) ;
 // exploits 68,10 ; suspects 79,76 → 2e refrain 86,75 (le vrai coupable) ; trouvailles 91,42 ; profil 100,73 (titre sur 105,37) ;
 // sa chanson préférée à 110,06 ; « Those Eyes » : les photos (couplet et 1er refrain), le dernier chiffre (et « Je t'aime,
-// mon cœur ») sur le passage calme (30 temps), puis la carte finale quand le grand refrain explose (98 s), jusqu'à 1:56
+// mon cœur ») sur le passage calme (45 temps), puis la carte finale quand le grand refrain explose (98 s), jusqu'à 1:56
 const RECAPT = [
   0,
   14.51,
@@ -114,7 +116,7 @@ const RECAPT = [
   RECAPINTER,
   recapY(RECAPBY[RECAPCALME.ph]),
   recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB]),
-  recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB + 30])
+  recapY(RECAPBY[RECAPCALME.fin])
 ];
 const RECAPFIN = recapY(116.5); // fin : la chanson s'éteint pendant le grand refrain
 const RECAPAV = 0.42; // le volet d'une page part un peu avant sa mesure : la page arrive pile dessus
@@ -716,27 +718,27 @@ const RECAPPAGES = [
     </div>`
   },
   // 14 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
-  //      sur la photo de Tenerife sous les étoiles, pendant le passage calme de « Those Eyes » (30 temps)
+  //      sur la photo de Tenerife sous les étoiles, pendant le passage calme de « Those Eyes » (45 temps, jusqu'au grand refrain)
   {
     h: D => {
       const e = recapEnsemble();
       return `<div class="rk-mot" style="background-image:url(${RECAP.mot})"></div><div class="ra-c rk-chiffre">
       ${ra('ra-up', 0.1, '<p class="rk-it rk-it-xl">Et un dernier chiffre…</p>')}
-      ${ra('ra-pop', rh(2), `<p class="rk-geant rk-or">${rkRoll(e.j, rb(2))}</p><p class="rk-main">jours ensemble</p>`)}
+      ${ra('ra-pop', rh(3), `<p class="rk-geant rk-or">${rkRoll(e.j, rb(3))}</p><p class="rk-main">jours ensemble</p>`)}
       <div class="rk-ens">
-        ${ra('ra-left', rh(5), `<p><b>${rkRoll(e.h, rb(5))}</b> heures</p>`)}
-        ${ra('ra-right', rh(6), `<p><b>${rkRoll(e.m, rb(6))}</b> minutes</p>`)}
-        ${ra('ra-left', rh(7), `<p><b class="rk-sec">${recapNb(e.s)}</b> secondes ⏳</p>`)}
+        ${ra('ra-left', rh(7), `<p><b>${rkRoll(e.h, rb(7))}</b> heures</p>`)}
+        ${ra('ra-right', rh(8), `<p><b>${rkRoll(e.m, rb(8))}</b> minutes</p>`)}
+        ${ra('ra-left', rh(9), `<p><b class="rk-sec">${recapNb(e.s)}</b> secondes ⏳</p>`)}
       </div>
-      ${ra('ra-up', rb(9), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
-      ${ra('ra-slam', rh(12), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
-      ${ra('ra-sign', rb(18), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}
+      ${ra('ra-up', rb(12), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
+      ${ra('ra-slam', rh(18), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
+      ${ra('ra-sign', rb(26), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}
     </div>`;
     },
     // les secondes tournent pour de vrai ; des cœurs pour le « je t'aime »
     go: (el, f, D, P) => (
       P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250)),
-      P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(18) * 1000 + 500))
+      P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(26) * 1000 + 500))
     )
   },
   // 15 · la carte finale
@@ -1661,7 +1663,7 @@ function recapBande(E, ac) {
 
 /* ---------- le lecteur ---------- */
 let RECAPON = null;
-function recapOuvre() {
+function recapOuvre(demo) {
   if (RECAPON || document.getElementById('recap')) return;
   const D = recapDonnees();
   // la musique du jeu se tait pendant le récap (comme pour les vidéos de l'album)
@@ -1830,7 +1832,7 @@ function recapOuvre() {
     el.querySelectorAll('.rk-btn').forEach(b => (b.onclick = e => (e.stopPropagation(), recapBouton(b.dataset.f, D, va, ferme))));
     if (i >= 1) o.querySelector('.ra-aide').classList.add('va');
     try {
-      if (i == RECAPPAGES.length - 1 && !E.vu) {
+      if (i == RECAPPAGES.length - 1 && !E.vu && !demo) {
         E.vu = 1;
         if (!S.recapVu) ((S.recapVu = Date.now()), save());
         slog('📼', 'A regardé son récap « Notre année » jusqu’au bout');
@@ -1901,6 +1903,7 @@ function recapOuvre() {
     if (E.fin) return;
     E.fin = 1;
     RECAPON = null;
+    if (E.demo) E.demo(); // récap de démonstration : la vraie partie revient
     E.P.forEach(clearTimeout);
     removeEventListener('keydown', clav);
     A.stop();
@@ -1927,9 +1930,80 @@ function recapOuvre() {
   };
   o.querySelector('.ra-x').onclick = e => (e.stopPropagation(), ferme());
   try {
-    slog('📼', 'Ouvre son récap « Notre année »');
+    if (!demo) slog('📼', 'Ouvre son récap « Notre année »');
   } catch (_) {}
   return E;
+}
+/* 🎬 Récap de démonstration (menu triche) : le récap d'une partie complète simulée, comme si quelqu'un avait vraiment
+   tout joué (24 jours, tous les boss, des heures de jeu, des secrets trouvés, des bons achetés…), avec comme chanson
+   préférée une chanson au hasard parmi celles présentes sur l'appareil. La vraie partie n'est jamais touchée : elle est
+   mise de côté pendant le récap (rien n'est enregistré, rien n'est envoyé au suivi) et revient à la fermeture. */
+function recapFaux(v, mus) {
+  const r = n => Math.floor(Math.random() * n),
+    o = JSON.parse(JSON.stringify(v)),
+    cles = (n, pre) => Object.fromEntries(Array.from({ length: n }, (_, i) => [pre + i, Date.now()]));
+  o.opened = Array.from({ length: 24 }, (_, i) => i + 1);
+  o.days = {};
+  for (let d = 1; d <= 24; d++) {
+    const f = Math.random() < 0.55 ? 0 : 1 + r(Math.random() < 0.8 ? 2 : 5);
+    o.days[d] = { done: true, fails: f, score: 400 + r(2600) };
+  }
+  o.boss = {};
+  o.bossTry = {};
+  BOSSD.forEach(d => ((o.boss[d] = Date.now()), (o.bossTry[d] = 1 + r(4))));
+  o.vbDone = Date.now();
+  o.st = {};
+  [...new Set(Object.values(DAYS).map(x => x.g).filter(Boolean))].forEach(g => {
+    const p = 3 + r(26),
+      w = Math.max(1, Math.round(p * (0.35 + Math.random() * 0.6)));
+    o.st[g] = { p, w, tt: 300 + Math.random() * 3600, bt: 12 + Math.random() * 160 };
+  });
+  const bo = (CONTENU.bons || []).slice().sort(() => Math.random() - 0.5);
+  o.bons = bo.slice(0, 4 + r(4)).map(b => ({ id: b.id, ic: b.ic, n: b.n, used: Math.random() < 0.4, at: Date.now() }));
+  if (bo[0]) o.bons.push({ ...o.bons[0] }); // un bon acheté deux fois
+  o.eggTroll = 0;
+  o.eggs = Array.from({ length: 16 + r(9) }, (_, i) => i + 1);
+  o.sEggs = cles(7 + r(6), 's');
+  o.ach = {};
+  (typeof ACHS != 'undefined' ? ACHS : []).forEach(a => Math.random() < 0.7 && (o.ach[a.id] = Date.now()));
+  o.pcBon = cles(10 + r(23), 'p');
+  o.guirl = { ...(o.guirl || {}), niv: cles(6 + r(7), 'g') };
+  o.mysSec = cles(4 + r(9), 'm');
+  // la chanson préférée : une des chansons de l'appareil, au hasard, beaucoup plus écoutée que les autres
+  o.mplays = {};
+  const m = mus.slice().sort(() => Math.random() - 0.5);
+  m.forEach((j, i) => (o.mplays[j] = i ? 1 + r(9) : 18 + r(20)));
+  o.evDeFaits = (typeof EVDE != 'undefined' ? EVDE : [])
+    .map(f => f[0])
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 8 + r(8));
+  o.gem = 12 + r(40);
+  o.earned = 2200 + r(2400);
+  o.tj = (9 + r(9)) * 3600 + r(3600);
+  o.lockTaps = 10 + r(60);
+  o.funCatN = 3 + r(20);
+  o.own = [...new Set([...(o.own || []), ...SHOP.filter(x => x.k == 'own').map(x => x.id)])].slice(0, 6 + r(8));
+  return o;
+}
+async function recapDemo() {
+  if (RECAPON || document.getElementById('recap')) return;
+  let mus = [];
+  try {
+    const o = await MDB.all();
+    mus = Object.keys(o)
+      .filter(k => o[k] && o[k].blob && (CONTENU.playlist || [])[+k - 1])
+      .map(Number);
+  } catch (_) {}
+  const vrai = S;
+  window.__noSave = 1;
+  S = recapFaux(vrai, mus);
+  let E = null;
+  try {
+    E = recapOuvre(1);
+  } catch (_) {}
+  const rend = () => ((S = vrai), (window.__noSave = 0));
+  if (E) E.demo = rend;
+  else rend();
 }
 function recapBouton(k, D, va, ferme) {
   if (k == 'revoir') return va(0);

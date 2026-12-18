@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-18 · Récap : partie simulée pour le tester, photos un peu plus rapides (version 1797578897)
+- Menu triche : nouveau bouton « 🎬 Voir le récap avec une partie complète simulée » : le récap d'une partie entière inventée (24 jours, tous les boss, des heures de jeu, des secrets, des bons…), avec une chanson préférée au hasard parmi celles de l'appareil. La vraie partie n'est pas touchée (rien n'est enregistré ni envoyé au suivi).
+- Les photos des premières fois passent un peu plus vite (une toutes les 4,6 s au lieu de 5,1). Le dernier chiffre commence au passage calme de « Those Eyes », « Je t'aime, mon cœur » arrive plus tard sur cette page, et la carte finale tombe toujours sur le grand refrain.
+- Fichiers : `2026/js/recap.js`, `2026/js/admin.js`, `CLAUDE.md`.
+
 ## 2026-12-18 · Grosse mise à jour de fond : appli plus légère et plus fluide (version 1797577668)
 Rien ne change dans ce que Célestine voit (mêmes contenus), tout est allégé :
 - **Stockage de l'appareil** (la place où l'iPhone n'arrivait plus à écrire) : la photo choisie pour le puzzle était gardée en très grand (1200 × 1800, qualité 0,92) ; elle est maintenant gardée en 1000 × 1500, qualité 0,82, environ 2 fois plus léger ; une photo déjà choisie est réenregistrée automatiquement au démarrage (`imgAllege()`).
