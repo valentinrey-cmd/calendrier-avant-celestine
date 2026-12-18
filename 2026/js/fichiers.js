@@ -118,6 +118,7 @@ const FICHIERS = {
     'media/recap/musique-calme.mp3',
     'media/recap/bracelet.webp',
     'media/recap/mot.jpg',
+    'media/recap/mosaique.jpg',
     'media/recap/premieres/appartement.jpg',
     'media/recap/premieres/escape-game.jpg',
     'media/recap/premieres/nouvel-an.jpg',

@@ -58,7 +58,8 @@ const RECAPBY = [
   124.04, 124.55
 ];
 // les photos du diaporama : seulement nos « premières fois », dans l'ordre de notre histoire (une tous les RECAPPHB temps) :
-// [photo (clé de ALIMG ou chemin de RECAP.premieres), légende, date] ; celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles)
+// [photo (clé de ALIMG ou chemin de RECAP.premieres), légende, date] ; celle du dernier chiffre est RECAP.mot (Tenerife sous les étoiles),
+// avec la mosaïque en cœur RECAP.mosaique (recapMosa())
 const RECAPPH = [
   ['soiree', "La première fois qu'on s'est vus", '10 mars 2025'],
   ['message', 'Mon premier message', '1er mai 2025'],
@@ -792,7 +793,8 @@ const RECAPPAGES = [
     </div>`
   },
   // 16 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
-  //      sur la photo de Tenerife sous les étoiles, pendant le passage calme de « Those Eyes » (45 temps, jusqu'au grand refrain)
+  //      sur la photo de Tenerife sous les étoiles, pendant le passage calme de « Those Eyes » (45 temps, jusqu'au grand refrain) ;
+  //      puis les chiffres s'effacent et toutes nos photos volent se ranger en cœur (recapMosa()), et « Je t'aime, mon cœur »
   {
     h: D => {
       const e = recapEnsemble();
@@ -806,14 +808,21 @@ const RECAPPAGES = [
       </div>
       ${ra('ra-up', rb(12), '<p class="rk-it rk-it-l">depuis le 3 juin 2025</p>')}
       ${ra('ra-slam', rh(18), '<p class="rk-bloc" style="--c:#ffd76a;--r:-3deg;color:#1b1035">📺 Prochain épisode : <b>2027</b></p>')}
-      ${ra('ra-sign', rb(26), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}
-    </div>`;
+    </div>
+    ${recapMosa()}
+    ${ra('ra-sign rk-taimep', rb(RECAPMT + 2), '<p class="rk-main rk-taime">Je t’aime, mon cœur ❤️</p>')}`;
     },
-    // les secondes tournent pour de vrai ; des cœurs pour le « je t'aime »
-    go: (el, f, D, P) => (
-      P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250)),
-      P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(26) * 1000 + 500))
-    )
+    // les secondes tournent pour de vrai ; les chiffres s'effacent, les photos arrivent, le cœur bat, des cœurs pour le « je t'aime »
+    go: (el, f, D, P, E) => {
+      P.push(setInterval(() => el.querySelector('.rk-sec') && (el.querySelector('.rk-sec').textContent = recapNb(recapEnsemble().s)), 250));
+      P.push(setTimeout(() => el.classList.add('mosa'), rb(RECAPM0) * 1000));
+      [...el.querySelectorAll('.rk-mo i')].forEach(
+        (t, k) =>
+          k % 4 == 0 && P.push(setTimeout(() => E.sfx('photo'), (rb(RECAPM0) + parseFloat(t.style.getPropertyValue('--d'))) * 1000 + 650))
+      );
+      P.push(setTimeout(() => (el.classList.add('bat'), E.sfx('paillettes'), f.eclat(0.5, 0.42, 70)), rb(RECAPMT) * 1000));
+      P.push(setTimeout(() => f.eclat(0.5, 0.84, 90, 'coeur'), rb(RECAPMT + 2) * 1000 + 500));
+    }
   },
   // 17 · la carte finale
   {
@@ -857,6 +866,33 @@ function recapQuizChoix(D) {
   const reste = (CONTENU.playlist || []).map((c, i) => ({ ...c, j: i + 1 })).filter(c => c.j != f.j && !autres.some(a => a.j == c.j));
   while (autres.length < 2 && reste.length) autres.push(reste.splice(Math.floor(Math.random() * reste.length), 1)[0]);
   return [f, ...autres].sort(() => Math.random() - 0.5);
+}
+// la mosaïque en cœur du dernier chiffre : nos 42 photos (media/recap/mosaique.jpg, 7 par ligne, faite par
+// outils/recap/mosaique.py) rangées dans une grille de 9 × 8 cases en forme de cœur (51 cases : quelques photos reviennent) ;
+// elles arrivent une à une, dans le désordre, entre les temps RECAPM0 et RECAPMT de la page (--d compte depuis la classe mosa,
+// posée au temps RECAPM0), le cœur bat au temps RECAPMT
+const RECAPMN = 42,
+  RECAPM0 = 20,
+  RECAPMT = 28;
+function recapMosa() {
+  const C = 9,
+    L = 8,
+    cases = [];
+  for (let r = 0; r < L; r++)
+    for (let c = 0; c < C; c++) {
+      const x = -1.17 + ((c + 0.5) * 2.34) / C,
+        y = 1.25 - ((r + 0.5) * 2.3) / L;
+      if ((x * x + y * y - 1) ** 3 - x * x * y ** 3 <= 0) cases.push([c, r]);
+    }
+  const ordre = cases.map((_, k) => k).sort(() => Math.random() - 0.5),
+    ph = [...Array(RECAPMN).keys()].sort(() => Math.random() - 0.5);
+  return `<div class="rk-mo">${cases
+    .map(([c, r], k) => {
+      const n = ph[k % RECAPMN],
+        a = Math.random() * Math.PI * 2;
+      return `<i style="left:${((c * 100) / C).toFixed(2)}%;top:${((r * 100) / L).toFixed(2)}%;background-position:${((n % 7) * 100) / 6}% ${(Math.floor(n / 7) * 100) / (Math.ceil(RECAPMN / 7) - 1)}%;--d:${(rb(RECAPM0 + 0.5) - rb(RECAPM0) + (ordre[k] / cases.length) * (rb(RECAPMT) - rb(RECAPM0 + 0.5) - 0.7)).toFixed(2)}s;--x:${(Math.cos(a) * 140).toFixed(0)}vw;--y:${(Math.sin(a) * 120).toFixed(0)}vh;--r:${(Math.random() * 80 - 40).toFixed(0)}deg"></i>`;
+    })
+    .join('')}</div>`;
 }
 // le temps passé ensemble depuis le 3 juin 2025 (jours, heures, minutes, secondes)
 function recapEnsemble() {

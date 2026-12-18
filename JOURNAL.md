@@ -4,6 +4,11 @@
 
 ---
 
+## 18/12/2026 · Récap : nos photos forment un cœur avant « Je t'aime » (v1797599098)
+- À la fin du dernier chiffre (le temps passé ensemble), les chiffres s'effacent, la photo de Tenerife s'assombrit, et les 42 photos envoyées par Valentin arrivent une à une de partout pour former un grand cœur ; le cœur bat, puis « Je t'aime, mon cœur ❤️ » apparaît en dessous avec des cœurs.
+- Les photos sont recadrées autour des visages et réunies dans une seule petite image (~160 Ko) ; doublons retirés (miroir de la salle de bain envoyé deux fois, capture de l'écran verrouillé, fond d'écran en cœur).
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/media/recap/mosaique.jpg` (nouveau), `outils/recap/mosaique.py` + `outils/recap/mosaique/` (nouveaux), `outils/recap/LISEZMOI.md`, `CLAUDE.md`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.
+
 ## 18/12/2026 · Récap : « Ton aura de l'année » et « Devine ta chanson n°1 » (v1797598370)
 - Deux nouvelles pages dans le récap, juste avant sa chanson préférée (18 pages au lieu de 16) :
   - **Ton aura de l'année** : une boule de deux couleurs qui tourne, nées de ses deux qualités les plus fortes du profil (ex. « Corail mystique, née de ta persévérance et de ton sens de l'observation »). L'aura est aussi en pastille sur la carte finale.

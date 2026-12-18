@@ -1747,6 +1747,92 @@ html.recap-on #pop .modal {
 .rk-sec {
   font-variant-numeric: tabular-nums;
 }
+/* la mosaïque en cœur : les chiffres s'effacent (classe mosa), les photos volent à leur place, le cœur bat (classe bat) */
+.rk-chiffre {
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+.ra-p16.mosa .rk-chiffre {
+  opacity: 0;
+  transform: translateY(-4vh) scale(0.96);
+}
+/* un voile sombre descend sur la photo de Tenerife (l'animation rkMotFond garde son opacité : on ne la touche pas) */
+.ra-p16::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 4, 16, 0.72);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+.ra-p16.mosa::after {
+  opacity: 1;
+}
+.rk-mo,
+.rk-taimep {
+  z-index: 1;
+}
+.rk-mo {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(88vw, 58vh, 460px);
+  aspect-ratio: 9 / 8;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.rk-mo i {
+  position: absolute;
+  width: calc(100% / 9 - 2px);
+  height: calc(100% / 8 - 2px);
+  margin: 1px;
+  border-radius: 3px;
+  background: url(../media/recap/mosaique.jpg) 0 0 / 700% 600% no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(2.4);
+}
+.ra-p16.mosa .rk-mo i {
+  animation: rkMoVol 1.3s cubic-bezier(0.2, 0.9, 0.25, 1.08) var(--d) backwards;
+  opacity: 1;
+  transform: none;
+}
+@keyframes rkMoVol {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(2.4);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.ra-p16.bat .rk-mo {
+  animation: rkMoBat 1.02s ease-in-out 0.1s 3;
+}
+@keyframes rkMoBat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+.rk-taimep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 9vh);
+  text-align: center;
+}
 
 /* ---- 14 · la carte finale ---- */
 .ra-p17 .ra-c {

@@ -24,3 +24,12 @@ son premier anniversaire fêté ensemble, premier voyage en voiture). Chacune es
 polaroïds du récap) autour des visages, puis réduite en 900 × 900 px (JPEG qualité 82), avec Pillow :
 `ImageOps.exif_transpose(im).crop((x, y, x + côté, y + côté)).resize((900, 900))`. La liste, les légendes et les dates sont
 dans `RECAPPH` (`2026/js/recap.js`).
+
+## La mosaïque en cœur (`2026/media/recap/mosaique.jpg`)
+
+À la fin du dernier chiffre, les chiffres s'effacent et nos photos volent une à une se ranger en cœur, puis « Je t'aime, mon cœur ».
+Les 42 photos envoyées par Valentin (doublons retirés) sont dans `outils/recap/mosaique/photo-XX.jpg` (réduites à 640 px).
+`python3 outils/recap/mosaique.py [haarcascade_frontalface_default.xml]` les recadre en carré autour des visages (détecteur de
+visages d'OpenCV, fichier du dépôt opencv/opencv `data/haarcascades/`), en 128 × 128 px, et les range 7 par ligne dans une seule
+image (`mosaique.jpg`, ~160 Ko). Dans le récap, `recapMosa()` les place dans une grille de 9 × 8 cases en forme de cœur
+(51 cases : quelques photos reviennent, au hasard). Si on ajoute ou retire des photos : relancer le script et changer `RECAPMN`.
