@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-18 · Partie partagée iPhone ↔ tablette : elle marche même si le stockage de l'iPhone est plein (version 1797576931)
+- Si l'appareil n'arrive plus à écrire sa sauvegarde (stockage plein), la partie est gardée dans une réserve de la session (`sessionStorage`, clé `avent_secours_<clé de sauvegarde>`), lue au rechargement, et elle part quand même en ligne. Une partie reprise depuis l'autre appareil passe aussi par cette réserve : la progression suit dans les deux sens.
+- Le garde-fou n'est plus « 3 minutes » (il pouvait empêcher la tablette de reprendre la partie si on changeait vite d'appareil) : il bloque seulement la reprise de la même version en ligne deux fois de suite, ce qui serait une boucle.
+- Testé en local avec deux appareils simulés (un iPhone au stockage plein et une tablette) : les points gagnés sur l'un se retrouvent sur l'autre à chaque ouverture, sans boucle. Alerte au suivi avec la place prise par chaque donnée, pour trouver ce qui remplit l'iPhone.
+- Fichiers : `2026/js/etat.js`.
+
 ## 2026-12-18 · Correctif : la vraie cause de la boucle (version 1797576205)
 - Cause trouvée (reproduite en local) : sur l'iPhone, l'appli n'arrive plus à écrire certaines petites infos dans le stockage de l'appareil (probablement plein). Elle oubliait donc qu'elle venait elle-même d'envoyer sa partie en ligne, croyait qu'un autre appareil avait joué, la « reprenait » et se rechargeait, à chaque lancement.
 - Maintenant, cette info est aussi gardée en mémoire pendant la session : plus aucune reprise de sa propre partie, plus de rechargement (testé avec un stockage plein simulé). Le garde-fou de 3 minutes reste, et le suivi reçoit une seule alerte avec la place prise par chaque donnée sur l'appareil.

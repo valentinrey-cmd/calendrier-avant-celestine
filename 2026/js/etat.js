@@ -53,7 +53,17 @@ let view = 'cal',
 try {
   // la sauvegarde n'est JAMAIS effacée toute seule : seulement si Célestine l'efface elle-même (menu des emplacements)
   // ou par la remise à zéro générale décidée par Valentin (REMISE_A_ZERO dans js/config.js)
-  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  let o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  // si l'appareil n'arrive plus à écrire sa sauvegarde (stockage plein), la partie la plus récente est gardée le temps
+  // de la session dans sessionStorage (une autre réserve) : on la prend si elle est plus récente
+  try {
+    const sp = sessionStorage.getItem('avent_secours_' + KEY);
+    if (sp) {
+      const so = JSON.parse(sp);
+      if ((so._at || 0) >= (o._at || 0)) o = so;
+      else sessionStorage.removeItem('avent_secours_' + KEY);
+    }
+  } catch (_) {}
   Object.assign(S, o);
   S.inv = Object.assign({ hint: 0, joker: 0, dbl: 0, early: 0, jeton: 0 }, o.inv || {});
 } catch (e) {}
@@ -73,9 +83,20 @@ function save() {
   const j = nuaJ();
   if (NUA && j !== nuaDer) S._at = Date.now();
   nuaDer = j;
+  const js = JSON.stringify(S);
   try {
-    localStorage.setItem(KEY, JSON.stringify(S));
-  } catch (e) {}
+    localStorage.setItem(KEY, js);
+    if (sessionStorage.getItem('avent_secours_' + KEY)) sessionStorage.removeItem('avent_secours_' + KEY);
+  } catch (e) {
+    // stockage plein : la partie est gardée dans la réserve de la session (et elle part en ligne)
+    try {
+      sessionStorage.setItem('avent_secours_' + KEY, js);
+    } catch (_) {}
+    if (!save.dit) {
+      save.dit = 1;
+      setTimeout(() => slog('⚠️', 'Sauvegarde impossible sur l’appareil (stockage plein ?) · ' + nuaPlace() + ' · ' + appareil()), 2000);
+    }
+  }
   try {
     syncState();
   } catch (_) {}
@@ -278,7 +299,7 @@ function nuaBaseMet(at, l, n) {
     }
   } catch (_) {}
 }
-// garde-fou contre une boucle de reprises : l'heure de la dernière reprise (gardée le temps de la session ET sur l'appareil)
+// garde-fou contre une boucle de reprises : la version en ligne reprise en dernier (gardée le temps de la session ET sur l'appareil)
 function nuaRepDer() {
   let a = 0,
     b = 0;
@@ -393,14 +414,14 @@ async function nuaVerifie() {
       NUA = 1;
       return nuaBaseMet(m.at);
     }
-    // garde-fou : jamais deux reprises en moins de 3 minutes (sinon l'appli se recharge en boucle et se referme toute seule) ;
-    // dans ce cas, c'est la partie de cet appareil qui fait foi : elle repart en ligne
-    if (Date.now() - nuaRepDer() < 180000) {
+    // garde-fou : jamais deux fois la reprise de la même version en ligne (ce serait une boucle : l'appli se rechargerait
+    // sans fin et aurait l'air de se refermer toute seule) ; dans ce cas, c'est la partie de cet appareil qui fait foi
+    if (nuaRepDer() === m.at) {
       NUA = 1;
       if (!nuaRepDer.dit)
         slog(
           '⚠️',
-          `Partie en ligne : reprise bloquée (déjà une il y a moins de 3 min) · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`
+          `Partie en ligne : reprise bloquée (cette version a déjà été reprise) · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`
         );
       nuaRepDer.dit = 1;
       if (la <= m.at) S._at = m.at + 1;
@@ -421,12 +442,18 @@ async function nuaVerifie() {
     // on écrit la partie reprise, et on vérifie qu'elle est vraiment écrite avant de recharger
     // (sinon l'appli rechargerait l'ancienne partie et recommencerait en boucle)
     let ok = 0;
+    const js = o ? JSON.stringify(o) : null;
     try {
-      const js = o ? JSON.stringify(o) : null;
       if (o) localStorage.setItem(KEY, js);
       else localStorage.removeItem(KEY);
       ok = localStorage.getItem(KEY) === js;
     } catch (_) {}
+    // stockage plein : la partie reprise passe par la réserve de la session (lue au rechargement)
+    if (!ok && o)
+      try {
+        sessionStorage.setItem('avent_secours_' + KEY, js);
+        ok = sessionStorage.getItem('avent_secours_' + KEY) === js;
+      } catch (_) {}
     if (!ok) {
       NUA = 1;
       slog(
@@ -441,10 +468,10 @@ async function nuaVerifie() {
     window.__noSave = 1;
     nuaBaseMet(m.at);
     try {
-      sessionStorage.setItem('nuaRep', String(Date.now()));
+      sessionStorage.setItem('nuaRep', String(m.at));
     } catch (_) {}
     try {
-      localStorage.setItem('avent_nuarep', String(Date.now()));
+      localStorage.setItem('avent_nuarep', String(m.at));
     } catch (_) {}
     try {
       sessionStorage.setItem('nuaToast', o ? '1' : '2');
