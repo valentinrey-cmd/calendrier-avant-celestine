@@ -4,6 +4,12 @@
 
 ---
 
+## 18/12/2026 · Récap : « Ton aura de l'année » et « Devine ta chanson n°1 » (v1797598370)
+- Deux nouvelles pages dans le récap, juste avant sa chanson préférée (18 pages au lieu de 16) :
+  - **Ton aura de l'année** : une boule de deux couleurs qui tourne, nées de ses deux qualités les plus fortes du profil (ex. « Corail mystique, née de ta persévérance et de ton sens de l'observation »). L'aura est aussi en pastille sur la carte finale.
+  - **Devine ta chanson n°1** : 3 pochettes à toucher (sa n°1 + 2 autres). Bonne réponse = 🎯 + confettis ; mauvaise = la pochette tremble en rouge ; sans réponse, la bonne est révélée toute seule. Sa chanson préférée démarre pile au moment de la réponse. Le résultat arrive dans le suivi.
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `CLAUDE.md`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.
+
 ## 2026-12-18 · Plus de fenêtre par-dessus le récap (version 1797580356)
 - L'annonce « 🎁 Un colis est arrivé au commissariat ! » pouvait s'afficher devant le récap et cacher tout. Maintenant, pendant le récap (et pendant une vidéo en plein écran), aucune annonce d'événement, scène, gag ni attaque du pickpocket ne s'ouvre : elles attendent la fin. Une fenêtre déjà ouverte se ferme quand le récap commence.
 - Fichiers : `2026/js/recap.js`, `2026/js/evenements.js` (`evLibre()`), `2026/js/cinematiques.js` (`storyBusy()`), `2026/js/pickpocket.js`.

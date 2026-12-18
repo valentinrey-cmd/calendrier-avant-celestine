@@ -1703,13 +1703,13 @@ html.recap-on #pop .modal {
     transform: scale(1);
   }
 }
-.ra-p14::before {
+.ra-p16::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(3, 4, 12, 0.8), rgba(3, 4, 12, 0.6) 50%, rgba(3, 4, 12, 0.2) 78%, rgba(3, 4, 12, 0.5));
 }
-.ra-p14 {
+.ra-p16 {
   align-items: flex-start;
 }
 .rk-chiffre {
@@ -1749,7 +1749,7 @@ html.recap-on #pop .modal {
 }
 
 /* ---- 14 · la carte finale ---- */
-.ra-p15 .ra-c {
+.ra-p17 .ra-c {
   gap: calc(var(--u) * 4);
 }
 .rk-fin {
@@ -2057,4 +2057,147 @@ html.recap-on #pop .modal {
 .rk-coeur {
   font-size: calc(var(--u) * 12);
   margin: 0;
+}
+
+/* page 11 : l'aura de l'année (deux couleurs en halos flous qui tournent : on n'anime que transform) */
+.rk-aura {
+  position: relative;
+  width: min(68vw, 300px);
+  aspect-ratio: 1;
+  margin: calc(var(--u) * 3) auto;
+}
+.rk-aura i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, var(--a1) 0, transparent 62%), radial-gradient(circle at 68% 66%, var(--a2) 0, transparent 60%);
+  animation: rkAura 7s linear infinite;
+}
+.rk-aura i:nth-child(2) {
+  inset: 8%;
+  opacity: 0.7;
+  animation-duration: 5s;
+  animation-direction: reverse;
+  mix-blend-mode: screen;
+}
+.rk-aura i:nth-child(3) {
+  inset: 26%;
+  background: radial-gradient(circle, #fff 0, transparent 70%);
+  opacity: 0.55;
+  animation: rkAuraP 2.2s ease-in-out infinite;
+}
+@keyframes rkAura {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rkAuraP {
+  50% {
+    transform: scale(1.18);
+  }
+}
+.rk-aura-n {
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.rk-aura-c {
+  display: inline-block;
+  margin: calc(var(--u) * 1) auto;
+  padding: 0.3em 0.9em;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  color: #1b1035;
+  font-weight: 800;
+  font-size: calc(var(--u) * 3.6);
+}
+/* page 12 : « Devine ta chanson n°1 » */
+.rk-qc {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2.4);
+  width: min(86vw, 420px);
+  margin: calc(var(--u) * 3) auto 0;
+}
+.rk-qb {
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  padding: calc(var(--u) * 2.2);
+  border: 0;
+  border-radius: calc(var(--u) * 3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-align: left;
+  font: inherit;
+  transition:
+    transform 0.3s ease,
+    opacity 0.4s ease,
+    background 0.3s ease;
+}
+.rk-qb b {
+  display: block;
+  font-size: calc(var(--u) * 4.4);
+}
+.rk-qb small {
+  opacity: 0.75;
+  font-size: calc(var(--u) * 3.3);
+}
+.rk-qp {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 13);
+  aspect-ratio: 1;
+  border-radius: calc(var(--u) * 2);
+  background: var(--qc);
+  color: #1b1035;
+  font:
+    800 calc(var(--u) * 5.5) RkTitre,
+    sans-serif;
+  transform: rotate(-4deg);
+}
+.rk-qb.bon {
+  background: #c6ff3d;
+  color: #12081f;
+  transform: scale(1.06);
+}
+.rk-qb.nul {
+  opacity: 0.35;
+}
+.rk-qb.faux {
+  opacity: 1;
+  background: #ff3d6e;
+  animation: rkQfaux 0.45s ease both !important;
+}
+@keyframes rkQfaux {
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+.rk-qres {
+  min-height: 1.4em;
+  margin-top: calc(var(--u) * 3);
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+.rk-qres.vu {
+  opacity: 1;
+  transform: none;
 }

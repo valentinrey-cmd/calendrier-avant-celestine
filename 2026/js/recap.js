@@ -76,7 +76,10 @@ const RECAPPH = [
   ['costume', 'Notre première cousinade', '24 mai 2026'],
   ['tenerife', 'Notre premier grand voyage', 'Août 2026']
 ];
-const RECAPFAV = 110.06, // sa chanson préférée commence ici (une mesure de Levitating, au début du refrain prolongé)
+// après le profil (100,73) : son aura (110,06, 8 temps), puis « Devine ta chanson n°1 » (114,71, 16 temps) sur Levitating
+const RECAPAURA = 110.06,
+  RECAPQUIZ = 114.71;
+const RECAPFAV = 124.04, // sa chanson préférée commence ici (la réponse du jeu, sur une mesure de Levitating)
   RECAPFAVD = 14, // et dure 14 s
   RECAPINTER = RECAPFAV + RECAPFAVD, // l'interlude « Et pour finir… » : sa chanson s'éteint doucement
   // « Those Eyes » démarre depuis le début, tout doux ; les photos au temps n° ph (8,03 s : la voix entre), la carte finale
@@ -112,6 +115,8 @@ const RECAPT = [
   79.76,
   91.42,
   100.73,
+  RECAPAURA,
+  RECAPQUIZ,
   RECAPFAV,
   RECAPINTER,
   recapY(RECAPBY[RECAPCALME.ph]),
@@ -135,6 +140,8 @@ const RECAPSC = [
   { m: 'toise', c: ['#b3122e', '#8f0d24', '#ff5a6e', '#ffe3e8'], tx: '#fff' },
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
   { m: 'vagues', c: ['#4e1380', '#7a1fa2', '#b44dff', '#ff8a3d'], tx: '#fff' },
+  { m: 'nuit', c: ['#0a0714', '#140d24', '#2a1640', '#fff4e6'], tx: '#fff' },
+  { m: 'rayons', c: ['#1b1035', '#251747', '#3d2a6e', '#c6ff3d'], tx: '#fff' },
   { m: 'egaliseur', c: ['#c6ff3d', '#1b1035', '#a6e22a', '#ff3d7f'], tx: '#12081f' },
   { m: 'nuit', c: ['#0b0612', '#1d0f26', '#4a1d3c', '#ffd27a'], tx: '#fff4e6' },
   { m: 'bokeh', c: ['#1c0e14', '#ff9e6b', '#ff6f9c', '#ffd27a'], tx: '#fff4e6' },
@@ -154,6 +161,8 @@ const RECAPTR = [
   'stores',
   'pastilles',
   'balayage',
+  'cercle',
+  'stores',
   'cercle',
   'balayage',
   'losange',
@@ -316,6 +325,14 @@ function recapDonnees() {
     }
   ];
   const domi = AX.slice().sort((a, b) => b.v - a.v)[0];
+  // son aura de l'année (façon Spotify) : les couleurs de ses deux qualités les plus fortes
+  const [a1, a2] = AX.slice().sort((a, b) => b.v - a.v),
+    aura = {
+      c1: RECAPAU[a1.k].c,
+      c2: RECAPAU[a2.k].c,
+      nom: RECAPAU[a1.k].n + ' ' + RECAPAU[a2.k].a,
+      q: [RECAPAU[a1.k].de, RECAPAU[a2.k].de]
+    };
   // les photos et leurs légendes (cadrage de l'album)
   const leg = src => {
     for (const c of (CONTENU.album || {}).chapitres || []) for (const p of c.photos || []) if (p.src == src) return p;
@@ -341,6 +358,7 @@ function recapDonnees() {
     eclair,
     BO,
     fin: !!S.vbDone,
+    aura,
     bons,
     TR,
     PL,
@@ -673,7 +691,63 @@ const RECAPPAGES = [
       P.push(setTimeout(() => f.eclat(0.5, 0.66, 80), rb(8) * 1000));
     }
   },
-  // 11 · sa chanson préférée (elle passe pour de vrai : recapFav() ; sinon Levitating continue)
+  // 11 · son aura de l'année : deux couleurs qui tournent, nées de ses deux qualités les plus fortes
+  {
+    h: D => `<div class="ra-c rk-aura-p" style="--a1:${D.aura.c1};--a2:${D.aura.c2}">
+      ${rkMots('Ton aura de l’année', 0.1, 'rk-lead')}
+      <div class="rk-aura ra-a ra-pop" style="--d:${rb(1).toFixed(2)}s"><i></i><i></i><i></i></div>
+      ${ra('ra-slam', rh(4), `<p class="rk-h2 rk-aura-n">${esc(D.aura.nom)}</p>`)}
+      ${ra('ra-up', rb(5.5), `<p class="rk-it">née de ${D.aura.q[0]} et de ${D.aura.q[1]}</p>`)}
+    </div>`,
+    go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.45, 60), rb(4) * 1000))
+  },
+  // 12 · « Devine ta chanson n°1 » (façon Spotify) : elle touche une des 3 pochettes ; la réponse = sa chanson qui démarre
+  {
+    h: D => {
+      const Q = recapQuizChoix(D);
+      if (!Q.length)
+        return `<div class="ra-c">${rkMots('Et maintenant…', 0.1, 'rk-lead')}${ra('ra-slam', rh(4), '<p class="rk-h2">ta bande-son 🎧</p>')}</div>`;
+      return `<div class="ra-c rk-quiz">
+      ${rkMots('Devine ta chanson n°1', 0.1, 'rk-lead')}
+      ${ra('ra-up', rb(1), '<p class="rk-it">Touche la bonne pochette 👇</p>')}
+      <div class="rk-qc">${Q.map(
+        (c, i) =>
+          `<button class="rk-qb ra-a ra-pop" data-j="${c.j}" style="--d:${rh(2 + i).toFixed(2)}s;--qc:${['#ff3d7f', '#3dd6ff', '#ffd23f'][i]}"><span class="rk-qp">${c.j}</span><span><b>${esc(c.titre)}</b><small>${esc(c.artiste)}</small></span></button>`
+      ).join('')}</div>
+      <p class="rk-qres"></p>
+    </div>`;
+    },
+    go: (el, f, D, P, E) => {
+      const fav = D.PL[0],
+        L = [...el.querySelectorAll('.rk-qb')],
+        res = el.querySelector('.rk-qres');
+      if (!fav || !L.length) return;
+      let fini = 0;
+      const bonne = L.find(b => +b.dataset.j == fav.j);
+      const repond = b => {
+        if (fini) return;
+        fini = 1;
+        L.forEach(x => ((x.disabled = true), x.classList.add(x == bonne ? 'bon' : 'nul')));
+        if (!b) res.textContent = '⏱️ Temps écoulé ! C’était celle-là 👆';
+        else if (b == bonne) {
+          res.textContent = '🎯 Exactement ! Tu te connais par cœur.';
+          E.sfx('tampon');
+          f.eclat(0.5, 0.5, 120);
+        } else {
+          b.classList.add('faux');
+          res.textContent = `🙈 Raté ! C’était « ${fav.titre} »`;
+          E.sfx('pop');
+        }
+        res.classList.add('vu');
+        try {
+          if (!E.demo) slog('📼', `Récap · devine sa chanson n°1 : ${!b ? 'pas répondu' : b == bonne ? 'trouvé 🎯' : 'raté'}`);
+        } catch (_) {}
+      };
+      L.forEach(b => (b.onclick = e => (e.stopPropagation(), repond(b))));
+      P.push(setTimeout(() => repond(null), rb(13) * 1000));
+    }
+  },
+  // 13 · sa chanson préférée (elle passe pour de vrai : recapFav() ; sinon Levitating continue)
   {
     h: D => {
       const f = D.PL[0],
@@ -697,7 +771,7 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 12 · l'interlude : sa chanson s'éteint, « Those Eyes » arrive tout doucement, et on annonce la fin
+  // 14 · l'interlude : sa chanson s'éteint, « Those Eyes » arrive tout doucement, et on annonce la fin
   {
     h: D => `<div class="ra-c rk-inter">
       ${ra('ra-fondu', 0.7, '<p class="rk-it rk-it-xl">Et pour finir…</p>')}
@@ -707,7 +781,7 @@ const RECAPPAGES = [
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.6, 50, 'coeur'), 5800))
   },
-  // 13 · nos premières fois, dans l'ordre de notre histoire : une photo tous les RECAPPHB temps de « Those Eyes », tout en douceur
+  // 15 · nos premières fois, dans l'ordre de notre histoire : une photo tous les RECAPPHB temps de « Those Eyes », tout en douceur
   {
     h: D => `<div class="ra-c rk-souv">
       ${ra('ra-up', 0.1, '<p class="rk-k">Nos premières fois</p>')}
@@ -717,7 +791,7 @@ const RECAPPAGES = [
       ).join('')}</div>
     </div>`
   },
-  // 14 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
+  // 16 · le dernier chiffre : le temps passé ensemble depuis le 3 juin 2025 (la date gravée sur le bracelet), qui tourne en direct,
   //      sur la photo de Tenerife sous les étoiles, pendant le passage calme de « Those Eyes » (45 temps, jusqu'au grand refrain)
   {
     h: D => {
@@ -741,7 +815,7 @@ const RECAPPAGES = [
       P.push(setTimeout(() => f.eclat(0.5, 0.82, 90, 'coeur'), rb(26) * 1000 + 500))
     )
   },
-  // 15 · la carte finale
+  // 17 · la carte finale
   {
     h: D => `<div class="ra-c">
       <div class="rk-fin ra-a ra-flipin" style="--d:.5s">
@@ -749,6 +823,7 @@ const RECAPPAGES = [
         <p class="rk-k">Récap · Décembre 2026</p>
         <p class="rk-h2">Commissaire<br>Célestine</p>
         <p class="rk-it">${D.domi.t}</p>
+        <p class="rk-aura-c" style="--a1:${D.aura.c1};--a2:${D.aura.c2}">Aura · ${esc(D.aura.nom)}</p>
         <div class="rk-grille">
           <div><b>${recapDureeT(D.tj)}</b><small>de jeu</small></div>
           <div><b>${D.reussis}/24</b><small>défis</small></div>
@@ -765,6 +840,24 @@ const RECAPPAGES = [
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.35, 140), 900))
   }
 ];
+// les couleurs de l'aura : une par qualité du profil (n = nom de la couleur, a = adjectif quand elle vient en 2e)
+const RECAPAU = {
+  pers: { c: '#ff6b3d', n: 'Corail', a: 'ardent', de: 'ta persévérance' },
+  prec: { c: '#3d7bff', n: 'Saphir', a: 'électrique', de: 'ta précision' },
+  obs: { c: '#2ee6a6', n: 'Menthe', a: 'mystique', de: 'ton sens de l’observation' },
+  cur: { c: '#b06bff', n: 'Lilas', a: 'pétillant', de: 'ta curiosité' },
+  ch: { c: '#ffd23f', n: 'Or', a: 'scintillant', de: 'ta chance' },
+  sh: { c: '#ff3d9a', n: 'Rose', a: 'sucré', de: 'ton amour du shopping' }
+};
+// le jeu « Devine ta chanson n°1 » : sa n°1 + deux autres (ses suivantes, sinon d'autres chansons de la playlist), mélangées
+function recapQuizChoix(D) {
+  const f = D.PL[0];
+  if (!f) return [];
+  const autres = D.PL.slice(1, 3);
+  const reste = (CONTENU.playlist || []).map((c, i) => ({ ...c, j: i + 1 })).filter(c => c.j != f.j && !autres.some(a => a.j == c.j));
+  while (autres.length < 2 && reste.length) autres.push(reste.splice(Math.floor(Math.random() * reste.length), 1)[0]);
+  return [f, ...autres].sort(() => Math.random() - 0.5);
+}
 // le temps passé ensemble depuis le 3 juin 2025 (jours, heures, minutes, secondes)
 function recapEnsemble() {
   const ms = Math.max(0, Date.now() - new Date(2025, 5, 3).getTime());
