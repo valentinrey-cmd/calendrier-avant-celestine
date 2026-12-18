@@ -55,6 +55,8 @@ function rcStart() {
       instPend() ||
       $('#gwin') ||
       $('#inst') ||
+      $('#recap') ||
+      window.__vidOn ||
       $('#pop').innerHTML.trim() ||
       (typeof cBusy != 'undefined' && cBusy) ||
       Date.now() - RClast < 4000

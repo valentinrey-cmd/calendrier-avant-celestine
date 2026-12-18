@@ -1665,6 +1665,10 @@ function recapBande(E, ac) {
 let RECAPON = null;
 function recapOuvre(demo) {
   if (RECAPON || document.getElementById('recap')) return;
+  // une fenêtre restée ouverte (annonce d'un événement…) se fermerait sinon par-dessus le récap
+  try {
+    closePop();
+  } catch (_) {}
   const D = recapDonnees();
   // la musique du jeu se tait pendant le récap (comme pour les vidéos de l'album)
   const was = { ytm: 0 };
@@ -1953,7 +1957,13 @@ function recapFaux(v, mus) {
   BOSSD.forEach(d => ((o.boss[d] = Date.now()), (o.bossTry[d] = 1 + r(4))));
   o.vbDone = Date.now();
   o.st = {};
-  [...new Set(Object.values(DAYS).map(x => x.g).filter(Boolean))].forEach(g => {
+  [
+    ...new Set(
+      Object.values(DAYS)
+        .map(x => x.g)
+        .filter(Boolean)
+    )
+  ].forEach(g => {
     const p = 3 + r(26),
       w = Math.max(1, Math.round(p * (0.35 + Math.random() * 0.6)));
     o.st[g] = { p, w, tt: 300 + Math.random() * 3600, bt: 12 + Math.random() * 160 };

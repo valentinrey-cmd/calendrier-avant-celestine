@@ -67,7 +67,8 @@ const evLibre = () =>
     $('#pop').innerHTML ||
     document.getElementById('smo') ||
     document.getElementById('vbo') ||
-    document.querySelector('.mysl,#v3z,#evng,#evp2,#guir') ||
+    document.querySelector('.mysl,#v3z,#evng,#evp2,#guir,#recap') ||
+    window.__vidOn ||
     document.body.classList.contains('playing')
   );
 

@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-12-18 · Plus de fenêtre par-dessus le récap (version 1797580356)
+- L'annonce « 🎁 Un colis est arrivé au commissariat ! » pouvait s'afficher devant le récap et cacher tout. Maintenant, pendant le récap (et pendant une vidéo en plein écran), aucune annonce d'événement, scène, gag ni attaque du pickpocket ne s'ouvre : elles attendent la fin. Une fenêtre déjà ouverte se ferme quand le récap commence.
+- Fichiers : `2026/js/recap.js`, `2026/js/evenements.js` (`evLibre()`), `2026/js/cinematiques.js` (`storyBusy()`), `2026/js/pickpocket.js`.
+
 ## 2026-12-18 · Récap : partie simulée pour le tester, photos un peu plus rapides (version 1797578897)
 - Menu triche : nouveau bouton « 🎬 Voir le récap avec une partie complète simulée » : le récap d'une partie entière inventée (24 jours, tous les boss, des heures de jeu, des secrets, des bons…), avec une chanson préférée au hasard parmi celles de l'appareil. La vraie partie n'est pas touchée (rien n'est enregistré ni envoyé au suivi).
 - Les photos des premières fois passent un peu plus vite (une toutes les 4,6 s au lieu de 5,1). Le dernier chiffre commence au passage calme de « Those Eyes », « Je t'aime, mon cœur » arrive plus tard sur cette page, et la carte finale tombe toujours sur le grand refrain.
