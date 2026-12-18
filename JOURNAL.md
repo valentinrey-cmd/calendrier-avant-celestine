@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-18 · Correctif urgent : l'appli se rechargeait en boucle (version 1797575726)
+- Sur l'iPhone de Célestine, la partie en ligne était « reprise » à chaque lancement, l'appli se rechargeait et revenait à l'écran titre (on aurait dit qu'elle se refermait). Le suivi montrait « Partie reprise depuis un autre appareil · iPhone » en boucle juste après l'annonce du colis.
+- Garde-fou : jamais deux reprises de la partie en ligne en moins de 3 minutes (sinon c'est la partie de l'appareil qui fait foi et elle repart en ligne). La partie reprise est relue avant de recharger : si elle n'a pas pu être écrite sur l'appareil, pas de rechargement. Messages de diagnostic envoyés au suivi (heures des versions, stockage plein).
+- Fichiers : `2026/js/etat.js`.
+
 ## 2026-12-18 · Récap : « Those Eyes » remplace « Yellow » pour la fin (version 1797549325)
 - La musique de la fin du récap est maintenant « Those Eyes » (New West), envoyée par Valentin (les 2 premières minutes). Elle commence tout doucement par sa guitare pendant « Et pour finir… voici toutes nos premières fois ».
 - Calage sur la chanson (117,5 battements par minute, passages mesurés) : les 15 photos défilent du moment où la voix entre (8 s) jusqu'à la fin du 1er refrain, une toutes les 5 secondes environ (encore un peu plus lent) ; le dernier chiffre et « Je t'aime, mon cœur » tombent sur le passage calme ; la carte finale arrive quand le grand refrain explose, puis la chanson s'éteint en douceur.

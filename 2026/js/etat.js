@@ -240,9 +240,29 @@ function nuaBase() {
   }
 }
 function nuaBaseMet(at, l, n) {
+  const k = nuaBK(l || LIEN, n || SVSL);
   try {
-    localStorage.setItem(nuaBK(l || LIEN, n || SVSL), String(at || 0));
+    localStorage.setItem(k, String(at || 0));
   } catch (_) {}
+  // la base n'a pas pu être notée (stockage de l'appareil plein ?) : on le signale une fois au suivi
+  try {
+    if (localStorage.getItem(k) !== String(at || 0) && !nuaBaseMet.dit) {
+      nuaBaseMet.dit = 1;
+      slog('⚠️', 'Partie en ligne : impossible d’écrire sur l’appareil (stockage plein ?) · ' + appareil());
+    }
+  } catch (_) {}
+}
+// garde-fou contre une boucle de reprises : l'heure de la dernière reprise (gardée le temps de la session ET sur l'appareil)
+function nuaRepDer() {
+  let a = 0,
+    b = 0;
+  try {
+    a = +sessionStorage.getItem('nuaRep') || 0;
+  } catch (_) {}
+  try {
+    b = +localStorage.getItem('avent_nuarep') || 0;
+  } catch (_) {}
+  return Math.max(a, b);
 }
 function nuaEnvoie() {
   if (NUA != 1 || !S._at || !LIEN) return;
@@ -347,6 +367,18 @@ async function nuaVerifie() {
       NUA = 1;
       return nuaBaseMet(m.at);
     }
+    // garde-fou : jamais deux reprises en moins de 3 minutes (sinon l'appli se recharge en boucle et se referme toute seule) ;
+    // dans ce cas, c'est la partie de cet appareil qui fait foi : elle repart en ligne
+    if (Date.now() - nuaRepDer() < 180000) {
+      NUA = 1;
+      slog(
+        '⚠️',
+        `Partie en ligne : reprise bloquée (déjà une il y a moins de 3 min) · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`
+      );
+      if (la <= m.at) S._at = m.at + 1;
+      nuaBaseMet(m.at);
+      return nuaPousse(1);
+    }
     let o = null;
     if (!m.del) {
       const x = await fetch(nuaP(SVSL) + '/c.json', { cache: 'no-store' }),
@@ -358,13 +390,35 @@ async function nuaVerifie() {
       nuaFusion(o);
       o._at = m.at;
     }
-    window.__noSave = 1;
+    // on écrit la partie reprise, et on vérifie qu'elle est vraiment écrite avant de recharger
+    // (sinon l'appli rechargerait l'ancienne partie et recommencerait en boucle)
+    let ok = 0;
     try {
-      if (o) localStorage.setItem(KEY, JSON.stringify(o));
+      const js = o ? JSON.stringify(o) : null;
+      if (o) localStorage.setItem(KEY, js);
       else localStorage.removeItem(KEY);
-      nuaBaseMet(m.at);
+      ok = localStorage.getItem(KEY) === js;
+    } catch (_) {}
+    if (!ok) {
+      NUA = 1;
+      slog(
+        '⚠️',
+        'Partie en ligne : reprise impossible, la partie n’a pas pu être écrite sur l’appareil (stockage plein ?) · ' + appareil()
+      );
+      return;
+    }
+    window.__noSave = 1;
+    nuaBaseMet(m.at);
+    try {
+      sessionStorage.setItem('nuaRep', String(Date.now()));
+    } catch (_) {}
+    try {
+      localStorage.setItem('avent_nuarep', String(Date.now()));
+    } catch (_) {}
+    try {
       sessionStorage.setItem('nuaToast', o ? '1' : '2');
     } catch (_) {}
+    slog('🔄', `Partie en ligne : reprise · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`);
     location.reload();
   } catch (_) {
   } finally {
