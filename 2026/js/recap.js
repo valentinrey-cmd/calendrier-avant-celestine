@@ -1643,6 +1643,8 @@ function recapBande(E, ac) {
     const a = new Audio(RECAP.mus),
       d = { a, g: null, u: RECAP.mus, pend: 0, vol: -1, sg: null };
     a.preload = 'auto';
+    // une musique qui ne se charge pas : Valentin le voit dans le suivi (quel morceau, quelle erreur)
+    a.addEventListener('error', () => recapDiag('musique ' + ((d.sg && d.sg.k) || '?'), a.error ? 'erreur ' + a.error.code : 'erreur'));
     if (ios && ac)
       try {
         d.g = ac.createGain();
@@ -1793,6 +1795,15 @@ function recapBande(E, ac) {
 
 /* ---------- le lecteur ---------- */
 let RECAPON = null;
+// un souci pendant le récap (musique, photo) : envoyé une seule fois par sorte au suivi, avec l'appareil
+const RECAPDIAG = {};
+function recapDiag(k, d) {
+  if (RECAPDIAG[k]) return;
+  RECAPDIAG[k] = 1;
+  try {
+    slog('⚠️', `Récap : ${k} ne marche pas (${d}) · ${typeof appareil == 'function' ? appareil() : navigator.userAgent.slice(0, 60)}`);
+  } catch (_) {}
+}
 function recapOuvre(demo) {
   if (RECAPON || document.getElementById('recap')) return;
   // une fenêtre restée ouverte (annonce d'un événement…) se fermerait sinon par-dessus le récap
@@ -1952,6 +1963,14 @@ function recapOuvre(demo) {
     el.querySelectorAll('[data-w]').forEach(u =>
       E.P.push(setTimeout(() => (u.style.transform = `scaleX(${Math.max(0.03, +u.dataset.w)})`), (+u.dataset.at || 0) * 1000))
     );
+    // une photo qui ne s'affiche pas : Valentin le voit dans le suivi
+    el.querySelectorAll('[style*="background-image"]').forEach(x => {
+      const m = /url\(["']?([^"')]+)/.exec(x.style.backgroundImage);
+      if (!m) return;
+      const im = new Image();
+      im.onerror = () => recapDiag('photo', m[1].split('/').slice(-2).join('/'));
+      im.src = m[1];
+    });
     // les photos, une par mesure
     if (el.querySelector('.rk-polas'))
       el.querySelectorAll('.rk-pola').forEach((p, k, L) =>

@@ -236,6 +236,15 @@ const MDB = (() => {
       if (v.buf) return fichier(v);
       return v.blob ? v : null;
     },
+    // appli Android : l'adresse de chaque musique, sans la charger (l'appli la lit dans ses fichiers quand on la joue) ;
+    // avant, toutes les musiques étaient chargées en mémoire à chaque lancement de l'appli (très lourd juste après le démarrage)
+    liens: async () => {
+      if (!NAT) return null;
+      if (!natListe().length) await natLire(); // (les musiques encore dans IndexedDB passent d'abord dans les fichiers de l'appli)
+      const o = {};
+      for (const it of natListe()) o[String(it.d)] = { url: NURL + encodeURIComponent(it.d), name: it.name };
+      return o;
+    },
     // les numéros des musiques rangées, sans les charger
     keys: async () => {
       if (NAT) return natListe().map(x => String(x.d));
@@ -319,16 +328,18 @@ const YTM = (() => {
     return NM[String(k)] || '';
   }
   function refresh() {
-    return MDB.all()
+    // appli Android : on garde juste l'adresse de chaque musique (lue dans les fichiers de l'appli au moment de la jouer) ;
+    // ailleurs : les musiques d'IndexedDB, chacune en mémoire
+    return (MDB.natif ? MDB.liens() : MDB.all())
       .then(o => {
-        for (const k in URLS) URL.revokeObjectURL(URLS[k]);
+        for (const k in URLS) if (URLS[k].startsWith('blob:')) URL.revokeObjectURL(URLS[k]);
         URLS = {};
         BL = {};
         NM = {};
         for (const k in o)
-          if (o[k] && o[k].blob) {
-            URLS[k] = URL.createObjectURL(o[k].blob);
-            BL[k] = o[k].blob;
+          if (o[k] && (o[k].url || o[k].blob)) {
+            URLS[k] = o[k].url || URL.createObjectURL(o[k].blob);
+            if (o[k].blob) BL[k] = o[k].blob;
             NM[k] = o[k].name || '';
           }
         ready = true;
@@ -446,11 +457,15 @@ const YTM = (() => {
       }
     };
     if (COV[key] !== undefined) setCov(COV[key]);
-    else if (BL[key])
-      id3Cover(BL[key]).then(u => {
-        COV[key] = u;
-        setCov(u);
-      });
+    else if (BL[key] || (URLS[key] && !URLS[key].startsWith('blob:')))
+      // (appli Android : la pochette est lue dans le début du fichier, demandé à l'appli)
+      (BL[key] ? Promise.resolve(BL[key]) : fetch(URLS[key], { cache: 'no-store' }).then(r => r.blob()))
+        .then(id3Cover)
+        .then(u => {
+          COV[key] = u;
+          setCov(u);
+        })
+        .catch(() => {});
   }
   au.ontimeupdate = () => {
     if (mode == 'list') {
@@ -553,6 +568,29 @@ const YTM = (() => {
     try {
       if (ALBM.on) ALBM.stop(0.3);
     } catch (_) {}
+    // appli Android : la musique est demandée à l'appli au moment de la jouer, et gardée en mémoire le temps de l'écouter
+    // (une seule à la fois ; en mémoire, on peut avancer et reculer dedans)
+    const n = ++goN;
+    goP = null;
+    if (url && !url.startsWith('blob:') && MDB.natif) {
+      goP = [url, vol, loop];
+      return fetch(url, { cache: 'no-store' })
+        .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
+        .then(b => {
+          if (n !== goN) return;
+          goP = null;
+          if (goU) URL.revokeObjectURL(goU);
+          goU = URL.createObjectURL(b);
+          joue(goU, vol, loop);
+        })
+        .catch(() => n === goN && ((goP = null), joue(url, vol, loop)));
+    }
+    joue(url, vol, loop);
+  }
+  let goN = 0, // numéro de la dernière musique demandée (une plus ancienne qui arrive en retard est ignorée)
+    goU = null, // la musique Android en mémoire
+    goP = null; // la musique Android en cours de chargement (pour la reprendre après une pause du récap, d'une vidéo…)
+  function joue(url, vol, loop) {
     au.src = url;
     au.loop = !!loop;
     BV = vol;
@@ -595,6 +633,8 @@ const YTM = (() => {
       mstop();
     }
     if (!document.getElementById('storyo')) DK = 1;
+    goN++; // une musique Android encore en chargement ne démarrera pas
+    goP = null;
     try {
       au.pause();
       au.removeAttribute('src');
@@ -1118,6 +1158,12 @@ const YTM = (() => {
       }
     },
     hold() {
+      // (musique Android encore en chargement : elle ne démarre pas maintenant, elle reprendra avec unhold)
+      if (mode && goP) {
+        goN++;
+        pz = 'jeu';
+        return 1;
+      }
       if (mode && !au.paused) {
         pz = 'jeu';
         au.pause();
@@ -1126,6 +1172,7 @@ const YTM = (() => {
       return 0;
     },
     unhold() {
+      if (mode && goP) return go(...goP);
       if (mode) {
         const p = au.play();
         if (p && p.catch) p.catch(() => {});

@@ -4,6 +4,14 @@
 
 ---
 
+## 19/12/2026 · Récap sur Android : musique et photos qui ne marchaient pas après le jour 25 simulé (v1797692001)
+- Le problème : dans l'appli Android, en simulant le 25 puis en lançant le récap (annonce ou Trésors), les bruitages marchaient mais ni la musique ni les photos. Avec le menu triche, tout marchait.
+- La cause probable : à chaque lancement, l'appli Android chargeait **toutes** les musiques du fichier mystère en mémoire. Simuler le 25 relance l'appli, et le récap s'ouvrait pendant ce chargement : le téléphone n'avait plus assez de mémoire pour la musique et les photos du récap. Par le menu triche, l'appli était lancée depuis longtemps et le chargement était fini.
+- La correction : dans l'appli Android, le lecteur ne garde plus que l'adresse de chaque musique ; la chanson est demandée à l'appli seulement au moment de la jouer, et une seule est gardée en mémoire (on peut toujours avancer et reculer dedans). Une chanson encore en chargement ne démarre pas par-dessus le récap ou une vidéo. Rien ne change sur iPhone, iPad et ordinateur.
+- Diagnostic : si une musique ou une photo du récap ne se charge pas, le suivi reçoit « ⚠️ Récap : … ne marche pas » avec l'erreur et l'appareil.
+- Testé en local (appli Android simulée) : plus aucune musique lue au démarrage, la chanson du jour se lance, avance à 1:00 quand on la déplace, et le récap ouvert pendant son chargement garde sa propre musique ; récap sur ordinateur inchangé.
+- Fichiers : `2026/js/musiques-jeux.js` (`MDB.liens()`, `refresh()`, `go()` / `joue()`, `hold()`, `unhold()`, `stop()`, pochette), `2026/js/recap.js` (`recapDiag()`), `CLAUDE.md`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.
+
 ## 19/12/2026 · Récap : crash corrigé + nouveau chapitre « 💬 Nos messages » (v1797638725)
 - Crash : le récap (et l'album, et le boss final) chargeait **toutes** les musiques de l'appareil en mémoire à chaque ouverture, ce qui pouvait faire planter une tablette ou un téléphone chargé. Maintenant on lit seulement la chanson dont on a besoin (`MDB.one()`) et on demande seulement la liste des numéros (`MDB.keys()`).
 - Nouveau : depuis la carte finale du récap, le bouton « 💬 Nos messages » ouvre un chapitre de 16 pages sur notre conversation Instagram (34 587 messages, qui écrit le plus, premier message, jour le plus bavard, heure des confidences, mots et emojis préférés, excuses, ponctuation, vocaux, noctambules, rire, MAJUSCULES, dernier mot, records). Animations (compteurs, barres, mots qui sautent, cartes) et musique dédiée synthétisée dans le navigateur (aucun fichier, aucun message gardé).
