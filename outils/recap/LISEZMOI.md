@@ -43,3 +43,9 @@ envoyées par Valentin) se dessine au trait sur du papier crème, se colorie en 
 `python3 outils/recap/dessin.py` fabrique les trois images (720 × 720, même cadrage) : `dessin-trait.jpg` (traits trouvés par une
 différence de flous sur la photo lissée, petits points retirés), `dessin-couleur.jpg` (couleurs lissées puis réduites à 16 teintes)
 et `dessin-photo.jpg`. Les étapes sont des animations CSS (`.rk-dess-t`, `.rk-dess-c`, `.rk-dess-p` dans `14-recap.css`).
+
+## 🎬 La vidéo du récap (`video.py`)
+
+Le récap est fait d'animations de page : un téléphone ne sait pas le filmer. À la fin de son récap, l'appareil de Célestine envoie dans Firebase (`<salon>-film/<id>`) sa partie, l'heure et le passage de sa chanson n°1 (`recapVidEnvoie()` dans `2026/js/recap.js`). Le robot `.github/workflows/video-recap.yml` (toutes les 15 min, du 19 décembre au 15 janvier) lance `python outils/recap/video.py --robot` : pour chaque paquet nouveau, le site est ouvert dans un navigateur sans écran (Playwright, 390 × 844, net ×2), le récap est rejoué avec sa partie (`recapFilm()`) sur une horloge arrêtée qu'on avance de 1/30 s par image (les animations CSS sont placées à leur temps exact), chaque image est photographiée, la bande-son est refaite à part (mêmes morceaux, mêmes fondus, sa chanson, chaque bruitage à son heure), et ffmpeg assemble `video-recap/<id>.mp4` (H.264 720 px + AAC, ≈ 5 min 40, ≈ 45 min de fabrication). Le bouton « 🎬 Enregistrer la vidéo » la met dans sa galerie.
+
+Pour essayer à la main : `python3 outils/recap/video.py paquet.json sortie.mp4 [--jusqua 20] [--chrome /usr/bin/google-chrome]` (il faut `pip install playwright numpy`, `python -m playwright install chromium` et ffmpeg).

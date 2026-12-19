@@ -856,7 +856,7 @@ const RECAPPAGES = [
         ${D.PL[0] ? `<p class="rk-finc">🎧 ${esc(D.PL[0].titre)} · ${esc(D.PL[0].artiste)}</p>` : ''}
         <p class="rk-main rk-main-p">Dossier classé · avec amour, Valentin</p>
       </div>
-      <div class="rk-btns ra-a ra-up" style="--d:1.8s"><button class="rk-btn" data-f="enreg">📲 Enregistrer mon récap</button><button class="rk-btn alt" data-f="revoir">🔁 Revoir</button><button class="rk-btn alt" data-f="fermer">Fermer</button></div>
+      <div class="rk-btns ra-a ra-up" style="--d:1.8s"><button class="rk-btn" data-f="video">🎬 Enregistrer la vidéo</button><button class="rk-btn alt" data-f="enreg">🖼️ Enregistrer l’image</button><button class="rk-btn alt" data-f="revoir">🔁 Revoir</button><button class="rk-btn alt" data-f="fermer">Fermer</button></div>
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.35, 140), 900))
   }
@@ -1523,9 +1523,9 @@ async function recapFav(D) {
     const off = (d0 + ph) / 100,
       temps = [];
     for (let t = 0; t < RECAPFAVD + 1; t += lag / 100) temps.push(+t.toFixed(3));
-    return { url, off, temps };
+    return { url, off, temps, blob: v.blob };
   } catch (_) {
-    return { url, off: 45, temps: null };
+    return { url, off: 45, temps: null, blob: v.blob };
   }
 }
 
@@ -1757,6 +1757,8 @@ function recapBande(E, ac) {
     fav(F) {
       if (F && F.url) (liens.push(F.url), (U.fav = F.url));
     },
+    // les morceaux (pour la vidéo du récap : outils/recap/video.py refait la bande-son avec)
+    segs,
     // le niveau de la musique qu'on doit entendre à l'heure t (0 = silence, 1 = plein) : la lumière du décor le suit
     niveau: t => segs().reduce((m, sg) => (t >= sg.w0 && t < sg.w1 ? Math.max(m, Math.max(0, Math.min(1, env(sg, t)))) : m), 0),
     // (pour les tests : ce qui joue)
@@ -1829,7 +1831,8 @@ function recapDiag(k, d) {
     slog('⚠️', `Récap : ${k} ne marche pas (${d}) · ${typeof appareil == 'function' ? appareil() : navigator.userAgent.slice(0, 60)}`);
   } catch (_) {}
 }
-function recapOuvre(demo) {
+// film = le récap filmé pour la vidéo (recapFilm(), outils/recap/video.py) : { fav: sa chanson n°1 { off, temps }, log: [] }
+function recapOuvre(demo, film) {
   if (RECAPON || document.getElementById('recap')) return;
   // une fenêtre restée ouverte (annonce d'un événement…) se fermerait sinon par-dessus le récap
   try {
@@ -1864,6 +1867,8 @@ function recapOuvre(demo) {
     BH = [...o.querySelectorAll('.ra-barres-h b')];
   const E = { t: 0, last: performance.now(), jeu: 1, son: !(S.sound === false || S.music === false), i: -1, bi: 0, P: [], fin: 0, vu: 0 };
   RECAPON = E;
+  // filmé : aucun son joué (la bande-son est refaite à part), les bruitages sont notés avec leur heure, l'interface est cachée
+  if (film) ((E.film = film), (E.son = 0), o.classList.add('filme'));
   // la bande-son démarre tout de suite (sur le toucher qui a ouvert le récap, sinon iPhone / iPad refusent le son)
   E.refus = () => ((E.son = 0), majSon(), o.classList.add('muet'));
   // le moteur son de la page (créé sur ce toucher) : les bruitages, et les fondus de la musique sur iPhone / iPad
@@ -1872,14 +1877,16 @@ function recapOuvre(demo) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
   } catch (_) {}
   const sfx = recapSfx(ac);
-  E.sfx = (n, k, du) => E.son && E.jeu && sfx(n, k, du);
+  E.sfx = film
+    ? (n, k, du) => film.log.push([+E.t.toFixed(3), n, k == null ? 1 : k, du || 0])
+    : (n, k, du) => E.son && E.jeu && sfx(n, k, du);
   const ecl = f.eclat;
   f.eclat = (...a) => (E.sfx('paillettes'), ecl(...a));
   const A = recapBande(E, ac);
   E.A = A; // (pour les tests)
   // sa chanson préférée est cherchée pendant ce temps (elle passe à RECAPFAV, si elle est prête avant)
   recapTemps();
-  recapFav(D)
+  (film ? Promise.resolve(film.fav) : recapFav(D))
     .then(F => {
       if (!F || E.fin || E.t > RECAPFAV - 1.5) return;
       E.fav = F;
@@ -2010,6 +2017,9 @@ function recapOuvre(demo) {
     el.querySelectorAll('.rk-btn').forEach(b => (b.onclick = e => (e.stopPropagation(), recapBouton(b.dataset.f, D, va, ferme))));
     if (i >= 1) o.querySelector('.ra-aide').classList.add('va');
     try {
+      // (la dernière page : on envoie de quoi fabriquer sa vidéo, une seule fois ; en version de test, à chaque fois)
+      if (i == RECAPPAGES.length - 1 && !E.vu && !film && (VERSION_TEST || !localStorage.getItem(recapVidCle())))
+        recapVidEnvoie(demo, E.fav);
       if (i == RECAPPAGES.length - 1 && !E.vu && !demo) {
         E.vu = 1;
         if (!S.recapVu) ((S.recapVu = Date.now()), save());
@@ -2023,7 +2033,7 @@ function recapOuvre(demo) {
     A.tic(t);
     // la lumière suit la musique autour de « Nos messages » : quand une chanson s'éteint, l'écran s'assombrit avec elle ;
     // quand la suivante démarre, les couleurs reviennent (sans le son, tout reste allumé)
-    const lum = !E.son || t < RECAPMSG - 0.5 || t > RECAPCALME.de + 4 ? 1 : A.niveau(t);
+    const lum = !(E.son || E.film) || t < RECAPMSG - 0.5 || t > RECAPCALME.de + 4 ? 1 : A.niveau(t);
     if (Math.abs(lum - (E.lum == null ? -1 : E.lum)) > 0.01) o.style.setProperty('--lum', (E.lum = lum).toFixed(3));
     let i = 0;
     while (i + 1 < RECAPT.length && t >= RECAPT[i + 1]) i++;
@@ -2193,6 +2203,7 @@ async function recapDemo() {
 function recapBouton(k, D, va, ferme) {
   if (k == 'revoir') return va(0);
   if (k == 'fermer') return ferme();
+  if (k == 'video') return recapVidBouton(RECAPON && RECAPON.fav);
   if (k == 'enreg') recapAffiche(D).then(b => b && galEnreg([{ url: URL.createObjectURL(b), nom: 'Notre-annee-Celestine.png' }]));
 }
 
@@ -2327,5 +2338,108 @@ function recapInvite(n) {
 // la carte des Trésors (à partir du 25)
 function recapCarte() {
   if (!recapDispo()) return '';
-  return `<div class="ra-carte-t" onclick="recapOuvre()"><img src="${RECAP.bracelet}" alt=""><div><b>📼 Notre année</b><small>Ton récap de décembre 2026, en musique${S.recapVu ? '' : ' · nouveau ✨'}</small></div><span>▶</span></div>`;
+  return `${S.recapVu ? '<button class="ra-carte-v" onclick="recapVidBouton()">🎬 Enregistrer la vidéo de mon récap</button>' : ''}<div class="ra-carte-t" onclick="recapOuvre()"><img src="${RECAP.bracelet}" alt=""><div><b>📼 Notre année</b><small>Ton récap de décembre 2026, en musique${S.recapVu ? '' : ' · nouveau ✨'}</small></div><span>▶</span></div>`;
+}
+
+/* ---------- 🎬 la vidéo du récap, à garder dans sa galerie ----------
+   Un téléphone ne sait pas filmer le récap (ce sont des animations de page). Alors, à la fin de son récap, son appareil
+   envoie de quoi le refaire à l'identique dans <salon>-film/<id> : sa partie (le même code que le transfert), l'heure où
+   elle l'a regardé, et le passage de sa chanson n°1 qu'on entend (son, 32 000 Hz mono, + où il commence et ses temps).
+   Un robot de GitHub (.github/workflows/video-recap.yml, toutes les 15 min) le voit, rejoue le récap image par image dans
+   un navigateur (recapFilm(), outils/recap/video.py), refait la bande-son (musiques + bruitages, aux mêmes moments),
+   et publie video-recap/<id>.mp4 sur le site (≈ 1 h après). Le bouton « 🎬 Enregistrer la vidéo » (carte finale, et carte
+   du récap dans les Trésors) la met dans sa galerie avec galEnreg(), ou dit qu'elle est encore en fabrication.
+   Seulement sa vraie partie (le jeu fini, pas de date simulée ni de récap forcé), ou n'importe quoi en version de test
+   (salon de test, identifiant « t… »). */
+const RECAPVID = '../video-recap/';
+const recapVidCle = () => (VERSION_TEST ? 'avent_filmenv_t' : 'avent_filmenv');
+function recapVidId() {
+  const c = VERSION_TEST ? 'avent_filmid_t' : 'avent_filmid';
+  let id = localStorage.getItem(c);
+  if (!id) {
+    id = (VERSION_TEST ? 't' : 'c') + ((!VERSION_TEST && LIEN) || Math.random().toString(36).slice(2, 12)).replace(/[^a-zA-Z0-9]/g, '');
+    localStorage.setItem(c, id);
+  }
+  return id;
+}
+const recapVidPeut = demo => VERSION_TEST || (!demo && S.vbDone && !S.sim && !(typeof evt == 'function' && evt('recap')));
+// le passage de sa chanson n°1 (à partir de de secondes, pendant du secondes), en 32 000 Hz mono, écrit en base64
+async function recapVidPcm(blob, de, du) {
+  const R = 32000,
+    OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext,
+    oc = new OAC(1, Math.ceil(du * R), R),
+    buf = await blob.arrayBuffer(),
+    ab = await new Promise((res, rej) => {
+      const p = oc.decodeAudioData(buf, res, rej);
+      if (p && p.then) p.then(res, rej);
+    }),
+    src = oc.createBufferSource();
+  src.buffer = ab;
+  src.connect(oc.destination);
+  src.start(Math.max(0, -de), Math.max(0, de));
+  const out = await new Promise(res => {
+      oc.oncomplete = e => res(e.renderedBuffer);
+      const p = oc.startRendering();
+      if (p && p.then) p.then(res);
+    }),
+    f = out.getChannelData(0),
+    u = new Uint8Array(f.length * 2),
+    dv = new DataView(u.buffer);
+  for (let i = 0; i < f.length; i++) dv.setInt16(i * 2, Math.max(-1, Math.min(1, f[i])) * 32767, true);
+  let s = '';
+  for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+  return btoa(s);
+}
+// envoie de quoi fabriquer la vidéo ; rend 1 si c'est parti
+async function recapVidEnvoie(demo, F) {
+  try {
+    if (!recapVidPeut(demo)) return 0;
+    const o = { ...S };
+    for (const k in o) if (typeof o[k] == 'string' && o[k].startsWith('data:') && o[k].length > 20000) delete o[k];
+    const pk = { at: Date.now(), code: await packCode(o, 'AV1'), app: appareil(), fav: null };
+    if (F && F.blob)
+      try {
+        const de = F.off - 0.2;
+        pk.fav = { off: F.off, temps: F.temps, de, sr: 32000, pcm: await recapVidPcm(F.blob, de, RECAPFAVD + 3.5) };
+      } catch (_) {}
+    const r = await fetch(SYNCU + '-film/' + recapVidId() + '.json?x-http-method-override=PUT', {
+      method: 'POST',
+      body: JSON.stringify(pk)
+    });
+    if (!r.ok) return 0;
+    localStorage.setItem(recapVidCle(), pk.at);
+    if (!demo) slog('🎬', 'La vidéo de son récap est demandée (prête dans ≈ 1 h)');
+    return 1;
+  } catch (_) {
+    return 0;
+  }
+}
+// le bouton « 🎬 Enregistrer la vidéo »
+async function recapVidBouton(F) {
+  popup('<h2>🎬 Ta vidéo</h2><p class="center">Un instant…</p>');
+  if (!recapVidPeut() && !VERSION_TEST)
+    return popup(
+      '<h2>🎬 Ta vidéo</h2><p class="center">La vidéo se fabrique seulement avec la vraie partie, une fois le jeu fini.</p><button onclick="closePop()">OK</button>'
+    );
+  const u = RECAPVID + recapVidId() + '.mp4';
+  let ok = 0;
+  try {
+    ok = (await fetch(u + '?v=' + Date.now(), { method: 'HEAD', cache: 'no-store' })).ok;
+  } catch (_) {}
+  if (ok) return galEnreg([{ url: u + '?v=' + (localStorage.getItem(recapVidCle()) || 0), nom: 'Notre-annee-2026.mp4' }]);
+  const env = localStorage.getItem(recapVidCle()) || (await recapVidEnvoie(0, F)) ? 1 : 0;
+  popup(
+    env
+      ? '<h2>🎬 Ta vidéo est en fabrication</h2><p class="center">Elle se prépare avec tes vrais chiffres, ta musique et nos photos. Elle sera prête dans <b>environ une heure</b> : reviens toucher « 🎬 Enregistrer la vidéo » (à la fin du récap, ou dans tes Trésors) pour la mettre dans ta galerie ✨</p><button onclick="closePop()">OK</button>'
+      : '<h2>Oups</h2><p class="center">Pas de connexion pour l’instant. Réessaie un peu plus tard.</p><button onclick="closePop()">OK</button>'
+  );
+}
+// pour outils/recap/video.py : rejoue le récap filmé avec la partie et la chanson reçues (rien n'est enregistré)
+async function recapFilm(pk) {
+  const r = await unpackCode(pk.code);
+  window.__noSave = 1;
+  S = r.data;
+  const film = { fav: pk.fav ? { off: pk.fav.off, temps: pk.fav.temps } : null, log: [] };
+  recapOuvre(1, film);
+  return film;
 }

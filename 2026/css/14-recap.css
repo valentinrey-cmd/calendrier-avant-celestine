@@ -39,7 +39,7 @@
   animation: none !important;
 }
 html.recap-on #pop .modal {
-  z-index: 10150;
+  z-index: 10150 !important; /* (au-dessus du récap, même avec le menu de démarrer ouvert : html.sm-lock) */
 }
 @keyframes raOuvre {
   from {
@@ -2097,6 +2097,27 @@ html.recap-on #pop .modal {
   width: 72%;
   margin: -6px auto 4px;
   filter: drop-shadow(0 10px 20px rgba(255, 120, 170, 0.35));
+}
+.ra-carte-v {
+  display: block;
+  width: 100%;
+  margin: 12px 0 -4px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: #1b1035;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+/* le récap filmé pour la vidéo (recapFilm()) : sans les boutons, ni l'aide, ni les boutons de la carte finale */
+#recap.filme .ra-son,
+#recap.filme .ra-x,
+#recap.filme .ra-aide,
+#recap.filme .ra-pause,
+#recap.filme .rk-btns {
+  display: none !important;
 }
 .ra-carte-t {
   position: relative;

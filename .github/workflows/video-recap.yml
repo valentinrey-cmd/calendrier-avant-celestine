@@ -1,0 +1,56 @@
+name: Vidéo du récap
+# Toutes les 15 minutes, du 19 décembre au 15 janvier : regarde si un appareil a demandé la vidéo de son récap
+# « Notre année » (2026/js/recap.js → Firebase <salon>-film/<id>) et la fabrique (outils/recap/video.py).
+# La vidéo est publiée dans video-recap/<id>.mp4 (hors de 2026/ : elle ne va pas dans l'appli Android).
+on:
+  schedule:
+    - cron: '*/15 * 19-31 12 *'
+    - cron: '*/15 * 1-15 1 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: video-recap, cancel-in-progress: false }
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Y a-t-il une vidéo à faire ?
+        id: q
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          FB = 'https://calendrier-celestine-default-rtdb.europe-west1.firebasedatabase.app/avent-c7v4k9q2/'
+          a_faire = 0
+          for s in ['c', 't']:
+              ids = json.loads(urllib.request.urlopen(f'{FB}{s}-film.json?shallow=true').read() or 'null') or {}
+              for i in ids:
+                  at = json.loads(urllib.request.urlopen(f'{FB}{s}-film/{i}/at.json').read() or 'null')
+                  m = f'video-recap/{i}.json'
+                  if at and (not os.path.exists(m) or json.load(open(m)).get('at') != at):
+                      a_faire = 1
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'faire={a_faire}\n')
+          print('à faire :', a_faire)
+          PY
+      - if: steps.q.outputs.faire == '1'
+        uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - if: steps.q.outputs.faire == '1'
+        name: Outils
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q playwright numpy
+          python -m playwright install --with-deps chromium
+      - if: steps.q.outputs.faire == '1'
+        name: Fabrique
+        run: python outils/recap/video.py --robot
+      - if: steps.q.outputs.faire == '1'
+        name: Publication sur le site
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add video-recap
+          git commit -m "Vidéo du récap fabriquée" || exit 0
+          git pull --rebase origin main
+          git push

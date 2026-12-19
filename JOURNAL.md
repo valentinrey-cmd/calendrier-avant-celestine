@@ -4,6 +4,12 @@
 
 ---
 
+## 19/12/2026 · Récap : « 🎬 Enregistrer la vidéo » dans sa galerie (v1797699167)
+- Nouveau bouton « 🎬 Enregistrer la vidéo » sur la carte finale du récap (et dans les Trésors, sous la carte du récap) : tout son récap en vidéo (≈ 5 min 40, avec les musiques, sa chanson n°1 et les bruitages), identique à ce qu'elle a vu, avec ses vrais chiffres, dans sa galerie. L'ancien bouton d'image devient « 🖼️ Enregistrer l’image »
+- Comment : à la fin du récap, son appareil envoie sa partie et le passage de sa chanson n°1 ; un robot GitHub (toutes les 15 min) rejoue le récap image par image dans un navigateur, refait la bande-son et publie la vidéo sur le site (≈ 1 h après) ; tant qu'elle n'est pas prête, le bouton dit qu'elle est en fabrication. Seulement pour sa vraie partie (jeu fini, pas de date simulée) ; en version de test, n'importe quel récap (même simulé) fait aussi sa vidéo, pour essayer
+- Les fenêtres passent bien au-dessus du récap même quand le menu de démarrer est ouvert
+- Fichiers : , ,  (nouveau),  (nouveau), , , , 
+
 ## 19/12/2026 · Récap : « Nos messages » sur « Golden Hour », raconté comme une histoire, passages en douceur et vrais bruitages (v1797695064)
 - Musique du chapitre : « Golden Hour » (JVKE), envoyée par Valentin, à la place de « Call Me Maybe » (supprimée) : le début de la chanson, du piano jusqu'au premier grand moment (≈ 74 s)
 - Le chapitre raconte une histoire, une idée par page (≈ 9 s chacune, le temps de lire) : l'écran verrouillé, « Tout a commencé par un message » (jeudi 1er mai 2025 · 10:11), « Depuis… 34 587 messages », « Elle écrit / Il parle », notre jour record (9 juillet 2025), MOI ♥ TOI, « Et la nuit… », ce qu'on se dit le plus, « 54 jours d'affilée sans un seul silence… À suivre ❤️ »
