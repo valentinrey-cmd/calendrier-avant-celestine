@@ -8,7 +8,7 @@
 - Nouveau bouton « 🎬 Enregistrer la vidéo » sur la carte finale du récap (et dans les Trésors, sous la carte du récap) : tout son récap en vidéo (≈ 5 min 40, avec les musiques, sa chanson n°1 et les bruitages), identique à ce qu'elle a vu, avec ses vrais chiffres, dans sa galerie. L'ancien bouton d'image devient « 🖼️ Enregistrer l’image »
 - Comment : à la fin du récap, son appareil envoie sa partie et le passage de sa chanson n°1 ; un robot GitHub (toutes les 15 min) rejoue le récap image par image dans un navigateur, refait la bande-son et publie la vidéo sur le site (≈ 1 h après) ; tant qu'elle n'est pas prête, le bouton dit qu'elle est en fabrication. Seulement pour sa vraie partie (jeu fini, pas de date simulée) ; en version de test, n'importe quel récap (même simulé) fait aussi sa vidéo, pour essayer
 - Les fenêtres passent bien au-dessus du récap même quand le menu de démarrer est ouvert
-- Fichiers : , ,  (nouveau),  (nouveau), , , , 
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `outils/recap/video.py` (nouveau), `.github/workflows/video-recap.yml` (nouveau), `outils/recap/LISEZMOI.md`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
 
 ## 19/12/2026 · Récap : « Nos messages » sur « Golden Hour », raconté comme une histoire, passages en douceur et vrais bruitages (v1797695064)
 - Musique du chapitre : « Golden Hour » (JVKE), envoyée par Valentin, à la place de « Call Me Maybe » (supprimée) : le début de la chanson, du piano jusqu'au premier grand moment (≈ 74 s)
