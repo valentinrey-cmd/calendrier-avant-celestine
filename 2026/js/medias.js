@@ -43,7 +43,8 @@ const VFIN = 'media/boss-final/fin.webp';
 // 📼 le récap « Notre année » (js/recap.js) : la chanson montée et le bracelet détouré (outils/recap/)
 const RECAP = {
   mus: 'media/recap/musique.mp3', // « Levitating » (Dua Lipa)
-  msg: 'media/recap/musique-messages.mp3', // « Call Me Maybe » (Carly Rae Jepsen) : le chapitre « Nos messages » (js/recap-messages.js)
+  msg: 'media/recap/musique-messages.mp3', // « Golden Hour » (JVKE) : le chapitre « Nos messages » (js/recap-messages.js)
+  sons: 'media/recap/sons/', // les bruitages (vrais sons CC0, outils/recap/sons.py) : <nom>-<n>.mp3, liste RECAPSONS (js/recap.js)
   calme: 'media/recap/musique-calme.mp3', // « Those Eyes » (New West), les 2:00 du début (intro, couplet, refrain, passage calme, grand refrain)
   bracelet: 'media/recap/bracelet.webp',
   mot: 'media/recap/mot.jpg', // la photo de Tenerife sous les étoiles, sans le filigrane (derrière le dernier chiffre)

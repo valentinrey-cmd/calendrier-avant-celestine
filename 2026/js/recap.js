@@ -82,14 +82,14 @@ const RECAPAURA = 110.06,
   RECAPQUIZ = 114.71;
 const RECAPFAV = 124.04, // sa chanson préférée commence ici (la réponse du jeu, sur une mesure de Levitating)
   RECAPFAVD = 14, // et dure 14 s
-  // 💬 le chapitre « Nos messages » (js/recap-messages.js) : l'écran verrouillé (sa chanson s'éteint, notification), puis
-  // « Call Me Maybe » démarre au déverrouillage (RECAPMSG1) et ses pages défilent sur ses temps (NMBT)
+  // 💬 le chapitre « Nos messages » (js/recap-messages.js) : l'écran verrouillé (sa chanson s'éteint dans le silence),
+  // puis « Golden Hour » démarre au déverrouillage (RECAPMSG1) et ses pages commencent à NMDEB ; elle s'éteint à NMFIN
   RECAPMSG = RECAPFAV + RECAPFAVD,
   RECAPMSG1 = RECAPMSG + NMLOCK,
-  RECAPINTER = +(RECAPMSG1 + NMBT[NMN]).toFixed(3), // l'interlude « Et pour finir… » : l'écran du téléphone vient de s'éteindre
-  // « Those Eyes » démarre depuis le début, tout doux ; les photos au temps n° ph (8,03 s : la voix entre), la carte finale
-  // au temps n° fin (98 s : le grand refrain)
-  RECAPCALME = { de: RECAPINTER + 0.6, off: 0, ph: 14, fin: 194 },
+  RECAPINTER = +(RECAPMSG1 + NMFIN + 0.8).toFixed(3), // l'interlude « Et pour finir… » : « Golden Hour » vient de s'éteindre
+  // après un court silence, « Those Eyes » démarre depuis le début, tout doux ; les photos au temps n° ph (8,03 s : la voix
+  // entre), la carte finale au temps n° fin (98 s : le grand refrain)
+  RECAPCALME = { de: RECAPINTER + 1.2, off: 0, ph: 14, fin: 194 },
   RECAPPHB = 9; // une photo tous les 9 temps (≈ 4,6 s) : la dernière finit quand le passage calme commence (75 s)
 const recapY = t => +(t - RECAPCALME.off + RECAPCALME.de).toFixed(2); // un moment de la chanson calme → l'heure du récap
 // tous les temps du récap (refaits quand les temps de sa chanson préférée sont connus : recapTemps())
@@ -97,7 +97,7 @@ let RECAPB = [];
 function recapTemps(fav) {
   const F = fav || Array.from({ length: 40 }, (_, i) => RECAPFAV + i * 0.5).filter(t => t < RECAPFAV + RECAPFAVD);
   RECAPB = RECAPBL.filter(t => t < RECAPFAV).concat(
-    F.filter(t => t >= RECAPFAV && t < RECAPMSG1),
+    F.filter(t => t >= RECAPFAV && t < RECAPMSG),
     NMBT.map(t => +(RECAPMSG1 + t).toFixed(3)).filter(t => t < RECAPINTER),
     RECAPBY.map(recapY).filter(t => t >= RECAPCALME.de)
   );
@@ -125,7 +125,7 @@ const RECAPT = [
   RECAPQUIZ,
   RECAPFAV,
   RECAPMSG,
-  ...NMDEB.map(b => +(RECAPMSG1 + NMBT[b]).toFixed(3)),
+  ...NMDEB.map(d => +(RECAPMSG1 + d).toFixed(3)),
   RECAPINTER,
   recapY(RECAPBY[RECAPCALME.ph]),
   recapY(RECAPBY[RECAPCALME.ph + RECAPPH.length * RECAPPHB]),
@@ -781,7 +781,7 @@ const RECAPPAGES = [
     },
     go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
   },
-  // 14 à 23 · 💬 le chapitre « Nos messages » (js/recap-messages.js) : l'écran verrouillé, puis nos chiffres sur « Call Me Maybe »
+  // 14 à 22 · 💬 le chapitre « Nos messages » (js/recap-messages.js) : l'écran verrouillé dans le silence, puis notre histoire sur « Golden Hour »
   ...NMPAGES,
   // 24 · l'interlude : l'écran du téléphone vient de s'éteindre, « Those Eyes » arrive tout doucement, et on annonce la fin ;
   //      « le dessin devient réel » : notre croquis se dessine, se colorie, puis devient la vraie photo (RECAP.dessin,
@@ -1529,101 +1529,72 @@ async function recapFav(D) {
   }
 }
 
-/* ---------- les bruitages du récap : fabriqués par le moteur son de la page (aucun fichier), calés sur les animations ----------
-   recapSfx(ac) rend jouer(nom, force) ; les noms : boum (un bloc qui s'écrase), tampon, pop (une bulle, une pastille), swish
-   (un élément qui glisse), whoosh (le volet d'une page), tic (une case), roule (un compteur qui défile), imprime (le ticket
-   de caisse), tambour (le roulement du suspense), crash (la cymbale de la révélation), paillettes (les éclats : un souffle doux et un accord grave, rien d'aigu), photo (une
-   photo qui se pose), vinyle (le diamant qui se pose sur le disque). Discrets : ils restent sous la musique. */
+/* ---------- les bruitages du récap, calés sur les animations ----------
+   recapSfx(ac) rend jouer(nom, force, durée) ; les noms : boum (un bloc qui s'écrase), tampon, pop (une bulle, une pastille),
+   swish (un élément qui glisse), whoosh (le volet d'une page), tic (une case), roule (un compteur qui défile), imprime (le ticket
+   de caisse), tambour (la montée du suspense), crash (la révélation), paillettes (les éclats), photo (une photo qui se pose),
+   vinyle (le disque qui sort), et pour « Nos messages » : buzz, ding, deverr, tape, envoye, eteint. */
+// les bruitages : de vrais sons, tous sous licence CC0 (« SFX Kit », versions douces, outils/recap/sons.py), dans
+// media/recap/sons/<nom>-<n>.mp3 : plusieurs versions par bruitage, tirées au hasard ; discrets sous la musique
+const RECAPSONS = {
+    boum: 3,
+    tampon: 2,
+    pop: 3,
+    swish: 3,
+    whoosh: 2,
+    tic: 2,
+    roule: 1,
+    imprime: 1,
+    tambour: 2,
+    crash: 1,
+    paillettes: 2,
+    photo: 2,
+    scratch: 1,
+    vinyle: 1,
+    buzz: 1,
+    ding: 1,
+    deverr: 1,
+    tape: 1,
+    envoye: 1,
+    eteint: 1
+  },
+  RECAPSONV = 0.45;
 function recapSfx(ac) {
   if (!ac) return () => {};
   const M = ac.createGain();
-  M.gain.value = 1;
+  M.gain.value = RECAPSONV;
   M.connect(ac.destination);
-  const bruit = (() => {
-    const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate),
-      d = b.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    return b;
-  })();
-  // un souffle filtré (type de filtre, fréquence de départ → d'arrivée, durée, volume, attaque)
-  const souffle = (t, ty, f0, f1, du, v, at, q) => {
-    const n = ac.createBufferSource(),
-      f = ac.createBiquadFilter(),
-      g = ac.createGain();
-    n.buffer = bruit;
-    f.type = ty;
-    f.Q.value = q || 0.9;
-    f.frequency.setValueAtTime(f0, t);
-    f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + du);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(v, t + (at || 0.01));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + du);
-    n.connect(f).connect(g).connect(M);
-    n.start(t, Math.random());
-    n.stop(t + du + 0.05);
-  };
-  // une note (forme d'onde, fréquence de départ → d'arrivée, durée, volume)
-  const note = (t, ty, f0, f1, du, v, at) => {
-    const o = ac.createOscillator(),
-      g = ac.createGain();
-    o.type = ty;
-    o.frequency.setValueAtTime(f0, t);
-    o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + du);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(v, t + (at || 0.005));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + du);
-    o.connect(g).connect(M);
-    o.start(t);
-    o.stop(t + du + 0.05);
-  };
-  const SON = {
-    boum: (t, k) => (note(t, 'sine', 160, 42, 0.45, 1 * k), souffle(t, 'lowpass', 1200, 120, 0.25, 0.55 * k)),
-    tampon: (t, k) => (souffle(t, 'bandpass', 1800, 500, 0.1, 1 * k, 0.002, 1.4), note(t, 'sine', 120, 55, 0.22, 0.9 * k)),
-    pop: (t, k) => note(t, 'sine', 520 + Math.random() * 160, 1100, 0.1, 0.6 * k),
-    swish: (t, k) => souffle(t, 'bandpass', 900, 4200, 0.24, 0.38 * k, 0.05, 1.2),
-    whoosh: (t, k) => souffle(t, 'bandpass', 300, 3000, 0.5, 0.5 * k, 0.22, 0.8),
-    tic: (t, k) => note(t, 'triangle', 1500 + Math.random() * 500, 1400, 0.04, 0.22 * k),
-    roule: (t, k) => {
-      for (let i = 0; i < 16; i++) note(t + 1.5 * Math.pow(i / 16, 1.7), 'triangle', 2100 - i * 40, 2000 - i * 40, 0.035, 0.16 * k);
-    },
-    imprime: (t, k) => {
-      for (let i = 0; i < 26; i++) souffle(t + i * 0.1, 'bandpass', 2600, 2200, 0.06, 0.22 * k, 0.003, 3);
-    },
-    tambour: (t, k, du) => {
-      const n = Math.floor((du || 3) * 16);
-      for (let i = 0; i < n; i++) souffle(t + i / 16, 'bandpass', 2200, 1500, 0.07, (0.08 + 0.42 * (i / n)) * k, 0.003, 0.8);
-    },
-    crash: (t, k) => souffle(t, 'highpass', 6000, 3500, 1.6, 0.5 * k, 0.005, 0.6),
-    // les éclats (cœurs, paillettes) : plus de petits « ding » aigus, juste un souffle doux et un accord grave qui monte et s'éteint
-    paillettes: (t, k) => {
-      souffle(t, 'lowpass', 700, 180, 0.7, 0.16 * k, 0.12, 0.7);
-      [196, 247, 294].forEach((f, i) => note(t + i * 0.04, 'sine', f, f, 1, 0.07 * k, 0.15));
-    },
-    photo: (t, k) => (souffle(t, 'lowpass', 2500, 600, 0.5, 0.25 * k, 0.12), note(t + 0.05, 'sine', 880, 860, 0.6, 0.07 * k, 0.05)),
-    // le scratch du DJ (Levitating → sa chanson) : aller-retour rapide d'un son filtré
-    scratch: (t, k) => {
-      souffle(t, 'bandpass', 500, 2600, 0.12, 0.7 * k, 0.01, 4);
-      souffle(t + 0.13, 'bandpass', 2600, 400, 0.16, 0.6 * k, 0.01, 4);
-    },
-    // 💬 « Nos messages » : le téléphone qui vibre, la notification, le déverrouillage, les touches, le clic de l'écran qui s'éteint
-    buzz: (t, k) => {
-      for (let i = 0; i < 3; i++) note(t + i * 0.13, 'square', 58, 52, 0.1, 0.22 * k, 0.004);
-    },
-    ding: (t, k) => (note(t, 'sine', 1318, 1318, 0.5, 0.35 * k), note(t + 0.12, 'sine', 1760, 1760, 0.7, 0.3 * k)),
-    deverr: (t, k) => (souffle(t, 'bandpass', 600, 3800, 0.35, 0.4 * k, 0.05, 1.5), note(t + 0.25, 'sine', 880, 1320, 0.15, 0.2 * k)),
-    tape: (t, k) => {
-      for (let i = 0; i < 18; i++) souffle(t + i * 0.075 + Math.random() * 0.02, 'bandpass', 3200, 2800, 0.03, 0.18 * k, 0.002, 2);
-    },
-    clic: (t, k) => (souffle(t, 'highpass', 4000, 2500, 0.05, 0.7 * k, 0.001, 1), note(t, 'sine', 300, 60, 0.35, 0.5 * k)),
-    vinyle: (t, k) => {
-      souffle(t, 'bandpass', 1200, 300, 0.25, 0.3 * k, 0.01, 2);
-      for (let i = 0; i < 14; i++) souffle(t + 0.1 + Math.random() * 1.2, 'highpass', 3500, 3000, 0.01, 0.08 * k, 0.001);
-    }
-  };
+  const B = {};
+  Object.entries(RECAPSONS).forEach(([k, n]) => {
+    B[k] = [];
+    for (let i = 1; i <= n; i++)
+      fetch(`${RECAP.sons}${k}-${i}.mp3`)
+        .then(r => r.arrayBuffer())
+        .then(
+          b =>
+            new Promise((res, rej) => {
+              const p = ac.decodeAudioData(b, res, rej);
+              if (p && p.then) p.then(res, rej);
+            })
+        )
+        .then(buf => B[k].push(buf))
+        .catch(() => {});
+  });
   return (nom, k, du) => {
     try {
-      if (ac.state != 'running') return;
-      SON[nom] && SON[nom](ac.currentTime + 0.005, k == null ? 1 : k, du);
+      const L = B[nom];
+      if (ac.state != 'running' || !L || !L.length) return;
+      // (le suspense : la montée choisie est celle dont la durée va le mieux, et elle finit pile sur la révélation)
+      const buf =
+          nom == 'tambour' && du
+            ? L.reduce((a, b) => (Math.abs(b.duration - du) < Math.abs(a.duration - du) ? b : a))
+            : L[Math.floor(Math.random() * L.length)],
+        src = ac.createBufferSource(),
+        g = ac.createGain();
+      src.buffer = buf;
+      g.gain.value = k == null ? 1 : k;
+      src.connect(g).connect(M);
+      src.start(ac.currentTime + 0.005 + (nom == 'tambour' && du ? Math.max(0, du - buf.duration) : 0));
     } catch (_) {}
   };
 }
@@ -1705,15 +1676,15 @@ function recapBande(E, ac) {
   // les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
   // de = l'heure du récap où le fichier serait à 0, p = la piste
   const segs = () => {
-    // Levitating se coupe vite (avec un scratch : recapSfx) et sa chanson tombe direct sur son refrain ; sur l'écran verrouillé
-    // de « Nos messages », sa chanson baisse quand le téléphone vibre et s'éteint ; « Call Me Maybe » part pile au déverrouillage
-    // et se coupe net quand l'écran s'éteint (le clic) ; après un petit silence, « Those Eyes » commence tout doucement
+    // Levitating se coupe vite (avec un scratch) et sa chanson tombe direct sur son refrain ; jamais deux chansons en même temps
+    // ensuite : sa chanson s'éteint sur l'écran verrouillé de « Nos messages » (2,5 s), silence, « Golden Hour » démarre au
+    // déverrouillage et s'éteint à la fin du chapitre (3 s), court silence, puis « Those Eyes » monte doucement (3 s)
     const F = E.fav,
       C = RECAPCALME.de,
       L = [
         F
           ? { k: 'lev', s0: 0, s1: RECAPFAV, w0: -1, w1: RECAPFAV + 0.05, de: 0, fi: 0, fo: 0.55, p: 0 }
-          : { k: 'lev', s0: 0, s1: RECAPMSG1, w0: -1, w1: RECAPMSG1 - 0.5, de: 0, fi: 0, fo: 3, p: 0 }
+          : { k: 'lev', s0: 0, s1: RECAPMSG1, w0: -1, w1: RECAPMSG + 2.5, de: 0, fi: 0, fo: 2.5, p: 0 }
       ];
     if (F)
       L.push({
@@ -1721,24 +1692,14 @@ function recapBande(E, ac) {
         s0: RECAPFAV,
         s1: RECAPMSG1,
         w0: RECAPFAV - 0.05,
-        w1: RECAPMSG1 - 0.5,
+        w1: RECAPMSG + 2.5,
         de: RECAPFAV - F.off,
         fi: 0.15,
-        fo: 3,
+        fo: 2.5,
         p: 1
       });
-    L.push({
-      k: 'msg',
-      s0: RECAPMSG1,
-      s1: C,
-      w0: RECAPMSG1 - 0.02,
-      w1: RECAPINTER - 0.45,
-      de: RECAPMSG1 - NMOFF,
-      fi: 0.02,
-      fo: 0.08,
-      p: F ? 0 : 1
-    });
-    L.push({ k: 'calme', s0: C, s1: RECAPFIN, w0: C, w1: RECAPFIN, de: C - RECAPCALME.off, fi: 2.5, fo: 3, p: F ? 1 : 0 });
+    L.push({ k: 'msg', s0: RECAPMSG1, s1: C, w0: RECAPMSG1, w1: RECAPMSG1 + NMFIN + 0.5, de: RECAPMSG1, fi: 1.2, fo: 3, p: F ? 0 : 1 });
+    L.push({ k: 'calme', s0: C, s1: RECAPFIN, w0: C, w1: RECAPFIN, de: C - RECAPCALME.off, fi: 3, fo: 3, p: F ? 1 : 0 });
     return L;
   };
   const env = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t) / sg.fo);
@@ -1796,6 +1757,8 @@ function recapBande(E, ac) {
     fav(F) {
       if (F && F.url) (liens.push(F.url), (U.fav = F.url));
     },
+    // le niveau de la musique qu'on doit entendre à l'heure t (0 = silence, 1 = plein) : la lumière du décor le suit
+    niveau: t => segs().reduce((m, sg) => (t >= sg.w0 && t < sg.w1 ? Math.max(m, Math.max(0, Math.min(1, env(sg, t)))) : m), 0),
     // (pour les tests : ce qui joue)
     etat: () => P.map(d => ({ k: d.sg && d.sg.k, ft: +d.a.currentTime.toFixed(2), vol: +d.vol.toFixed(2), pause: d.a.paused })),
     // l'heure du récap d'après la musique, ou null (l'horloge du récap prend alors le relais)
@@ -1888,7 +1851,7 @@ function recapOuvre(demo) {
   } catch (_) {}
   const o = document.createElement('div');
   o.id = 'recap';
-  o.innerHTML = `<canvas class="ra-fond"></canvas><div class="ra-grain"></div><div class="ra-pages"></div>
+  o.innerHTML = `<canvas class="ra-fond"></canvas><div class="ra-nuit"></div><div class="ra-grain"></div><div class="ra-pages"></div>
     <div class="ra-barres-h">${RECAPT.slice(0, -1)
       .map(() => '<i><b></b></i>')
       .join('')}</div>
@@ -1984,11 +1947,6 @@ function recapOuvre(demo) {
     RECAPI = i;
     const el = document.createElement('section');
     el.className = 'ra-p ra-p' + i + (RECAPPAGES[i].cl ? ' ' + RECAPPAGES[i].cl : '');
-    // (l'écran du téléphone éteint à la fin de « Nos messages » : le noir s'efface doucement sur la page suivante)
-    if (o.classList.contains('rm-off')) {
-      o.classList.add('rm-rallume');
-      E.P.push(setTimeout(() => o.classList.remove('rm-off', 'rm-rallume'), 900));
-    }
     el.innerHTML = RECAPPAGES[i].h(D);
     PG.appendChild(el);
     recapSfxPage(el, i, E.sfx, E.P);
@@ -2063,6 +2021,10 @@ function recapOuvre(demo) {
     if (E.fin) return;
     const t = heure(now);
     A.tic(t);
+    // la lumière suit la musique autour de « Nos messages » : quand une chanson s'éteint, l'écran s'assombrit avec elle ;
+    // quand la suivante démarre, les couleurs reviennent (sans le son, tout reste allumé)
+    const lum = !E.son || t < RECAPMSG - 0.5 || t > RECAPCALME.de + 4 ? 1 : A.niveau(t);
+    if (Math.abs(lum - (E.lum == null ? -1 : E.lum)) > 0.01) o.style.setProperty('--lum', (E.lum = lum).toFixed(3));
     let i = 0;
     while (i + 1 < RECAPT.length && t >= RECAPT[i + 1]) i++;
     // le volet de la page suivante part RECAPAV s avant sa mesure

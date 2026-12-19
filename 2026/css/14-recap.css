@@ -94,6 +94,15 @@ html.recap-on #pop .modal {
   height: 100%;
 }
 /* le grain du papier, par-dessus tout */
+/* la lumière suit la musique (« Nos messages ») : quand une chanson s'éteint, le décor s'assombrit avec elle (--lum, de 0 à 1) */
+.ra-nuit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #05040c;
+  opacity: calc((1 - var(--lum, 1)) * 0.9);
+}
 .ra-grain {
   position: absolute;
   inset: 0;
@@ -2361,9 +2370,6 @@ html.recap-on #pop .modal {
 }
 
 /* ---------- 💬 « Nos messages » : le chapitre du récap (js/recap-messages.js), classes .rm-… ---------- */
-.rm-rose {
-  color: #ff3d7f;
-}
 /* l'écran verrouillé */
 .rm-verr {
   height: 100%;
@@ -2377,18 +2383,25 @@ html.recap-on #pop .modal {
   align-items: center;
   gap: calc(var(--u) * 2);
   padding-top: calc(var(--u) * 6);
-  transition: transform 0.6s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.6s ease;
+  transition:
+    transform 0.7s cubic-bezier(0.6, 0, 0.8, 0.4),
+    opacity 0.7s ease;
 }
 .rm-pverr.deverr .rm-tel {
   transform: translateY(-115%);
   opacity: 0;
 }
 .rm-heure {
-  font: 200 calc(var(--u) * 26) / 1 system-ui, -apple-system, sans-serif;
+  font:
+    200 calc(var(--u) * 26) / 1 system-ui,
+    -apple-system,
+    sans-serif;
   letter-spacing: -0.03em;
 }
 .rm-date {
-  font: 600 calc(var(--u) * 4.4) system-ui, sans-serif;
+  font:
+    600 calc(var(--u) * 4.4) system-ui,
+    sans-serif;
   opacity: 0.85;
 }
 .rm-notif {
@@ -2403,7 +2416,6 @@ html.recap-on #pop .modal {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   text-align: left;
-  position: relative;
 }
 .rm-app {
   flex: none;
@@ -2417,7 +2429,9 @@ html.recap-on #pop .modal {
   background: linear-gradient(135deg, #ffd23f, #ff3d7f 50%, #7a1fa2);
 }
 .rm-notif b {
-  font: 800 calc(var(--u) * 4) system-ui, sans-serif;
+  font:
+    800 calc(var(--u) * 4) system-ui,
+    sans-serif;
 }
 .rm-notif small {
   margin-left: 8px;
@@ -2425,17 +2439,9 @@ html.recap-on #pop .modal {
   opacity: 0.7;
 }
 .rm-notif p {
-  font: 500 calc(var(--u) * 4) / 1.3 system-ui, sans-serif;
-}
-.rm-notif em {
-  position: absolute;
-  top: calc(var(--u) * -2.4);
-  left: calc(var(--u) * 9);
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: #ff3040;
-  font: 800 calc(var(--u) * 3) system-ui, sans-serif;
-  font-style: normal;
+  font:
+    500 calc(var(--u) * 4) / 1.3 system-ui,
+    sans-serif;
 }
 .rm-glisse {
   margin-top: auto;
@@ -2457,7 +2463,9 @@ html.recap-on #pop .modal {
 }
 .rm-glisse p {
   margin-top: calc(var(--u) * 3);
-  font: 600 calc(var(--u) * 3.6) system-ui, sans-serif;
+  font:
+    600 calc(var(--u) * 3.6) system-ui,
+    sans-serif;
   opacity: 0.8;
 }
 @keyframes rmMonte {
@@ -2471,92 +2479,92 @@ html.recap-on #pop .modal {
     transform: translateY(-4px);
   }
 }
-/* l'écran du téléphone qui s'éteint à la fin du chapitre (comme une vieille télé) */
-#recap.rm-off .ra-pages {
-  animation: rmTele 0.5s cubic-bezier(0.6, 0, 0.9, 0.5) forwards;
+/* la conversation : l'heure, les bulles, « en train d'écrire » */
+.rm-chat {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
 }
-#recap.rm-off::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: #000;
-  pointer-events: none;
-  animation: rmNoir 0.5s ease forwards;
+.rm-ts {
+  font:
+    600 calc(var(--u) * 3.4) system-ui,
+    sans-serif;
+  opacity: 0.75;
 }
-#recap.rm-rallume .ra-pages {
-  animation: none;
-}
-#recap.rm-rallume::after {
-  animation: rmRallume 0.9s ease forwards;
-}
-@keyframes rmRallume {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes rmTele {
-  0% {
-    transform: none;
-    filter: brightness(1);
-  }
-  55% {
-    transform: scale(1, 0.006);
-    filter: brightness(3);
-  }
-  100% {
-    transform: scale(0, 0.006);
-    filter: brightness(3);
-  }
-}
-@keyframes rmNoir {
-  0% {
-    opacity: 0;
-  }
-  45% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-/* les bulles de conversation */
-.rm-b {
+.rm-ligne {
   position: relative;
+  display: flex;
+  justify-content: flex-start;
+  min-height: calc(var(--u) * 12);
+}
+.rm-ligne.rm-lv {
+  justify-content: flex-end;
+}
+.rm-ligne > .ra-a {
+  position: absolute;
+}
+.rm-ligne.rm-lv > .ra-a {
+  right: 0;
+}
+/* la bulle « en train d'écrire » laisse la place au vrai message */
+.rm-ligne.envoye > .ra-a:first-child {
+  opacity: 0 !important;
+  transition: opacity 0.2s;
+}
+.rm-b {
   max-width: calc(var(--u) * 78);
-  padding: 0.6em 0.95em;
+  padding: 0.65em 1em;
   border-radius: 1.1em;
-  font: 600 calc(var(--u) * 4.2) / 1.3 system-ui, sans-serif;
+  font:
+    600 calc(var(--u) * 4.4) / 1.3 system-ui,
+    sans-serif;
   text-align: left;
   color: #fff;
-  box-shadow:
-    0 0 0 3px #fff,
-    0 7px 0 3px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
 }
 .rm-b.rm-c {
   background: #ff3d7f;
   border-bottom-left-radius: 0.25em;
-  align-self: flex-start;
 }
 .rm-b.rm-v {
   background: #2f7bff;
   border-bottom-right-radius: 0.25em;
-  align-self: flex-end;
 }
-.ra-c > .ra-a:has(> .rm-b.rm-c) {
-  align-self: flex-start;
+.rm-ecrit {
+  display: flex;
+  gap: 6px;
+  padding: 0.85em 1.1em;
 }
-.ra-c > .ra-a:has(> .rm-b.rm-v) {
-  align-self: flex-end;
+.rm-ecrit i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  animation: rmPoint 1.2s ease-in-out infinite;
 }
-.rm-vu {
-  align-self: flex-end;
-  font: 600 calc(var(--u) * 3) system-ui, sans-serif;
-  opacity: 0.8;
+.rm-ecrit i:nth-child(2) {
+  animation-delay: 0.18s;
 }
+.rm-ecrit i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes rmPoint {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+.rm-pfin .rm-chat {
+  align-items: flex-start;
+}
+/* le grand total, dans une bulle */
 .rm-grosse {
   position: relative;
   padding: calc(var(--u) * 3) calc(var(--u) * 7);
@@ -2576,118 +2584,61 @@ html.recap-on #pop .modal {
 }
 .rm-grosse .rk-gros {
   color: #ff3d7f;
-  font-size: calc(var(--u) * 20);
 }
 .rm-grosse small {
-  font: 800 calc(var(--u) * 3.4) 'RkTitre', system-ui, sans-serif;
+  font:
+    800 calc(var(--u) * 3.4) 'RkTitre',
+    system-ui,
+    sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-/* les duels en jauges */
-.rm-duel {
+/* elle écrit, il parle : deux moitiés */
+.rm-split {
   width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 3);
+}
+.rm-moitie {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 2);
-}
-.rm-dt {
-  font: 800 calc(var(--u) * 3.4) 'RkTitre', system-ui, sans-serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-.rm-dl {
-  text-align: left;
-}
-.rm-qui {
-  font: 800 calc(var(--u) * 3.6) system-ui, sans-serif;
-}
-.rm-jauge {
-  position: relative;
-  height: calc(var(--u) * 10);
-  margin-top: 4px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-.rm-jauge u {
-  position: absolute;
-  inset: 0;
-  border-radius: 99px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.3s cubic-bezier(0.2, 0.9, 0.2, 1);
-}
-.rm-dl.rm-c u {
-  background: linear-gradient(90deg, #ff3d7f, #ff8fb8);
-}
-.rm-dl.rm-v u {
-  background: linear-gradient(90deg, #2f7bff, #7ad3ff);
-}
-.rm-jauge b {
-  position: absolute;
-  right: calc(var(--u) * 3);
-  top: 50%;
-  transform: translateY(-50%);
-  font: 800 calc(var(--u) * 5.4) 'RkTitre', system-ui, sans-serif;
-}
-.rm-gagne .rm-jauge {
-  outline: 3px solid #ffd23f;
-}
-/* les messages vocaux */
-.rm-vocs {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 2);
-}
-.rm-vocs > .ra-a:first-child {
-  align-self: flex-start;
-}
-.rm-vocs > .ra-a:last-child {
-  align-self: flex-end;
-}
-.rm-voc {
-  display: flex;
   align-items: center;
-  gap: calc(var(--u) * 2);
-  padding: calc(var(--u) * 2) calc(var(--u) * 3.4);
-  border-radius: 99px;
+  gap: 4px;
+  padding: calc(var(--u) * 5) calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 6);
   color: #fff;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.22);
 }
-.rm-voc.rm-c {
+.rm-moitie.rm-c {
   background: #ff3d7f;
 }
-.rm-voc.rm-v {
+.rm-moitie.rm-v {
   background: #2f7bff;
 }
-.rm-play {
-  font-style: normal;
-  font-size: calc(var(--u) * 4);
+.rm-ico {
+  font-size: calc(var(--u) * 10);
 }
-.rm-onde {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: calc(var(--u) * 8);
+.rm-moitie b {
+  font:
+    800 calc(var(--u) * 10) 'RkTitre',
+    system-ui,
+    sans-serif;
 }
-.rm-onde s {
-  width: calc(var(--u) * 0.9);
-  height: 100%;
-  border-radius: 9px;
-  background: currentColor;
-  transform: scaleY(var(--h));
-  animation: rmOnde 0.9s ease-in-out calc(var(--i) * -0.07s) infinite alternate;
+.rm-moitie small {
+  font:
+    700 calc(var(--u) * 3.4) system-ui,
+    sans-serif;
 }
-@keyframes rmOnde {
-  to {
-    transform: scaleY(calc(var(--h) * 0.35));
-  }
+.rm-moitie em {
+  margin-top: 6px;
+  font:
+    italic 400 calc(var(--u) * 4.4) 'RkSerif',
+    serif;
+  opacity: 0.85;
 }
-.rm-voc b {
-  font: 800 calc(var(--u) * 5) 'RkTitre', system-ui, sans-serif;
-}
-/* la feuille de calendrier et l'horloge */
+/* la feuille de calendrier */
 .rm-cal {
   width: calc(var(--u) * 42);
   border-radius: calc(var(--u) * 4);
@@ -2702,36 +2653,59 @@ html.recap-on #pop .modal {
   padding: calc(var(--u) * 2);
   background: #ff3d7f;
   color: #fff;
-  font: 800 calc(var(--u) * 4.4) 'RkTitre', system-ui, sans-serif;
+  font:
+    800 calc(var(--u) * 4.4) 'RkTitre',
+    system-ui,
+    sans-serif;
   font-style: normal;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 .rm-cal b {
   display: block;
-  font: 800 calc(var(--u) * 24) / 1.05 'RkTitre', system-ui, sans-serif;
+  font:
+    800 calc(var(--u) * 24) / 1.05 'RkTitre',
+    system-ui,
+    sans-serif;
 }
 .rm-cal small {
   display: block;
   padding-bottom: calc(var(--u) * 2);
-  font: 700 calc(var(--u) * 3.6) system-ui, sans-serif;
+  font:
+    700 calc(var(--u) * 3.6) system-ui,
+    sans-serif;
   opacity: 0.6;
 }
+/* MOI ♥ TOI */
+.rm-moitoi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+}
+.rm-plus {
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+}
+/* l'horloge de 23 h */
 .rm-heure2 {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 3);
   text-align: left;
-  font: 600 calc(var(--u) * 4.2) / 1.25 system-ui, sans-serif;
 }
 .rm-heure2 b {
-  font: 800 calc(var(--u) * 7) 'RkTitre', system-ui, sans-serif;
+  display: block;
+  font:
+    800 calc(var(--u) * 9) 'RkTitre',
+    system-ui,
+    sans-serif;
   color: #ffd23f;
 }
 .rm-heure2 small {
-  display: block;
-  opacity: 0.8;
-  font-size: 0.85em;
+  font:
+    italic 400 calc(var(--u) * 5) 'RkSerif',
+    serif;
 }
 .rm-horl {
   flex: none;
@@ -2761,239 +2735,53 @@ html.recap-on #pop .modal {
   transform: rotate(1080deg);
 }
 .ra-p.on .rm-horl i {
-  transition: transform 1.8s cubic-bezier(0.3, 0.8, 0.3, 1) 0.2s;
+  transition: transform 2.4s cubic-bezier(0.3, 0.8, 0.3, 1) 1.6s;
 }
 .ra-p:not(.on) .rm-horl i {
   transform: rotate(0deg);
 }
-/* MOI + TOI, et les autres mots */
-.rm-moitoi {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--u) * 2);
-}
-.rm-moitoi .rk-geant {
-  font-size: calc(var(--u) * 17);
-}
-.rm-plus {
-  width: calc(var(--u) * 14);
-  height: calc(var(--u) * 14);
-}
-.rm-nuage {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: calc(var(--u) * 1.6);
-}
-.rm-nuage span {
-  display: inline-block;
-  padding: 0.35em 0.8em;
-  border-radius: 99px;
-  background: var(--c);
-  color: #1b1035;
-  font: 800 calc(var(--u) * 4.2) 'RkTitre', system-ui, sans-serif;
-}
-.rm-nuage small {
-  margin-left: 6px;
-  font: 600 0.7em system-ui, sans-serif;
-  opacity: 0.7;
-}
-/* le podium des emojis */
-.rm-podium {
-  margin-top: calc(var(--u) * 7);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: calc(var(--u) * 2);
-}
-.rm-pm {
-  position: relative;
-  width: calc(var(--u) * 26);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.rm-pm b {
-  font-size: calc(var(--u) * 13);
-  line-height: 1.1;
-}
-.rm-p1 b {
-  font-size: calc(var(--u) * 19);
-}
-.rm-pm em {
-  position: absolute;
-  top: calc(var(--u) * -8);
-  font-style: normal;
-  font-size: calc(var(--u) * 8);
-}
-.rm-pm i {
+/* ce qu'on se dit : trois cartes */
+.rm-cartes2 {
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0;
-  background: #1b1035;
-  color: #ffd23f;
-  font: 800 calc(var(--u) * 7) 'RkTitre', system-ui, sans-serif;
-  font-style: normal;
+  gap: calc(var(--u) * 2.6);
 }
-.rm-p1 i {
-  height: calc(var(--u) * 22);
-}
-.rm-p2 i {
-  height: calc(var(--u) * 15);
-}
-.rm-p3 i {
-  height: calc(var(--u) * 10);
-}
-.rm-pm small {
-  font: 800 calc(var(--u) * 3.6) 'RkTitre', system-ui, sans-serif;
-  color: #fff;
-}
-.rm-emos {
-  display: flex;
-  justify-content: center;
-  gap: calc(var(--u) * 3);
-  font-size: calc(var(--u) * 7);
-}
-.rm-emos small {
-  display: block;
-  font: 700 calc(var(--u) * 3) system-ui, sans-serif;
-}
-/* LE point d'exclamation */
-.rm-exclam {
+.rm-carte2 {
   display: flex;
   align-items: center;
-  gap: calc(var(--u) * 3);
-  text-align: left;
-}
-.rm-ex {
-  display: block;
-  font: 800 calc(var(--u) * 40) / 0.9 'RkTitre', system-ui, sans-serif;
-  color: #ffd23f;
-}
-/* les duels express : quatre cartes */
-.rm-cartes {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--u) * 2.4);
-}
-.rm-carte {
-  height: 100%;
-  padding: calc(var(--u) * 3) calc(var(--u) * 2);
-  border-radius: calc(var(--u) * 4);
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 5);
   background: #fff;
   color: #1b1035;
-  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.3);
+  text-align: left;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.2);
 }
-.rm-carte.rm-gc {
-  box-shadow: 0 7px 0 #ff3d7f;
+.rm-e {
+  font-size: calc(var(--u) * 12);
+  line-height: 1;
 }
-.rm-carte.rm-gv {
-  box-shadow: 0 7px 0 #2f7bff;
+.rm-carte2 p {
+  font:
+    800 calc(var(--u) * 5) / 1.2 'RkTitre',
+    system-ui,
+    sans-serif;
 }
-.rm-ce {
-  font-size: calc(var(--u) * 8);
+.rm-carte2 strong {
+  color: #ff3d7f;
 }
-.rm-ct {
-  font: 800 calc(var(--u) * 3.8) / 1.1 'RkTitre', system-ui, sans-serif;
-}
-.rm-carte small {
+.rm-carte2 small {
   display: block;
-  font: 500 calc(var(--u) * 2.8) system-ui, sans-serif;
-  opacity: 0.65;
-}
-.rm-cs {
-  margin-top: calc(var(--u) * 1.5);
-  font: 800 calc(var(--u) * 5.4) 'RkTitre', system-ui, sans-serif;
-}
-.rm-cs .rm-c {
-  color: #ff3d7f;
-}
-.rm-cs .rm-v {
-  color: #2f7bff;
-}
-.rm-cs i {
-  margin: 0 6px;
-  font: italic 400 0.6em 'RkSerif', serif;
-  opacity: 0.6;
-}
-.rm-cw {
   margin-top: 4px;
-  font: 800 calc(var(--u) * 3.4) system-ui, sans-serif;
+  font:
+    600 calc(var(--u) * 3.6) / 1.3 system-ui,
+    sans-serif;
 }
-/* les records */
-.rm-long {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  font: 600 calc(var(--u) * 3.6) / 1.3 system-ui, sans-serif;
-}
-.rm-long .rm-b {
-  width: 92%;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.rm-defile {
-  display: inline-block;
-  animation: rmDefile 6s linear infinite;
-}
-@keyframes rmDefile {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-60%);
-  }
-}
-.rm-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: calc(var(--u) * 1.6);
-}
-.rm-pills .rk-pill {
-  text-transform: none;
-  letter-spacing: 0;
-}
-/* la fin du chapitre : le total dans un grand cœur */
-.rm-coeur {
-  position: relative;
-  width: calc(var(--u) * 70);
-  height: calc(var(--u) * 62);
-  display: grid;
-  place-items: center;
-}
-.rm-coeur svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.rm-coeur b {
-  position: relative;
-  margin-top: calc(var(--u) * -4);
-  font: 800 calc(var(--u) * 10.5) 'RkTitre', system-ui, sans-serif;
-  color: #ff3d7f;
-}
-/* tailles du chapitre : des textes plus courts en largeur, qui tiennent sur un téléphone */
+/* tailles du chapitre : des textes qui tiennent sur un téléphone */
 .rm-pg .rk-geant {
-  font-size: calc(var(--u) * 13);
-}
-.rm-pg .rk-h1 {
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
 }
 .rm-pg .rk-gros {
   font-size: calc(var(--u) * 19);
-}
-.rm-pg .rm-moitoi .rk-geant {
-  font-size: calc(var(--u) * 12);
-}
-.rm-ptitre .rk-geant {
-  font-size: calc(var(--u) * 11);
 }

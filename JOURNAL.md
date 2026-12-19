@@ -4,6 +4,13 @@
 
 ---
 
+## 19/12/2026 · Récap : « Nos messages » sur « Golden Hour », raconté comme une histoire, passages en douceur et vrais bruitages (v1797695064)
+- Musique du chapitre : « Golden Hour » (JVKE), envoyée par Valentin, à la place de « Call Me Maybe » (supprimée) : le début de la chanson, du piano jusqu'au premier grand moment (≈ 74 s)
+- Le chapitre raconte une histoire, une idée par page (≈ 9 s chacune, le temps de lire) : l'écran verrouillé, « Tout a commencé par un message » (jeudi 1er mai 2025 · 10:11), « Depuis… 34 587 messages », « Elle écrit / Il parle », notre jour record (9 juillet 2025), MOI ♥ TOI, « Et la nuit… », ce qu'on se dit le plus, « 54 jours d'affilée sans un seul silence… À suivre ❤️ »
+- Plus jamais deux chansons en même temps, et la lumière suit la musique : sa chanson s'éteint sur l'écran verrouillé et l'écran s'assombrit avec elle ; dans le silence, seul le téléphone s'allume et vibre ; « Golden Hour » démarre au déverrouillage et les couleurs reviennent ; à la fin l'écran s'endort avec la chanson, puis « Those Eyes » rallume la nuit d'« Et pour finir… » (l'ancien « écran qui s'éteint » d'un coup est retiré)
+- Bruitages de tout le récap : de vrais sons doux et discrets (libres de droits), plusieurs versions de chaque bruitage tirées au hasard, à la place des bips synthétisés (supprimés)
+- Fichiers : `2026/js/recap-messages.js`, `2026/js/recap.js`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/css/14-recap.css`, `2026/media/recap/musique-messages.mp3`, `2026/media/recap/sons/` (nouveau), `outils/recap/messages.py`, `outils/recap/sons.py` (nouveau), `outils/recap/LISEZMOI.md`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 19/12/2026 · Récap : « Nos messages » refait façon Wrapped, dans la continuité, sur « Call Me Maybe » (v1797693939)
 - Le chapitre « 💬 Nos messages » n'est plus derrière un bouton de la carte finale : il s'enchaîne tout seul juste après sa chanson préférée, avant « Et pour finir… nos premières fois ».
 - Changement de musique façon téléphone : sa chanson baisse quand le téléphone vibre, l'écran verrouillé s'affiche (l'heure, la date, la notification « valentin · 34 587 messages non lus 😳 », « glisse pour déverrouiller »), puis l'écran se déverrouille (la page monte par le bas) et « Call Me Maybe » démarre pile à ce moment. À la fin, clic : l'écran du téléphone s'éteint comme une vieille télé, la chanson se coupe net, puis le noir s'efface doucement sur « Et pour finir… ».
