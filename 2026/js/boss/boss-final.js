@@ -52,12 +52,13 @@ function vMusic(keys, pk, VOL, calme) {
   (async () => {
     try {
       if (S.sound === false || S.music === false) return;
-      const o = await MDB.all();
+      const dispo = await MDB.keys();
       let it = null;
       for (const k of keys)
-        if (o && o[k] && o[k].blob) {
-          it = o[k];
-          break;
+        if (dispo.includes(String(k))) {
+          it = await MDB.one(k);
+          if (it && it.blob) break;
+          it = null;
         }
       if (dead) return;
       if (!it || !it.blob) {

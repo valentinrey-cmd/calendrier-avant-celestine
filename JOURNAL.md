@@ -4,6 +4,11 @@
 
 ---
 
+## 19/12/2026 · Récap : crash corrigé + nouveau chapitre « 💬 Nos messages » (v1797638725)
+- Crash : le récap (et l'album, et le boss final) chargeait **toutes** les musiques de l'appareil en mémoire à chaque ouverture, ce qui pouvait faire planter une tablette ou un téléphone chargé. Maintenant on lit seulement la chanson dont on a besoin (`MDB.one()`) et on demande seulement la liste des numéros (`MDB.keys()`).
+- Nouveau : depuis la carte finale du récap, le bouton « 💬 Nos messages » ouvre un chapitre de 16 pages sur notre conversation Instagram (34 587 messages, qui écrit le plus, premier message, jour le plus bavard, heure des confidences, mots et emojis préférés, excuses, ponctuation, vocaux, noctambules, rire, MAJUSCULES, dernier mot, records). Animations (compteurs, barres, mots qui sautent, cartes) et musique dédiée synthétisée dans le navigateur (aucun fichier, aucun message gardé).
+- Fichiers : `2026/js/recap-messages.js` (nouveau), `2026/js/recap.js`, `2026/js/musiques-jeux.js` (`MDB.one`, `MDB.keys`), `2026/js/album.js`, `2026/js/boss/boss-final.js`, `2026/css/14-recap.css`, `2026/js/fichiers.js`, `CLAUDE.md`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.
+
 ## 18/12/2026 · Récap : plus de petits bruits aigus quand ça scintille (v1797600634)
 - Le bruitage des éclats (cœurs et paillettes, dont celui du cœur en photos) faisait plein de petits « ding » très aigus : il est remplacé par un souffle doux et un accord grave qui monte puis s'éteint.
 - Fichiers : `2026/js/recap.js`, `JOURNAL.md`, `2026/index.html`, `2026/version.json`.

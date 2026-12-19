@@ -91,8 +91,8 @@ const ALBM = (() => {
     (async () => {
       let bl = null;
       try {
-        const o = await MDB.all();
-        bl = o && o.b26 && o.b26.blob;
+        const v = await MDB.one('b26');
+        bl = v && v.blob;
       } catch (_) {}
       if (!on || tok != stok) return;
       if (bl) {
@@ -806,7 +806,9 @@ async function galEnreg(L) {
     if (q) q.textContent = F.length + ' / ' + L.length;
   }
   if (!F.length) {
-    popup('<h2>Oups</h2><p class="center">Impossible de récupérer les fichiers. Vérifie la connexion et réessaie.</p><button onclick="closePop()">OK</button>');
+    popup(
+      '<h2>Oups</h2><p class="center">Impossible de récupérer les fichiers. Vérifie la connexion et réessaie.</p><button onclick="closePop()">OK</button>'
+    );
     return;
   }
   const qui = F.length > 1 ? `${F.length} souvenirs` : F[0].type.startsWith('video') ? 'la vidéo' : 'la photo';
@@ -858,5 +860,7 @@ async function galEnreg(L) {
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }, i * 400)
   );
-  popup(`<h2>✅ Téléchargement lancé</h2><p class="center">${qui[0].toUpperCase() + qui.slice(1)} ${F.length > 1 ? 'arrivent' : 'arrive'} dans tes <b>Téléchargements</b>.</p><button onclick="closePop()">OK</button>`);
+  popup(
+    `<h2>✅ Téléchargement lancé</h2><p class="center">${qui[0].toUpperCase() + qui.slice(1)} ${F.length > 1 ? 'arrivent' : 'arrive'} dans tes <b>Téléchargements</b>.</p><button onclick="closePop()">OK</button>`
+  );
 }

@@ -843,7 +843,7 @@ const RECAPPAGES = [
         ${D.PL[0] ? `<p class="rk-finc">🎧 ${esc(D.PL[0].titre)} · ${esc(D.PL[0].artiste)}</p>` : ''}
         <p class="rk-main rk-main-p">Dossier classé · avec amour, Valentin</p>
       </div>
-      <div class="rk-btns ra-a ra-up" style="--d:1.8s"><button class="rk-btn" data-f="enreg">📲 Enregistrer mon récap</button><button class="rk-btn alt" data-f="revoir">🔁 Revoir</button><button class="rk-btn alt" data-f="fermer">Fermer</button></div>
+      <div class="rk-btns ra-a ra-up" style="--d:1.8s"><button class="rk-btn" data-f="enreg">📲 Enregistrer mon récap</button><button class="rk-btn" data-f="msg">💬 Nos messages</button><button class="rk-btn alt" data-f="revoir">🔁 Revoir</button><button class="rk-btn alt" data-f="fermer">Fermer</button></div>
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.35, 140), 900))
   }
@@ -1425,8 +1425,7 @@ function recapScene(cv) {
 async function recapFav(D) {
   const f = D.PL[0];
   if (!f || typeof MDB == 'undefined') return null;
-  const o = await MDB.all(),
-    v = o[String(f.j)];
+  const v = await MDB.one(f.j);
   if (!v || !v.blob) return null;
   const url = URL.createObjectURL(v.blob);
   try {
@@ -2130,10 +2129,7 @@ async function recapDemo() {
   if (RECAPON || document.getElementById('recap')) return;
   let mus = [];
   try {
-    const o = await MDB.all();
-    mus = Object.keys(o)
-      .filter(k => o[k] && o[k].blob && (CONTENU.playlist || [])[+k - 1])
-      .map(Number);
+    mus = (await MDB.keys()).filter(k => (CONTENU.playlist || [])[+k - 1]).map(Number);
   } catch (_) {}
   const vrai = S;
   window.__noSave = 1;
@@ -2149,6 +2145,10 @@ async function recapDemo() {
 function recapBouton(k, D, va, ferme) {
   if (k == 'revoir') return va(0);
   if (k == 'fermer') return ferme();
+  if (k == 'msg') {
+    ferme();
+    return msgOuvre();
+  }
   if (k == 'enreg') recapAffiche(D).then(b => b && galEnreg([{ url: URL.createObjectURL(b), nom: 'Notre-annee-Celestine.png' }]));
 }
 

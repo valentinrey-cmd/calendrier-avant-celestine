@@ -2359,3 +2359,265 @@ html.recap-on #pop .modal {
   opacity: 1;
   transform: none;
 }
+
+/* ---------- 💬 « Nos messages » (js/recap-messages.js) ---------- */
+#nmsg {
+  position: fixed;
+  inset: 0;
+  z-index: 10200;
+  background: #0b0716;
+  color: #fff;
+  overflow: hidden;
+  transition: opacity 0.5s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#nmsg.out {
+  opacity: 0;
+}
+.nm-fond {
+  position: absolute;
+  inset: -8%;
+  background:
+    radial-gradient(circle at 20% 10%, #ff3d7f55, transparent 45%), radial-gradient(circle at 85% 90%, #3d8bff55, transparent 50%),
+    linear-gradient(160deg, #16082a, #0b0716);
+  animation: nmFond 14s ease-in-out infinite alternate;
+}
+@keyframes nmFond {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.nm-pages {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 24px 60px;
+}
+.nm-page {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+}
+.nm-haut {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+.nm-x {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.nm-barres {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  display: flex;
+  gap: 4px;
+}
+.nm-barres i {
+  flex: 1;
+  height: 3px;
+  background: #ffffff33;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.nm-barres b {
+  display: block;
+  height: 100%;
+  background: #ff8fb8;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.nm-h {
+  font-family: RkTitre, sans-serif;
+  font-size: clamp(24px, 7vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+.nm-gros {
+  font-family: RkTitre, sans-serif;
+  font-size: clamp(54px, 17vw, 110px);
+  line-height: 1.05;
+  color: #ffd23f;
+  margin: 10px 0;
+}
+.nm-sous {
+  font-family: RkSerif, serif;
+  font-style: italic;
+  font-size: clamp(18px, 5vw, 26px);
+  opacity: 0.9;
+  margin: 10px 0;
+}
+.nm-in {
+  animation: nmUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes nmUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nm-slam {
+  animation: nmSlam 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes nmSlam {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nm-ligne {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  text-align: left;
+}
+.nm-ligne small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  opacity: 0.92;
+}
+.nm-ligne strong {
+  font-size: 17px;
+}
+.nm-barre {
+  height: 18px;
+  border-radius: 9px;
+  background: #ffffff1f;
+  overflow: hidden;
+}
+.nm-barre b {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: nmBarre 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.nm-c {
+  background: linear-gradient(90deg, #ff5fa2, #ff8fb8);
+}
+.nm-v {
+  background: linear-gradient(90deg, #4cc3ff, #7aa7ff);
+}
+@keyframes nmBarre {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.nm-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 16px;
+}
+.nm-cloud span {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--c, #fff);
+  animation: nmPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes nmPop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nm-emo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.nm-emo div {
+  background: #ffffff14;
+  border-radius: 16px;
+  padding: 12px 6px;
+}
+.nm-emo b {
+  display: block;
+  font-size: 40px;
+  font-weight: 400;
+  animation: nmPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+.nm-emo small {
+  font-size: 14px;
+}
+.nm-carte {
+  background: #ffffff14;
+  border-radius: 22px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.nm-carte p {
+  margin: 6px 0;
+  font-size: 17px;
+}
+.nm-vs {
+  font-family: RkSerif, serif;
+  font-style: italic;
+  font-size: 0.3em;
+  margin: 0 10px;
+  opacity: 0.8;
+}
+.nm-coeur {
+  font-size: 90px;
+  display: inline-block;
+  animation: nmBat 1.2s ease-in-out infinite;
+}
+@keyframes nmBat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.18);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+}

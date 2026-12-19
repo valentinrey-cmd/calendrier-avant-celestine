@@ -109,6 +109,7 @@ const FICHIERS = {
     'js/vue-3d.js',
     'js/toit-figurines-3d.js',
     'js/recap.js',
+    'js/recap-messages.js',
     'js/demarrage.js'
   ],
   // images, photos et voix (gardées en cache pour marcher sans connexion)

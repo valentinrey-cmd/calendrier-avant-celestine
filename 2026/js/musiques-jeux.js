@@ -213,6 +213,37 @@ const MDB = (() => {
       c.catch(() => cache === c && (cache = null));
       return c;
     },
+    // une seule musique (sans charger toutes les autres : sur tablette, le récap plantait en les gardant toutes en mémoire)
+    one: async k => {
+      k = String(k);
+      if (NAT) {
+        const it = natListe().find(x => String(x.d) == k);
+        if (!it) return null;
+        try {
+          const r = await fetch(NURL + encodeURIComponent(it.d), { cache: 'no-store' });
+          if (!r.ok) return null;
+          const buf = await r.arrayBuffer();
+          return { blob: new Blob([buf], { type: mime(buf, it.type, it.name) }), name: it.name, at: it.at };
+        } catch (_) {
+          return null;
+        }
+      }
+      const v = await tx('readonly', (st, set) => {
+        const r = st.get(k);
+        r.onsuccess = () => set(r.result);
+      });
+      if (!v) return null;
+      if (v.buf) return fichier(v);
+      return v.blob ? v : null;
+    },
+    // les numéros des musiques rangées, sans les charger
+    keys: async () => {
+      if (NAT) return natListe().map(x => String(x.d));
+      return tx('readonly', (st, set) => {
+        const r = st.getAllKeys();
+        r.onsuccess = () => set((r.result || []).map(String));
+      });
+    },
     // combien de musiques sont rangées, sans les charger
     count: async () => {
       const n = await tx('readonly', (st, set) => {
