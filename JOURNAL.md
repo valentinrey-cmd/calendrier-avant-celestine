@@ -4,6 +4,12 @@
 
 ---
 
+## 20/12/2026 · Récap : la musique n'est plus coupée par les réglages du calendrier (v1797722391)
+- Trouvé : si la musique (ou les sons) du calendrier était coupée dans les réglages, le récap démarrait muet du début à la fin (ni musique, ni bruitages). Maintenant le récap a toujours sa musique au départ ; seul son bouton 🔊 la coupe
+- Musiques et bruitages du récap lus aussi depuis la copie hors-ligne de l'appli Android (`recapLit()` : XMLHttpRequest si fetch ne peut pas)
+- 8 s après l'ouverture du récap, le suivi reçoit « 🔊 Récap (version, appareil) : … » avec l'état du son (moteur, son oui/non, ce qui joue), pour comprendre tout de suite si ça recommence
+- Fichiers : `2026/js/recap.js`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Grande mise à jour : musique du récap sur Android, plantages de l'iPad, appli plus légère (v1797721659)
 - Musique du récap muette dans l'appli Android (encore) : sur Android, la musique du récap passe maintenant par le moteur son de la page (le même que les bruitages, qui marchaient), morceaux décodés en mémoire l'un après l'autre. Partout ailleurs, si la musique devrait jouer mais que rien ne bouge pendant 5 s, le récap bascule tout seul sur ce moteur (et le suivi le dit)
 - iPad qui se ferme : toutes les musiques du fichier mystère étaient chargées en mémoire à chaque lancement (≈ 150 Mo) ; maintenant chacune est lue seulement au moment de la jouer (comme sur Android). La 3D du toit est rendue à l'appareil en quittant le toit, et les objets 3D des Trésors ne restent plus en mémoire

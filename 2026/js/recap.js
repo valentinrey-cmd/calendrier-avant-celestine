@@ -1568,8 +1568,7 @@ function recapSfx(ac) {
   Object.entries(RECAPSONS).forEach(([k, n]) => {
     B[k] = [];
     for (let i = 1; i <= n; i++)
-      fetch(`${RECAP.sons}${k}-${i}.mp3`)
-        .then(r => r.arrayBuffer())
+      recapLit(`${RECAP.sons}${k}-${i}.mp3`)
         .then(
           b =>
             new Promise((res, rej) => {
@@ -1641,6 +1640,22 @@ function recapSfxPage(el, i, son, P) {
   if (el.querySelector('.rk-disque')) P.push(setTimeout(() => son('vinyle', 0.8), 200));
 }
 
+// lit un fichier (musique, bruitage) → ArrayBuffer ; par XMLHttpRequest si fetch ne peut pas (copie hors-ligne de l'appli
+// Android, ouverte en file:// : fetch y refuse les fichiers, XMLHttpRequest les lit)
+async function recapLit(u) {
+  try {
+    const r = await fetch(u);
+    if (r.ok) return await r.arrayBuffer();
+  } catch (_) {}
+  return new Promise((ok, ko) => {
+    const x = new XMLHttpRequest();
+    x.open('GET', u);
+    x.responseType = 'arraybuffer';
+    x.onload = () => (x.response && x.response.byteLength ? ok(x.response) : ko('vide ' + x.status));
+    x.onerror = () => ko('lecture impossible');
+    x.send();
+  });
+}
 /* ---------- la bande-son ----------
    Deux moteurs, qui suivent les mêmes morceaux (recapSegs) :
    - recapBandeEl : des lecteurs audio de la page (iPhone, iPad, ordinateur) ;
@@ -1701,6 +1716,9 @@ function recapBande(E, ac) {
     segs: () => recapSegs(E),
     niveau: t => recapNiveau(E, t),
     etat: () => cur.etat(),
+    // (pour le suivi : quel moteur, l'état du son de la page, ce qui joue)
+    diag: () =>
+      `${cur.wa ? 'moteur page' : 'lecteurs'} · son ${E.son ? 'oui' : 'NON'} · page ${ac ? ac.state : 'aucun'} · ${JSON.stringify(cur.etat())}`,
     heure: () => cur.heure(),
     tic(t) {
       cur.tic(t);
@@ -1760,12 +1778,10 @@ function recapBandeWA(E, ac) {
     try {
       if (k == 'fav') {
         const de = Math.max(0, FV.off - 0.2),
-          ab = FV.blob ? await FV.blob.arrayBuffer() : await (await fetch(FV.url)).arrayBuffer();
+          ab = FV.blob ? await FV.blob.arrayBuffer() : await recapLit(FV.url);
         BUF.fav = { b: await mono(ab, de, RECAPFAVD + 3.5), de };
       } else {
-        const r = await fetch(U[k]);
-        if (!r.ok) throw 'HTTP ' + r.status;
-        BUF[k] = { b: await mono(await r.arrayBuffer()), de: 0 };
+        BUF[k] = { b: await mono(await recapLit(U[k])), de: 0 };
       }
     } catch (e) {
       recapDiag('musique ' + k + ' (Web Audio)', String((e && e.message) || e));
@@ -1815,7 +1831,10 @@ function recapBandeWA(E, ac) {
     fav(F) {
       if (F && (F.blob || F.url)) FV = F;
     },
-    etat: () => Object.keys(J).map(k => ({ k, ft: +(BUF[k].de + pos(k)).toFixed(2), vol: +J[k].g.gain.value.toFixed(2) })),
+    etat: () => ({
+      prets: Object.keys(BUF),
+      joue: Object.keys(J).map(k => ({ k, ft: +(BUF[k].de + pos(k)).toFixed(2), vol: +J[k].g.gain.value.toFixed(2) }))
+    }),
     heure() {
       const sg = maitre(E.t);
       if (ac.state != 'running' || !J[sg.k]) return null;
@@ -1959,7 +1978,16 @@ function recapBandeEl(E, ac) {
       });
     },
     // (pour les tests : ce qui joue)
-    etat: () => P.map(d => ({ k: d.sg && d.sg.k, ft: +d.a.currentTime.toFixed(2), vol: +d.vol.toFixed(2), pause: d.a.paused })),
+    etat: () =>
+      P.map(d => ({
+        k: d.sg && d.sg.k,
+        ft: +d.a.currentTime.toFixed(2),
+        vol: +d.vol.toFixed(2),
+        pause: d.a.paused,
+        rs: d.a.readyState,
+        err: d.a.error ? d.a.error.code : 0,
+        pend: d.pend
+      })),
     // l'heure du récap d'après la musique, ou null (l'horloge du récap prend alors le relais)
     heure() {
       const m = maitre(E.t),
@@ -2062,7 +2090,9 @@ function recapOuvre(demo, film) {
   const f = recapScene(o.querySelector('.ra-fond')),
     PG = o.querySelector('.ra-pages'),
     BH = [...o.querySelectorAll('.ra-barres-h b')];
-  const E = { t: 0, last: performance.now(), jeu: 1, son: !(S.sound === false || S.music === false), i: -1, bi: 0, P: [], fin: 0, vu: 0 };
+  // (le récap a toujours sa musique au départ, même si la musique ou les sons du calendrier sont coupés dans les réglages :
+  // avant, ils le rendaient muet du début à la fin ; seul son bouton 🔊 le coupe)
+  const E = { t: 0, last: performance.now(), jeu: 1, son: 1, i: -1, bi: 0, P: [], fin: 0, vu: 0 };
   RECAPON = E;
   // filmé : aucun son joué (la bande-son est refaite à part), les bruitages sont notés avec leur heure, l'interface est cachée
   if (film) ((E.film = film), (E.son = 0), o.classList.add('filme'));
@@ -2112,6 +2142,13 @@ function recapOuvre(demo, film) {
   majSon();
   A.tic(0);
   jouer();
+  // 🔊 8 s après l'ouverture : l'état du son part au suivi (pour comprendre une musique muette sur un appareil)
+  if (!film)
+    setTimeout(() => {
+      try {
+        if (!E.fin) slog('🔊', `Récap (v${APPV}, ${appareil()}) : ${A.diag()}`.slice(0, 480));
+      } catch (_) {}
+    }, 8000);
   // l'heure du récap : celle de la musique quand elle joue, sinon une horloge à nous
   const heure = now => {
     const h = E.son && E.jeu ? A.heure() : null;
