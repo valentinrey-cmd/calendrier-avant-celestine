@@ -92,7 +92,14 @@ const v3Charge = () =>
     if (window.customElements && customElements.get('model-viewer')) return ok();
     const s = document.createElement('script');
     s.src = FICHIERS.modeles3d[0];
-    s.onload = () => customElements.whenDefined('model-viewer').then(ok);
+    s.onload = () =>
+      customElements.whenDefined('model-viewer').then(() => {
+        // (aucun modèle gardé en mémoire après la fermeture de la fenêtre : sur iPad, ils s'accumulaient)
+        try {
+          customElements.get('model-viewer').modelCacheSize = 0;
+        } catch (_) {}
+        ok();
+      });
     s.onerror = () => {
       V3P = null;
       ko();

@@ -4,6 +4,14 @@
 
 ---
 
+## 20/12/2026 · Grande mise à jour : musique du récap sur Android, plantages de l'iPad, appli plus légère (v1797721659)
+- Musique du récap muette dans l'appli Android (encore) : sur Android, la musique du récap passe maintenant par le moteur son de la page (le même que les bruitages, qui marchaient), morceaux décodés en mémoire l'un après l'autre. Partout ailleurs, si la musique devrait jouer mais que rien ne bouge pendant 5 s, le récap bascule tout seul sur ce moteur (et le suivi le dit)
+- iPad qui se ferme : toutes les musiques du fichier mystère étaient chargées en mémoire à chaque lancement (≈ 150 Mo) ; maintenant chacune est lue seulement au moment de la jouer (comme sur Android). La 3D du toit est rendue à l'appareil en quittant le toit, et les objets 3D des Trésors ne restent plus en mémoire
+- Le jeu du toit (≈ 340 Ko de code) n'est plus chargé au démarrage : seulement quand on monte sur le toit (nouveau fichier `js/toit.js`, liste « demande » de `js/fichiers.js`)
+- Anglais et braille retirés (dictionnaire de 240 Ko) : les boutons restent et affichent un petit message rigolo
+- Nouveau : si l'appli se ferme toute seule, le suivi reçoit « 💥 L'appli s'est fermée toute seule (pendant : …) » au lancement suivant, avec l'écran où c'est arrivé
+- Fichiers : `2026/js/recap.js`, `2026/js/musiques-jeux.js`, `2026/js/toit.js` (nouveau), `2026/js/toit-figurines-3d.js`, `2026/js/vue-3d.js`, `2026/js/fichiers.js`, `2026/js/langue.js`, `2026/js/langue-anglais.js` (supprimé), `2026/js/parametres.js`, `2026/js/menu-demarrer.js`, `2026/js/calendrier.js`, `2026/js/enquete/bilan.js`, `2026/js/demarrage.js`, `2026/css/07-boss-final.css`, `2026/sw.js`, `outils/verifier.py`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 19/12/2026 · Récap : « 🎬 Enregistrer la vidéo » dans sa galerie (v1797699167)
 - Nouveau bouton « 🎬 Enregistrer la vidéo » sur la carte finale du récap (et dans les Trésors, sous la carte du récap) : tout son récap en vidéo (≈ 5 min 40, avec les musiques, sa chanson n°1 et les bruitages), identique à ce qu'elle a vu, avec ses vrais chiffres, dans sa galerie. L'ancien bouton d'image devient « 🖼️ Enregistrer l’image »
 - Comment : à la fin du récap, son appareil envoie sa partie et le passage de sa chanson n°1 ; un robot GitHub (toutes les 15 min) rejoue le récap image par image dans un navigateur, refait la bande-son et publie la vidéo sur le site (≈ 1 h après) ; tant qu'elle n'est pas prête, le bouton dit qu'elle est en fabrication. Seulement pour sa vraie partie (jeu fini, pas de date simulée) ; en version de test, n'importe quel récap (même simulé) fait aussi sa vidéo, pour essayer

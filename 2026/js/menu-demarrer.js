@@ -264,7 +264,7 @@ function smOpen(force, at) {
       ]);
     },
     opt() {
-      const L = S.lang || 'fr',
+      const L = 'fr',
         on = k => S[k] !== false,
         lum = S.lum == null ? 100 : S.lum,
         deco = SHOP.filter(x => x.k == 'own' && (S.own || []).includes(x.id));
@@ -346,7 +346,7 @@ function smOpen(force, at) {
         b =>
           (b.onclick = e => {
             e.stopPropagation();
-            if ((S.lang || 'fr') == b.dataset.l) return;
+            if (b.dataset.l == 'fr') return;
             try {
               setLang(b.dataset.l);
             } catch (_) {}

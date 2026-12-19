@@ -42,7 +42,7 @@ function bilanHTML() {
   return `<div class="bl"><p class="bl-k">📁 Affaire classée · Dossier n°24</p><h2 style="margin:.2em 0 .4em">📊 Ton bilan</h2>
  <div class="bl-g">${T('📅', B.done + '/24', 'jeux réussis')}${T('🎯', B.first, 'du premier coup')}${T('💔', B.fails, 'essais ratés')}${T('👹', B.boss + '/6', 'boss vaincus')}${T('⚔️', B.btry, 'combats de boss')}${T('⚖️', B.acc, 'erreurs avant le démasquage')}${T('❌', B.x, 'suspects barrés')}${T('🧵', B.l, 'fils rouges tirés')}${T('📝', B.n, 'notes d’enquête')}${T('🥚', B.eggs + '/24', 'œufs trouvés')}${T('🏆', B.ach + '/' + B.achT, 'succès')}${T('⭐', B.earned, 'étoiles gagnées')}</div>
  ${B.hard ? `<p class="bl-m">😤 Le jour le plus coriace : <b>jour ${B.hard.d} · ${esc(B.hard.t || '')}</b> (${B.hard.f} échec${B.hard.f > 1 ? 's' : ''})</p>` : '<p class="bl-m">😎 Aucun échec de tout le mois !</p>'}
- ${B.rev ? `<p class="bl-m">🔦 Valentin démasqué le <b>${new Date(B.rev).toLocaleDateString(S.lang == 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' })}</b> à ${new Date(B.rev).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>` : ''}
+ ${B.rev ? `<p class="bl-m">🔦 Valentin démasqué le <b>${new Date(B.rev).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</b> à ${new Date(B.rev).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>` : ''}
  ${B.lv ? `<p class="bl-m">🎖️ Rang final : <b>${esc(B.lv)}</b></p>` : ''}
  <p class="bl-q">${B.acc == 0 ? '🕵️ Accusation parfaite, du premier coup. Détective de légende.' : B.acc < 3 ? '🕵️ Quelques hésitations… mais la vérité a triomphé.' : '🕵️ La silhouette t’a donné du fil à retordre, mais tu l’as eue !'}</p></div>`;
 }

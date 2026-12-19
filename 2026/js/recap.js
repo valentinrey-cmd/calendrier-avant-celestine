@@ -1641,11 +1641,232 @@ function recapSfxPage(el, i, son, P) {
   if (el.querySelector('.rk-disque')) P.push(setTimeout(() => son('vinyle', 0.8), 200));
 }
 
-/* ---------- la bande-son : deux pistes audio qui se relaient (fondus enchaînés) ----------
-   Levitating → sa chanson préférée → « Those Eyes » : la suivante monte doucement pendant que la précédente s'éteint.
-   Sur iPhone / iPad : les deux pistes sont « débloquées » par le toucher qui ouvre le récap (seule une piste lancée par un
-   toucher a le droit de jouer), et leur volume passe par le moteur son de la page (le volume des pistes y est ignoré). */
+/* ---------- la bande-son ----------
+   Deux moteurs, qui suivent les mêmes morceaux (recapSegs) :
+   - recapBandeEl : des lecteurs audio de la page (iPhone, iPad, ordinateur) ;
+   - recapBandeWA : le moteur son de la page (Web Audio), avec les morceaux décodés en mémoire (mono 32 000 Hz, ≈ 45 Mo) :
+     celui de l'appli Android (ses lecteurs audio restaient muets dans le récap, deux fois, alors que les bruitages, joués
+     par ce moteur, marchaient), et le secours de tous les autres : si la musique devrait jouer mais que rien ne bouge
+     pendant 5 s, recapBande() passe tout seul sur lui (et Valentin le voit dans le suivi). */
+// les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
+// de = l'heure du récap où le fichier serait à 0, p = la piste
+function recapSegs(E) {
+  // Levitating se coupe vite (avec un scratch) et sa chanson tombe direct sur son refrain ; jamais deux chansons en même temps
+  // ensuite : sa chanson s'éteint sur l'écran verrouillé de « Nos messages » (2,5 s), silence, « Golden Hour » démarre au
+  // déverrouillage et s'éteint à la fin du chapitre (3 s), court silence, puis « Those Eyes » monte doucement (3 s)
+  const F = E.fav,
+    C = RECAPCALME.de,
+    L = [
+      F
+        ? { k: 'lev', s0: 0, s1: RECAPFAV, w0: -1, w1: RECAPFAV + 0.05, de: 0, fi: 0, fo: 0.55, p: 0 }
+        : { k: 'lev', s0: 0, s1: RECAPMSG1, w0: -1, w1: RECAPMSG + 2.5, de: 0, fi: 0, fo: 2.5, p: 0 }
+    ];
+  if (F)
+    L.push({
+      k: 'fav',
+      s0: RECAPFAV,
+      s1: RECAPMSG1,
+      w0: RECAPFAV - 0.05,
+      w1: RECAPMSG + 2.5,
+      de: RECAPFAV - F.off,
+      fi: 0.15,
+      fo: 2.5,
+      p: 1
+    });
+  L.push({ k: 'msg', s0: RECAPMSG1, s1: C, w0: RECAPMSG1, w1: RECAPMSG1 + NMFIN + 0.5, de: RECAPMSG1, fi: 1.2, fo: 3, p: F ? 0 : 1 });
+  L.push({ k: 'calme', s0: C, s1: RECAPFIN, w0: C, w1: RECAPFIN, de: C - RECAPCALME.off, fi: 3, fo: 3, p: F ? 1 : 0 });
+  return L;
+}
+const recapEnv = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t) / sg.fo);
+// le niveau de la musique qu'on doit entendre à l'heure t (0 = silence, 1 = plein) : la lumière du décor le suit
+const recapNiveau = (E, t) =>
+  recapSegs(E).reduce((m, sg) => (t >= sg.w0 && t < sg.w1 ? Math.max(m, Math.max(0, Math.min(1, recapEnv(sg, t)))) : m), 0);
 function recapBande(E, ac) {
+  let cur = ac && window.AventAndroid && !E.film ? recapBandeWA(E, ac) : recapBandeEl(E, ac),
+    F = null,
+    veut = 0,
+    bloque = 0;
+  const secours = () => {
+    recapDiag('musique', 'muette : moteur Web Audio de secours');
+    cur.stop();
+    cur = recapBandeWA(E, ac);
+    if (F) cur.fav(F);
+    if (veut) cur.joue();
+  };
+  return {
+    fav(x) {
+      F = x;
+      cur.fav(x);
+    },
+    segs: () => recapSegs(E),
+    niveau: t => recapNiveau(E, t),
+    etat: () => cur.etat(),
+    heure: () => cur.heure(),
+    tic(t) {
+      cur.tic(t);
+      // la musique devrait jouer mais rien ne bouge depuis 5 s : on passe sur le moteur Web Audio
+      if (cur.wa || !ac || !veut || !E.son || !E.jeu || E.film) return (bloque = 0);
+      if (!cur.muet(t)) return (bloque = 0);
+      const n = performance.now();
+      if (!bloque) bloque = n;
+      else if (n - bloque > 5000) secours();
+    },
+    va: t => cur.va(t),
+    joue() {
+      veut = 1;
+      cur.joue();
+    },
+    pause() {
+      veut = 0;
+      cur.pause();
+    },
+    stop: () => cur.stop()
+  };
+}
+// le moteur Web Audio : chaque morceau décodé une fois (l'un après l'autre, pour ne pas tout décoder en même temps),
+// joué par un « tampon » qu'on relance au bon endroit quand on avance / recule
+function recapBandeWA(E, ac) {
+  const R = 32000,
+    OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext,
+    BUF = {}, // k → { b: le son (mono), de: là où il commence dans le morceau }
+    J = {}, // k → ce qui joue : { s, g, t0: heure du moteur au départ, o: position de départ dans le son }
+    M = ac.createGain();
+  M.connect(ac.destination);
+  let veut = 0,
+    fin = 0,
+    FV = null;
+  // un fichier → son mono 32 000 Hz (à partir de de secondes, pendant du secondes ; tout s'il n'y a pas du)
+  const mono = async (ab, de, du) => {
+    const tmp = new OAC(1, R, R),
+      d = await new Promise((ok, ko) => {
+        const p = tmp.decodeAudioData(ab, ok, ko);
+        if (p && p.then) p.then(ok, ko);
+      }),
+      st = Math.min(Math.max(0, de || 0), d.duration),
+      n = Math.max(1, Math.ceil(Math.min(du || 1e9, d.duration - st) * R)),
+      oc = new OAC(1, n, R),
+      src = oc.createBufferSource();
+    src.buffer = d;
+    src.connect(oc.destination);
+    src.start(0, st);
+    return new Promise(ok => {
+      oc.oncomplete = e => ok(e.renderedBuffer);
+      const p = oc.startRendering();
+      if (p && p.then) p.then(ok);
+    });
+  };
+  const U = { lev: RECAP.mus, msg: RECAP.msg, calme: RECAP.calme };
+  const charge = async k => {
+    try {
+      if (k == 'fav') {
+        const de = Math.max(0, FV.off - 0.2),
+          ab = FV.blob ? await FV.blob.arrayBuffer() : await (await fetch(FV.url)).arrayBuffer();
+        BUF.fav = { b: await mono(ab, de, RECAPFAVD + 3.5), de };
+      } else {
+        const r = await fetch(U[k]);
+        if (!r.ok) throw 'HTTP ' + r.status;
+        BUF[k] = { b: await mono(await r.arrayBuffer()), de: 0 };
+      }
+    } catch (e) {
+      recapDiag('musique ' + k + ' (Web Audio)', String((e && e.message) || e));
+    }
+  };
+  // l'ordre : Levitating, sa chanson (dès qu'on la connaît), puis la suite
+  (async () => {
+    const fait = {};
+    for (;;) {
+      if (fin) return;
+      const k = !fait.lev ? 'lev' : FV && !fait.fav ? 'fav' : !fait.msg ? 'msg' : !fait.calme ? 'calme' : null;
+      if (!k) return;
+      fait[k] = 1;
+      await charge(k);
+    }
+  })();
+  const arrete = k => {
+    const j = J[k];
+    if (!j) return;
+    try {
+      j.s.stop();
+    } catch (_) {}
+    try {
+      j.s.disconnect();
+      j.g.disconnect();
+    } catch (_) {}
+    delete J[k];
+  };
+  const pos = k => J[k].o + (ac.currentTime - J[k].t0); // où on en est dans le son
+  const part = (sg, t) => {
+    const B = BUF[sg.k],
+      o = t - sg.de - B.de;
+    if (o < 0 || o >= B.b.duration - 0.05) return;
+    const s = ac.createBufferSource(),
+      g = ac.createGain();
+    s.buffer = B.b;
+    g.gain.value = 0;
+    s.connect(g);
+    g.connect(M);
+    s.start(0, o);
+    J[sg.k] = { s, g, t0: ac.currentTime, o };
+  };
+  const maitre = t => recapSegs(E).find(sg => t >= sg.s0 && t < sg.s1) || recapSegs(E).slice(-1)[0];
+  const tout = () => Object.keys(J).forEach(arrete);
+  return {
+    wa: 1,
+    fav(F) {
+      if (F && (F.blob || F.url)) FV = F;
+    },
+    etat: () => Object.keys(J).map(k => ({ k, ft: +(BUF[k].de + pos(k)).toFixed(2), vol: +J[k].g.gain.value.toFixed(2) })),
+    heure() {
+      const sg = maitre(E.t);
+      if (ac.state != 'running' || !J[sg.k]) return null;
+      return sg.de + BUF[sg.k].de + pos(sg.k);
+    },
+    tic(t) {
+      if (!veut || fin || t >= RECAPFIN || ac.state != 'running') {
+        if (ac.state != 'running' && veut)
+          try {
+            ac.resume();
+          } catch (_) {}
+        return tout();
+      }
+      const on = {};
+      for (const sg of recapSegs(E)) {
+        if (t < sg.w0 || t >= sg.w1 || !BUF[sg.k]) continue;
+        on[sg.k] = 1;
+        if (J[sg.k] && Math.abs(sg.de + BUF[sg.k].de + pos(sg.k) - t) > 0.3) arrete(sg.k); // (recalée si elle dérive)
+        if (!J[sg.k]) part(sg, t);
+        if (J[sg.k]) J[sg.k].g.gain.value = Math.max(0, Math.min(1, recapEnv(sg, t)));
+      }
+      for (const k in J) if (!on[k]) arrete(k);
+    },
+    va: tout,
+    joue() {
+      veut = 1;
+      try {
+        if (ac.state != 'running') ac.resume();
+      } catch (_) {}
+    },
+    pause() {
+      veut = 0;
+      tout();
+    },
+    stop() {
+      veut = 0;
+      fin = 1;
+      try {
+        M.gain.setTargetAtTime(0, ac.currentTime, 0.15);
+      } catch (_) {}
+      setTimeout(() => {
+        tout();
+        for (const k in BUF) delete BUF[k];
+      }, 800);
+    }
+  };
+}
+// le moteur des lecteurs audio : deux pistes qui se relaient. Sur iPhone / iPad, les deux pistes sont « débloquées » par
+// le toucher qui ouvre le récap (seule une piste lancée par un toucher a le droit de jouer), et leur volume passe par le
+// moteur son de la page (le volume des pistes y est ignoré)
+function recapBandeEl(E, ac) {
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1),
     U = { lev: RECAP.mus, calme: RECAP.calme, msg: RECAP.msg, fav: null },
     liens = [];
@@ -1673,36 +1894,8 @@ function recapBande(E, ac) {
     else d.a.volume = v;
   };
   P.forEach(d => gain(d, 0));
-  // les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
-  // de = l'heure du récap où le fichier serait à 0, p = la piste
-  const segs = () => {
-    // Levitating se coupe vite (avec un scratch) et sa chanson tombe direct sur son refrain ; jamais deux chansons en même temps
-    // ensuite : sa chanson s'éteint sur l'écran verrouillé de « Nos messages » (2,5 s), silence, « Golden Hour » démarre au
-    // déverrouillage et s'éteint à la fin du chapitre (3 s), court silence, puis « Those Eyes » monte doucement (3 s)
-    const F = E.fav,
-      C = RECAPCALME.de,
-      L = [
-        F
-          ? { k: 'lev', s0: 0, s1: RECAPFAV, w0: -1, w1: RECAPFAV + 0.05, de: 0, fi: 0, fo: 0.55, p: 0 }
-          : { k: 'lev', s0: 0, s1: RECAPMSG1, w0: -1, w1: RECAPMSG + 2.5, de: 0, fi: 0, fo: 2.5, p: 0 }
-      ];
-    if (F)
-      L.push({
-        k: 'fav',
-        s0: RECAPFAV,
-        s1: RECAPMSG1,
-        w0: RECAPFAV - 0.05,
-        w1: RECAPMSG + 2.5,
-        de: RECAPFAV - F.off,
-        fi: 0.15,
-        fo: 2.5,
-        p: 1
-      });
-    L.push({ k: 'msg', s0: RECAPMSG1, s1: C, w0: RECAPMSG1, w1: RECAPMSG1 + NMFIN + 0.5, de: RECAPMSG1, fi: 1.2, fo: 3, p: F ? 0 : 1 });
-    L.push({ k: 'calme', s0: C, s1: RECAPFIN, w0: C, w1: RECAPFIN, de: C - RECAPCALME.off, fi: 3, fo: 3, p: F ? 1 : 0 });
-    return L;
-  };
-  const env = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t) / sg.fo);
+  const segs = () => recapSegs(E),
+    env = recapEnv;
   let veut = 0;
   const lance = d => {
     try {
@@ -1757,10 +1950,14 @@ function recapBande(E, ac) {
     fav(F) {
       if (F && F.url) (liens.push(F.url), (U.fav = F.url));
     },
-    // les morceaux (pour la vidéo du récap : outils/recap/video.py refait la bande-son avec)
-    segs,
-    // le niveau de la musique qu'on doit entendre à l'heure t (0 = silence, 1 = plein) : la lumière du décor le suit
-    niveau: t => segs().reduce((m, sg) => (t >= sg.w0 && t < sg.w1 ? Math.max(m, Math.max(0, Math.min(1, env(sg, t)))) : m), 0),
+    // vrai si une musique devrait s'entendre maintenant mais que son lecteur ne joue pas (pour recapBande)
+    muet(t) {
+      const L = segs();
+      return P.some((d, i) => {
+        const sg = L.find(x => x.p == i && t >= x.w0 + 1 && t < x.w1 - 1 && env(x, t) > 0.3);
+        return sg && (d.pend || d.a.paused || d.a.readyState < 2 || d.a.error);
+      });
+    },
     // (pour les tests : ce qui joue)
     etat: () => P.map(d => ({ k: d.sg && d.sg.k, ft: +d.a.currentTime.toFixed(2), vol: +d.vol.toFixed(2), pause: d.a.paused })),
     // l'heure du récap d'après la musique, ou null (l'horloge du récap prend alors le relais)

@@ -5,7 +5,6 @@ const FICHIERS = {
   tete: [
     'js/ecran.js',
     'js/config.js',
-    'js/langue-anglais.js',
     'js/langue.js',
     'css/01-base.css',
     'css/02-mini-jeux.css',
@@ -107,7 +106,6 @@ const FICHIERS = {
     'js/labo.js',
     'js/neige-confettis.js',
     'js/vue-3d.js',
-    'js/toit-figurines-3d.js',
     'js/recap-messages.js', // (avant js/recap.js, qui insère ses pages, ses temps et ses décors dans le récap)
     'js/recap.js',
     'js/demarrage.js'
@@ -304,6 +302,9 @@ const FICHIERS = {
     'media/persos/detoures/erika.webp',
     'media/persos/detoures/eya.webp'
   ],
+  // 🏠 chargés seulement quand on en a besoin (pas au démarrage : moins de mémoire, surtout sur iPad) : le jeu du toit du
+  // fichier mystère (mysLancer() → chargerDemande()). Ils partagent les noms globaux de tous les autres.
+  demande: ['js/toit-figurines-3d.js', 'js/toit.js'],
   // 🧊 objets 3D (faits avec Meshy) et leur afficheur model-viewer : chargés seulement quand on ouvre un objet
   // (js/vue-3d.js), pas au démarrage ; mis en cache à la première ouverture. Le 1er fichier doit rester l'afficheur.
   modeles3d: [
@@ -337,21 +338,32 @@ const FICHIERS = {
   ]
 };
 
-// Ajoute les fichiers à la page. "?v=" force le navigateur à prendre la dernière version.
-// Le dictionnaire anglais (240 Ko) n'est chargé que si la partie est en anglais (ou en braille) : sinon il ne sert à rien.
-function enAnglais() {
-  try {
-    const k = /[?&]test(?:[=&]|$)/.test(location.search) ? 'avent_test' : 'avent_v5';
-    const s = sessionStorage.getItem('avent_secours_' + k) || localStorage.getItem(k) || '{}';
-    return /"lang":\s*"(en|br)"/.test(s);
-  } catch (_) {
-    return true;
-  }
+// Charge les fichiers « à la demande » (une seule fois) ; rend une promesse.
+let DEMANDE = null;
+function chargerDemande() {
+  if (DEMANDE) return DEMANDE;
+  const v = location.protocol == 'file:' ? '' : '?v=' + APPV;
+  DEMANDE = FICHIERS.demande.reduce(
+    (p, f) =>
+      p.then(
+        () =>
+          new Promise((ok, ko) => {
+            const s = document.createElement('script');
+            s.src = f + v;
+            s.onload = ok;
+            s.onerror = ko;
+            document.head.appendChild(s);
+          })
+      ),
+    Promise.resolve()
+  );
+  DEMANDE.catch(() => (DEMANDE = null));
+  return DEMANDE;
 }
+// Ajoute les fichiers à la page. "?v=" force le navigateur à prendre la dernière version.
 function charger(liste) {
   const v = location.protocol == 'file:' ? '' : '?v=' + APPV;
   for (const f of liste) {
-    if (f == 'js/langue-anglais.js' && !enAnglais()) continue;
     document.write(f.endsWith('.css') ? '<link rel="stylesheet" href="' + f + v + '">' : '<script src="' + f + v + '"><\/script>');
   }
 }

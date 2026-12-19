@@ -46,10 +46,10 @@ if not appv or appv.group(1) != vj:
 # 2. liste des fichiers
 fich = lire('js/fichiers.js')
 listes = {}
-for nom in ('tete', 'corps', 'medias', 'modeles3d'):
+for nom in ('tete', 'corps', 'demande', 'medias', 'modeles3d'):
     m = re.search(nom + r':\s*\[(.*?)\]', fich, re.S)
     listes[nom] = re.findall(r"'([^']+)'", m.group(1)) if m else []
-tous = listes['tete'] + listes['corps'] + listes['medias'] + listes['modeles3d']
+tous = listes['tete'] + listes['corps'] + listes['demande'] + listes['medias'] + listes['modeles3d']
 for f in tous:
     if not os.path.isfile(os.path.join(SITE, f)):
         erreurs.append(f'listé dans fichiers.js mais absent : {f}')
@@ -82,7 +82,7 @@ if node:
     #    de suite (« const A = 1,\n  B = 2 »), que la recherche du point 3 ne voit pas. Un seul nom en double et le
     #    navigateur refuse tout le fichier : plus rien ne marche derrière.
     import tempfile
-    js = [x for x in listes['tete'] + listes['corps'] if x.endswith('.js')]
+    js = [x for x in listes['tete'] + listes['corps'] + listes['demande'] if x.endswith('.js')]
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
         t.write('\n'.join('\n;// ' + f + '\n' + lire(f) for f in js))
     r = subprocess.run([node, '--check', t.name], capture_output=True, text=True)
@@ -98,4 +98,4 @@ if erreurs:
     for e in erreurs:
         print('  -', e)
     sys.exit(1)
-print(f"✅ Tout est bon : version {vj}, {len(listes['tete']) + len(listes['corps'])} fichiers de code, {len(listes['medias'])} médias.")
+print(f"✅ Tout est bon : version {vj}, {len(listes['tete']) + len(listes['corps']) + len(listes['demande'])} fichiers de code, {len(listes['medias'])} médias.")

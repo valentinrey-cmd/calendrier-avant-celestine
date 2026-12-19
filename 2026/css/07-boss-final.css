@@ -273,12 +273,6 @@ body.fini h1 {
   border: 2px solid #d0203a;
   background: #fff3f3;
 }
-.brl .calh,
-.brl h1 {
-  white-space: normal;
-  flex-wrap: wrap;
-}
-
 .vb-hp {
   position: relative;
 }

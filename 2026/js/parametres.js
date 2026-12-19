@@ -48,12 +48,16 @@ try {
       return S && S.vib === false ? false : _vib(p);
     };
 } catch (_) {}
+// l'anglais et le braille sont partis (elle joue toujours en français, et ils alourdissaient l'appli) : juste un petit message
 function setLang(l) {
-  if ((S.lang || 'fr') == l) return;
-  S.lang = l;
-  save();
-  toast(l == 'en' ? 'Language: English 🇬🇧' : l == 'br' ? '⠠⠃⠕⠝⠝⠑ ⠇⠑⠉⠞⠥⠗⠑ 🤓' : 'Langue : Français 🇫🇷');
-  setTimeout(() => location.reload(), 500);
+  if (l == 'en')
+    popup(
+      '<h2>🇬🇧 Sorry…</h2><p class="center">Le traducteur anglais a été renvoyé : il a mangé tous les croissants du commissariat 🥐<br><br>Pépin dit que tu parles déjà le meilleur français de Lyon. On reste en français ! 🇫🇷</p><button onclick="closePop()">Oui chef 🫡</button>'
+    );
+  else if (l == 'br')
+    popup(
+      '<h2>⠠⠕⠥⠏⠎ !</h2><p class="center">Le traducteur braille est parti en vacances au bout du monde ✈️<br><br>Et entre nous… tu lis très bien avec tes yeux 👀 On reste en français !</p><button onclick="closePop()">D’accord 😄</button>'
+    );
 }
 function setOpt(k, v) {
   S[k] = v;
@@ -64,11 +68,11 @@ function setOpt(k, v) {
 function setView() {
   const ck = (k, lbl, extra) =>
       `<p><label><input type="checkbox" ${S[k] !== false && (S[k] !== undefined || !extra) ? 'checked' : ''} onchange="${extra || `setOpt('${k}',this.checked)`}"> ${lbl}</label></p>`,
-    L = S.lang || 'fr',
+    L = 'fr',
     b = S.lum == null ? 100 : S.lum,
     deco = SHOP.filter(x => x.k == 'own' && S.own.includes(x.id));
   app.innerHTML = `<h1>⚙️ Paramètres</h1>
- <h2>🌍 Langue</h2><div class="panel"><div class="row setl" data-notr><button class="${L == 'fr' ? '' : 'alt'}" onclick="setLang('fr')">🇫🇷 Français</button><button class="${L == 'en' ? '' : 'alt'}" onclick="setLang('en')">🇬🇧 English</button><button class="${L == 'br' ? '' : 'alt'}" onclick="setLang('br')">⠃⠗⠁⠊⠇⠇⠑ Braille</button></div><p class="muted" style="margin:6px 0 0;font-size:.85rem">La langue change tout le calendrier. L'application va se recharger.</p></div>
+ <h2>🌍 Langue</h2><div class="panel"><div class="row setl" data-notr><button class="${L == 'fr' ? '' : 'alt'}" onclick="setLang('fr')">🇫🇷 Français</button><button class="${L == 'en' ? '' : 'alt'}" onclick="setLang('en')">🇬🇧 English</button><button class="${L == 'br' ? '' : 'alt'}" onclick="setLang('br')">⠃⠗⠁⠊⠇⠇⠑ Braille</button></div></div>
  <h2>🔊 Son et vibrations</h2><div class="panel">
   <p><label><input type="checkbox" ${S.sound !== false ? 'checked' : ''} onchange="S.sound=this.checked;save();if(this.checked)SFX('ok')"> 🔊 Bruitages</label></p>
   <p><label><input type="checkbox" ${S.music !== false ? 'checked' : ''} onchange="S.music=this.checked;save()"> 🎵 Musique pendant les mini-jeux</label></p>

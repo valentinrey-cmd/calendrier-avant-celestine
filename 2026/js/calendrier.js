@@ -6,7 +6,7 @@ function finHTML() {
   const d = new Date(S.vbDone),
     ds = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }),
     nb = Object.keys(S.boss || {}).filter(k => S.boss[k]).length;
-  return `<div class="panel finb"><div class="fbig">🏆</div><b>Jeu terminé !</b><p>${window.I18N && I18N.on() ? `On ${esc(ds)}, Célestine defeated Valentin… with love 💘` : `Le ${esc(ds)}, Célestine a vaincu Valentin… par amour 💘`}</p><p class="muted" style="font-size:.85rem">👹 ${nb}/6 boss battus · ✅ ${Object.values(S.days).filter(x => x.done && !x.lost).length} jeux réussis · 🏅 ${Object.keys(S.ach || {}).length} succès</p><div class="row"><button class="sm" onclick="vCredits()">🎬 Revoir le générique</button></div></div>`;
+  return `<div class="panel finb"><div class="fbig">🏆</div><b>Jeu terminé !</b><p>Le ${esc(ds)}, Célestine a vaincu Valentin… par amour 💘</p><p class="muted" style="font-size:.85rem">👹 ${nb}/6 boss battus · ✅ ${Object.values(S.days).filter(x => x.done && !x.lost).length} jeux réussis · 🏅 ${Object.keys(S.ach || {}).length} succès</p><div class="row"><button class="sm" onclick="vCredits()">🎬 Revoir le générique</button></div></div>`;
 }
 function calFit() {
   const R = document.documentElement,

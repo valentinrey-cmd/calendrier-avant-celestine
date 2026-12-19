@@ -34,6 +34,7 @@ const FIG3D = (() => {
     LARG = 2048, // largeur maximale de l'image de travail
     HAUT = 1.62; // hauteur d'un personnage du jeu (taille 1), en mètres
   let etat = 'rien',
+    gen = 0, // (change quand la 3D est libérée : un chargement d'avant est alors ignoré)
     T,
     ren,
     cw = PAS, // taille actuelle de l'image de travail
@@ -55,6 +56,7 @@ const FIG3D = (() => {
   const charge = () => {
     if (etat != 'rien') return;
     etat = 'charge';
+    const g0 = gen;
     (window.T3 ? Promise.resolve() : script(FICHIERS.modeles3d.find(x => /moteur-3d/.test(x))))
       .then(() => {
         T = window.T3;
@@ -89,6 +91,7 @@ const FIG3D = (() => {
                 L.load(
                   FIC[qui],
                   g => {
+                    if (g0 !== gen) return ok();
                     const o = g.scene;
                     o.traverse(m => m.isMesh && ((m.frustumCulled = false), m.material && (m.material.envMapIntensity = 0.6)));
                     o.visible = false;
@@ -112,6 +115,7 @@ const FIG3D = (() => {
         );
       })
       .then(() => {
+        if (g0 !== gen) return;
         // les personnages sont prêts ; les objets arrivent ensuite, chacun dès qu'il est chargé
         etat = 'pret';
         const L = new T.GLTFLoader();
@@ -119,6 +123,7 @@ const FIG3D = (() => {
           L.load(
             '3d/toit-' + nom + '.glb',
             g => {
+              if (g0 !== gen) return;
               const o = g.scene;
               o.traverse(m => m.isMesh && ((m.frustumCulled = false), m.material && (m.material.envMapIntensity = 0.6)));
               const b = new T.Box3().setFromObject(o),
@@ -407,5 +412,35 @@ const FIG3D = (() => {
     const K = cadres[cle];
     if (K && K.image == image) c.drawImage(ren.domElement, K.sx, K.sy, K.pw, K.ph, K.x0, K.y0, K.w, K.h);
   };
-  return { charge, pret, rendreTout, calcule, colle };
+  // en quittant le toit : tout ce qui est en 3D est rendu à l'appareil (modèles, textures, moteur) ; avant, ça restait en
+  // mémoire jusqu'à la fermeture de l'appli (iPad : l'appli finissait par se fermer). Le toit suivant recharge tout.
+  const libere = () => {
+    if (etat == 'rien' || !T) return;
+    gen++;
+    try {
+      const vu = new Set(),
+        jette = m => {
+          if (!m || vu.has(m)) return;
+          vu.add(m);
+          for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose();
+          m.dispose();
+        };
+      const tout = o =>
+        o &&
+        o.traverse(n => {
+          if (n.geometry) n.geometry.dispose();
+          (Array.isArray(n.material) ? n.material : [n.material]).forEach(jette);
+        });
+      if (scene) tout(scene);
+      for (const k in mods) tout(mods[k].o);
+      for (const k in inst) tout(inst[k].o);
+      Object.values(fig).forEach(f => f.mix && f.mix.stopAllAction());
+      if (ren) (ren.dispose(), ren.forceContextLoss());
+    } catch (_) {}
+    for (const o of [fig, mods, inst]) for (const k in o) delete o[k];
+    ren = scene = camera = null;
+    cw = ch = PAS;
+    etat = 'rien';
+  };
+  return { charge, pret, rendreTout, calcule, colle, libere };
 })();

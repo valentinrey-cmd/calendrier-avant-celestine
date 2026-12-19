@@ -1,9 +1,9 @@
 // Service worker : l'appli marche sans connexion et se met à jour toute seule.
 // La liste des fichiers vient de js/fichiers.js.
 importScripts('js/fichiers.js');
-const C = 'avent-v12';
+const C = 'avent-v13';
 const CORE = ['./', 'index.html', 'js/fichiers.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon.svg', 'icone-bracelet.svg',
-  ...FICHIERS.tete, ...FICHIERS.corps,
+  ...FICHIERS.tete, ...FICHIERS.corps, ...FICHIERS.demande,
   // les grosses musiques (récap, radio du bureau de Pépin) ne sont pas téléchargées à l'installation : elles sont gardées
   // la première fois qu'on les écoute (c'est 5 Mo de moins à chaque mise à jour)
   ...FICHIERS.medias.filter(f => !/recap\/musique|radio-dance/.test(f))];
