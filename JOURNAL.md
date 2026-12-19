@@ -4,6 +4,12 @@
 
 ---
 
+## 20/12/2026 · Récap : musique dès la première seconde, plus de saccades au début (v1797723154)
+- La musique arrivait 4-5 s en retard sur Android et le récap saccadait : c'était le moteur « décodé en mémoire » que j'avais mis pour Android. Retour aux lecteurs audio partout (ils démarrent tout de suite) ; l'autre moteur reste seulement en secours
+- Plus de petite coupure de la musique quelques secondes après le début (le morceau ne change plus de fichier en pleine lecture)
+- Les 32 bruitages sont chargés un par un, et la recherche du meilleur passage de sa chanson n°1 attend 2 s : le début du récap ne saccade plus
+- Fichiers : `2026/js/recap.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Récap : la musique n'est plus coupée par les réglages du calendrier (v1797722391)
 - Trouvé : si la musique (ou les sons) du calendrier était coupée dans les réglages, le récap démarrait muet du début à la fin (ni musique, ni bruitages). Maintenant le récap a toujours sa musique au départ ; seul son bouton 🔊 la coupe
 - Musiques et bruitages du récap lus aussi depuis la copie hors-ligne de l'appli Android (`recapLit()` : XMLHttpRequest si fetch ne peut pas)

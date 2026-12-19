@@ -1564,21 +1564,23 @@ function recapSfx(ac) {
   const M = ac.createGain();
   M.gain.value = RECAPSONV;
   M.connect(ac.destination);
-  const B = {};
-  Object.entries(RECAPSONS).forEach(([k, n]) => {
-    B[k] = [];
-    for (let i = 1; i <= n; i++)
-      recapLit(`${RECAP.sons}${k}-${i}.mp3`)
-        .then(
-          b =>
-            new Promise((res, rej) => {
-              const p = ac.decodeAudioData(b, res, rej);
-              if (p && p.then) p.then(res, rej);
-            })
-        )
-        .then(buf => B[k].push(buf))
-        .catch(() => {});
-  });
+  const B = {},
+    file = [];
+  // (lus un par un, pas tous en même temps : le récap saccadait à l'ouverture sur téléphone ; d'abord une version de chaque)
+  for (const [k, n] of Object.entries(RECAPSONS)) ((B[k] = []), file.push([k, 1]));
+  for (const [k, n] of Object.entries(RECAPSONS)) for (let i = 2; i <= n; i++) file.push([k, i]);
+  (async () => {
+    for (const [k, i] of file)
+      try {
+        const b = await recapLit(`${RECAP.sons}${k}-${i}.mp3`);
+        B[k].push(
+          await new Promise((res, rej) => {
+            const p = ac.decodeAudioData(b, res, rej);
+            if (p && p.then) p.then(res, rej);
+          })
+        );
+      } catch (_) {}
+  })();
   return (nom, k, du) => {
     try {
       const L = B[nom];
@@ -1658,11 +1660,12 @@ async function recapLit(u) {
 }
 /* ---------- la bande-son ----------
    Deux moteurs, qui suivent les mêmes morceaux (recapSegs) :
-   - recapBandeEl : des lecteurs audio de la page (iPhone, iPad, ordinateur) ;
+   - recapBandeEl : des lecteurs audio de la page, partout (ils démarrent tout de suite) ;
    - recapBandeWA : le moteur son de la page (Web Audio), avec les morceaux décodés en mémoire (mono 32 000 Hz, ≈ 45 Mo) :
-     celui de l'appli Android (ses lecteurs audio restaient muets dans le récap, deux fois, alors que les bruitages, joués
-     par ce moteur, marchaient), et le secours de tous les autres : si la musique devrait jouer mais que rien ne bouge
-     pendant 5 s, recapBande() passe tout seul sur lui (et Valentin le voit dans le suivi). */
+     seulement en secours, si la musique devrait jouer mais que rien ne bouge pendant 5 s (recapBande() passe tout seul
+     sur lui, et Valentin le voit dans le suivi). Il a été le moteur d'Android un moment : il démarrait 4-5 s en retard
+     (le temps de décoder) et faisait saccader le récap. (Le récap d'Android était muet parce que la musique du calendrier
+     était coupée dans les réglages : réglé, voir E.son dans recapOuvre.) */
 // les morceaux : s0 → s1 = leur part du récap (l'horloge suit celui-là), w0 → w1 = quand on les entend (avec les fondus),
 // de = l'heure du récap où le fichier serait à 0, p = la piste
 function recapSegs(E) {
@@ -1697,7 +1700,7 @@ const recapEnv = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t
 const recapNiveau = (E, t) =>
   recapSegs(E).reduce((m, sg) => (t >= sg.w0 && t < sg.w1 ? Math.max(m, Math.max(0, Math.min(1, recapEnv(sg, t)))) : m), 0);
 function recapBande(E, ac) {
-  let cur = ac && window.AventAndroid && !E.film ? recapBandeWA(E, ac) : recapBandeEl(E, ac),
+  let cur = recapBandeEl(E, ac),
     F = null,
     veut = 0,
     bloque = 0;
@@ -2008,8 +2011,9 @@ function recapBandeEl(E, ac) {
           if (nx && (!d.sg || d.sg.k != nx.k)) charge(d, nx, nx.w0);
           return;
         }
-        // (un morceau joué depuis le réseau passe sur sa copie en mémoire dès qu'elle est prête)
-        if (!d.sg || d.sg.k != sg.k || (!d.pend && U[sg.k] && d.u !== U[sg.k])) charge(d, sg, t);
+        // (un morceau qui joue reste sur son fichier : le passer sur sa copie en mémoire en pleine lecture coupait la musique
+        // un instant ; il y passe seulement à l'arrêt, ou quand on avance / recule : va())
+        if (!d.sg || d.sg.k != sg.k || (d.a.paused && !d.pend && U[sg.k] && d.u !== U[sg.k])) charge(d, sg, t);
         if (!d.pend && !d.a.paused && Math.abs(d.sg.de + d.a.currentTime - t) > 0.35) pose(d, t); // (recalée si elle dérive)
         gain(d, env(sg, t));
         if (veut && d.a.paused && !d.pend && t < RECAPFIN) lance(d);
@@ -2017,7 +2021,7 @@ function recapBandeEl(E, ac) {
       });
     },
     va(t) {
-      P.forEach(d => d.sg && !d.pend && pose(d, t));
+      P.forEach(d => d.sg && !d.pend && (U[d.sg.k] && d.u !== U[d.sg.k] ? charge(d, d.sg, t) : pose(d, t)));
     },
     // toutes les pistes sont lancées par le même toucher (iPhone / iPad), puis seules celles qu'on entend continuent
     joue() {
@@ -2113,7 +2117,8 @@ function recapOuvre(demo, film) {
   E.A = A; // (pour les tests)
   // sa chanson préférée est cherchée pendant ce temps (elle passe à RECAPFAV, si elle est prête avant)
   recapTemps();
-  (film ? Promise.resolve(film.fav) : recapFav(D))
+  // (cherchée 2 s après l'ouverture : la lire tout de suite faisait saccader le début du récap ; elle a jusqu'à RECAPFAV)
+  (film ? Promise.resolve(film.fav) : new Promise(r => setTimeout(r, 2000)).then(() => recapFav(D)))
     .then(F => {
       if (!F || E.fin || E.t > RECAPFAV - 1.5) return;
       E.fav = F;
