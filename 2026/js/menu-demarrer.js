@@ -1095,7 +1095,6 @@ function storyCheck() {
         try {
           render();
         } catch (_) {}
-        if (id == 'epi') setTimeout(bilanOpen, 800);
         if (/^w\d+$/.test(id)) audGrant(+id.slice(1));
         setTimeout(pcNews, 600);
       });

@@ -1570,6 +1570,7 @@ function recapSfx(ac) {
   for (const [k, n] of Object.entries(RECAPSONS)) ((B[k] = []), file.push([k, 1]));
   for (const [k, n] of Object.entries(RECAPSONS)) for (let i = 2; i <= n; i++) file.push([k, i]);
   (async () => {
+    await new Promise(r => setTimeout(r, 900)); // (la musique d'abord : elle se charge sans ces 32 fichiers en même temps)
     for (const [k, i] of file)
       try {
         const b = await recapLit(`${RECAP.sons}${k}-${i}.mp3`);
@@ -1721,6 +1722,7 @@ function recapBande(E, ac) {
     segs: () => recapSegs(E),
     niveau: t => recapNiveau(E, t),
     etat: () => cur.etat(),
+    attend: () => !!(cur.attend && cur.attend()),
     // (pour le suivi : quel moteur, l'état du son de la page, ce qui joue)
     diag: () =>
       `${cur.wa ? 'moteur page' : 'lecteurs'} · son ${E.son ? 'oui' : 'NON'} · page ${ac ? ac.state : 'aucun'} · ${JSON.stringify(cur.etat())}`,
@@ -1792,7 +1794,7 @@ function recapBandeWA(E, ac) {
       recapDiag('musique ' + k + ' (Web Audio)', String((e && e.message) || e));
     }
   };
-  // l'ordre : le début de Levitating (20 s, décodé en un instant : la musique part tout de suite), Levitating en entier,
+  // l'ordre : le début de Levitating (12 s, décodé en un instant : la musique part tout de suite), Levitating en entier,
   // sa chanson (dès qu'on la connaît), puis la suite ; un petit temps entre deux, pour que le récap reste fluide
   (async () => {
     const fait = {};
@@ -1836,8 +1838,11 @@ function recapBandeWA(E, ac) {
   };
   const maitre = t => recapSegs(E).find(sg => t >= sg.s0 && t < sg.s1) || recapSegs(E).slice(-1)[0];
   const tout = () => Object.keys(J).forEach(arrete);
+  const t0 = performance.now();
   return {
     wa: 1,
+    // la musique du tout début n'est pas encore prête (le récap attend, 3,5 s au plus)
+    attend: () => veut && !son('lev') && performance.now() - t0 < 3500,
     fav(F) {
       if (F && (F.blob || F.url)) FV = F;
     },
@@ -2166,6 +2171,8 @@ function recapOuvre(demo, film) {
   // l'heure du récap : celle de la musique quand elle joue, sinon une horloge à nous
   const heure = now => {
     const h = E.son && E.jeu ? A.heure() : null;
+    // (appli Android : tout au début, le récap attend sa musique, 3,5 s au plus, pour qu'elles partent ensemble)
+    if (E.son && E.jeu && A.attend()) return ((E.last = now), E.t);
     if (h != null && Math.abs(h - E.t) < 2) E.t = h;
     else if (E.jeu) E.t += (now - E.last) / 1000;
     E.last = now;

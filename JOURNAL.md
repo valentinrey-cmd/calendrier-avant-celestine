@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · Bilan de fin d'aventure retiré (le récap le remplace) ; récap Android : musique et images partent ensemble (v1797723931)
+- Le « 📊 Bilan de l'aventure » est retiré (fenêtre après l'épilogue de Pépin et carte des Trésors) : le récap « Notre année » le remplace. Supprimés : `js/enquete/bilan.js` et ses styles `.bl-…` ; la feuille de styles `css/10-arene-plan-bilan.css` devient `css/10-arene-plan.css`
+- Récap dans l'appli Android : encore 3-4 s d'attente avant la musique. Le début de Levitating est plus court (12 s, deux fois plus léger), les bruitages ne se chargent qu'après la musique, et tout au début le récap attend sa musique (3,5 s au plus) : la musique et les images partent ensemble, la chanson commence au début
+- Fichiers : `2026/js/recap.js`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/js/menu-demarrer.js`, `2026/js/tresors.js`, `2026/js/enquete/bilan.js` (supprimé), `2026/css/10-arene-plan.css` (renommé), `2026/media/recap/musique-debut.mp3`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Récap Android : la musique part en moins d'une seconde (v1797723559)
 - Les lecteurs audio restent vraiment muets dans le récap de l'appli Android (essai de la v précédente : plus de son, ou 20 s après) : retour au moteur son de la page sur Android
 - Son retard de 4-5 s venait du décodage de Levitating en entier : il décode d'abord ses 20 premières secondes (nouveau petit fichier `media/recap/musique-debut.mp3`), la musique part tout de suite, puis il passe sans coupure sur la chanson entière ; les autres morceaux sont décodés l'un après l'autre avec une pause (récap plus fluide)

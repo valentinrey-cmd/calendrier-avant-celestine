@@ -520,53 +520,6 @@
   line-height: 24px;
   resize: vertical;
 }
-.bl {
-  text-align: center;
-}
-.bl-k {
-  margin: 0;
-  font:
-    700 0.7rem Georgia,
-    serif;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-.bl-g {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: 6px 0 10px;
-}
-.bl-t {
-  padding: 8px 4px;
-  border-radius: 12px;
-  background: rgba(127, 127, 127, 0.12);
-  border: 1px solid rgba(127, 127, 127, 0.25);
-}
-.bl-t b {
-  display: block;
-  font-size: 1rem;
-}
-.bl-t small {
-  display: block;
-  font-size: 0.66rem;
-  opacity: 0.75;
-  line-height: 1.2;
-  margin-top: 2px;
-}
-.bl-m {
-  margin: 6px 0;
-  font-size: 0.88rem;
-}
-.bl-q {
-  margin: 10px 0 4px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: #ffd76a26;
-  font-style: italic;
-  font-size: 0.9rem;
-}
 .ut {
   max-width: 380px;
   margin: 0 auto;
