@@ -108,8 +108,8 @@ const FICHIERS = {
     'js/neige-confettis.js',
     'js/vue-3d.js',
     'js/toit-figurines-3d.js',
+    'js/recap-messages.js', // (avant js/recap.js, qui insère ses pages, ses temps et ses décors dans le récap)
     'js/recap.js',
-    'js/recap-messages.js',
     'js/demarrage.js'
   ],
   // images, photos et voix (gardées en cache pour marcher sans connexion)
@@ -117,6 +117,7 @@ const FICHIERS = {
     'media/scenes/cadre.webp',
     'media/recap/musique.mp3',
     'media/recap/musique-calme.mp3',
+    'media/recap/musique-messages.mp3',
     'media/recap/bracelet.webp',
     'media/recap/mot.jpg',
     'media/recap/mosaique.jpg',
