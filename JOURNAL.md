@@ -4,6 +4,12 @@
 
 ---
 
+## 20/12/2026 · Récap Android : la musique part en moins d'une seconde (v1797723559)
+- Les lecteurs audio restent vraiment muets dans le récap de l'appli Android (essai de la v précédente : plus de son, ou 20 s après) : retour au moteur son de la page sur Android
+- Son retard de 4-5 s venait du décodage de Levitating en entier : il décode d'abord ses 20 premières secondes (nouveau petit fichier `media/recap/musique-debut.mp3`), la musique part tout de suite, puis il passe sans coupure sur la chanson entière ; les autres morceaux sont décodés l'un après l'autre avec une pause (récap plus fluide)
+- Les musiques du récap n'ont plus leur image de pochette cachée dans le fichier (Levitating : 350 Ko de moins)
+- Fichiers : `2026/js/recap.js`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/media/recap/musique-debut.mp3` (nouveau), `2026/media/recap/musique.mp3`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Récap : musique dès la première seconde, plus de saccades au début (v1797723154)
 - La musique arrivait 4-5 s en retard sur Android et le récap saccadait : c'était le moteur « décodé en mémoire » que j'avais mis pour Android. Retour aux lecteurs audio partout (ils démarrent tout de suite) ; l'autre moteur reste seulement en secours
 - Plus de petite coupure de la musique quelques secondes après le début (le morceau ne change plus de fichier en pleine lecture)

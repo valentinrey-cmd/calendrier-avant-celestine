@@ -1700,7 +1700,9 @@ const recapEnv = (sg, t) => Math.min(sg.fi ? (t - sg.w0) / sg.fi : 1, (sg.w1 - t
 const recapNiveau = (E, t) =>
   recapSegs(E).reduce((m, sg) => (t >= sg.w0 && t < sg.w1 ? Math.max(m, Math.max(0, Math.min(1, recapEnv(sg, t)))) : m), 0);
 function recapBande(E, ac) {
-  let cur = recapBandeEl(E, ac),
+  // (appli Android : ses lecteurs audio restent muets dans le récap → le moteur son de la page, qui part tout de suite grâce
+  // au début de Levitating déjà découpé ; partout ailleurs : les lecteurs audio)
+  let cur = ac && window.AventAndroid && !E.film ? recapBandeWA(E, ac) : recapBandeEl(E, ac),
     F = null,
     veut = 0,
     bloque = 0;
@@ -1776,7 +1778,7 @@ function recapBandeWA(E, ac) {
       if (p && p.then) p.then(ok);
     });
   };
-  const U = { lev: RECAP.mus, msg: RECAP.msg, calme: RECAP.calme };
+  const U = { lev0: RECAP.debut, lev: RECAP.mus, msg: RECAP.msg, calme: RECAP.calme };
   const charge = async k => {
     try {
       if (k == 'fav') {
@@ -1790,17 +1792,22 @@ function recapBandeWA(E, ac) {
       recapDiag('musique ' + k + ' (Web Audio)', String((e && e.message) || e));
     }
   };
-  // l'ordre : Levitating, sa chanson (dès qu'on la connaît), puis la suite
+  // l'ordre : le début de Levitating (20 s, décodé en un instant : la musique part tout de suite), Levitating en entier,
+  // sa chanson (dès qu'on la connaît), puis la suite ; un petit temps entre deux, pour que le récap reste fluide
   (async () => {
     const fait = {};
     for (;;) {
       if (fin) return;
-      const k = !fait.lev ? 'lev' : FV && !fait.fav ? 'fav' : !fait.msg ? 'msg' : !fait.calme ? 'calme' : null;
+      const k = !fait.lev0 ? 'lev0' : !fait.lev ? 'lev' : FV && !fait.fav ? 'fav' : !fait.msg ? 'msg' : !fait.calme ? 'calme' : null;
       if (!k) return;
       fait[k] = 1;
       await charge(k);
+      if (k == 'lev') delete BUF.lev0;
+      await new Promise(r => setTimeout(r, 300));
     }
   })();
+  // le son d'un morceau : le début de Levitating sert en attendant qu'il soit prêt en entier
+  const son = k => BUF[k] || (k == 'lev' && BUF.lev0) || null;
   const arrete = k => {
     const j = J[k];
     if (!j) return;
@@ -1815,7 +1822,7 @@ function recapBandeWA(E, ac) {
   };
   const pos = k => J[k].o + (ac.currentTime - J[k].t0); // où on en est dans le son
   const part = (sg, t) => {
-    const B = BUF[sg.k],
+    const B = son(sg.k),
       o = t - sg.de - B.de;
     if (o < 0 || o >= B.b.duration - 0.05) return;
     const s = ac.createBufferSource(),
@@ -1825,7 +1832,7 @@ function recapBandeWA(E, ac) {
     s.connect(g);
     g.connect(M);
     s.start(0, o);
-    J[sg.k] = { s, g, t0: ac.currentTime, o };
+    J[sg.k] = { s, g, t0: ac.currentTime, o, B };
   };
   const maitre = t => recapSegs(E).find(sg => t >= sg.s0 && t < sg.s1) || recapSegs(E).slice(-1)[0];
   const tout = () => Object.keys(J).forEach(arrete);
@@ -1836,12 +1843,12 @@ function recapBandeWA(E, ac) {
     },
     etat: () => ({
       prets: Object.keys(BUF),
-      joue: Object.keys(J).map(k => ({ k, ft: +(BUF[k].de + pos(k)).toFixed(2), vol: +J[k].g.gain.value.toFixed(2) }))
+      joue: Object.keys(J).map(k => ({ k, ft: +(J[k].B.de + pos(k)).toFixed(2), vol: +J[k].g.gain.value.toFixed(2) }))
     }),
     heure() {
       const sg = maitre(E.t);
       if (ac.state != 'running' || !J[sg.k]) return null;
-      return sg.de + BUF[sg.k].de + pos(sg.k);
+      return sg.de + J[sg.k].B.de + pos(sg.k);
     },
     tic(t) {
       if (!veut || fin || t >= RECAPFIN || ac.state != 'running') {
@@ -1853,9 +1860,11 @@ function recapBandeWA(E, ac) {
       }
       const on = {};
       for (const sg of recapSegs(E)) {
-        if (t < sg.w0 || t >= sg.w1 || !BUF[sg.k]) continue;
+        const B = son(sg.k);
+        if (t < sg.w0 || t >= sg.w1 || !B) continue;
         on[sg.k] = 1;
-        if (J[sg.k] && Math.abs(sg.de + BUF[sg.k].de + pos(sg.k) - t) > 0.3) arrete(sg.k); // (recalée si elle dérive)
+        // (recalée si elle dérive ; passe sur le morceau entier dès qu'il est prêt)
+        if (J[sg.k] && (J[sg.k].B !== B || Math.abs(sg.de + B.de + pos(sg.k) - t) > 0.3)) arrete(sg.k);
         if (!J[sg.k]) part(sg, t);
         if (J[sg.k]) J[sg.k].g.gain.value = Math.max(0, Math.min(1, recapEnv(sg, t)));
       }

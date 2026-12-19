@@ -114,6 +114,7 @@ const FICHIERS = {
   medias: [
     'media/scenes/cadre.webp',
     'media/recap/musique.mp3',
+    'media/recap/musique-debut.mp3',
     'media/recap/musique-calme.mp3',
     'media/recap/musique-messages.mp3',
     'media/recap/sons/boum-1.mp3',
