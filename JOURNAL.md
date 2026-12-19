@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · Récap : les bruitages reviennent (v1797724205)
+- Les bruitages ne marchaient plus : ils étaient chargés strictement l'un après l'autre, et un seul fichier bloqué au décodage empêchait tous les suivants. Maintenant 3 à la fois, et un fichier qui ne se décode pas en 4 s est laissé de côté (les autres versions du même bruitage prennent le relais)
+- La ligne « 🔊 Récap » du suivi dit aussi combien de bruitages sont prêts (sur 32)
+- Fichiers : `2026/js/recap.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Bilan de fin d'aventure retiré (le récap le remplace) ; récap Android : musique et images partent ensemble (v1797723931)
 - Le « 📊 Bilan de l'aventure » est retiré (fenêtre après l'épilogue de Pépin et carte des Trésors) : le récap « Notre année » le remplace. Supprimés : `js/enquete/bilan.js` et ses styles `.bl-…` ; la feuille de styles `css/10-arene-plan-bilan.css` devient `css/10-arene-plan.css`
 - Récap dans l'appli Android : encore 3-4 s d'attente avant la musique. Le début de Levitating est plus court (12 s, deux fois plus léger), les bruitages ne se chargent qu'après la musique, et tout au début le récap attend sa musique (3,5 s au plus) : la musique et les images partent ensemble, la chanson commence au début

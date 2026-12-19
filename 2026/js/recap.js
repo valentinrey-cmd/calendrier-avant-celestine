@@ -1569,20 +1569,28 @@ function recapSfx(ac) {
   // (lus un par un, pas tous en même temps : le récap saccadait à l'ouverture sur téléphone ; d'abord une version de chaque)
   for (const [k, n] of Object.entries(RECAPSONS)) ((B[k] = []), file.push([k, 1]));
   for (const [k, n] of Object.entries(RECAPSONS)) for (let i = 2; i <= n; i++) file.push([k, i]);
-  (async () => {
-    await new Promise(r => setTimeout(r, 900)); // (la musique d'abord : elle se charge sans ces 32 fichiers en même temps)
-    for (const [k, i] of file)
-      try {
-        const b = await recapLit(`${RECAP.sons}${k}-${i}.mp3`);
-        B[k].push(
-          await new Promise((res, rej) => {
+  // 3 à la fois, et un fichier qui ne se décode pas en 4 s est laissé de côté (avant, un seul fichier bloqué empêchait
+  // tous les suivants : plus aucun bruitage)
+  const un = async ([k, i]) => {
+    try {
+      const b = await recapLit(`${RECAP.sons}${k}-${i}.mp3`),
+        buf = await Promise.race([
+          new Promise((res, rej) => {
             const p = ac.decodeAudioData(b, res, rej);
             if (p && p.then) p.then(res, rej);
-          })
-        );
-      } catch (_) {}
-  })();
-  return (nom, k, du) => {
+          }),
+          new Promise((_, rej) => setTimeout(() => rej('trop long'), 4000))
+        ]);
+      B[k].push(buf);
+    } catch (_) {}
+  };
+  setTimeout(() => {
+    for (let n = 0; n < 3; n++)
+      (async () => {
+        while (file.length) await un(file.shift());
+      })();
+  }, 900);
+  const joue = (nom, k, du) => {
     try {
       const L = B[nom];
       if (ac.state != 'running' || !L || !L.length) return;
@@ -1599,6 +1607,8 @@ function recapSfx(ac) {
       src.start(ac.currentTime + 0.005 + (nom == 'tambour' && du ? Math.max(0, du - buf.duration) : 0));
     } catch (_) {}
   };
+  joue.nb = () => Object.values(B).reduce((n, L) => n + L.length, 0); // (bruitages prêts, pour le suivi)
+  return joue;
 }
 // les bruitages d'une page, déduits de ses animations (classe → bruitage, et le moment où l'animation arrive)
 const RECAPSFXCL = [
@@ -2122,6 +2132,7 @@ function recapOuvre(demo, film) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
   } catch (_) {}
   const sfx = recapSfx(ac);
+  E.sfxNb = () => (sfx.nb ? sfx.nb() : 0);
   E.sfx = film
     ? (n, k, du) => film.log.push([+E.t.toFixed(3), n, k == null ? 1 : k, du || 0])
     : (n, k, du) => E.son && E.jeu && sfx(n, k, du);
