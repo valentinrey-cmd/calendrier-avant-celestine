@@ -114,9 +114,20 @@ function appValentin() {
     return false;
   }
 }
+// 📡 seuls les appareils Apple de Célestine (iPad, iPhone) parlent au suivi : jamais un appareil de Valentin, jamais une
+// partie en jour simulé (mode admin), jamais un Android ou un ordinateur (dans la version de test, tous les appareils)
+function suiviOk() {
+  try {
+    if (VERSION_TEST) return true;
+    if (appValentin() || (typeof S != 'undefined' && S && S.sim)) return false;
+    return typeof appareil == 'function' && /^(iPad|iPhone)/.test(appareil());
+  } catch (_) {
+    return false;
+  }
+}
 function syncReq(p, m, b) {
   try {
-    if (!/^https?:/.test(location.protocol) || appValentin()) return;
+    if (!/^https?:/.test(location.protocol) || !suiviOk()) return;
     fetch(SYNCU + '/' + p + '.json' + (m == 'POST' ? '' : '?x-http-method-override=' + m), {
       method: 'POST',
       body: JSON.stringify(b),

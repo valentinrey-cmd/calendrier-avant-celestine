@@ -22,7 +22,7 @@ function rcAdd(k, n) {
   else S.inv[k] = Math.max(0, (S.inv[k] || 0) + n);
 }
 function rcPoll() {
-  if (!/^https?:/.test(location.protocol) || instPend() || appValentin()) return;
+  if (!/^https?:/.test(location.protocol) || instPend() || !suiviOk()) return;
   fetch(SYNCU + '/cmd.json', { cache: 'no-store' })
     .then(r => r.json())
     .then(o => {
@@ -38,7 +38,7 @@ function rcPoll() {
     .catch(() => {});
 }
 function rcStart() {
-  if (!/^https?:/.test(location.protocol) || appValentin()) return;
+  if (!/^https?:/.test(location.protocol) || !suiviOk()) return;
   try {
     const es = new EventSource(SYNCU + '/cmd.json');
     const f = () => rcPoll();

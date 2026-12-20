@@ -4,6 +4,10 @@
 
 ---
 
+## 20/12/2026 · Suivi : seulement la tablette (et l'iPhone) de Célestine (v1797757700)
+- Le suivi affichait un téléphone Android en « mode test jour 25 » à la place de Célestine. Maintenant seuls ses appareils Apple (iPad, iPhone) envoient au suivi et reçoivent les attaques et les cadeaux : plus jamais un Android, un ordinateur, un appareil en jour simulé (mode admin) ou un appareil marqué « à Valentin ». La version de test garde son salon « t » pour tous les appareils
+- Fichiers : `2026/js/etat.js`, `2026/js/pickpocket.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Récap « de notre relation » en 3 chapitres, avec diapositives de liaison ; le suivi ne montre plus que les appareils de Célestine (v1797757369)
 - Le récap s'ouvre sur « Le récap de notre relation » avec son sommaire : 1 Le calendrier, 2 Nos messages, 3 Nos premières fois. Chaque chapitre a sa diapositive (« Chapitre » + grand numéro) : le 1 arrive quand la batterie de Levitating entre, avec le bracelet et le tampon CLASSÉ (à la place de l'ancienne ouverture « Commissariat… »)
 - Vraies diapositives de liaison : « ✓ Fin du chapitre 1 · 24 jours d'enquête… mais notre histoire, elle, s'écrit tous les jours → Chapitre 2 · Nos messages » (7 s, sa chanson n°1 continue dessous, puis l'écran verrouillé) ; « ✓ Fin du chapitre 2 · 34 587 messages… mais certains moments ne s'écrivent pas : ils se vivent → Chapitre 3 · Nos premières fois » (« Those Eyes » se lève dessous), puis « Et pour finir… »
