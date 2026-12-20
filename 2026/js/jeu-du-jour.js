@@ -59,6 +59,12 @@ function startBox(d, msg) {
   $('#tmr').textContent = '';
   $('#lives').textContent = st.done && !st.lost ? '' : 'Essais : ' + '❤️'.repeat(max - f) + '🖤'.repeat(f);
   let h = msg ? `<p style="font-size:1.1rem">${msg}</p>` : '';
+  // boss avancé (BOSSTOT) : avant son jour, la case ne montre que l'audition, le mini-jeu reste fermé
+  if (d > unl() && bossTot(d)) {
+    $('#lives').textContent = '';
+    $('#gmsg').innerHTML = `${h}<p>🔒 Le mini-jeu de ce jour s’ouvre le ${d} décembre.<br>Mais l’audition est avancée : elle t’attend dès maintenant !</p>${bossBtn(d)}`;
+    return;
+  }
   // packs de niveaux du dé du destin (js/evenements.js) : visibles même si le jour n'est pas encore réussi
   const pack =
     d == 2 && S.deGain && S.deGain.colony
@@ -78,8 +84,8 @@ function startBox(d, msg) {
           ? `<p class="center"><span class="ribbon">✨ Points doublés activés pour ce jeu</span> <button class="alt sm" onclick="S.dblOn=0;save();startBox(${d})">Annuler</button></p>`
           : `<button class="alt" onclick="S.dblOn=${d};save();SFX('ok');startBox(${d})">✨ Utiliser Points doublés sur ce jeu (${S.inv.dbl})</button>`;
   }
-  // boss ouvert à distance par Valentin (suivi) même si le mini-jeu n'est pas réussi
-  if (!(st.done && !st.lost) && (S.bossOk || {})[d]) h += bossBtn(d);
+  // boss ouvert à distance par Valentin (suivi), ou boss avancé (BOSSTOT), même si le mini-jeu n'est pas réussi
+  if (!(st.done && !st.lost) && ((S.bossOk || {})[d] || bossTot(d))) h += bossBtn(d);
   if (!(st.done && !st.lost)) h += pack;
   $('#gmsg').innerHTML = h + bossDev(d);
 }

@@ -44,7 +44,7 @@ function calView() {
    const d = i + 1,
      CA = typeof casesAnim == 'function' && casesAnim(), // triche : revoir l'ouverture des cases (js/admin.js)
      o = S.opened.includes(d) && !CA,
-     ok = CA || avail(d),
+     ok = CA || avail(d) || bossTot(d),
      D = DAYS[d],
      dn = S.days[d] && S.days[d].done;
    return `<button class="day ${o ? 'done' : ok ? 'ok' : 'lock'}" style="${o ? pcs(S.map[i]) : ''}" aria-label="Jour ${d}${o ? ', ouvert' : ok ? ', disponible' : ', verrouillé'}" onclick="tapDay(${d})">${o || ok ? d : '🔒'}${D.ev && (o || ok) ? `<span class="ev">${D.ev}</span>` : ''}${o ? `<span class="ck">${dn ? (S.days[d].lost ? '😢' : '✅') : '⏳'}</span>` : ''}${bossCfg(d) ? `<span class="bsb ${(S.boss || {})[d] ? 'won' : ''}" title="Boss">${(S.boss || {})[d] ? '🏆' : '👹'}</span>` : ''}</button>`;
@@ -94,6 +94,11 @@ function tapDay(d) {
         `<h2>Jour ${d}</h2><p class="muted">🎬 Aperçu de l’ouverture (rien n’a changé dans la partie)</p><div class="pc" style="${pcs(S.map[d - 1])}" role="img" aria-label="Fragment du jour ${d}"></div><p><b>${esc(D.t)}</b></p><button onclick="closePop()">Fermer</button>`
       );
     });
+  }
+  // un boss avancé (BOSSTOT, js/boss/boss.js) : la case montre son audition sans s'ouvrir avant son jour
+  if (!avail(d) && d > unl() && bossTot(d)) {
+    SFX('tap');
+    return go('day', d);
   }
   if (!avail(d)) {
     SFX('bad');

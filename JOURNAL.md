@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · L'audition de Valentin (boss du 22) avancée au 21 décembre (v1797800455)
+- Dès le lundi 21, la case 22 s'affiche (👹) : la toucher montre seulement l'audition de Valentin, avec « 🔒 Le mini-jeu de ce jour s'ouvre le 22 décembre. Mais l'audition est avancée : elle t'attend dès maintenant ! ». La case ne s'ouvre pas (pas de morceau de puzzle) et le mini-jeu « Sauve Célestine » reste pour le 22. Le 22, tout redevient normal, avec le boss déjà accessible
+- `BOSSTOT` / `bossTot()` dans `js/boss/boss.js` (jour du boss → jour où il s'ouvre), utilisés par `tapDay()` et la grille (`js/calendrier.js`) et par `startBox()` (`js/jeu-du-jour.js`)
+- Fichiers : `2026/js/boss/boss.js`, `2026/js/calendrier.js`, `2026/js/jeu-du-jour.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Attaques et suivi : sa vieille tablette passait pour un ordinateur (v1797797310)
 - `appareil()` reconnaissait un iPad seulement par son écran tactile (`maxTouchPoints`), qui n'existe pas sur les vieux iPad (iOS 12 et avant) : sa tablette passait pour « PC », donc depuis ce matin (« seulement ses appareils Apple ») elle n'envoyait plus rien au suivi et ne prenait plus les attaques ni les cadeaux. Maintenant « iPad » dans le nom de l'appareil suffit. Les envois en attente lui arrivent à sa prochaine ouverture
 - Fichiers : `2026/js/records-missions-transfert.js`, `2026/index.html`, `2026/version.json`

@@ -45,6 +45,10 @@ const BRULES = {
   ]
 };
 const BOSSD = [4, 8, 10, 15, 19, 22];
+// 📆 boss avancés (demandé par Valentin le 20/12) : l'audition de Valentin (jour 22) s'ouvre dès le 21 décembre, sans attendre
+// le mini-jeu du 22 ; on la retrouve dans la case 22, qui reste fermée pour son mini-jeu jusqu'au 22 (bossTot())
+const BOSSTOT = { 22: 21 };
+const bossTot = d => !!BOSSTOT[d] && unl() >= BOSSTOT[d];
 function bossCfg(d) {
   const C = {
     4: {
