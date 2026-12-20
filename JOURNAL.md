@@ -4,6 +4,10 @@
 
 ---
 
+## 20/12/2026 · Attaques et suivi : sa vieille tablette passait pour un ordinateur (v1797797310)
+- `appareil()` reconnaissait un iPad seulement par son écran tactile (`maxTouchPoints`), qui n'existe pas sur les vieux iPad (iOS 12 et avant) : sa tablette passait pour « PC », donc depuis ce matin (« seulement ses appareils Apple ») elle n'envoyait plus rien au suivi et ne prenait plus les attaques ni les cadeaux. Maintenant « iPad » dans le nom de l'appareil suffit. Les envois en attente lui arrivent à sa prochaine ouverture
+- Fichiers : `2026/js/records-missions-transfert.js`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Plus d'appli qui « se ferme » en pleine partie à cause de la partie en ligne (v1797792192)
 - Cause trouvée : à chaque sauvegarde (tour de roue, décoration des guirlandes…), l'appli relisait la partie en ligne ; si l'autre appareil de Célestine avait avancé (ou si l'appareil n'arrivait plus à noter où il en était), elle reprenait cette partie et **rechargeait l'appli d'un coup**, ce qui ressemble à un plantage, et pouvait recommencer
 - Maintenant la partie de l'autre appareil n'est reprise qu'à l'ouverture de l'appli (dans les 20 premières secondes, pas pendant un jeu), jamais en pleine partie ; sinon elle attend la prochaine ouverture. Une même version n'est jamais reprise deux fois (notée dans l'adresse, ça marche même stockage plein). Rien n'est perdu : chaque appareil continue d'envoyer sa partie

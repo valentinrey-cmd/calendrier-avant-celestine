@@ -427,7 +427,8 @@ function gunzipJS(u) {
 function appareil() {
   const u = navigator.userAgent,
     v = (/OS (\d+[_.]\d+)/.exec(u) || /Android (\d+)/.exec(u) || [])[1] || '';
-  return (/iPad|Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : 'PC') + (v ? ' ' + v.replace('_', '.') : '');
+  // un vieil iPad (iOS 12 et avant) dit « iPad » dans son nom mais n'a pas maxTouchPoints : avant, il passait pour un ordinateur
+  return (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : 'PC') + (v ? ' ' + v.replace('_', '.') : '');
 }
 async function unpackCode(code) {
   code = code.trim().replace(/\s+/g, '');
