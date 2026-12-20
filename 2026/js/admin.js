@@ -100,11 +100,21 @@ function bossTest(d) {
     }
   }, 350);
 }
+// 📵 appareil de Valentin : le suivi ne montre plus que les appareils de Célestine (appValentin() dans js/etat.js)
+function valToggle() {
+  try {
+    if (appValentin()) localStorage.removeItem('avent_valentin');
+    else localStorage.setItem('avent_valentin', '1');
+  } catch (_) {}
+  toast(appValentin() ? '📵 Cet appareil n’apparaît plus dans le suivi' : '📡 Cet appareil apparaît de nouveau dans le suivi');
+  admin();
+}
 function admin() {
   popup(`<h2>Mode test</h2><p>Jour simulé : <select id="sim" style="font:inherit;padding:6px">${Array.from({ length: 26 }, (_, i) => `<option value="${i}" ${S.sim == i ? 'selected' : ''}>${i ? 'Jour ' + i : CONTENU.modeTest ? 'Tous les jours' : 'Date réelle'}</option>`).join('')}</select></p>
  <button onclick="S.sim=+$('#sim').value;save();go('cal')">Appliquer</button><button onclick="award(100,'test');admin()">+100 ⭐</button><button onclick="S.scr+=100;S.gem+=5;save();admin();hdr()">+100 🔩 +5 💎</button>
  <p><button class="${S.eggTroll ? '' : 'alt'}" onclick="eggTroll()">🥚 Tous les œufs (troll) : <b>${S.eggTroll ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="${S.arrowFolle ? '' : 'alt'}" onclick="arrowFolle()">🌀 Flèches en folie (troll) : <b>${S.arrowFolle ? 'ON' : 'OFF'}</b></button></p>
+ <p><button class="${appValentin() ? '' : 'alt'}" onclick="valToggle()">📵 Cet appareil est à Valentin (invisible dans le suivi, ne reçoit ni attaques ni cadeaux) : <b>${appValentin() ? 'ON' : 'OFF'}</b></button></p>
  <p><button class="alt" onclick="vrecExport()">⚔️ Code de mes records (à lui envoyer)</button></p>
  <p><button class="alt" onclick="achReset()">🏆 Réinitialiser les succès</button></p>
  <p><button class="${S.demOn ? '' : 'alt'}" onclick="demToggle()">⚖️ Accusation débloquée (test) : <b>${S.demOn ? 'ON' : 'OFF'}</b></button>${S.demOn ? `<button class="alt" onclick="demGo()">⚖️ Aller au fax du procureur</button>` : ''}</p>

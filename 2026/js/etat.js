@@ -105,9 +105,18 @@ function save() {
 /* ---------- Suivi en direct (Firebase) ---------- */
 const SYNCU = 'https://calendrier-celestine-default-rtdb.europe-west1.firebasedatabase.app/avent-c7v4k9q2/' + (CONTENU.syncRoom || 'c');
 let syncT = 0;
+// 📵 un appareil de Valentin (bouton du mode admin, gardé dans « avent_valentin », hors de la sauvegarde) n'envoie rien au
+// suivi et ne prend ni les attaques ni les cadeaux : le suivi ne montre que les appareils de Célestine
+function appValentin() {
+  try {
+    return localStorage.getItem('avent_valentin') == '1';
+  } catch (_) {
+    return false;
+  }
+}
 function syncReq(p, m, b) {
   try {
-    if (!/^https?:/.test(location.protocol)) return;
+    if (!/^https?:/.test(location.protocol) || appValentin()) return;
     fetch(SYNCU + '/' + p + '.json' + (m == 'POST' ? '' : '?x-http-method-override=' + m), {
       method: 'POST',
       body: JSON.stringify(b),
@@ -214,7 +223,13 @@ function syncState() {
 }
 function syncLive(g) {
   try {
-    const o = { at: Date.now(), view: typeof view != 'undefined' ? view : '', vis: document.hidden ? 0 : 1, sim: S.sim || 0 };
+    const o = {
+      at: Date.now(),
+      view: typeof view != 'undefined' ? view : '',
+      vis: document.hidden ? 0 : 1,
+      sim: S.sim || 0,
+      ap: appareil()
+    };
     if (g !== undefined) window.__lg = g;
     if (window.__lg) o.game = window.__lg;
     syncReq('live', 'PUT', o);

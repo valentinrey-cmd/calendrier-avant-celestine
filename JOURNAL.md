@@ -4,6 +4,14 @@
 
 ---
 
+## 20/12/2026 · Récap « de notre relation » en 3 chapitres, avec diapositives de liaison ; le suivi ne montre plus que les appareils de Célestine (v1797757369)
+- Le récap s'ouvre sur « Le récap de notre relation » avec son sommaire : 1 Le calendrier, 2 Nos messages, 3 Nos premières fois. Chaque chapitre a sa diapositive (« Chapitre » + grand numéro) : le 1 arrive quand la batterie de Levitating entre, avec le bracelet et le tampon CLASSÉ (à la place de l'ancienne ouverture « Commissariat… »)
+- Vraies diapositives de liaison : « ✓ Fin du chapitre 1 · 24 jours d'enquête… mais notre histoire, elle, s'écrit tous les jours → Chapitre 2 · Nos messages » (7 s, sa chanson n°1 continue dessous, puis l'écran verrouillé) ; « ✓ Fin du chapitre 2 · 34 587 messages… mais certains moments ne s'écrivent pas : ils se vivent → Chapitre 3 · Nos premières fois » (« Those Eyes » se lève dessous), puis « Et pour finir… »
+- Photos des premières fois un peu plus rapprochées (une tous les 8 temps au lieu de 9) pour garder la fin calée sur la chanson
+- Carte finale (et image enregistrée) : « Le récap de notre relation · Célestine & Valentin », puis une partie par chapitre : les chiffres du calendrier, ceux de nos messages (messages, par jour, record en un jour, vocaux, emoji n°1, jours sans silence), et nos premières fois (15, jours ensemble)
+- Suivi : nouveau bouton du mode admin « 📵 Cet appareil est à Valentin » : cet appareil n'envoie plus rien au suivi et ne prend plus les attaques ni les cadeaux (avant, ton appli Android écrasait sa partie dans le suivi et pouvait « manger » les malus). Le suivi affiche aussi l'appareil sur lequel elle joue
+- Fichiers : `2026/js/recap.js`, `2026/css/14-recap.css`, `2026/js/etat.js`, `2026/js/pickpocket.js`, `2026/js/admin.js`, `suivi/index.html`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Récap : on entend enfin les bruitages (v1797751251)
 - Les bruitages se jouaient bien mais étaient beaucoup trop bas : le kit libre de droits est enregistré très bas (≈ 14 dB sous la musique, puis encore baissés) et on ne les entendait pas sous la musique, surtout sur un haut-parleur de téléphone. Tous les fichiers sont remontés (pic à -2 dB, environ +9 dB) et le volume général des bruitages passe de 0,45 à 0,7 ; `outils/recap/sons.py` le fait maintenant tout seul
 - Ils sont aussi décodés par un moteur hors ligne, comme la musique de l'appli Android (qui marche), au lieu du moteur de la page

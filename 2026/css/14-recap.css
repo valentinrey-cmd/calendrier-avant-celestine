@@ -769,15 +769,6 @@ html.recap-on #pop .modal {
     background-position: -40% 0;
   }
 }
-.rk-n24 {
-  font:
-    800 calc(var(--u) * 24) / 0.9 'RkTitre',
-    system-ui,
-    sans-serif;
-  letter-spacing: -0.05em;
-  color: #ff5ca8;
-  text-shadow: 0.05em 0.05em 0 #ffcf6b;
-}
 .ra-tampon {
   position: absolute;
   left: 50%;
@@ -801,14 +792,120 @@ html.recap-on #pop .modal {
   mask: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, 0.75) 61%) 0 0 / 7px 7px;
 }
 
-/* ---- 1 · le titre ---- */
-.ra-p1 .ra-c {
+/* ---- 📖 l'ouverture « Le récap de notre relation » et son sommaire ---- */
+.rk-pgouv .ra-c {
+  gap: calc(var(--u) * 2.4);
+}
+.rk-ouvt {
+  font-size: calc(var(--u) * 11);
+  line-height: 1.02;
+}
+.rk-somm {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2.2);
+  width: calc(var(--u) * 80);
+  margin: calc(var(--u) * 4) 0 calc(var(--u) * 2);
+}
+.rk-somi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: calc(var(--u) * 4);
+  align-items: center;
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 4);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 207, 107, 0.3);
+  text-align: left;
+}
+.rk-somi span {
+  grid-row: 1 / 3;
+  font:
+    800 calc(var(--u) * 10) / 1 'RkTitre',
+    system-ui,
+    sans-serif;
+  color: #ffcf6b;
+}
+.rk-somi b {
+  font:
+    800 calc(var(--u) * 5) / 1.1 'RkTitre',
+    system-ui,
+    sans-serif;
+}
+.rk-somi small {
+  font:
+    italic 400 calc(var(--u) * 4.6) / 1.1 'RkSerif',
+    Georgia,
+    serif;
+  opacity: 0.8;
+}
+
+/* ---- 📖 les diapositives de chapitre (et de liaison entre deux chapitres) ---- */
+.rk-pgchap .ra-c {
+  gap: calc(var(--u) * 2.2);
+}
+.rk-chfin {
+  padding: 0.45em 1em;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  font:
+    800 calc(var(--u) * 2.9) 'RkTitre',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.rk-chsep {
+  width: calc(var(--u) * 30);
+  height: 2px;
+  margin: calc(var(--u) * 3) 0 calc(var(--u) * 1);
+  background: linear-gradient(90deg, transparent, #ffcf6b, transparent);
+}
+.rk-chk {
+  font:
+    800 calc(var(--u) * 4.4) 'RkTitre',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #ffcf6b;
+  margin-right: -0.34em;
+}
+.rk-chn {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 0.06em solid #ffcf6b;
+  font:
+    800 calc(var(--u) * 20) / 1 'RkTitre',
+    system-ui,
+    sans-serif;
+  color: #ffcf6b;
+  text-shadow: 0 0 0.3em rgba(255, 207, 107, 0.5);
+}
+.rk-cht {
+  font-size: calc(var(--u) * 9.4);
+}
+.rk-pgch1 .rk-brac {
+  width: calc(var(--u) * 58);
+  margin: calc(var(--u) * 2) 0 0;
+}
+.rk-pgch1 .ra-tampon {
+  top: 62%;
+}
+
+/* ---- 2 · le titre ---- */
+.rk-pgtitre .ra-c {
   gap: calc(var(--u) * 1);
 }
-.ra-p1 .rk-puces {
+.rk-pgtitre .rk-puces {
   margin-top: calc(var(--u) * 5);
 }
-.ra-p1 .rk-pill {
+.rk-pgtitre .rk-pill {
   margin-bottom: calc(var(--u) * 3);
 }
 
@@ -1331,9 +1428,9 @@ html.recap-on #pop .modal {
 .ra-p.on .rk-st {
   animation: raTampon 0.45s cubic-bezier(0.6, 0, 0.7, 1.4) var(--d) both;
 }
-.ra-p8.coup .rk-sus,
-.ra-p8.coup .rk-echo,
-.ra-p8.coup .ra-c > .rk-mots {
+.rk-pgsus.coup .rk-sus,
+.rk-pgsus.coup .rk-echo,
+.rk-pgsus.coup .ra-c > .rk-mots {
   opacity: 0.1;
   transition: opacity 0.6s;
 }
@@ -1880,8 +1977,8 @@ html.recap-on #pop .modal {
 }
 .rk-finh {
   position: relative;
-  height: calc(var(--u) * 40);
-  margin-bottom: calc(var(--u) * 3);
+  height: calc(var(--u) * 15);
+  margin-bottom: calc(var(--u) * 2);
   background: #ffd23f;
   overflow: hidden;
   display: grid;
@@ -1908,7 +2005,7 @@ html.recap-on #pop .modal {
 }
 .rk-finh img {
   position: relative;
-  width: 84%;
+  width: 62%;
   filter: drop-shadow(0 10px 16px rgba(60, 10, 50, 0.35));
 }
 .rk-fin .rk-k {
@@ -1917,22 +2014,24 @@ html.recap-on #pop .modal {
   font-size: calc(var(--u) * 2.6);
 }
 .rk-fin .rk-h2 {
-  font-size: calc(var(--u) * 7.4);
-  margin: 4px 0;
+  font-size: calc(var(--u) * 6);
+  margin: 2px 0;
+  white-space: nowrap;
 }
-.rk-fin .rk-it {
-  color: #ff8fb8;
+.rk-fin .rk-aura-c {
+  margin: 0 auto;
+  font-size: calc(var(--u) * 2.9);
 }
 .rk-grille {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: calc(var(--u) * 2.6) 4px;
-  margin: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 3);
+  gap: calc(var(--u) * 1.2) 4px;
+  margin: calc(var(--u) * 1.6) calc(var(--u) * 4) calc(var(--u) * 0.6);
 }
 .rk-grille b {
   display: block;
   font:
-    800 calc(var(--u) * 5) / 1.1 'RkTitre',
+    800 calc(var(--u) * 4.3) / 1.1 'RkTitre',
     system-ui;
   color: #ffd23f;
 }
@@ -1940,8 +2039,36 @@ html.recap-on #pop .modal {
   color: #ff8fb8;
 }
 .rk-grille small {
-  font: 600 calc(var(--u) * 3) system-ui;
+  font: 600 calc(var(--u) * 2.7) system-ui;
   opacity: 0.75;
+}
+.rk-grille2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* le titre de chaque chapitre dans la carte finale */
+.rk-finch {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: calc(var(--u) * 2) calc(var(--u) * 5) 0 !important;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid rgba(255, 143, 184, 0.35);
+  color: #ff8fb8;
+  font:
+    800 calc(var(--u) * 3) 'RkTitre',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rk-finch span {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: #ff8fb8;
+  color: #1b1035;
 }
 .rk-finc {
   margin: 0 calc(var(--u) * 5) calc(var(--u) * 2) !important;
