@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · Suivi : ses compteurs restent visibles hors ligne, et les envois attendent son retour (v1797758859)
+- En quittant l'appli (ou en la mettant de côté), sa tablette envoie tout de suite ses compteurs : le suivi garde ce qu'elle avait en partant, avec « Mis à jour il y a … (heure) » sous « Ses compteurs »
+- Attaques, cadeaux et boss se lancent aussi quand elle est hors ligne : le formulaire le dit (« 📴 ça lui arrivera dès qu'elle rouvrira l'appli ») et compte les envois en attente
+- Fichiers : `suivi/index.html`, `2026/js/etat.js`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Suivi : la page se met à jour toute seule (v1797758190)
 - L'appli de suivi gardait l'ancienne page en mémoire (« Hors ligne · Vue il y a… · Android »). Maintenant, à l'ouverture, au retour dans l'appli et toutes les 2 min, elle regarde le numéro de version du site et se recharge sur la nouvelle page si besoin (adresse avec `v=…`, jamais depuis le cache)
 - Fichiers : `suivi/index.html`, `2026/index.html`, `2026/version.json`

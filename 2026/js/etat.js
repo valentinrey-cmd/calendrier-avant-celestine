@@ -549,7 +549,15 @@ document.addEventListener('visibilitychange', () => {
     if (nuaT) nuaPousse();
   } else nuaVerifie();
 });
-document.addEventListener('visibilitychange', () => syncLive());
+// en quittant l'appli (ou en la mettant de côté), elle envoie tout de suite ses compteurs : le suivi garde ce qu'elle avait en partant
+const syncDepart = () => {
+  try {
+    clearTimeout(syncT);
+    syncReq('state', 'PUT', syncSnap());
+  } catch (_) {}
+};
+document.addEventListener('visibilitychange', () => (syncLive(), document.hidden && syncDepart()));
+addEventListener('pagehide', syncDepart);
 setInterval(() => {
   if (!document.hidden) syncLive();
 }, 30000);
