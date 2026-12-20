@@ -4,6 +4,10 @@
 
 ---
 
+## 20/12/2026 · Suivi : la page se met à jour toute seule (v1797758190)
+- L'appli de suivi gardait l'ancienne page en mémoire (« Hors ligne · Vue il y a… · Android »). Maintenant, à l'ouverture, au retour dans l'appli et toutes les 2 min, elle regarde le numéro de version du site et se recharge sur la nouvelle page si besoin (adresse avec `v=…`, jamais depuis le cache)
+- Fichiers : `suivi/index.html`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Suivi : seulement Célestine, « en ligne » ou « hors ligne · en ligne il y a … » (v1797758011)
 - En haut du suivi : « Célestine · en ligne » (sur quel écran, quel jeu), « Célestine · appli en arrière-plan » ou « Célestine · hors ligne » avec « En ligne il y a 5 min / 20 min / 2 h… » et l'appareil (📱 iPad …)
 - Le suivi n'affiche plus jamais un autre appareil que son iPad / iPhone, ni un appareil en jour simulé : ni en haut, ni dans les chiffres, ni dans le bilan (la partie envoyée dit maintenant de quel appareil elle vient). Les infos de l'Android de ce matin sont cachées ; ses vraies infos arrivent dès qu'elle rouvre l'appli

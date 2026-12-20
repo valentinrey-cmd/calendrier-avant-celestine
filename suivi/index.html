@@ -85,6 +85,10 @@ button{font:inherit;color:inherit;background:#ffffff14;border:1px solid var(--li
 <script>
 const BASE='https://calendrier-celestine-default-rtdb.europe-west1.firebasedatabase.app/avent-c7v4k9q2/';
 const ROOM=new URLSearchParams(location.search).get('room')||'c';
+// 🔄 toujours la dernière version du suivi (l'appli Android gardait l'ancienne page en mémoire) : le numéro de version du site
+// est mis dans l'adresse (v=…) ; s'il en paraît un nouveau, la page se recharge à la nouvelle adresse, donc jamais depuis le cache
+function suiviMaj(){fetch('../2026/version.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{const q=new URLSearchParams(location.search);if(o&&o.v&&q.get('v')!=o.v){q.set('v',o.v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})}
+suiviMaj();setInterval(suiviMaj,120000);addEventListener('focus',suiviMaj);document.addEventListener('visibilitychange',()=>document.hidden||suiviMaj());
 const URL0=BASE+ROOM;
 const LEVELS=[[0,"Célesteenager"],[110,"Célestinhaler"],[270,"Célestinégalable"],[460,"Célestinestimable"],[680,"Célestinattendue"],[940,"Célestinachevable"],[1230,"Célestinoubliable"],[1540,"Célestinévitable"],[1900,"Célestinouïe"],[2300,"Célestinarrêtable"]];
 const BOSS={4:"💅 Noémie · l’audition aux vernis",8:"👁️ Emma · le test de vue",10:"🌯 Edgar · tacos express",15:"📚 Nora · les fiches de révision",19:"💊 Sandrine · le comptoir de la pharmacie",22:"🚇 Valentin · la course dans le métro"};
