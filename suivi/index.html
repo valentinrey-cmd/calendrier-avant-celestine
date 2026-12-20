@@ -99,12 +99,15 @@ const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));if(s<60)return
 const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const dur=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const VIEWS={cal:'le calendrier',day:'une case du calendrier',puz:'le puzzle',shop:'la boutique',lab:'le labo',casino:'le casino',book:"l'album",me:'ses trésors',set:'les paramètres'};
-function renderLive(){const L=DB.live,dot=$('#dot');if(!L){dot.className='dot';$('#st').textContent='Pas encore de nouvelles';$('#st2').textContent="Elle n'a pas encore ouvert la nouvelle version de l'appli.";$('#game').innerHTML='';return}
+// seulement Célestine : un appareil qui n'est pas son iPad / iPhone, ou en jour simulé, n'est jamais affiché comme elle
+const etat=()=>(DB.state&&(ROOM!='c'||(DB.state.ap&&estElle(DB.state)))?DB.state:null);
+const estElle=L=>ROOM!='c'||(!L.sim&&(!L.ap||/^(iPad|iPhone)/.test(L.ap)));
+function renderLive(){const L=DB.live&&estElle(DB.live)?DB.live:null,dot=$('#dot');if(!L){dot.className='dot';$('#st').textContent='Célestine · hors ligne';$('#st2').textContent="Pas encore de nouvelles de sa tablette.";$('#game').innerHTML='';return}
  const fresh=Date.now()-L.at<75000;const on=fresh&&L.vis;dot.className='dot'+(on?' on':fresh?' bg':'');
- $('#st').textContent=on?'Sur l\'appli en ce moment':fresh?'Appli ouverte en arrière-plan':'Hors ligne';
- $('#st2').textContent=(on?`Sur ${VIEWS[L.view]||'l\'appli'}`+(L.sim?` · mode test jour ${L.sim}`:''):`Vue ${ago(L.at)} (${hm(L.at)})`)+(L.ap?` · 📱 ${L.ap}`:'');
+ $('#st').textContent=on?'Célestine · en ligne':fresh?'Célestine · appli en arrière-plan':'Célestine · hors ligne';
+ $('#st2').textContent=(on?`Sur ${VIEWS[L.view]||'l\'appli'}`+(L.sim?` · mode test jour ${L.sim}`:''):`En ligne ${ago(L.at)} (${hm(L.at)})`)+(L.ap?` · 📱 ${L.ap}`:'');
  $('#game').innerHTML=on&&L.game?`<div class="game">🎮 <b>Joue au jour ${L.game.d} · ${esc(L.game.t)}</b>${L.game.pr?' <span class="tag">entraînement</span>':''}${L.game.boss?' <span class="tag test">combat final</span>':''}<br><small class="muted">depuis <span id="gdur">${dur(L.game.at)}</span></small></div>`:''}
-function renderState(){const s=DB.state;if(!s){$('#tiles').innerHTML='<p class="muted">En attente des premières données…</p>';return}
+function renderState(){const s=etat();if(!s){$('#tiles').innerHTML='<p class="muted">En attente des données de sa tablette…</p>';return}
  const inv=s.inv||{};const T=[['⭐',s.pts,'étoiles'],['🔩',s.scr,'clés'],['💎',s.gem,'gemmes'],['🥚',`${s.eggs}/24`,'œufs'],['🏆',`${s.ach}/${s.achT||'?'}`,'succès'],['🔥',s.streak,'flammes'],['💡',inv.hint||0,'indices'],['🃏',inv.joker||0,'jokers'],['👹',`${Object.keys(s.boss||{}).length}/6`,'boss battus'],['🎬',`${s.vids||0}/${s.vidT||6}`,'vidéos'],['📸',`${s.alb||0}/${s.albT||'?'}`,'souvenirs'],['💾',(s.saves||[]).length,'parties en pause']];
  $('#tiles').innerHTML=T.map(([i,v,l])=>`<div class="tile"><b>${i} ${esc(v)}</b><small>${l}</small></div>`).join('');
  const L=Math.max(0,(s.lvl||1)-1),nx=LEVELS[L+1];$('#lvn').innerHTML=`<b>Niv. ${L+1}</b> · ${esc(s.lvlN||LEVELS[L][1])}`;
@@ -120,7 +123,7 @@ function renderState(){const s=DB.state;if(!s){$('#tiles').innerHTML='<p class="
  $('#puz').innerHTML=`<div class="row"><span class="ic">🧩</span><span class="tx">${P.diff?`${DN[P.diff]||P.diff} · ${P.done?'<b>terminé</b> ✅':`${P.ok}/24 pièces en place`}`:'Difficulté pas encore choisie'}</span><span class="tm">${P.moves?P.moves+' coups':''}</span></div>
   <div class="row" style="margin-top:6px"><span class="ic">🌟</span><span class="tx">Niveau secret : ${s.secret&&s.secret.done?`terminé · score ${s.secret.score}`:'pas encore fait'}</span></div>
   ${s.sim?`<p class="muted" style="margin:8px 0 0;font-size:.8rem">⚠️ L'appli est en mode test (jour ${s.sim} simulé).</p>`:''}<p class="muted" style="margin:8px 0 0;font-size:.75rem">Dernière synchro ${ago(s.at)}</p>`}
-function renderBoss(){try{renderBilan()}catch(e){}const s=DB.state;const el=$('#boss');if(!s){el.innerHTML='';return}const B=s.boss||{},T=s.bossTry||{};
+function renderBoss(){try{renderBilan()}catch(e){}const s=etat();const el=$('#boss');if(!s){el.innerHTML='';return}const B=s.boss||{},T=s.bossTry||{};
  let h=Object.keys(BOSS).map(d=>`<div class="row ${B[d]?'':'used'}"><span class="ic">${B[d]?'🏆':'⏳'}</span><span class="tx">${esc(BOSS[d])} <small class="muted">· jour ${d}</small></span><span class="tm">${B[d]?'battu · '+new Date(B[d]).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):(T[d]?T[d]+' essai'+(T[d]>1?'s':''):'pas encore')}</span></div>`).join('');
  h+=`<div class="row" style="margin-top:8px;${s.vb?'background:#f2c45a22;border:1px solid #f2c45a66':''}"><span class="ic">${s.vb?'👑':s.machine?'😈':'🔒'}</span><span class="tx"><b>Boss final : Valentin</b><br><small class="muted">${s.vb?'Battu ! Jeu terminé 🎉':s.machine?'Débloqué dans la machine secrète':'Pas encore débloqué (machine secrète du 24)'}</small></span><span class="tm">${s.vb?new Date(s.vb).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+hm(s.vb):''}</span></div>`;
  el.innerHTML=h;
@@ -136,7 +139,7 @@ const BONS=[["🍫","Un goûter surprise"],["🧽","Je fais la vaisselle (une se
 const IT=[['pts','⭐','Étoiles',s=>s.pts,10],['scr','🔩','Clés à molette',s=>s.scr,5],['gem','💎','Gemmes',s=>s.gem,1],['hint','💡','Indices',s=>(s.inv||{}).hint||0,1],['joker','🃏','Jokers',s=>(s.inv||{}).joker||0,1],['dbl','✨','Points doublés',s=>(s.inv||{}).dbl||0,1],['jeton','🎟️','Jetons casino',s=>(s.inv||{}).jeton||0,1]];
 let MODE=null;
 function openForm(m){MODE=MODE==m?null:m;$('#bAtk').classList.toggle('on',MODE=='attack');$('#bGift').classList.toggle('on',MODE=='gift');$('#bBoss').classList.toggle('on',MODE=='boss');drawForm()}
-function drawForm(){const f=$('#form');if(!MODE){f.innerHTML='';return}const s=DB.state||{},atk=MODE=='attack';
+function drawForm(){const f=$('#form');if(!MODE){f.innerHTML='';return}const s=etat()||{},atk=MODE=='attack';
  if(MODE=='boss'){const Bt=s.boss||{},Ok=s.bossOk||{},D=s.days||{};
   f.innerHTML=`<div class="frm"><h3>🎙️ Quel boss lui ouvrir ?</h3><p class="hint">Elle pourra l'auditionner même si elle n'a pas réussi le mini-jeu du jour. Une convocation apparaîtra dès qu'elle sera libre (pas pendant un jeu).</p>`+Object.keys(BOSS).map(d=>{const st=Bt[d]?'battu 🏆':Ok[d]?'déjà ouvert par toi':(D[d]&&D[d].d&&!D[d].l)?'déjà accessible (jeu réussi)':'fermé';return`<label class="ck"><input type="radio" name="bd" value="${d}" ${Bt[d]?'disabled':''}> ${esc(BOSS[d])} <small class="muted">· jour ${d} · ${st}</small></label>`}).join('')+`<textarea id="msg" placeholder="Un petit mot avec la convocation (facultatif)…"></textarea><button class="go" id="send">🎙️ Ouvrir ce boss</button></div>`;
   $('#send').onclick=sendBoss;return}
@@ -179,7 +182,7 @@ function renderNotif(){const el=$('#nbox');const A=window.SuiviAndroid;if(!A){el
  <div class="acts">${ok?'<button class="big" id="nT">🔔 Tester</button>':'<button class="big" id="nA">🔓 Autoriser les notifications</button>'}</div>
  <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.85rem"><input type="checkbox" id="nS" ${tst?'checked':''}> Aussi pour le site de test (notifications marquées [test])</label>`;
  const t=$('#nT');if(t)t.onclick=()=>{try{A.testNotif()}catch(e){}};const a=$('#nA');if(a)a.onclick=()=>{try{A.askNotif()}catch(e){}setTimeout(renderNotif,3000)};$('#nS').onchange=e=>{try{A.setTest(e.target.checked)}catch(_){}}}
-function renderBilan(){const s=DB.state,c=$('#bcard');if(!s||!s.vb){c.hidden=true;return}c.hidden=false;const D=s.days||{},V=Object.entries(D),done=V.filter(([d,x])=>x.d&&!x.l),fails=V.reduce((a,[d,x])=>a+(x.f||0),0),first=done.filter(([d,x])=>!x.f).length,hard=V.slice().sort((a,b)=>(b[1].f||0)-(a[1].f||0))[0],bt=Object.values(s.bossTry||{}).reduce((a,b)=>a+b,0),E=s.enq||{};
+function renderBilan(){const s=etat(),c=$('#bcard');if(!s||!s.vb){c.hidden=true;return}c.hidden=false;const D=s.days||{},V=Object.entries(D),done=V.filter(([d,x])=>x.d&&!x.l),fails=V.reduce((a,[d,x])=>a+(x.f||0),0),first=done.filter(([d,x])=>!x.f).length,hard=V.slice().sort((a,b)=>(b[1].f||0)-(a[1].f||0))[0],bt=Object.values(s.bossTry||{}).reduce((a,b)=>a+b,0),E=s.enq||{};
  const T=[['📅',done.length+'/24','jeux réussis'],['🎯',first,'du premier coup'],['💔',fails,'essais ratés'],['⚔️',bt,'combats de boss'],['⚖️',s.acc??'?','erreurs à l\'accusation'],['❌',E.x??'?','suspects barrés'],['🧵',E.l??'?','fils rouges'],['📝',E.n??'?','notes'],['🥚',s.eggs+'/24','œufs']];
  $('#bbox').innerHTML=`<div class="tiles">${T.map(([i,v,l])=>`<div class="tile"><b>${i} ${esc(v)}</b><small>${l}</small></div>`).join('')}</div>${hard&&hard[1].f?`<p style="margin:8px 0 0">😤 Jour le plus dur : <b>${hard[0]} · ${esc(TITLES[hard[0]]||'')}</b> (${hard[1].f} échecs)</p>`:''}${s.rev?`<p style="margin:6px 0 0">🔦 Elle t'a démasqué le <b>${new Date(s.rev).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b> à ${hm(s.rev)}</p>`:''}<p style="margin:6px 0 0">👑 Boss final battu le <b>${new Date(s.vb).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b> à ${hm(s.vb)}</p>`}
 renderNotif();addEventListener('focus',renderNotif);

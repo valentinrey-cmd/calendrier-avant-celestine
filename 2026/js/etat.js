@@ -171,6 +171,7 @@ function syncSnap() {
     },
     rev: (S.story || {}).rev || 0,
     sim: S.sim || 0,
+    ap: appareil(),
     pts: S.pts,
     earned: S.earned,
     lvl: L + 1,

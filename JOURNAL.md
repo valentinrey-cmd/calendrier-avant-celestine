@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · Suivi : seulement Célestine, « en ligne » ou « hors ligne · en ligne il y a … » (v1797758011)
+- En haut du suivi : « Célestine · en ligne » (sur quel écran, quel jeu), « Célestine · appli en arrière-plan » ou « Célestine · hors ligne » avec « En ligne il y a 5 min / 20 min / 2 h… » et l'appareil (📱 iPad …)
+- Le suivi n'affiche plus jamais un autre appareil que son iPad / iPhone, ni un appareil en jour simulé : ni en haut, ni dans les chiffres, ni dans le bilan (la partie envoyée dit maintenant de quel appareil elle vient). Les infos de l'Android de ce matin sont cachées ; ses vraies infos arrivent dès qu'elle rouvre l'appli
+- Fichiers : `suivi/index.html`, `2026/js/etat.js`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Suivi : seulement la tablette (et l'iPhone) de Célestine (v1797757700)
 - Le suivi affichait un téléphone Android en « mode test jour 25 » à la place de Célestine. Maintenant seuls ses appareils Apple (iPad, iPhone) envoient au suivi et reçoivent les attaques et les cadeaux : plus jamais un Android, un ordinateur, un appareil en jour simulé (mode admin) ou un appareil marqué « à Valentin ». La version de test garde son salon « t » pour tous les appareils
 - Fichiers : `2026/js/etat.js`, `2026/js/pickpocket.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
