@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · Récap : on entend enfin les bruitages (v1797751251)
+- Les bruitages se jouaient bien mais étaient beaucoup trop bas : le kit libre de droits est enregistré très bas (≈ 14 dB sous la musique, puis encore baissés) et on ne les entendait pas sous la musique, surtout sur un haut-parleur de téléphone. Tous les fichiers sont remontés (pic à -2 dB, environ +9 dB) et le volume général des bruitages passe de 0,45 à 0,7 ; `outils/recap/sons.py` le fait maintenant tout seul
+- Ils sont aussi décodés par un moteur hors ligne, comme la musique de l'appli Android (qui marche), au lieu du moteur de la page
+- Fichiers : `2026/js/recap.js`, `2026/media/recap/sons/*.mp3`, `outils/recap/sons.py`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Récap : les bruitages reviennent (v1797724205)
 - Les bruitages ne marchaient plus : ils étaient chargés strictement l'un après l'autre, et un seul fichier bloqué au décodage empêchait tous les suivants. Maintenant 3 à la fois, et un fichier qui ne se décode pas en 4 s est laissé de côté (les autres versions du même bruitage prennent le relais)
 - La ligne « 🔊 Récap » du suivi dit aussi combien de bruitages sont prêts (sur 32)

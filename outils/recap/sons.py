@@ -10,6 +10,14 @@ import sys, subprocess, json
 from pathlib import Path
 
 KIT = Path(sys.argv[1])
+
+
+def gain(f):
+    r = subprocess.run(['ffmpeg', '-i', str(f), '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    pic = float(r.split('max_volume:')[1].split('dB')[0])
+    return round(-2 - pic, 2)
+
+
 OUT = Path('2026/media/recap/sons')
 OUT.mkdir(parents=True, exist_ok=True)
 # nom du bruitage dans le récap → les sons du kit (un fichier par version)
@@ -41,6 +49,8 @@ for nom, ids in SONS.items():
     for i, k in enumerate(ids):
         src = next(KIT.glob(f'sounds/*/{k}.wav'))
         f = f'{nom}-{i + 1}.mp3'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-ac', '1', '-ar', '44100', '-b:a', '64k', str(OUT / f)], check=True)
+        # (le pic est remonté à -2 dB : le kit est enregistré très bas, on ne les entendait pas sous la musique)
+        g = gain(src)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-af', f'volume={g}dB', '-ac', '1', '-ar', '44100', '-b:a', '64k', str(OUT / f)], check=True)
         L[nom].append(f)
 print('RECAPSONS =', json.dumps({k: len(v) for k, v in L.items()}))

@@ -1558,7 +1558,7 @@ const RECAPSONS = {
     envoye: 1,
     eteint: 1
   },
-  RECAPSONV = 0.45;
+  RECAPSONV = 0.7;
 function recapSfx(ac) {
   if (!ac) return () => {};
   const M = ac.createGain();
@@ -1576,7 +1576,11 @@ function recapSfx(ac) {
       const b = await recapLit(`${RECAP.sons}${k}-${i}.mp3`),
         buf = await Promise.race([
           new Promise((res, rej) => {
-            const p = ac.decodeAudioData(b, res, rej);
+            // (décodé comme la musique, par un moteur hors ligne : c'est ce qui marche dans l'appli Android ; le son obtenu
+            // se joue ensuite dans le moteur de la page)
+            const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext,
+              dc = OAC ? new OAC(1, 1, 44100) : ac,
+              p = dc.decodeAudioData(b, res, rej);
             if (p && p.then) p.then(res, rej);
           }),
           new Promise((_, rej) => setTimeout(() => rej('trop long'), 4000))
@@ -1603,7 +1607,8 @@ function recapSfx(ac) {
         g = ac.createGain();
       src.buffer = buf;
       g.gain.value = k == null ? 1 : k;
-      src.connect(g).connect(M);
+      src.connect(g);
+      g.connect(M);
       src.start(ac.currentTime + 0.005 + (nom == 'tambour' && du ? Math.max(0, du - buf.duration) : 0));
     } catch (_) {}
   };
