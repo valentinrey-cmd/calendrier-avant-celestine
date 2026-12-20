@@ -4,6 +4,11 @@
 
 ---
 
+## 20/12/2026 · Plus d'appli qui « se ferme » en pleine partie à cause de la partie en ligne (v1797792192)
+- Cause trouvée : à chaque sauvegarde (tour de roue, décoration des guirlandes…), l'appli relisait la partie en ligne ; si l'autre appareil de Célestine avait avancé (ou si l'appareil n'arrivait plus à noter où il en était), elle reprenait cette partie et **rechargeait l'appli d'un coup**, ce qui ressemble à un plantage, et pouvait recommencer
+- Maintenant la partie de l'autre appareil n'est reprise qu'à l'ouverture de l'appli (dans les 20 premières secondes, pas pendant un jeu), jamais en pleine partie ; sinon elle attend la prochaine ouverture. Une même version n'est jamais reprise deux fois (notée dans l'adresse, ça marche même stockage plein). Rien n'est perdu : chaque appareil continue d'envoyer sa partie
+- Fichiers : `2026/js/etat.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · Suivi : ses compteurs restent visibles hors ligne, et les envois attendent son retour (v1797758859)
 - En quittant l'appli (ou en la mettant de côté), sa tablette envoie tout de suite ses compteurs : le suivi garde ce qu'elle avait en partant, avec « Mis à jour il y a … (heure) » sous « Ses compteurs »
 - Attaques, cadeaux et boss se lancent aussi quand elle est hors ligne : le formulaire le dit (« 📴 ça lui arrivera dès qu'elle rouvrira l'appli ») et compte les envois en attente

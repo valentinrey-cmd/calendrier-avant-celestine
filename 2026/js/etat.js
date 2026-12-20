@@ -390,6 +390,13 @@ function nuaFusion(o) {
   } catch (_) {}
 }
 let nuaEnCours = 0;
+// 🛑 la partie de l'autre appareil n'est reprise qu'à l'ouverture de l'appli (dans ses 20 premières secondes, avant qu'elle
+// joue) : jamais en pleine partie, car reprendre recharge l'appli et ça ressemblait à un plantage (roue, guirlandes…).
+// Sinon, elle sera reprise à la prochaine ouverture. Et jamais deux fois la même version : elle est notée dans l'adresse
+// (rep=…), qui reste même quand le stockage de l'appareil est plein
+const NUADEB = Date.now(),
+  nuaOuverture = () => Date.now() - NUADEB < 20000 && !document.body.classList.contains('playing'),
+  nuaRepURL = () => +new URLSearchParams(location.search).get('rep') || 0;
 async function nuaVerifie() {
   // jamais pendant un jeu : reprendre la partie recharge l'appli (le jeu serait coupé), ça attendra la fin du jeu
   if (!LIEN || nuaEnCours || window.__noSave || !/^https?:/.test(location.protocol) || document.body.classList.contains('playing')) return;
@@ -455,6 +462,16 @@ async function nuaVerifie() {
       nuaBaseMet(m.at);
       return nuaPousse(1);
     }
+    if (!nuaOuverture() || nuaRepURL() === m.at) {
+      NUA = 1;
+      if (!nuaVerifie.dit)
+        slog(
+          '⏸️',
+          `Partie en ligne : l'autre appareil a avancé, reprise à la prochaine ouverture · ici ${la} / en ligne ${m.at} · ${appareil()}`
+        );
+      nuaVerifie.dit = 1;
+      return;
+    }
     let o = null;
     if (!m.del) {
       const x = await fetch(nuaP(SVSL) + '/c.json', { cache: 'no-store' }),
@@ -504,7 +521,9 @@ async function nuaVerifie() {
       sessionStorage.setItem('nuaToast', o ? '1' : '2');
     } catch (_) {}
     slog('🔄', `Partie en ligne : reprise · ici ${la} / base ${base} / en ligne ${m.at} · ${appareil()}`);
-    location.reload();
+    const u = new URL(location.href);
+    u.searchParams.set('rep', m.at);
+    location.replace(u.href);
   } catch (_) {
   } finally {
     nuaEnCours = 0;
