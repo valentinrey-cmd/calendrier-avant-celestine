@@ -4,6 +4,11 @@
 
 ---
 
+## 21/12/2026 · L'audition de Valentin revient au 22, sauf si elle l'a déjà commencée (v1797838857)
+- Valentin préfère finalement garder le boss du 22 pour le 22. L'audition n'est donc avancée au 21 que si Célestine l'a déjà commencée (scène vue, combat tenté ou gagné) ; sinon la case 22 reste cadenassée jusqu'à demain, comme prévu au départ
+- `bossTot()` dans `js/boss/boss.js`
+- Fichiers : `2026/js/boss/boss.js`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 20/12/2026 · L'audition de Valentin (boss du 22) avancée au 21 décembre (v1797800455)
 - Dès le lundi 21, la case 22 s'affiche (👹) : la toucher montre seulement l'audition de Valentin, avec « 🔒 Le mini-jeu de ce jour s'ouvre le 22 décembre. Mais l'audition est avancée : elle t'attend dès maintenant ! ». La case ne s'ouvre pas (pas de morceau de puzzle) et le mini-jeu « Sauve Célestine » reste pour le 22. Le 22, tout redevient normal, avec le boss déjà accessible
 - `BOSSTOT` / `bossTot()` dans `js/boss/boss.js` (jour du boss → jour où il s'ouvre), utilisés par `tapDay()` et la grille (`js/calendrier.js`) et par `startBox()` (`js/jeu-du-jour.js`)
