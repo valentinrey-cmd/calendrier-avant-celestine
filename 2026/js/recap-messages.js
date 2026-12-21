@@ -34,20 +34,24 @@ const NMD = {
 /* ---------- le temps ----------
    NMLOCK = durée de l'écran verrouillé, en secondes (sa chanson s'y éteint, « Golden Hour » démarre à sa fin).
    « Golden Hour » commence au déverrouillage (son fichier commence là) ; tout est mesuré par outils/recap/messages.py :
-   NMBT = ses temps (le décor bat dessus), NMDEB = le début de chaque page (sur un temps), NMFIN = la fin du chapitre
-   (là où la chanson retombe d'elle-même ; elle s'éteint sur les 3 dernières secondes). */
+   NMBT = ses temps (le décor bat dessus), NMDEB = le début de chaque page (sur une mesure ; une page dure plus longtemps
+   quand il y a plus à lire : 28 temps pour le premier échange, 20 pour « MOI ♥ TOI » et « Ce qu'on se dit », 16 sinon),
+   NMFIN = la fin du chapitre (là où la chanson retombe d'elle-même ; elle s'éteint sur les 3 dernières secondes).
+   Deux passages de 4 mesures y sont joués deux fois pour laisser le temps de lire (≈ 94 s au lieu de 74). */
 const NMLOCK = 6,
   NMBT = [
     0.25, 0.877, 1.527, 2.154, 2.781, 3.431, 4.035, 4.592, 5.173, 5.8, 6.45, 7.077, 7.727, 8.354, 8.981, 9.608, 10.235, 10.862, 11.512,
     12.162, 12.882, 13.578, 14.228, 14.855, 15.482, 16.109, 16.759, 17.41, 18.013, 18.663, 19.29, 19.964, 20.707, 21.519, 22.146, 22.797,
     23.424, 24.05, 24.701, 25.328, 25.954, 26.581, 27.232, 27.859, 28.509, 29.136, 29.786, 30.436, 31.063, 31.69, 32.294, 32.944, 33.594,
-    34.244, 34.871, 35.498, 36.148, 36.775, 37.402, 38.052, 38.702, 39.306, 39.956, 40.583, 41.187, 41.837, 42.441, 43.068, 43.671, 44.252,
-    44.902, 45.529, 46.179, 46.806, 47.456, 48.083, 48.71, 49.337, 49.987, 50.568, 51.125, 51.705, 52.286, 52.866, 53.493, 54.12, 54.747,
-    55.397, 56.024, 56.651, 57.301, 57.928, 58.555, 59.205, 59.832, 60.459, 61.086, 61.736, 62.387, 63.014, 63.64, 64.267, 64.918, 65.545,
-    66.171, 66.798, 67.449, 68.075, 68.726, 69.353, 69.98, 70.606, 71.257, 71.884, 72.534, 73.161, 73.788, 74.438
+    34.244, 34.871, 35.498, 36.148, 36.775, 37.402, 38.052, 38.702, 39.306, 39.956, 40.606, 41.233, 41.86, 42.464, 43.114, 43.764, 44.414,
+    45.041, 45.668, 46.318, 46.945, 47.572, 48.222, 48.872, 49.476, 50.126, 50.753, 51.357, 52.007, 52.611, 53.238, 53.841, 54.422, 55.072,
+    55.699, 56.349, 56.976, 57.626, 58.253, 58.88, 59.507, 60.157, 60.738, 61.295, 61.875, 62.456, 63.036, 63.663, 64.29, 64.917, 65.567,
+    66.194, 66.821, 67.471, 68.098, 68.725, 69.352, 70.002, 70.583, 71.14, 71.72, 72.301, 72.881, 73.508, 74.135, 74.762, 75.412, 76.039,
+    76.666, 77.316, 77.943, 78.57, 79.22, 79.847, 80.474, 81.101, 81.751, 82.402, 83.029, 83.655, 84.282, 84.933, 85.56, 86.186, 86.813,
+    87.464, 88.09, 88.741, 89.368, 89.995, 90.621, 91.272, 91.899, 92.549, 93.176, 93.803, 94.453
   ],
-  NMDEB = [0.25, 8.981, 18.663, 28.509, 37.402, 46.179, 55.397, 64.918],
-  NMFIN = 73.788;
+  NMDEB = [0.25, 18.013, 28.509, 38.702, 48.872, 61.295, 71.14, 83.655],
+  NMFIN = 93.803;
 
 const nmF = n => Number(n).toLocaleString('fr-FR');
 // une bulle de conversation (c = Célestine, à gauche, rose ; v = Valentin, à droite, bleu)
@@ -63,7 +67,7 @@ const NMCHAT = [
     ['c', 'mmhhh je crois pas qu’elle soit dans ma liste celle là ça me dit rien 🤣']
   ],
   NMCHATH = 'Jeudi 1er mai 2025 · 10:11',
-  nmChatT = i => 3.4 + i * Math.min(1.6, 4.4 / Math.max(1, NMCHAT.length));
+  nmChatT = i => 3.6 + i * Math.min(2.8, 10.4 / Math.max(1, NMCHAT.length)); // une bulle toutes les ≈ 2,6 s : le temps de la lire
 
 /* ---------- les pages (insérées dans RECAPPAGES par js/recap.js) ----------
    même forme que celles du récap : { h: D => html, go: (el, décor, D, minuteurs, lecteur), cl: classe de la page } ;
@@ -150,7 +154,7 @@ const NMPAGES = [
       <div class="rm-moitoi">${ra('ra-left', 1.8, '<b class="rk-geant">MOI</b>')}${ra('ra-pop', 3.4, rkForme('coeur', '#ff3d7f', 'rm-plus rk-bat'))}${ra('ra-right', 2.6, '<b class="rk-geant">TOI</b>')}</div>
       ${ra('ra-slam', 4.8, `<p class="rk-bloc" style="--c:#7a1fa2;--r:-2deg"><b>${nmF(NMD.moi + NMD.toi)} fois</b>, à nous deux</p>`)}
       ${ra('ra-up', 6.1, '<p class="rk-it rk-it-l">Tout tourne autour de nous.</p>')}
-      ${ra('ra-slam', 7.2, `<p class="rk-bloc rk-fonce" style="--c:#ffd23f;--r:2deg">💘 Le tout premier « je t’aime » : <b>elle</b>, le ${NMD.jtm.prem}<small> · depuis, lui ${NMD.jtm.v} fois, elle ${NMD.jtm.c}</small></p>`)}
+      ${ra('ra-slam', 7.4, `<p class="rk-bloc rk-fonce" style="--c:#ffd23f;--r:2deg">💘 Le tout premier « je t’aime » : <b>elle</b>, le ${NMD.jtm.prem}<small> · depuis, lui ${NMD.jtm.v} fois, elle ${NMD.jtm.c}</small></p>`)}
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.4, 40, 'coeur'), 3500))
   },
@@ -169,9 +173,9 @@ const NMPAGES = [
       ${rkMots('Ce qu’on se dit le plus', 0.3, 'rk-lead')}
       <div class="rm-cartes2">
         ${ra('ra-flipin', 1.4, `<div class="rm-carte2"><b class="rm-e">${NMD.emoji[0]}</b><p><strong>${nmF(NMD.emoji[1])}</strong> fois<small>notre emoji n°1</small></p></div>`)}
-        ${ra('ra-flipin', 3.4, `<div class="rm-carte2"><b class="rm-e">🙏</b><p>« Désolé »<small>elle : <strong>${NMD.desole[0]}</strong> · lui : <strong>${NMD.desole[1]}</strong></small></p></div>`)}
-        ${ra('ra-flipin', 5.4, `<div class="rm-carte2"><b class="rm-e">❗</b><p>Les points d’exclamation<small>elle : <strong>${NMD.exclam[0]}</strong> · lui : <strong>${NMD.exclam[1]}</strong>. Il est précieux.</small></p></div>`)}
-        ${ra('ra-flipin', 7.2, `<div class="rm-carte2"><b class="rm-e">🙅</b><p>« nn »<small>lui : <strong>${NMD.nn[1]}</strong> · elle : <strong>${NMD.nn[0]}</strong>. Le roi du « nn ».</small></p></div>`)}
+        ${ra('ra-flipin', 3.6, `<div class="rm-carte2"><b class="rm-e">🙏</b><p>« Désolé »<small>elle : <strong>${NMD.desole[0]}</strong> · lui : <strong>${NMD.desole[1]}</strong></small></p></div>`)}
+        ${ra('ra-flipin', 5.8, `<div class="rm-carte2"><b class="rm-e">❗</b><p>Les points d’exclamation<small>elle : <strong>${NMD.exclam[0]}</strong> · lui : <strong>${NMD.exclam[1]}</strong>. Il est précieux.</small></p></div>`)}
+        ${ra('ra-flipin', 8, `<div class="rm-carte2"><b class="rm-e">🙅</b><p>« nn »<small>lui : <strong>${NMD.nn[1]}</strong> · elle : <strong>${NMD.nn[0]}</strong>. Le roi du « nn ».</small></p></div>`)}
       </div>
     </div>`
   },

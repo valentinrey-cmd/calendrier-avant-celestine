@@ -153,7 +153,7 @@ const RECAPSC = [
   { m: 'losanges', c: ['#ff8fb8', '#ff74a6', '#ffb3cf', '#7a1fa2'], tx: '#3a0a26' },
   { m: 'blobs', c: ['#ffd23f', '#ff8a3d', '#ff3d7f', '#fff1a8'], tx: '#1b1035' },
   { m: 'rayures', c: ['#1b1035', '#251747', '#ff3d7f', '#3dd6ff'], tx: '#fff' },
-  { m: 'toise', c: ['#b3122e', '#8f0d24', '#ff5a6e', '#ffe3e8'], tx: '#fff' },
+  { m: 'toise', c: ['#262f40', '#1b2230', '#9fb2cc', '#e4ecf7'], tx: '#fff' },
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
   { m: 'vagues', c: ['#4e1380', '#7a1fa2', '#b44dff', '#ff8a3d'], tx: '#fff' },
   { m: 'nuit', c: ['#0a0714', '#140d24', '#2a1640', '#fff4e6'], tx: '#fff' },
@@ -219,7 +219,7 @@ const RECAPJEU = {
   jigsaw: '🧩'
 };
 
-const recapNb = n => Math.round(n).toLocaleString('fr-FR');
+const recapNb = n => (typeof n == 'string' ? n : Math.round(n).toLocaleString('fr-FR')); // (un texte passe tel quel : « 05 »)
 const recapPl = (n, s, p) => n + ' ' + (n > 1 ? p || s + 's' : s);
 function recapNomJeu(g) {
   for (const d in DAYS) if (DAYS[d].g == g) return { n: DAYS[d].t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').trim(), d: +d };
@@ -354,7 +354,8 @@ function recapDonnees() {
       c1: RECAPAU[a1.k].c,
       c2: RECAPAU[a2.k].c,
       nom: RECAPAU[a1.k].n + ' ' + RECAPAU[a2.k].a,
-      q: [RECAPAU[a1.k].de, RECAPAU[a2.k].de]
+      q: [RECAPAU[a1.k].de, RECAPAU[a2.k].de],
+      ax: [a1, a2].map(a => ({ n: a.n, e: RECAPAU[a.k].e, v: Math.round(30 + Math.max(0, Math.min(1, a.v)) * 69) }))
     };
   // les photos et leurs légendes (cadrage de l'album)
   const leg = src => {
@@ -479,37 +480,57 @@ const RECAPCHAP = [
 ];
 // les débuts des 3 chapitres (et la fin du dernier) : la barre du haut en a une par chapitre
 const recapChapT = () => [0, RECAPMSG, RECAPINTER, RECAPT[RECAPT.length - 1]];
-// 🔏 l'ouverture : un dossier « CONFIDENTIEL » fermé par une bande de scellé rouge ; elle la tire avec le doigt (la bande se tend),
-// et au lâcher elle se déchire en deux, le dossier s'ouvre et tout démarre (go)
+// 🔏 l'ouverture : un vrai dossier de police en kraft (onglet, étiquette, Polaroïd du bracelet, tache de café) fermé par une bande
+// de scellé et un cachet de cire « C ♥ V » ; elle glisse le doigt dessus (le cachet se fissure, la bande se tend : --ec),
+// et au lâcher le cachet se brise, la bande se déchire, la couverture s'ouvre sur une lumière et tout démarre (go)
 function recapScelle(o, E, go) {
   E.scelle = 1;
-  const txt = '<span>SCELLÉ · NE PAS OUVRIR · SCELLÉ · NE PAS OUVRIR · SCELLÉ · NE PAS OUVRIR · </span>',
+  const bd =
+      '<span>SCELLÉ JUDICIAIRE ✦ PIÈCE À CONVICTION ✦ NE PAS OUVRIR ✦ SCELLÉ JUDICIAIRE ✦ PIÈCE À CONVICTION ✦ NE PAS OUVRIR ✦ </span>',
+    // le cachet de cire : une goutte irrégulière, son anneau et « C ♥ V » en relief (la fissure suit le doigt : --ec)
+    cire = `<svg viewBox="0 0 100 100"><defs><radialGradient id="rsw" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#e0394f"/><stop offset=".55" stop-color="#a5132a"/><stop offset="1" stop-color="#5e0612"/></radialGradient></defs>
+      <path d="M50 3c9 0 13 6 21 7s14 9 15 17 9 12 9 22-6 13-8 21-10 13-19 16-13 9-22 9-12-5-20-7-15-9-17-17-10-12-10-21 6-13 8-21 9-14 17-17S41 3 50 3z" fill="url(#rsw)"/>
+      <circle cx="50" cy="51" r="29" fill="none" stroke="#5e0612" stroke-width="3" opacity=".55"/><circle cx="50" cy="50" r="29" fill="none" stroke="#ff8a98" stroke-width="1.4" opacity=".45"/>
+      <text x="50" y="59" text-anchor="middle" font-size="25" font-weight="800" fill="#6d0816" font-family="Georgia,serif">C♥V</text><text x="50" y="57.6" text-anchor="middle" font-size="25" font-weight="800" fill="#ff9aa6" opacity=".55" font-family="Georgia,serif">C♥V</text>
+      <ellipse cx="34" cy="26" rx="12" ry="6" fill="#fff" opacity=".28" transform="rotate(-30 34 26)"/></svg>`,
     s = document.createElement('div');
   s.className = 'ra-scelle';
-  s.innerHTML = `<div class="rs-dos"><p class="rs-conf">CONFIDENTIEL</p><p class="rs-n">Dossier n°24</p><p class="rs-t">Le récap de<br>notre relation</p><p class="rs-q">Célestine & Valentin · 2025 → 2026</p>
-    <div class="rs-bande"><i class="rs-g">${txt}</i><i class="rs-d">${txt}</i></div></div><p class="rs-aide"><span>👆</span> Tire sur le scellé pour l’ouvrir</p>`;
+  s.innerHTML = `<i class="rs-lampe"></i><div class="rs-pile">
+      <div class="rs-dos2"></div><div class="rs-feuilles"><i></i><i></i><i></i></div><i class="rs-lum"></i>
+      <div class="rs-dos"><b class="rs-onglet">N° 24</b><i class="rs-cafe"></i>
+        <p class="rs-n">Police judiciaire de Lyon · Affaire n°24</p>
+        <p class="rs-t">Le récap de<br>notre relation</p>
+        <div class="rs-etiq"><p><span>Affaire</span>Le bracelet au cœur rose</p><p><span>Enquêtrice</span><em>Célestine</em></p><p><span>Ouvert le</span>1er déc. 2026</p><p><span>Classé le</span>24 déc. 2026</p></div>
+        <figure class="rs-pola"><img src="${RECAP.bracelet}" alt=""><figcaption>pièce n°1</figcaption><i class="rs-trombone"></i></figure><p class="rs-conf">CONFIDENTIEL</p>
+      </div>
+      <div class="rs-bande"><i class="rs-g">${bd}</i><i class="rs-d">${bd}</i></div>
+      <div class="rs-cire"><i class="rs-cg">${cire}</i><i class="rs-cd">${cire}</i><svg class="rs-fis" viewBox="0 0 100 100"><path d="M50 4 46 22 53 34 45 50 54 64 47 80 51 97" pathLength="1"/></svg></div>
+    </div><p class="rs-aide"><span class="rs-doigt">👆</span>Glisse ton doigt sur le scellé pour le briser</p>`;
   o.appendChild(s);
-  const B = s.querySelector('.rs-bande');
   let x0 = null,
+    y0 = 0,
     fait = 0;
+  const ec = v => s.style.setProperty('--ec', v.toFixed(3));
   const dechire = () => {
     if (fait) return;
     fait = 1;
     E.scelle = 0;
+    ec(1);
     s.classList.add('ouvert');
     go();
-    E.sfx('swish', 1);
-    setTimeout(() => s.remove(), 1500);
+    E.sfx('tampon', 1);
+    setTimeout(() => E.sfx('swish', 1), 380);
+    setTimeout(() => s.remove(), 2100);
   };
   E.dechire = dechire;
-  s.addEventListener('pointerdown', e => (e.stopPropagation(), (x0 = e.clientX)));
+  s.addEventListener('pointerdown', e => (e.stopPropagation(), (x0 = e.clientX), (y0 = e.clientY), s.classList.add('tire')));
   s.addEventListener('pointermove', e => {
     if (x0 == null || fait) return;
-    B.style.setProperty('--ec', Math.min(1, Math.abs(e.clientX - x0) / (innerWidth * 0.3)).toFixed(3));
+    ec(Math.min(1, Math.hypot(e.clientX - x0, e.clientY - y0) / (Math.min(innerWidth, innerHeight) * 0.35)));
   });
-  // (le son ne peut partir que sur un toucher terminé : on déchire au lâcher, que le doigt ait tiré ou juste touché)
+  // (le son ne peut partir que sur un toucher terminé : on brise au lâcher, que le doigt ait glissé ou juste touché)
   s.addEventListener('pointerup', e => (e.stopPropagation(), dechire()));
-  s.addEventListener('pointercancel', e => (e.stopPropagation(), (x0 = null), B.style.setProperty('--ec', 0)));
+  s.addEventListener('pointercancel', e => (e.stopPropagation(), (x0 = null), s.classList.remove('tire'), ec(0)));
 }
 // ⏱️ le temps de jeu en choses qui nous parlent (page 4) : [emoji, singulier, pluriel, durée d'une fois en secondes, couleur, fond clair ?]
 const RECAPEQ = [
@@ -593,7 +614,7 @@ const RECAPPAGES = [
       ${rkMots('Au total, tu as passé', 0.1, 'rk-lead')}
       <div class="rk-temps ra-a ra-pop" style="--d:${rb(2).toFixed(2)}s">${rkForme('fleur', '#c6ff3d', 'rk-tourne rk-fond-f')}
         <span class="rk-q ra-part" style="--d:${(rb(8) - 0.12).toFixed(2)}s">?</span>
-        <div class="rk-tn ra-a ra-slam" style="--d:${rh(8).toFixed(2)}s"><div class="rk-bat">${t.h ? `${rkRoll(t.h, rb(8))}<small>h</small>${rkRoll(t.m, rb(8) + 0.3)}` : `${rkRoll(t.m, rb(8))}<small>min</small>`}</div></div></div>
+        <div class="rk-tn ra-a ra-slam${t.h ? ' long' : ''}" style="--d:${rh(8).toFixed(2)}s"><div class="rk-bat">${t.h ? `${rkRoll(t.h, rb(8))}<small>h</small>${rkRoll(String(t.m).padStart(2, '0'), rb(8) + 0.3)}` : `${rkRoll(t.m, rb(8))}<small>min</small>`}</div></div></div>
       ${ra('ra-up', rb(10), '<p class="rk-it rk-it-l">à mener l’enquête</p>')}
       ${RECAPEQ.map((q, k) =>
         ra(
@@ -736,28 +757,38 @@ const RECAPPAGES = [
     </div>`;
     }
   },
-  // 9 · les suspects
+  // 9 · le tapissage : les 6 suspects alignés devant la toise, chacun sa pancarte ; puis la salle s'éteint,
+  //     le projecteur grésille, flash : la photo d'identité judiciaire du vrai coupable
   {
     cl: 'rk-pgsus',
-    h: D => `<div class="ra-c">
-      ${rkEcho('SUSPECTS', 0.1, 'rk-h1')}
+    h: D => `<div class="ra-c rk-tap">
+      ${ra('ra-pop', 0.1, '<p class="rk-pill rk-tpill">Salle de tapissage · Lyon</p>')}
+      ${rkEcho('SUSPECTS', 0.2, 'rk-h1')}
       ${rkMots(D.BO.every(b => b.ok) ? 'Tu les as tous fait craquer' : 'Tes auditions, une par une', rb(1), 'rk-it rk-it-l')}
       <div class="rk-sus">${D.BO.map(
         (b, i) =>
-          `<div class="rk-s1 ra-a ra-drop" style="--d:${rh(1.5 + i * 1.5, 0.42).toFixed(2)}s"><span class="rk-ph" style="background-image:url(${b.img})"></span><p class="rk-plaque"><b>${esc(b.n)}</b><small>${b.ok ? (b.e > 1 ? recapPl(b.e, 'essai') : 'du 1er coup') : 'pas encore…'}</small></p>${b.ok ? `<i class="rk-st" style="--d:${rh(2.5 + i * 1.5, 0.4).toFixed(2)}s">AVOUÉ</i>` : ''}</div>`
+          `<div class="rk-s1 ra-a ra-drop${b.ok ? '' : ' nok'}" style="--d:${rh(1.5 + i * 1.5, 0.42).toFixed(2)}s"><div class="rk-ph"><span style="background-image:url(${b.img})"></span>${b.ok ? `<i class="rk-st" style="--d:${rh(2.5 + i * 1.5, 0.4).toFixed(2)}s">AVOUÉ</i>` : ''}</div><p class="rk-plaque"><span>N°${i + 1}</span><b>${esc(b.n)}</b><small>${b.ok ? (b.e > 1 ? recapPl(b.e, 'essai') : 'du 1er coup') : 'pas encore…'}</small></p></div>`
       ).join('')}</div>
-      <div class="rk-coup ra-a ra-fondu" style="--d:${rb(10.5).toFixed(2)}s">
-        ${rkMots('Et le vrai coupable…', rb(10.5) + 0.1, 'rk-lead')}
-        ${ra('ra-slam', rh(12), `<div class="rk-val">${rkForme('eclat', '#ffd23f', 'rk-tourne')}<span style="background-image:url(${VIMG.v})"></span><i class="rk-st rk-st2">${D.fin ? 'COUPABLE' : 'EN FUITE'}</i><em class="rk-clin" style="--d:${rb(13.5).toFixed(2)}s">😉</em>${D.fin ? `<svg class="rk-menot" style="--d:${rh(15).toFixed(2)}s" viewBox="0 0 120 48"><g fill="none" stroke-width="7"><circle cx="24" cy="24" r="16" stroke="#c9ced8"/><circle cx="96" cy="24" r="16" stroke="#c9ced8"/><path d="M40 24h10m8 0h4m8 0h10" stroke="#9aa1ad" stroke-linecap="round"/></g><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="96" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/></svg>` : ''}</div>`)}
-        ${ra('ra-up', rb(13), `<p class="rk-h2">Valentin</p><p class="rk-it">${D.fin ? 'vaincu le 24 décembre, et pardonné 💘' : 'court toujours… 👀'}</p>`)}
-      </div>
+    </div>
+    <div class="rk-coup">
+      ${rkMots('Et le vrai coupable…', rb(10.5) + 0.1, 'rk-lead')}
+      ${ra(
+        'ra-fondu',
+        rh(12),
+        `<div class="rk-mug"><div class="rk-mugph"><span style="background-image:url(${VIMG.v})"></span><i class="rk-st rk-st2" style="--d:${(rh(12) + 0.7).toFixed(2)}s">${D.fin ? 'COUPABLE' : 'EN FUITE'}</i><em class="rk-clin" style="--d:${rb(13.5).toFixed(2)}s">😉</em></div>
+        <div class="rk-ardoise"><small>Police judiciaire · Lyon</small><b>VALENTIN</b><small>Dossier n°24 · 24·12·2026</small></div></div>`
+      )}
+      ${D.fin ? ra('ra-a', rh(15), '<svg class="rk-menot" viewBox="0 0 120 48"><g fill="none" stroke-width="7"><circle cx="24" cy="24" r="16" stroke="#c9ced8"/><circle cx="96" cy="24" r="16" stroke="#c9ced8"/><path d="M40 24h10m8 0h4m8 0h10" stroke="#9aa1ad" stroke-linecap="round"/></g><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="96" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/></svg>') : ''}
+      ${ra('ra-up', rb(13), `<p class="rk-it">${D.fin ? 'vaincu le 24 décembre, et pardonné 💘' : 'court toujours… 👀'}</p>`)}
+      <i class="rk-flash"></i>
     </div>`,
     go: (el, f, D, P, E) => {
       D.BO.forEach((b, i) => b.ok && P.push(setTimeout(() => E.secoue(1), rb(2.5 + i * 1.5) * 1000)));
       P.push(setTimeout(() => el.classList.add('coup'), rb(10.5) * 1000));
-      P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.5, 110, 'coeur')), rb(12) * 1000)); // le 2e refrain
+      P.push(setTimeout(() => (el.classList.add('flash'), E.sfx('photo', 1), E.secoue()), rh(12) * 1000)); // le 2e refrain : clic-flash
+      P.push(setTimeout(() => f.eclat(0.5, 0.45, 90, 'coeur'), (rh(12) + 0.8) * 1000));
       P.push(setTimeout(() => E.sfx('pop', 0.7), rb(13.5) * 1000)); // le clin d'œil
-      if (D.fin) P.push(setTimeout(() => (E.sfx('tampon'), E.secoue()), rb(15) * 1000)); // clac : les menottes
+      if (D.fin) P.push(setTimeout(() => (E.sfx('tampon'), E.secoue()), rh(15) * 1000)); // clac : les menottes
     }
   },
   // 10 · les trouvailles
@@ -818,23 +849,29 @@ const RECAPPAGES = [
       P.push(setTimeout(() => f.eclat(0.5, 0.66, 80), rb(8) * 1000));
     }
   },
-  // 12 · son aura de l'année : deux couleurs qui tournent, nées de ses deux qualités les plus fortes
+  // 12 · son aura de l'année : une carte à collectionner holographique (façon carte rare), qui se retourne ;
+  //      dans sa fenêtre, ses deux couleurs tournent autour de sa tête, nées de ses deux qualités les plus fortes
   {
     h: D => `<div class="ra-c rk-aura-p" style="--a1:${D.aura.c1};--a2:${D.aura.c2}">
-      ${rkMots('Ton aura de l’année', 0.1, 'rk-lead')}
-      <div class="rk-carte ra-a ra-flipin" style="--d:${rb(1).toFixed(2)}s"><div class="rk-ci">
-        <div class="rk-aura"><i></i><i></i><i></i></div>
-        <p class="rk-crare">★ ULTRA RARE ★</p>
-        <span class="rk-ctete" style="background-image:url(${PHTETE.celestine})"></span>
-        <div class="rk-cbas"><p class="rk-cnom">Commissaire Célestine</p>${ra('ra-slam', rh(4), `<p class="rk-aura-n">${esc(D.aura.nom)}</p>`)}<p class="rk-cq">${D.aura.q[0]} · ${D.aura.q[1]}</p></div>
-        <i class="rk-holo"></i><i class="rk-reflet"></i>
-      </div></div>
-      ${ra('ra-up', rb(5.5), `<p class="rk-it">née de ${D.aura.q[0]} et de ${D.aura.q[1]}</p>`)}
+      ${rkMots('Ton aura de l’année', 0.05, 'rk-lead')}
+      <div class="rk-carte ra-a ra-fondu" style="--d:0.15s"><div class="rk-tilt"><div class="rk-ci">
+        <div class="rk-cdos"><b>N°24</b><small>Dossier · Lyon</small></div>
+        <div class="rk-cface">
+          <div class="rk-cart"><div class="rk-aura"><i></i><i></i><i></i></div><i class="rk-crays"></i><span class="rk-ctete" style="background-image:url(${PHTETE.celestine})"></span><i class="rk-cspark"></i></div>
+          <div class="rk-chead"><b>Célestine</b><span>PV <strong>24</strong> ♥</span></div>
+          <p class="rk-crib">Commissaire · Dossier n°24 · Lyon</p>
+          <div class="rk-cat">${D.aura.ax.map(a => `<p><i>${a.e}</i><b>${esc(a.n)}</b><em>${a.v}</em></p>`).join('')}</div>
+          <div class="rk-cnomw">${ra('ra-slam', rh(3), `<p class="rk-aura-n">${esc(D.aura.nom)}</p>`)}</div>
+          <p class="rk-cpied"><span>★ ULTRA RARE ★</span><span>024/024</span></p>
+          <i class="rk-holo"></i><i class="rk-reflet"></i>
+        </div>
+      </div></div></div>
+      ${ra('ra-up', rb(4.5), `<p class="rk-it">née de ${D.aura.q[0]} et de ${D.aura.q[1]}</p>`)}
     </div>`,
     // la carte suit l'inclinaison de la tablette (quand l'appareil la donne) ou le doigt qui glisse dessus ; sinon elle ondule seule
     go: (el, f, D, P) => {
-      P.push(setTimeout(() => f.eclat(0.5, 0.45, 60), rb(4) * 1000));
-      const c = el.querySelector('.rk-ci');
+      P.push(setTimeout(() => f.eclat(0.5, 0.45, 70), rh(3) * 1000));
+      const c = el.querySelector('.rk-tilt');
       if (!c) return;
       const pose = (x, y) => (
         c.classList.add('main'),
@@ -1074,12 +1111,12 @@ const RECAPPAGES = [
 ];
 // les couleurs de l'aura : une par qualité du profil (n = nom de la couleur, a = adjectif quand elle vient en 2e)
 const RECAPAU = {
-  pers: { c: '#ff6b3d', n: 'Corail', a: 'ardent', de: 'ta persévérance' },
-  prec: { c: '#3d7bff', n: 'Saphir', a: 'électrique', de: 'ta précision' },
-  obs: { c: '#2ee6a6', n: 'Menthe', a: 'mystique', de: 'ton sens de l’observation' },
-  cur: { c: '#b06bff', n: 'Lilas', a: 'pétillant', de: 'ta curiosité' },
-  ch: { c: '#ffd23f', n: 'Or', a: 'scintillant', de: 'ta chance' },
-  sh: { c: '#ff3d9a', n: 'Rose', a: 'sucré', de: 'ton amour du shopping' }
+  pers: { c: '#ff6b3d', n: 'Corail', a: 'ardent', de: 'ta persévérance', e: '🔥' },
+  prec: { c: '#3d7bff', n: 'Saphir', a: 'électrique', de: 'ta précision', e: '🎯' },
+  obs: { c: '#2ee6a6', n: 'Menthe', a: 'mystique', de: 'ton sens de l’observation', e: '🔍' },
+  cur: { c: '#b06bff', n: 'Lilas', a: 'pétillant', de: 'ta curiosité', e: '✨' },
+  ch: { c: '#ffd23f', n: 'Or', a: 'scintillant', de: 'ta chance', e: '🍀' },
+  sh: { c: '#ff3d9a', n: 'Rose', a: 'sucré', de: 'ton amour du shopping', e: '🛍️' }
 };
 // le jeu « Devine ta chanson n°1 » : sa n°1 + deux autres (ses suivantes, sinon d'autres chansons de la playlist), mélangées
 function recapQuizChoix(D) {
@@ -1306,12 +1343,15 @@ const RECAPM = {
     x.fillStyle = recapRgba(C[3], 0.35);
     x.font = '700 11px system-ui, sans-serif';
     x.lineWidth = 2;
-    for (let yy = H, k = 0; yy > 0; yy -= 30, k++) {
+    // de 1,00 m (en bas) à 2,20 m (en haut), une ligne tous les 10 cm, le chiffre tous les 20 cm
+    for (let k = 0, dy = H / 12; k <= 12; k++) {
+      const yy = H - k * dy;
+      x.lineWidth = k % 2 ? 1 : 2.5;
       x.beginPath();
       x.moveTo(0, yy);
       x.lineTo(W, yy);
       x.stroke();
-      if (k % 3 == 0) (x.fillText(String(120 + k * 10), 8, yy - 6), x.fillText(String(120 + k * 10), W - 34, yy - 6));
+      if (k % 2 == 0 && k) (x.fillText(String(100 + k * 10), 8, yy - 6), x.fillText(String(100 + k * 10), W - 34, yy - 6));
     }
     [
       [0.22, 0.4],

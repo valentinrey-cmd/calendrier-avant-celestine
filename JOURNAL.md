@@ -4,6 +4,15 @@
 
 ---
 
+## 22/12/2026 — Récap : scellé, tapissage et carte d'aura refaits ; messages plus lents
+
+- **Ouverture refaite** : un vrai dossier de police en kraft sur un bureau sous la lampe (onglet « N° 24 », étiquette tapée à la machine, Polaroïd du bracelet avec trombone, tache de café, tampon CONFIDENTIEL), fermé par une bande de scellé blanche et rouge et un cachet de cire « C ♥ V ». Elle glisse le doigt : le cachet se fissure ; au lâcher il éclate, la bande s'envole, la couverture s'ouvre sur une lumière (`recapScelle()`, styles `.rs-…`).
+- **Tapissage refait** (page des suspects) : salle de tapissage (mur gris-bleu, toise de 1 m à 2,20 m), 6 photos devant leur toise avec une pancarte noire « N°1… » ; puis la salle s'éteint, le projecteur grésille, flash d'appareil photo : la photo d'identité judiciaire de Valentin avec son ardoise « Police judiciaire · Lyon · VALENTIN », tampon COUPABLE, clin d'œil, et les menottes en dessous (plus rien ne se chevauche).
+- **Carte d'aura refaite** : une vraie carte à collectionner dorée et holographique qui se retourne (dos « N°24 »), son nom et « PV 24 ♥ », sa tête dans une fenêtre où tournent ses deux couleurs, ses deux qualités les plus fortes avec leur score, le nom de l'aura, « ULTRA RARE · 024/024 » (`D.aura.ax`, emoji `e` dans `RECAPAU`).
+- **Temps de jeu** : en heures (12 h 32), le chiffre est plus petit pour tenir dans l'écran et a un contour blanc (on ne le voyait plus sur le fond bleu) ; minutes sur 2 chiffres.
+- **Messages plus lents** : « Golden Hour » rallongée de 20 s (deux passages de 4 mesures rejoués, raccordés sur un temps) : le chapitre dure 94 s au lieu de 74 ; les pages avec beaucoup de texte durent plus longtemps (premier échange 18 s, MOI ♥ TOI et « Ce qu'on se dit » 12,5 s, les autres ≈ 10 s), bulles espacées de 2,6 s ; les longues bulles ne se chevauchent plus. Fichier renommé `media/recap/messages-golden-hour.mp3` (l'ancien `musique-messages.mp3` est supprimé, pour qu'aucun appareil ne garde l'ancienne version en cache).
+- Version 1797894733. Fichiers : `2026/js/recap.js`, `2026/js/recap-messages.js`, `2026/css/14-recap.css`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/media/recap/messages-golden-hour.mp3`, `outils/recap/messages.py`, `outils/recap/video.py`, `outils/recap/LISEZMOI.md`.
+
 ## 21/12/2026 (soir) — Récap : les vrais premiers messages, Lupin
 
 - Chapitre « Nos messages », page « Tout a commencé par un message » : les 4 vrais premiers messages du 1er mai 2025 (Valentin : le merci pour le retour à Écully, les plantes, le « contrôle surprise » ; Célestine : « elle ne me dit rien 🤣 ») au lieu d'une bulle générique (`NMCHAT`).
