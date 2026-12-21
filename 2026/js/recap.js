@@ -477,6 +477,46 @@ const RECAPCHAP = [
   ['Nos messages', 'notre conversation'],
   ['Nos premières fois', 'tout ce qu’on a vécu']
 ];
+// les débuts des 3 chapitres (et la fin du dernier) : la barre du haut en a une par chapitre
+const recapChapT = () => [0, RECAPMSG, RECAPINTER, RECAPT[RECAPT.length - 1]];
+// 🔏 l'ouverture : un dossier « CONFIDENTIEL » fermé par une bande de scellé rouge ; elle la tire avec le doigt (la bande se tend),
+// et au lâcher elle se déchire en deux, le dossier s'ouvre et tout démarre (go)
+function recapScelle(o, E, go) {
+  E.scelle = 1;
+  const txt = '<span>SCELLÉ · NE PAS OUVRIR · SCELLÉ · NE PAS OUVRIR · SCELLÉ · NE PAS OUVRIR · </span>',
+    s = document.createElement('div');
+  s.className = 'ra-scelle';
+  s.innerHTML = `<div class="rs-dos"><p class="rs-conf">CONFIDENTIEL</p><p class="rs-n">Dossier n°24</p><p class="rs-t">Le récap de<br>notre relation</p><p class="rs-q">Célestine & Valentin · 2025 → 2026</p>
+    <div class="rs-bande"><i class="rs-g">${txt}</i><i class="rs-d">${txt}</i></div></div><p class="rs-aide"><span>👆</span> Tire sur le scellé pour l’ouvrir</p>`;
+  o.appendChild(s);
+  const B = s.querySelector('.rs-bande');
+  let x0 = null,
+    fait = 0;
+  const dechire = () => {
+    if (fait) return;
+    fait = 1;
+    E.scelle = 0;
+    s.classList.add('ouvert');
+    go();
+    E.sfx('swish', 1);
+    setTimeout(() => s.remove(), 1500);
+  };
+  E.dechire = dechire;
+  s.addEventListener('pointerdown', e => (e.stopPropagation(), (x0 = e.clientX)));
+  s.addEventListener('pointermove', e => {
+    if (x0 == null || fait) return;
+    B.style.setProperty('--ec', Math.min(1, Math.abs(e.clientX - x0) / (innerWidth * 0.3)).toFixed(3));
+  });
+  // (le son ne peut partir que sur un toucher terminé : on déchire au lâcher, que le doigt ait tiré ou juste touché)
+  s.addEventListener('pointerup', e => (e.stopPropagation(), dechire()));
+  s.addEventListener('pointercancel', e => (e.stopPropagation(), (x0 = null), B.style.setProperty('--ec', 0)));
+}
+// ⏱️ le temps de jeu en choses qui nous parlent (page 4) : [emoji, singulier, pluriel, durée d'une fois en secondes, couleur, fond clair ?]
+const RECAPEQ = [
+  ['🚗', 'aller-retour Écully ⇄ Trévoux', 'allers-retours Écully ⇄ Trévoux', 3600, '#ffd23f', 1],
+  ['🎬', 'film de Noël', 'films de Noël', 7200, '#ff5ca8'],
+  ['📺', 'épisode de notre série', 'épisodes de notre série', 2700, '#c6ff3d', 1]
+];
 // le haut d'une diapositive de chapitre : « Chapitre » + son grand numéro + son titre (délais en secondes)
 const recapChapH = (n, d) =>
   `${ra('ra-slam', d, '<p class="rk-chk">Chapitre</p>')}${ra('ra-pop', d + 0.25, `<p class="rk-chn rk-bat">${n}</p>`)}${rkMots(RECAPCHAP[n - 1][0], d + 0.6, 'rk-h2 rk-cht')}`;
@@ -538,7 +578,7 @@ const RECAPPAGES = [
       <div class="rk-ligne2">${rkMots('24 jours.', 0.1, 'rk-h2')}${rkMots('24 défis.', rh(1), 'rk-h2 rk-or')}</div>
       <div class="rk-jours">${D.J.map(
         (x, i) =>
-          `<i class="rk-j rk-${x.k}" style="--d:${rb(2 + i / 3).toFixed(2)}s"><b>${x.d}</b><em>${{ top: '★', ok: '✓', perdu: '♥', cours: '…', ferme: '🔒' }[x.k]}</em></i>`
+          `<i class="rk-j rk-${x.k}" style="--d:${rb(2 + i / 3).toFixed(2)}s"><em>${x.k == 'ferme' ? '🔒' : RECAPJEU[DAYS[x.d].g] || '🎮'}</em><s>${{ top: '★', ok: '✓', perdu: '♥', cours: '…', ferme: '' }[x.k]}</s><span class="rk-porte"><b>${x.d}</b></span></i>`
       ).join('')}</div>
       ${ra('ra-pop', rh(11), `<p class="rk-gros rk-bat">${rkRoll(D.top, rb(11))}</p><p class="rk-it rk-it-l">défis réussis du premier coup</p>`)}
       ${D.dur ? ra('ra-slam', rh(14), `<p class="rk-bloc" style="--c:#ff4f5e;--r:-2deg">😤 Le plus coriace : <b>jour ${D.dur.d} · ${esc(recapNomJeu(DAYS[D.dur.d].g).n)}</b> (${recapPl(D.dur.f + (D.dur.k == 'perdu' ? 0 : 1), 'essai')})</p>`) : ''}
@@ -548,17 +588,20 @@ const RECAPPAGES = [
   // 4 · le temps de jeu
   {
     h: D => {
-      const t = recapDuree(D.tj),
-        films = Math.max(1, Math.round(D.tj / 6600)),
-        tgv = Math.max(1, Math.round(D.tj / 7200 / 2));
+      const t = recapDuree(D.tj);
       return `<div class="ra-c">
       ${rkMots('Au total, tu as passé', 0.1, 'rk-lead')}
       <div class="rk-temps ra-a ra-pop" style="--d:${rb(2).toFixed(2)}s">${rkForme('fleur', '#c6ff3d', 'rk-tourne rk-fond-f')}
         <span class="rk-q ra-part" style="--d:${(rb(8) - 0.12).toFixed(2)}s">?</span>
         <div class="rk-tn ra-a ra-slam" style="--d:${rh(8).toFixed(2)}s"><div class="rk-bat">${t.h ? `${rkRoll(t.h, rb(8))}<small>h</small>${rkRoll(t.m, rb(8) + 0.3)}` : `${rkRoll(t.m, rb(8))}<small>min</small>`}</div></div></div>
       ${ra('ra-up', rb(10), '<p class="rk-it rk-it-l">à mener l’enquête</p>')}
-      ${ra('ra-slam', rh(12), `<p class="rk-bloc" style="--c:#ff5ca8;--r:-3deg">🎬 Soit <b>${recapPl(films, 'film')}</b> de Noël d’affilée</p>`)}
-      ${ra('ra-slam', rh(14), `<p class="rk-bloc rk-fonce" style="--c:#c6ff3d;--r:2deg">🚄 Ou <b>${recapPl(tgv, 'aller-retour', 'allers-retours')}</b> Lyon ⇄ Paris</p>`)}
+      ${RECAPEQ.map((q, k) =>
+        ra(
+          'ra-slam',
+          rh(11 + k * 2),
+          `<p class="rk-bloc${q[5] ? ' rk-fonce' : ''}" style="--c:${q[4]};--r:${[-3, 2, -1.5][k]}deg">${q[0]} ${['Soit', 'Ou', 'Ou encore'][k]} <b>${recapPl(Math.max(1, Math.round(D.tj / q[3])), q[1], q[2])}</b></p>`
+        )
+      ).join('')}
     </div>`;
     },
     go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.42, 90)), rb(8) * 1000)) // le refrain
@@ -566,16 +609,48 @@ const RECAPPAGES = [
   // 5 · les étoiles
   {
     h: D => {
-      const mx = Math.max(40, ...D.J.map(x => x.sc));
+      const mx = Math.max(40, ...D.J.map(x => x.sc)),
+        dep = Math.max(0, D.earned - Math.max(0, S.pts || 0));
       return `<div class="ra-c">
       ${rkMots('Ta fortune', 0.05, 'rk-lead')}
       ${ra('ra-slam', 0, `<p class="rk-geant rk-or rk-etoiles">${rkRoll(D.earned, 0.05)}</p><p class="rk-it rk-it-l">étoiles gagnées</p>`)}
-      <div class="rk-cols">${D.J.map((x, i) => `<i style="--h:${Math.max(0.04, x.sc / mx).toFixed(3)};--d:${rb(2 + i / 8).toFixed(2)}s;--k:${i}" class="${x.sc ? '' : 'vide'}"><u></u></i>`).join('')}</div>
-      ${ra('ra-up', rb(3), '<p class="rk-leg"><span>Les étoiles de chaque jour, du 1er au 24</span></p>')}
-      <div class="rk-puces">${ra('ra-slam', rh(7), `<div class="rk-puce" style="--c:#7ae8ff"><b>${D.gem}</b><small>💎 ${D.gem > 1 ? 'gemmes' : 'gemme'}</small></div>`)}${D.de ? ra('ra-slam', rh(8), `<div class="rk-puce" style="--c:#ffd23f"><b>${D.de}</b><small>🎲 ${D.de > 1 ? 'lancers de dé' : 'lancer de dé'}</small></div>`) : ''}</div>
+      <div class="rk-cols">${D.J.map((x, i) => {
+        const n = x.sc ? Math.max(1, Math.round((8 * x.sc) / mx)) : 0;
+        return `<i style="--k:${i}" class="${n ? '' : 'vide'}">${Array.from({ length: n }, (_, j) => `<s style="--d:${(rb(1.5 + i / 10) + j * 0.07).toFixed(2)}s">★</s>`).join('')}</i>`;
+      }).join('')}</div>
+      ${ra('ra-up', rb(2), '<p class="rk-leg"><span>Les étoiles de chaque jour, du 1er au 24</span></p>')}
+      <div class="rk-puces">${ra('ra-slam', rh(5), `<div class="rk-puce" style="--c:#7ae8ff"><b>${D.gem}</b><small>💎 ${D.gem > 1 ? 'gemmes' : 'gemme'}</small></div>`)}${D.de ? ra('ra-slam', rh(6), `<div class="rk-puce" style="--c:#ffd23f"><b>${D.de}</b><small>🎲 ${D.de > 1 ? 'lancers de dé' : 'lancer de dé'}</small></div>`) : ''}</div>
+      ${dep ? `<span class="rk-sac ra-a ra-pop" style="--d:${rh(6.5).toFixed(2)}s">🛍️</span>${ra('ra-slam', rh(8), `<p class="rk-bloc rk-dep" style="--c:#ff5ca8;--r:-2deg">🛍️ dont <b>${recapNb(dep)}</b> dépensées à la boutique</p>`)}` : ''}
     </div>`;
     },
-    go: (el, f, D, P, E) => P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 120, 2)), 260))
+    go: (el, f, D, P, E) => {
+      P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 120, 2)), 260));
+      // la boutique aspire les étoiles dépensées : celles du haut des colonnes s'envolent dans le sac
+      const sac = el.querySelector('.rk-sac');
+      if (sac)
+        P.push(
+          setTimeout(
+            () => {
+              const S0 = [...el.querySelectorAll('.rk-cols s')].reverse(),
+                dep = Math.max(0, D.earned - Math.max(0, S.pts || 0)),
+                n = Math.round(S0.length * Math.min(1, dep / Math.max(1, D.earned))),
+                b = sac.getBoundingClientRect();
+              S0.sort((a, z) => a.getBoundingClientRect().top - z.getBoundingClientRect().top)
+                .slice(0, n)
+                .forEach((st, k) => {
+                  const r = st.getBoundingClientRect();
+                  st.classList.add('fige');
+                  st.style.transitionDelay = (k * 0.012).toFixed(3) + 's';
+                  st.offsetWidth;
+                  st.classList.add('aspire');
+                  st.style.transform = `translate(${b.left + b.width / 2 - r.left - r.width / 2}px,${b.top + b.height / 2 - r.top - r.height / 2}px) scale(.3)`;
+                });
+              P.push(setTimeout(() => (sac.classList.add('plein'), E.sfx('pop', 0.8)), 700 + n * 12));
+            },
+            rb(7) * 1000
+          )
+        );
+    }
   },
   // 6 · la boutique : le ticket de caisse
   {
@@ -601,6 +676,7 @@ const RECAPPAGES = [
         ${n > 7 ? `<p class="rk-tkl"><b>… et ${n - 7} de plus</b></p>` : ''}<hr>
         <p class="rk-tkt"><span>TOTAL</span><b>${recapPl(n, 'bon')}</b></p>
         <p class="rk-tks">Payé en étoiles ⭐ · aucun remboursement</p><i class="rk-code"></i><p class="rk-tks">Merci de votre visite 💘</p>
+        <p class="rk-tkm" style="--d:${rb(8).toFixed(2)}s">1 × câlin illimité <b>OFFERT</b><small>valable à vie ♥ V.</small></p>
       </div></div></div>
       ${D.deco ? ra('ra-slam', rh(8.5), `<p class="rk-bloc" style="--c:#7a1fa2;--r:-2deg">🎨 Et <b>${recapPl(D.deco, 'trésor')}</b> pour décorer ton calendrier</p>`) : ''}
     </div>`;
@@ -672,7 +748,7 @@ const RECAPPAGES = [
       ).join('')}</div>
       <div class="rk-coup ra-a ra-fondu" style="--d:${rb(10.5).toFixed(2)}s">
         ${rkMots('Et le vrai coupable…', rb(10.5) + 0.1, 'rk-lead')}
-        ${ra('ra-slam', rh(12), `<div class="rk-val">${rkForme('eclat', '#ffd23f', 'rk-tourne')}<span style="background-image:url(${VIMG.v})"></span><i class="rk-st rk-st2">${D.fin ? 'COUPABLE' : 'EN FUITE'}</i></div>`)}
+        ${ra('ra-slam', rh(12), `<div class="rk-val">${rkForme('eclat', '#ffd23f', 'rk-tourne')}<span style="background-image:url(${VIMG.v})"></span><i class="rk-st rk-st2">${D.fin ? 'COUPABLE' : 'EN FUITE'}</i><em class="rk-clin" style="--d:${rb(13.5).toFixed(2)}s">😉</em>${D.fin ? `<svg class="rk-menot" style="--d:${rh(15).toFixed(2)}s" viewBox="0 0 120 48"><g fill="none" stroke-width="7"><circle cx="24" cy="24" r="16" stroke="#c9ced8"/><circle cx="96" cy="24" r="16" stroke="#c9ced8"/><path d="M40 24h10m8 0h4m8 0h10" stroke="#9aa1ad" stroke-linecap="round"/></g><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="96" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/></svg>` : ''}</div>`)}
         ${ra('ra-up', rb(13), `<p class="rk-h2">Valentin</p><p class="rk-it">${D.fin ? 'vaincu le 24 décembre, et pardonné 💘' : 'court toujours… 👀'}</p>`)}
       </div>
     </div>`,
@@ -680,6 +756,8 @@ const RECAPPAGES = [
       D.BO.forEach((b, i) => b.ok && P.push(setTimeout(() => E.secoue(1), rb(2.5 + i * 1.5) * 1000)));
       P.push(setTimeout(() => el.classList.add('coup'), rb(10.5) * 1000));
       P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.5, 110, 'coeur')), rb(12) * 1000)); // le 2e refrain
+      P.push(setTimeout(() => E.sfx('pop', 0.7), rb(13.5) * 1000)); // le clin d'œil
+      if (D.fin) P.push(setTimeout(() => (E.sfx('tampon'), E.secoue()), rb(15) * 1000)); // clac : les menottes
     }
   },
   // 10 · les trouvailles
@@ -744,11 +822,37 @@ const RECAPPAGES = [
   {
     h: D => `<div class="ra-c rk-aura-p" style="--a1:${D.aura.c1};--a2:${D.aura.c2}">
       ${rkMots('Ton aura de l’année', 0.1, 'rk-lead')}
-      <div class="rk-aura ra-a ra-pop" style="--d:${rb(1).toFixed(2)}s"><i></i><i></i><i></i></div>
-      ${ra('ra-slam', rh(4), `<p class="rk-h2 rk-aura-n">${esc(D.aura.nom)}</p>`)}
+      <div class="rk-carte ra-a ra-flipin" style="--d:${rb(1).toFixed(2)}s"><div class="rk-ci">
+        <div class="rk-aura"><i></i><i></i><i></i></div>
+        <p class="rk-crare">★ ULTRA RARE ★</p>
+        <span class="rk-ctete" style="background-image:url(${PHTETE.celestine})"></span>
+        <div class="rk-cbas"><p class="rk-cnom">Commissaire Célestine</p>${ra('ra-slam', rh(4), `<p class="rk-aura-n">${esc(D.aura.nom)}</p>`)}<p class="rk-cq">${D.aura.q[0]} · ${D.aura.q[1]}</p></div>
+        <i class="rk-holo"></i><i class="rk-reflet"></i>
+      </div></div>
       ${ra('ra-up', rb(5.5), `<p class="rk-it">née de ${D.aura.q[0]} et de ${D.aura.q[1]}</p>`)}
     </div>`,
-    go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.45, 60), rb(4) * 1000))
+    // la carte suit l'inclinaison de la tablette (quand l'appareil la donne) ou le doigt qui glisse dessus ; sinon elle ondule seule
+    go: (el, f, D, P) => {
+      P.push(setTimeout(() => f.eclat(0.5, 0.45, 60), rb(4) * 1000));
+      const c = el.querySelector('.rk-ci');
+      if (!c) return;
+      const pose = (x, y) => (
+        c.classList.add('main'),
+        c.style.setProperty('--rx', x.toFixed(3)),
+        c.style.setProperty('--ry', y.toFixed(3))
+      );
+      const inc = e =>
+        e.gamma != null && el.isConnected && pose(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 30)));
+      addEventListener('deviceorientation', inc);
+      P.push(setTimeout(() => removeEventListener('deviceorientation', inc), 30000));
+      const carte = el.querySelector('.rk-carte');
+      carte.addEventListener('pointerdown', e => e.stopPropagation());
+      carte.addEventListener('pointerup', e => e.stopPropagation());
+      carte.addEventListener('pointermove', e => {
+        const r = carte.getBoundingClientRect();
+        pose(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+      });
+    }
   },
   // 13 · « Devine ta chanson n°1 » (façon Spotify) : elle touche une des 3 pochettes ; la réponse = sa chanson qui démarre
   {
@@ -803,7 +907,7 @@ const RECAPPAGES = [
         joue = f && RECAPON && RECAPON.favOk;
       return `${f ? rkBande(esc(f.titre).toUpperCase() + ' ● ', 'rk-b3', rb(2)) : ''}<div class="ra-c">
       ${ra('ra-pop', 0, `<p class="rk-pill rk-pill-f">${joue ? '<i class="rk-eq"><u></u><u></u><u></u></i> En écoute : ta chanson n°1' : '🎧 Ta bande-son'}</p>`)}
-      <div class="rk-vinyle ra-a ra-pop" style="--d:.05s"><div class="rk-pochette rk-bat">${rkForme('fleur', '#ff3d7f', 'rk-tourne-l')}<b>${f ? f.j : 24}</b><small>${f ? 'jour' : 'chansons'}</small></div><div class="rk-disque"><i></i></div></div>
+      <div class="rk-vinyle ra-a ra-pop" style="--d:.05s">${joue ? `<div class="rk-eqr">${Array.from({ length: 32 }, (_, k) => `<u style="--a:${k * 11.25}deg"></u>`).join('')}</div>` : ''}<div class="rk-pochette rk-bat">${rkForme('fleur', '#ff3d7f', 'rk-tourne-l')}<b>${f ? f.j : 24}</b><small>${f ? 'jour' : 'chansons'}</small></div><div class="rk-disque"><i></i></div></div>
       ${f ? ra('ra-slam', 0.1, `<p class="rk-h2 rk-titre-ch">${esc(f.titre)}</p>`) + ra('ra-up', rb(1), `<p class="rk-it rk-it-l">${esc(f.artiste)}</p>`) : ra('ra-up', rb(1), '<p class="rk-h2">24 chansons, une par jour</p>')}
       ${f ? ra('ra-slam', rh(4), `<p class="rk-bloc rk-fonce" style="--c:#fff;--r:-2deg">🎧 <b>${recapPl(f.x, 'écoute')}</b> : ta plus écoutée du calendrier</p>`) : ''}
       ${
@@ -818,7 +922,35 @@ const RECAPPAGES = [
       }
     </div>`;
     },
-    go: (el, f, D, P, E) => E.favOk && P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120))
+    go: (el, f, D, P, E) => {
+      if (!E.favOk) return;
+      P.push(setTimeout(() => (E.secoue(), f.eclat(0.5, 0.3, 100)), 120));
+      // l'égaliseur suit l'énergie de sa chanson à l'instant joué (mesurée par recapFav), sinon il bat sur les temps
+      const U = [...el.querySelectorAll('.rk-eqr u')],
+        V = el.querySelector('.rk-vinyle'),
+        nrj = (E.fav && E.fav.nrj) || '';
+      if (!U.length) return;
+      const lis = t => {
+        const k = Math.round((t - RECAPFAV) * 100);
+        return k >= 0 && k < nrj.length ? (nrj.charCodeAt(k) - 48) / 63 : null;
+      };
+      const pas = () => {
+        if (!el.isConnected || E.fin) return;
+        const t = E.t;
+        let g = lis(t);
+        if (g == null) {
+          const b = RECAPB.filter(x => x <= t).pop() || 0;
+          g = Math.max(0, 1 - (t - b) * 3);
+        }
+        U.forEach((u, k) => {
+          const v = lis(t - (k % 8) * 0.03);
+          u.style.transform = `rotate(var(--a)) translateY(var(--r)) scaleY(${(0.15 + 0.85 * (v == null ? g : v) * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7 + t * 2)))).toFixed(3)})`;
+        });
+        V.style.setProperty('--nrj', g.toFixed(3));
+        requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+    }
   },
   // 15 · 📖 la diapositive de liaison « Chapitre 2 · Nos messages » : sa chanson continue dessous (RECAPCH2 s), puis s'éteint
   //      sur l'écran verrouillé
@@ -1602,7 +1734,13 @@ async function recapFav(D) {
     const off = (d0 + ph) / 100,
       temps = [];
     for (let t = 0; t < RECAPFAVD + RECAPCH2 + 1; t += lag / 100) temps.push(+t.toFixed(3)); // (aussi sous « Chapitre 2 »)
-    return { url, off, temps, blob: v.blob };
+    // l'énergie du passage joué, toutes les 10 ms, de 0 à 63 (l'égaliseur de sa page danse dessus) : une lettre par mesure
+    const nn = Math.round((RECAPFAVD + RECAPCH2 + 1) * 100),
+      i0 = Math.round(off * 100),
+      seg = Array.from({ length: nn }, (_, k) => en[i0 + k] || 0),
+      haut = seg.slice().sort((a, b) => a - b)[Math.floor(nn * 0.97)] || 1,
+      nrj = seg.map(x => String.fromCharCode(48 + Math.round(63 * Math.min(1, x / haut)))).join('');
+    return { url, off, temps, nrj, blob: v.blob };
   } catch (_) {
     return { url, off: 45, temps: null, blob: v.blob };
   }
@@ -2192,10 +2330,8 @@ function recapOuvre(demo, film) {
   const o = document.createElement('div');
   o.id = 'recap';
   o.innerHTML = `<canvas class="ra-fond"></canvas><div class="ra-nuit"></div><div class="ra-grain"></div><div class="ra-pages"></div>
-    <div class="ra-barres-h">${RECAPT.slice(0, -1)
-      .map(() => '<i><b></b></i>')
-      .join('')}</div>
-    <div class="ra-haut"><span>📼 Notre année</span><button class="ra-son" aria-label="Son">🔊</button><button class="ra-x" aria-label="Fermer">✕</button></div>
+    <div class="ra-barres-h">${RECAPCHAP.map(() => '<i><b></b></i>').join('')}</div>
+    <div class="ra-haut"><span class="ra-chap">📼 Notre année</span><button class="ra-son" aria-label="Son">🔊</button><button class="ra-x" aria-label="Fermer">✕</button></div>
     <div class="ra-pause">❚❚</div><div class="ra-aide">Touche à droite pour avancer ›</div>`;
   document.body.appendChild(o);
   document.documentElement.classList.add('recap-on');
@@ -2204,7 +2340,7 @@ function recapOuvre(demo, film) {
     BH = [...o.querySelectorAll('.ra-barres-h b')];
   // (le récap a toujours sa musique au départ, même si la musique ou les sons du calendrier sont coupés dans les réglages :
   // avant, ils le rendaient muet du début à la fin ; seul son bouton 🔊 le coupe)
-  const E = { t: 0, last: performance.now(), jeu: 1, son: 1, i: -1, bi: 0, P: [], fin: 0, vu: 0 };
+  const E = { t: 0, last: performance.now(), jeu: film ? 1 : 0, son: 1, i: -1, bi: 0, P: [], fin: 0, vu: 0 };
   RECAPON = E;
   // filmé : aucun son joué (la bande-son est refaite à part), les bruitages sont notés avec leur heure, l'interface est cachée
   if (film) ((E.film = film), (E.son = 0), o.classList.add('filme'));
@@ -2389,13 +2525,20 @@ function recapOuvre(demo, film) {
     while (i + 1 < RECAPT.length && t >= RECAPT[i + 1]) i++;
     // le volet de la page suivante part RECAPAV s avant sa mesure
     if (i + 1 < RECAPT.length && t >= RECAPT[i + 1] - RECAPAV && E.pre !== i + 1 && E.i == i && E.jeu) ((E.pre = i + 1), volet(i + 1));
-    if (i != E.i) ((E.i = i), montre(i), BH.forEach((b, k) => (b.style.transform = `scaleX(${k < i ? 1 : 0})`)));
-    if (i < BH.length) BH[i].style.transform = `scaleX(${Math.min(1, (t - RECAPT[i]) / (RECAPT[i + 1] - RECAPT[i])).toFixed(4)})`;
+    if (i != E.i) ((E.i = i), montre(i));
+    // la barre du haut : une par chapitre, qui se remplit sur toute la durée du chapitre ; son nom en haut à gauche
+    const CH = recapChapT();
+    BH.forEach((b, k) => (b.style.transform = `scaleX(${Math.max(0, Math.min(1, (t - CH[k]) / (CH[k + 1] - CH[k]))).toFixed(4)})`));
+    const ch = t < CH[1] ? 0 : t < CH[2] ? 1 : 2;
+    if (ch !== E.ch) ((E.ch = ch), (o.querySelector('.ra-chap').textContent = `${ch + 1} · ${RECAPCHAP[ch][0]}`));
     // chaque temps de la chanson : le décor pulse, et les éléments .rk-bat battent la mesure
     while (E.bi < RECAPB.length && RECAPB[E.bi] <= t) (E.bi++, f.temps(), (o.dataset.b = E.bi % 2 ? 'a' : 'b'));
     requestAnimationFrame(boucle);
   };
-  requestAnimationFrame(boucle);
+  // 🔏 le dossier sous scellé : rien ne démarre (ni les pages, ni la musique) tant qu'elle n'a pas déchiré la bande rouge ;
+  // la musique part pile sur ce geste (un vrai toucher : iPhone / iPad acceptent le son). Filmé : le dossier est déjà ouvert
+  if (film) requestAnimationFrame(boucle);
+  else recapScelle(o, E, () => ((E.last = performance.now()), (E.jeu = 1), jouer(), requestAnimationFrame(boucle)));
   // gestes : toucher à droite / à gauche, appui long = pause
   let tAp = 0,
     long = 0,
@@ -2427,6 +2570,7 @@ function recapOuvre(demo, film) {
   });
   o.addEventListener('pointercancel', () => (clearTimeout(tl), long && pause(0)));
   const clav = e => {
+    if (E.scelle) return e.key == 'Escape' ? ferme() : (e.key == 'Enter' || e.key == ' ') && E.dechire();
     if (e.key == 'ArrowRight') va(RECAPT[Math.min(RECAPT.length - 1, E.i + 1)]);
     else if (e.key == 'ArrowLeft') va(RECAPT[Math.max(0, E.i - 1)]);
     else if (e.key == ' ') pause(E.jeu);
@@ -2785,7 +2929,7 @@ async function recapVidEnvoie(demo, F) {
     if (F && F.blob)
       try {
         const de = F.off - 0.2;
-        pk.fav = { off: F.off, temps: F.temps, de, sr: 32000, pcm: await recapVidPcm(F.blob, de, RECAPFAVD + RECAPCH2 + 3.5) };
+        pk.fav = { off: F.off, temps: F.temps, nrj: F.nrj, de, sr: 32000, pcm: await recapVidPcm(F.blob, de, RECAPFAVD + RECAPCH2 + 3.5) };
       } catch (_) {}
     const r = await fetch(SYNCU + '-film/' + recapVidId() + '.json?x-http-method-override=PUT', {
       method: 'POST',
@@ -2824,7 +2968,7 @@ async function recapFilm(pk) {
   const r = await unpackCode(pk.code);
   window.__noSave = 1;
   S = r.data;
-  const film = { fav: pk.fav ? { off: pk.fav.off, temps: pk.fav.temps } : null, log: [] };
+  const film = { fav: pk.fav ? { off: pk.fav.off, temps: pk.fav.temps, nrj: pk.fav.nrj } : null, log: [] };
   recapOuvre(1, film);
   return film;
 }

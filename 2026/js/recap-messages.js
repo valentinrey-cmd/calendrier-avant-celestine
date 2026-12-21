@@ -52,6 +52,11 @@ const nmF = n => Number(n).toLocaleString('fr-FR');
 const nmBulle = (q, txt, cl) => `<div class="rm-b rm-${q} ${cl || ''}">${txt}</div>`;
 // « … en train d'écrire » : trois points qui sautent dans une bulle
 const nmEcrit = q => `<div class="rm-b rm-${q} rm-ecrit"><i></i><i></i><i></i></div>`;
+// 💬 notre tout premier échange (page 1), rejoué bulle par bulle : [qui ('v' = Valentin, 'c' = Célestine), texte] ;
+// NMCHATH = la date et l'heure au-dessus ; nmChatT(i) = quand le i-ième message commence à s'écrire (espacés pour tenir dans la page)
+const NMCHAT = [['v', '✉️ Le tout premier message, signé Valentin']],
+  NMCHATH = 'Jeudi 1er mai 2025 · 10:11',
+  nmChatT = i => 3.4 + i * Math.min(1.6, 4.4 / Math.max(1, NMCHAT.length));
 
 /* ---------- les pages (insérées dans RECAPPAGES par js/recap.js) ----------
    même forme que celles du récap : { h: D => html, go: (el, décor, D, minuteurs, lecteur), cl: classe de la page } ;
@@ -86,15 +91,20 @@ const NMPAGES = [
       ${rkMots('Tout a commencé', 0.8, 'rk-h2')}
       ${rkMots('par un message.', 1.7, 'rk-h2 rk-or')}
       <div class="rm-chat">
-        ${ra('ra-fondu', 3, '<p class="rm-ts">Jeudi 1er mai 2025 · 10:11</p>')}
-        <div class="rm-ligne rm-lv">${ra('ra-pop', 3.6, nmEcrit('v'), 'animation-fill-mode:both')}${ra('ra-pop', 5.2, nmBulle('v', '✉️ Le tout premier message, signé Valentin'))}</div>
+        ${ra('ra-fondu', 3, `<p class="rm-ts">${NMCHATH}</p>`)}
+        ${NMCHAT.map(
+          ([q, txt], i) =>
+            `<div class="rm-ligne${q == 'v' ? ' rm-lv' : ''}">${ra('ra-pop', nmChatT(i), nmEcrit(q), 'animation-fill-mode:both')}${ra('ra-pop', nmChatT(i) + 1.1, nmBulle(q, esc(txt)))}</div>`
+        ).join('')}
       </div>
-      ${ra('ra-up', 7, '<p class="rk-it rk-it-l">Et on ne s’est plus jamais arrêtés.</p>')}
+      ${ra('ra-up', Math.max(7, nmChatT(NMCHAT.length) + 0.2), '<p class="rk-it rk-it-l">Et on ne s’est plus jamais arrêtés.</p>')}
     </div>`,
-    go: (el, f, D, P, E) => {
-      P.push(setTimeout(() => E.sfx('tape', 0.5), 3600));
-      P.push(setTimeout(() => (el.querySelector('.rm-lv').classList.add('envoye'), E.sfx('envoye', 0.8)), 5200));
-    }
+    // chaque message : « … en train d'écrire », puis la vraie bulle qui part (un bruit de touches, puis « envoyé »)
+    go: (el, f, D, P, E) =>
+      el.querySelectorAll('.rm-ligne').forEach((l, i) => {
+        P.push(setTimeout(() => E.sfx('tape', 0.5), nmChatT(i) * 1000));
+        P.push(setTimeout(() => (l.classList.add('envoye'), E.sfx('envoye', 0.8)), (nmChatT(i) + 1.1) * 1000));
+      })
   },
   // 2 · depuis : 34 587 messages
   {

@@ -4,6 +4,21 @@
 
 ---
 
+## 21/12/2026 · Récap : 10 améliorations des diapositives, barre en 3 chapitres, un peu plus léger (v1797892836)
+- Ouverture : un dossier « CONFIDENTIEL » fermé par une bande de scellé rouge ; elle tire dessus avec le doigt, elle se déchire en deux, le dossier s'ouvre et la musique démarre pile à ce moment-là
+- Barre du haut : 3 morceaux (un par chapitre) et le nom du chapitre en cours en haut à gauche
+- Les 24 jours : de vraies portes de calendrier de l'Avent qui s'ouvrent une à une sur la musique, avec derrière l'icône du mini-jeu et ★ / ✓ / ♥
+- Temps de jeu : en allers-retours Écully ⇄ Trévoux, films de Noël et épisodes de notre série
+- Étoiles : elles tombent du ciel et s'empilent jour par jour, puis la boutique aspire dans un sac 🛍️ celles qu'elle a dépensées
+- Ticket de caisse : un mot écrit à la main en bas, « 1 × câlin illimité · OFFERT · valable à vie ♥ V. »
+- Le vrai coupable : la lumière grésille, Valentin fait un clin d'œil 😉, les menottes claquent
+- Son aura : une carte holographique « ULTRA RARE » avec sa tête, qui ondule et change de reflets (et suit l'inclinaison de la tablette ou le doigt)
+- Sa chanson n°1 : un égaliseur autour du vinyle qui danse sur l'énergie de sa vraie chanson (aussi dans la vidéo)
+- Nos messages : le premier échange rejoué bulle par bulle (prêt pour plusieurs messages, en attendant les vrais)
+- Nos premières fois : chaque photo se révèle comme un Polaroïd, légende et date écrites à la main
+- Plus léger sans rien changer : toutes les photos JPEG optimisées sans perte (−134 Ko) et les sons nettoyés de leurs étiquettes
+- Fichiers : `2026/js/recap.js`, `2026/js/recap-messages.js`, `2026/css/14-recap.css`, photos `.jpg` de `2026/media/` et `2026/videos/`, `CLAUDE.md`, `2026/index.html`, `2026/version.json`
+
 ## 21/12/2026 · L'audition de Valentin revient au 22, sauf si elle l'a déjà commencée (v1797838857)
 - Valentin préfère finalement garder le boss du 22 pour le 22. L'audition n'est donc avancée au 21 que si Célestine l'a déjà commencée (scène vue, combat tenté ou gagné) ; sinon la case 22 reste cadenassée jusqu'à demain, comme prévu au départ
 - `bossTot()` dans `js/boss/boss.js`

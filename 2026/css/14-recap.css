@@ -1022,21 +1022,59 @@ html.recap-on #pop .modal {
     transform: none;
   }
 }
-.rk-j b {
-  position: absolute;
-  left: 14%;
-  top: 8%;
-  font:
-    800 calc(var(--u) * 2.7) 'RkTitre',
-    system-ui;
-  opacity: 0.8;
+.rk-j {
+  transform-style: preserve-3d;
 }
+/* derrière la porte : l'icône du mini-jeu, et en coin ★ (du premier coup), ✓ (réussi) ou ♥ (perdu) */
 .rk-j em {
   font-style: normal;
+  font-size: calc(var(--u) * 6.4);
+  line-height: 1;
+}
+.rk-j s {
+  position: absolute;
+  right: 6%;
+  bottom: 2%;
+  text-decoration: none;
   font:
-    800 calc(var(--u) * 5.6) / 1 'RkTitre',
+    800 calc(var(--u) * 3.2) 'RkTitre',
     system-ui;
-  margin-top: 0.2em;
+}
+/* la porte du calendrier de l'Avent : elle s'ouvre sur ses gonds, une après l'autre, sur la musique */
+.rk-porte {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #d42245, #9d0f2e);
+  box-shadow:
+    inset 0 0 0 2px #ffd76a,
+    inset 0 0 0 5px rgba(255, 215, 106, 0.25);
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rk-porte b {
+  font:
+    800 calc(var(--u) * 5) / 1 'RkTitre',
+    system-ui;
+  color: #ffd76a;
+}
+.ra-p.on .rk-j:not(.rk-ferme) .rk-porte {
+  animation: rkPorte 0.7s cubic-bezier(0.35, 1.25, 0.5, 1) calc(var(--d) + 0.45s) both;
+}
+@keyframes rkPorte {
+  from {
+    transform: none;
+  }
+  to {
+    transform: perspective(300px) rotateY(-118deg);
+    opacity: 0.85;
+  }
+}
+.rk-j.rk-ferme .rk-porte {
+  filter: grayscale(0.6) brightness(0.6);
 }
 .rk-j.rk-top {
   background: #ffd23f;
@@ -1056,9 +1094,7 @@ html.recap-on #pop .modal {
 .rk-j.rk-cours {
   background: rgba(0, 0, 0, 0.22);
 }
-.rk-j.rk-ferme em {
-  font-size: calc(var(--u) * 4);
-}
+
 .rk-leg i.rk-top {
   background: #ffd23f;
   border-radius: 50%;
@@ -1223,19 +1259,58 @@ html.recap-on #pop .modal {
   flex: 1;
   height: 100%;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column-reverse;
+  align-items: center;
 }
-.rk-cols u {
+/* chaque étoile tombe du ciel et rebondit sur la pile ; celles dépensées s'envolent ensuite dans le sac de la boutique */
+.rk-cols s {
   display: block;
-  width: 100%;
-  height: calc(var(--h) * 100%);
-  border-radius: 99px 99px 3px 3px;
-  background: linear-gradient(180deg, #fff1b8, #ffd23f 30%, #f0a020);
-  transform-origin: bottom;
-  transform: scaleY(0);
+  text-decoration: none;
+  color: #ffd23f;
+  text-shadow: 0 1px 0 #a85a00;
+  font-size: calc(var(--u) * 3.4);
+  line-height: 0.95;
+  opacity: 0;
 }
-.rk-cols i.vide u {
-  background: rgba(255, 255, 255, 0.15);
+.ra-p.on .rk-cols s {
+  animation: rkTombe 0.6s cubic-bezier(0.45, 0, 0.6, 1.25) var(--d) both;
+}
+.ra-p.on .rk-cols s.fige {
+  animation: none;
+  opacity: 1;
+}
+.ra-p.on .rk-cols s.fige.aspire {
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.6s ease-in;
+}
+@keyframes rkTombe {
+  from {
+    opacity: 1;
+    transform: translateY(-70vh) rotate(-140deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rk-cols i.vide {
+  border-bottom: 3px solid rgba(255, 255, 255, 0.15);
+}
+.rk-sac {
+  position: absolute;
+  right: 4%;
+  bottom: 7%;
+  font-size: calc(var(--u) * 14);
+}
+.rk-sac.plein {
+  animation: rkSac 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes rkSac {
+  40% {
+    transform: scale(1.3) rotate(-8deg);
+  }
 }
 #recap[data-b='a'] .rk-cols i {
   animation: rkColA 0.5s ease-out calc(var(--k) * 12ms);
@@ -1255,14 +1330,6 @@ html.recap-on #pop .modal {
 }
 .rk-cols i {
   transform-origin: bottom;
-}
-.ra-p.on .rk-cols u {
-  animation: rkCol 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
-}
-@keyframes rkCol {
-  to {
-    transform: scaleY(1);
-  }
 }
 
 /* ---- 7 · le ticket de caisse ---- */
@@ -1472,6 +1539,72 @@ html.recap-on #pop .modal {
 }
 .ra-p.on .rk-val .rk-st2 {
   animation-delay: calc(var(--d) + 0.5s);
+}
+/* avant qu'il apparaisse, la lumière du projecteur grésille */
+.ra-p.coup .rk-coup {
+  animation: rkGresil 1s steps(1, end) both;
+}
+@keyframes rkGresil {
+  0%,
+  22%,
+  48%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  12%,
+  36%,
+  58% {
+    opacity: 0.25;
+  }
+}
+.rk-clin {
+  position: absolute;
+  right: 2%;
+  top: 4%;
+  font-style: normal;
+  font-size: calc(var(--u) * 12);
+  opacity: 0;
+}
+.ra-p.on .rk-clin {
+  animation: rkClin 1.6s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) both;
+}
+@keyframes rkClin {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+  25%,
+  80% {
+    opacity: 1;
+    transform: scale(1) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) rotate(8deg);
+  }
+}
+.rk-val svg.rk-menot {
+  inset: auto;
+  left: 12%;
+  bottom: -26%;
+  width: 76%;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+}
+.ra-p.on .rk-val svg.rk-menot {
+  animation: rkMenot 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
+}
+@keyframes rkMenot {
+  from {
+    opacity: 0;
+    transform: translateY(60%) scale(1.6) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg);
+  }
 }
 
 /* ---- 9 · les trouvailles ---- */
@@ -1756,7 +1889,32 @@ html.recap-on #pop .modal {
   background: center / cover no-repeat #ddd;
 }
 .rk-pola.vu span {
-  animation: rkKen 9s ease-out both;
+  animation:
+    rkKen 9s ease-out both,
+    rkRevele 3s ease-out both;
+}
+/* comme un vrai Polaroïd : la photo sort presque blanche et se révèle doucement */
+@keyframes rkRevele {
+  from {
+    filter: brightness(1.9) contrast(0.35) saturate(0) sepia(0.35);
+  }
+  45% {
+    filter: brightness(1.3) contrast(0.7) saturate(0.5) sepia(0.2);
+  }
+  to {
+    filter: none;
+  }
+}
+.rk-pola figcaption {
+  clip-path: inset(0 100% 0 0);
+}
+.rk-pola.vu figcaption {
+  animation: rkEcrit 1.4s ease-in-out 1.6s both;
+}
+@keyframes rkEcrit {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 @keyframes rkKen {
   from {
@@ -1779,9 +1937,9 @@ html.recap-on #pop .modal {
   display: block;
   margin-top: 2px;
   font:
-    italic 400 calc(var(--u) * 3.6) 'RkSerif',
-    Georgia,
-    serif;
+    600 calc(var(--u) * 4.4) 'EgMain',
+    'Caveat',
+    cursive;
   color: #9a5a6e;
 }
 
@@ -2145,7 +2303,7 @@ html.recap-on #pop .modal {
   top: calc(env(safe-area-inset-top) + 20px);
   left: 16px;
   right: 10px;
-  z-index: 3;
+  z-index: 4; /* (au-dessus du scellé : on peut fermer sans l'ouvrir) */
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2932,4 +3090,345 @@ html.recap-on #pop .modal {
 }
 .rm-pg .rk-gros {
   font-size: calc(var(--u) * 19);
+}
+
+/* ---- 🔏 l'ouverture : le dossier sous scellé (recapScelle()) ---- */
+.ra-scelle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: radial-gradient(circle at 50% 40%, #2a1630, #0b0610 75%);
+  touch-action: none;
+  transition: opacity 0.8s ease 0.5s;
+}
+.rs-dos {
+  position: relative;
+  width: min(78vw, 420px);
+  aspect-ratio: 0.78;
+  padding: 11% 9%;
+  border-radius: 6px 18px 18px 6px;
+  background: linear-gradient(160deg, #e9cf98, #cfae6f);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(120, 80, 20, 0.25);
+  color: #4a2d10;
+  text-align: left;
+  transform-origin: 0 50%;
+  transition:
+    transform 1s cubic-bezier(0.5, 0, 0.3, 1) 0.25s,
+    opacity 0.6s ease 0.6s;
+}
+.rs-conf {
+  position: absolute;
+  right: 7%;
+  top: 6%;
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  border: 3px solid #b3122c;
+  border-radius: 6px;
+  color: #b3122c;
+  font:
+    800 clamp(15px, 4.6vw, 24px) 'RkTitre',
+    system-ui;
+  letter-spacing: 0.08em;
+  transform: rotate(-7deg);
+}
+.rs-n {
+  margin: 3.2em 0 0;
+  font:
+    800 clamp(13px, 3.4vw, 17px) ui-monospace,
+    Menlo,
+    monospace;
+  opacity: 0.75;
+}
+.rs-t {
+  margin: 0.3em 0;
+  font:
+    800 clamp(22px, 7.4vw, 38px) / 1.05 'RkTitre',
+    system-ui;
+}
+.rs-q {
+  font:
+    italic 400 clamp(15px, 4.4vw, 22px) 'RkSerif',
+    Georgia,
+    serif;
+}
+/* la bande rouge en travers : elle se tend sous le doigt (--ec), puis se déchire en deux */
+.rs-bande {
+  --ec: 0;
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 58%;
+  height: 46px;
+  transform: rotate(-12deg);
+}
+.rs-bande i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #c8102e;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: #ffe9a6;
+  font:
+    800 13px 'RkTitre',
+    system-ui;
+  letter-spacing: 0.08em;
+  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.rs-g {
+  left: 0;
+  right: 50%;
+  clip-path: polygon(0 0, 100% 0, 96% 30%, 100% 55%, 95% 80%, 100% 100%, 0 100%);
+  transform: translateX(calc(var(--ec) * -10px)) rotate(calc(var(--ec) * -2deg));
+}
+.rs-d {
+  left: 50%;
+  right: 0;
+  clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%, 5% 80%, 0 55%, 4% 30%);
+  transform: translateX(calc(var(--ec) * 10px)) rotate(calc(var(--ec) * 2deg));
+}
+.rs-d span {
+  margin-left: -50%;
+}
+.rs-aide {
+  color: #ffe9a6;
+  font:
+    800 clamp(13px, 3.6vw, 17px) 'RkTitre',
+    system-ui;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rs-aide span {
+  display: inline-block;
+  animation: rsTire 1.4s ease-in-out infinite;
+}
+@keyframes rsTire {
+  50% {
+    transform: translateX(18px);
+  }
+}
+.ra-scelle.ouvert {
+  opacity: 0;
+  pointer-events: none;
+}
+.ra-scelle.ouvert .rs-g {
+  transform: translate(-70vw, 30px) rotate(-35deg);
+}
+.ra-scelle.ouvert .rs-d {
+  transform: translate(70vw, -30px) rotate(28deg);
+}
+.ra-scelle.ouvert .rs-dos {
+  transform: perspective(900px) rotateY(-100deg);
+  opacity: 0;
+}
+.ra-scelle.ouvert .rs-aide {
+  opacity: 0;
+}
+
+/* ---- la barre du haut : une par chapitre, et le nom du chapitre en cours ---- */
+.ra-barres-h {
+  gap: 6px;
+}
+.ra-chap {
+  transition: opacity 0.4s;
+}
+
+/* ---- 7 · le mot de Valentin, écrit à la main en bas du ticket ---- */
+.rk-tkm {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(42, 26, 32, 0.35);
+  color: #c0124a;
+  font:
+    600 calc(var(--u) * 6) / 1.05 'EgMain',
+    'Caveat',
+    cursive;
+  transform: rotate(-2deg);
+  clip-path: inset(0 100% 0 0);
+}
+.rk-tkm b {
+  float: right;
+  font: inherit;
+}
+.rk-tkm small {
+  display: block;
+  font-size: 0.7em;
+  opacity: 0.85;
+}
+.ra-p.on .rk-tkm {
+  animation: rkEcrit 1.8s ease-in-out var(--d) both;
+}
+
+/* ---- 12 · son aura en carte holographique ---- */
+.rk-carte {
+  perspective: 900px;
+  margin: calc(var(--u) * 3) auto calc(var(--u) * 2);
+}
+.rk-ci {
+  --rx: 0;
+  --ry: 0;
+  position: relative;
+  width: min(64vw, 300px);
+  aspect-ratio: 0.72;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1b1035;
+  border: 6px solid #fff;
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(0, 0, 0, 0.25);
+  animation: rkTilt 5s ease-in-out infinite alternate;
+}
+/* la tablette (ou le doigt) prend la main : la carte suit l'inclinaison */
+.rk-ci.main {
+  animation: none;
+  transform: rotateY(calc(var(--rx) * 18deg)) rotateX(calc(var(--ry) * -14deg));
+  transition: transform 0.15s;
+}
+@keyframes rkTilt {
+  from {
+    transform: rotateY(-16deg) rotateX(7deg);
+  }
+  to {
+    transform: rotateY(16deg) rotateX(-5deg);
+  }
+}
+.rk-carte .rk-aura {
+  position: absolute;
+  inset: -18%;
+  width: auto;
+  margin: 0;
+}
+.rk-crare {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font:
+    800 calc(var(--u) * 3) 'RkTitre',
+    system-ui;
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.rk-ctete {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 12%;
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+}
+.rk-cbas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10% 6% 7%;
+  background: linear-gradient(transparent, rgba(16, 8, 30, 0.85) 35%);
+  color: #fff;
+}
+.rk-cnom {
+  font:
+    800 calc(var(--u) * 3.4) 'RkTitre',
+    system-ui;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rk-ci .rk-aura-n {
+  margin: 4px 0;
+  font:
+    800 calc(var(--u) * 6.4) / 1.05 'RkTitre',
+    system-ui;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, #fff, var(--a1), var(--a2), #fff);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+.rk-cq {
+  font:
+    italic 400 calc(var(--u) * 4) 'RkSerif',
+    Georgia,
+    serif;
+  opacity: 0.9;
+}
+/* les reflets arc-en-ciel et la lumière qui glisse : ils bougent avec la carte (transform seulement) */
+.rk-holo,
+.rk-reflet {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+}
+.rk-holo {
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 0, 128, 0.22) 0 6%,
+    rgba(255, 220, 0, 0.2) 6% 12%,
+    rgba(0, 255, 170, 0.2) 12% 18%,
+    rgba(0, 150, 255, 0.22) 18% 24%,
+    rgba(180, 0, 255, 0.2) 24% 30%
+  );
+  mix-blend-mode: color-dodge;
+  opacity: 0.55;
+  animation: rkHolo 5s ease-in-out infinite alternate;
+}
+.rk-reflet {
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+  animation: rkHolo 5s ease-in-out infinite alternate;
+}
+.rk-ci.main .rk-holo,
+.rk-ci.main .rk-reflet {
+  animation: none;
+  transform: translate(calc(var(--rx) * 18%), calc(var(--ry) * 10%));
+}
+@keyframes rkHolo {
+  from {
+    transform: translate(-18%, 6%);
+  }
+  to {
+    transform: translate(18%, -6%);
+  }
+}
+
+/* ---- 14 · l'égaliseur autour du vinyle, qui danse sur sa vraie chanson ---- */
+.rk-eqr {
+  --r: calc(var(--u) * 25);
+  position: absolute;
+  left: calc(var(--u) * 52);
+  top: calc(var(--u) * 26);
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.ra-p.on .rk-eqr {
+  animation: rkFondu 0.6s ease 2s both;
+}
+@keyframes rkFondu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.rk-eqr u {
+  position: absolute;
+  left: calc(var(--u) * -0.8);
+  top: 0;
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 8);
+  border-radius: 99px;
+  background: linear-gradient(#ffd23f, #ff3d7f);
+  transform-origin: 50% 0;
+  transform: rotate(var(--a)) translateY(var(--r)) scaleY(0.15);
 }
