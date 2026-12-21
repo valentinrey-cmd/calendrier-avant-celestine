@@ -4,6 +4,13 @@
 
 ---
 
+## 22/12/2026 (nuit) — Récap : la roue des « je t'aime », transitions plus propres
+
+- **Nouvelle page dans « Nos messages »** (juste après MOI ♥ TOI) : « La question qui fâche : qui aime le plus l'autre ? ». Une roue à 8 cases avec nos têtes tourne 5 tours, ralentit, s'arrête presque sur Célestine… puis passe d'un cran sur Valentin (celui qui a dit le plus de « je t'aime »). Ensuite les deux compteurs « Moi 205 / Toi 115 » et « Mais c'est toi qui l'as dit en premier 💘 · le 3 août 2025 à 23 h 19 ». Le bloc « je t'aime » de la page MOI ♥ TOI est retiré (il a sa page).
+- « Golden Hour » rallongée d'un 3e passage de 4 mesures rejoué (104 s au lieu de 94) pour faire de la place à cette page, toujours calée sur les temps.
+- **Transitions** : les volets « en carrés » et « en stores » (trop hachés, avec des bouts blancs qui restaient) sont retirés, remplacés par les rayures et le losange ; les titres en écho (EXPLOITS, SUSPECTS, ton titre officiel) ne laissent plus leurs contours affichés au-dessus du titre (on aurait dit un titre en double) : ils montent puis s'effacent ; les photos des suspects apparaissent sur place au lieu de tomber par-dessus le titre.
+- Version 1797895572. Fichiers : `2026/js/recap.js`, `2026/js/recap-messages.js`, `2026/css/14-recap.css`, `2026/media/recap/messages-golden-hour.mp3`, `outils/recap/messages.py`, `outils/recap/LISEZMOI.md`.
+
 ## 22/12/2026 — Récap : scellé, tapissage et carte d'aura refaits ; messages plus lents
 
 - **Ouverture refaite** : un vrai dossier de police en kraft sur un bureau sous la lampe (onglet « N° 24 », étiquette tapée à la machine, Polaroïd du bracelet avec trombone, tache de café, tampon CONFIDENTIEL), fermé par une bande de scellé blanche et rouge et un cachet de cire « C ♥ V ». Elle glisse le doigt : le cachet se fissure ; au lâcher il éclate, la bande s'envole, la couverture s'ouvre sur une lumière (`recapScelle()`, styles `.rs-…`).

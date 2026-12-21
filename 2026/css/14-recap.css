@@ -481,13 +481,13 @@ html.recap-on #pop .modal {
   animation: rkE0 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) var(--d) both;
 }
 .ra-p.on .rk-e1 {
-  animation: rkE1 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 0.12s) both;
+  animation: rkE1 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 0.12s) both;
 }
 .ra-p.on .rk-e2 {
-  animation: rkE2 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 0.2s) both;
+  animation: rkE2 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 0.2s) both;
 }
 .ra-p.on .rk-e3 {
-  animation: rkE3 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 0.28s) both;
+  animation: rkE3 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 0.28s) both;
 }
 @keyframes rkE0 {
   from {
@@ -499,31 +499,44 @@ html.recap-on #pop .modal {
     transform: none;
   }
 }
+/* les échos montent derrière le titre puis s'effacent (restés affichés, ils faisaient comme un titre en double) */
 @keyframes rkE1 {
-  from {
+  0% {
     opacity: 0;
   }
-  to {
+  35% {
     opacity: 0.7;
     transform: translateY(-0.28em);
   }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.5em);
+  }
 }
 @keyframes rkE2 {
-  from {
+  0% {
     opacity: 0;
   }
-  to {
+  35% {
     opacity: 0.45;
     transform: translateY(-0.56em);
   }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.9em);
+  }
 }
 @keyframes rkE3 {
-  from {
+  0% {
     opacity: 0;
   }
-  to {
+  35% {
     opacity: 0.22;
     transform: translateY(-0.84em);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.3em);
   }
 }
 .rk-titre .rk-e0,
@@ -3971,4 +3984,137 @@ html.recap-on #pop .modal {
   background: linear-gradient(#ffd23f, #ff3d7f);
   transform-origin: 50% 0;
   transform: rotate(var(--a)) translateY(var(--r)) scaleY(0.15);
+}
+
+/* ---- 💬 « Qui aime le plus l'autre ? » : la roue des « je t'aime » (js/recap-messages.js, page rm-pjtm) ---- */
+.rm-roue {
+  position: relative;
+  width: min(calc(var(--u) * 66), 34vh);
+  aspect-ratio: 1;
+  margin: calc(var(--u) * 3) auto calc(var(--u) * 2);
+}
+.rm-rr {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #fff,
+    0 0 0 9px #ffd23f,
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+/* elle tourne 5 tours, ralentit, s'arrête presque sur le perdant (suspense), puis passe d'un cran sur le gagnant */
+.ra-p.on .rm-rr {
+  animation: rmRoue 5.6s linear 3.6s both;
+}
+@keyframes rmRoue {
+  0% {
+    transform: rotate(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  72% {
+    transform: rotate(1745deg);
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    transform: rotate(1752deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1.4);
+  }
+  100% {
+    transform: rotate(1777.5deg);
+  }
+}
+/* l'aiguille, en haut */
+.rm-rpt {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * -4);
+  z-index: 2;
+  width: 0;
+  height: 0;
+  margin-left: calc(var(--u) * -4);
+  border: calc(var(--u) * 4) solid transparent;
+  border-top: calc(var(--u) * 8) solid #ffd23f;
+  border-bottom: 0;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
+}
+.ra-p.on .rm-rpt {
+  animation: rmAig 0.2s ease-in-out 3.6s 26 alternate;
+}
+@keyframes rmAig {
+  to {
+    transform: rotate(-14deg);
+  }
+}
+.rm-rgagne {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  margin: 0;
+  padding: 0.15em 0.6em;
+  border-radius: 0.3em;
+  background: #ffd23f;
+  color: #1b1035;
+  font:
+    800 calc(var(--u) * 6) 'RkTitre',
+    system-ui;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: translate(-50%, 0) scale(0.3) rotate(-8deg);
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ra-p.gagne .rm-rgagne {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1) rotate(-4deg);
+}
+/* les deux compteurs */
+.rm-jtm {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  width: 100%;
+  margin-bottom: calc(var(--u) * 3);
+}
+.rm-jtm p {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2.5);
+  margin: 0;
+}
+.rm-jtm span {
+  width: 3.4em;
+  text-align: right;
+  font:
+    800 calc(var(--u) * 4) 'RkTitre',
+    system-ui;
+}
+.rm-jtm i {
+  flex: 1;
+  height: calc(var(--u) * 4.5);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.rm-jtm u {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #3d7bff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.rm-jc u {
+  background: #ff3d7f;
+}
+.ra-p.on .rm-jtm u {
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d) + 0.2s);
+  transform: scaleX(var(--w));
+}
+.rm-jtm b {
+  min-width: 2.2em;
+  font:
+    800 calc(var(--u) * 6) 'RkTitre',
+    system-ui;
 }

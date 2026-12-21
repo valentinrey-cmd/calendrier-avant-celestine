@@ -9,7 +9,7 @@
      recapOuvre() = le lecteur plein écran (#recap) : horloge = la musique, page = RECAPT, temps = RECAPB.
    - Décor : recapScene() dessine dans un canvas le motif géométrique de chaque page (RECAPSC : anneaux, rayons,
      rayures, blobs, confettis, toise…, motifs dans RECAPM), qui pulse sur chaque temps de la chanson ; le passage
-     d'une page à l'autre est un volet en deux couleurs (RECAPTR : cercle, rayures, pastilles, stores, losange, balayage).
+     d'une page à l'autre est un volet en deux couleurs (RECAPTR : cercle, rayures, losange, balayage ; les volets en carrés et en stores, trop hachés, ont été retirés le 22/12).
    - Mise en scène du texte : rkMots() (mots qui montent derrière un cache), rkEcho() (titre en écho), rkRoll()
      (chiffres qui roulent comme un compteur), rkBande() (bandeau qui défile), rkForme() (formes : étoile, fleur, blob).
    - Polices : RkTitre (Unbounded) et RkSerif (Instrument Serif italique), dans media/polices/.
@@ -172,17 +172,17 @@ const RECAPTR = [
   'cercle',
   'losange',
   'cercle',
-  'pastilles',
+  'losange',
   'rayures',
   'balayage',
   'rayures',
-  'stores',
+  'rayures',
   'losange',
-  'stores',
-  'pastilles',
+  'rayures',
+  'losange',
   'balayage',
   'cercle',
-  'stores',
+  'rayures',
   'cercle',
   'losange', // 📖 chapitre 2
   ...NMTR, // 💬 le chapitre « Nos messages »
@@ -190,7 +190,7 @@ const RECAPTR = [
   'balayage',
   'losange',
   'cercle',
-  'pastilles'
+  'losange'
 ];
 const RECAPJEU = {
   memory: '🧠',
@@ -767,7 +767,7 @@ const RECAPPAGES = [
       ${rkMots(D.BO.every(b => b.ok) ? 'Tu les as tous fait craquer' : 'Tes auditions, une par une', rb(1), 'rk-it rk-it-l')}
       <div class="rk-sus">${D.BO.map(
         (b, i) =>
-          `<div class="rk-s1 ra-a ra-drop${b.ok ? '' : ' nok'}" style="--d:${rh(1.5 + i * 1.5, 0.42).toFixed(2)}s"><div class="rk-ph"><span style="background-image:url(${b.img})"></span>${b.ok ? `<i class="rk-st" style="--d:${rh(2.5 + i * 1.5, 0.4).toFixed(2)}s">AVOUÉ</i>` : ''}</div><p class="rk-plaque"><span>N°${i + 1}</span><b>${esc(b.n)}</b><small>${b.ok ? (b.e > 1 ? recapPl(b.e, 'essai') : 'du 1er coup') : 'pas encore…'}</small></p></div>`
+          `<div class="rk-s1 ra-a ra-pop${b.ok ? '' : ' nok'}" style="--d:${rh(1.5 + i * 1.5, 0.42).toFixed(2)}s"><div class="rk-ph"><span style="background-image:url(${b.img})"></span>${b.ok ? `<i class="rk-st" style="--d:${rh(2.5 + i * 1.5, 0.4).toFixed(2)}s">AVOUÉ</i>` : ''}</div><p class="rk-plaque"><span>N°${i + 1}</span><b>${esc(b.n)}</b><small>${b.ok ? (b.e > 1 ? recapPl(b.e, 'essai') : 'du 1er coup') : 'pas encore…'}</small></p></div>`
       ).join('')}</div>
     </div>
     <div class="rk-coup">
@@ -1518,22 +1518,6 @@ function recapMasque(x, ty, k, W, H, ox, oy) {
       if (ki > 0) x.rect(-L * 0.55 + i * w - 1, -L / 2, w + 2, L * ki);
     }
     x.restore();
-  } else if (ty == 'stores') {
-    const n = 9,
-      h = H / n;
-    for (let i = 0; i < n; i++) {
-      const ki = Math.max(0, Math.min(1, k * 1.5 - (i % 2 ? 0.25 : 0) - i * 0.02));
-      if (ki > 0) x.rect(i % 2 ? W * (1 - ki) : 0, i * h - 0.5, W * ki, h + 1);
-    }
-  } else if (ty == 'pastilles') {
-    const g = 64,
-      D = Math.hypot(W, H);
-    for (let yy = 0; yy < H + g; yy += g)
-      for (let xx = 0; xx < W + g; xx += g) {
-        const d = Math.hypot(xx - ox, yy - oy) / D,
-          r = Math.max(0, Math.min(1, k * 1.7 - d * 0.7)) * g * 0.75;
-        if (r > 0.5) (x.moveTo(xx + r, yy), x.arc(xx, yy, r, 0, 7));
-      }
   } else if (ty == 'monte') {
     // l'écran qu'on déverrouille : la page monte par le bas, avec un bord arrondi
     const h = H * k * 1.08;

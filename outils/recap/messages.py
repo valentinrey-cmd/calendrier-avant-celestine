@@ -4,9 +4,9 @@
 
 On garde le début de la chanson : l'intro au piano (le téléphone vient d'être déverrouillé), le couplet, puis la montée
 jusqu'au premier grand passage, et on s'arrête là où la chanson retombe d'elle-même (≈ 76 s), avec un fondu.
-Pour laisser le temps de lire (22/12), deux passages de 16 temps (4 mesures) sont joués deux fois, là où la chanson se
-répète déjà (au temps 62 : 29,8 → 40,0 s, et au temps 92 : 48,7 → 58,6 s), raccordés pile sur un temps avec un fondu
-enchaîné de 60 ms : le chapitre dure ≈ 94 s au lieu de 74.
+Pour laisser le temps de lire (22/12), trois passages de 16 temps (4 mesures) sont joués deux fois, là où la chanson se
+répète déjà (au temps 62 : 29,8 → 40,0 s, au temps 92 : 48,7 → 58,6 s et au temps 102 : 54,7 → 64,9 s), raccordés pile
+sur un temps avec un fondu enchaîné de 60 ms : le chapitre dure ≈ 104 s au lieu de 74.
 Chaque page commence sur une mesure ; elle dure plus ou moins longtemps selon ce qu'il y a à lire (PAGES, en temps).
 Le volume est réglé sur celui de « Levitating » (musique.mp3), pour que les chansons du récap aient le même niveau.
 Lancer depuis la racine du dépôt :  python3 outils/recap/messages.py <golden-hour.mp3>   (ffmpeg, librosa, numpy, soundfile)
@@ -22,8 +22,8 @@ _, bt = librosa.beat.beat_track(y=y, sr=sr, units='time')
 a0 = bt[0] - 0.25  # le début du fichier : juste avant la première note de piano
 fin = bt[np.argmin(abs(bt - 76.0))]  # là où la chanson retombe : la fin du chapitre
 B = [t - a0 for t in bt if a0 <= t <= fin + 1]  # les temps, depuis le début du fichier
-INS = [(62, 16), (92, 16)]  # (temps où l'on revient en arrière, nombre de temps rejoués)
-PAGES = [28, 16, 16, 16, 20, 16, 20]  # durée des 7 premières pages en temps (la dernière va jusqu'à la fin)
+INS = [(62, 16), (92, 16), (102, 16)]  # (temps où l'on revient en arrière, nombre de temps rejoués)
+PAGES = [24, 16, 16, 16, 16, 24, 16, 20]  # durée des 8 premières pages en temps (la dernière va jusqu'à la fin)
 
 
 def rms(f):

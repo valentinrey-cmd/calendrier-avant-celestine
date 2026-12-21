@@ -35,9 +35,9 @@ const NMD = {
    NMLOCK = durée de l'écran verrouillé, en secondes (sa chanson s'y éteint, « Golden Hour » démarre à sa fin).
    « Golden Hour » commence au déverrouillage (son fichier commence là) ; tout est mesuré par outils/recap/messages.py :
    NMBT = ses temps (le décor bat dessus), NMDEB = le début de chaque page (sur une mesure ; une page dure plus longtemps
-   quand il y a plus à lire : 28 temps pour le premier échange, 20 pour « MOI ♥ TOI » et « Ce qu'on se dit », 16 sinon),
-   NMFIN = la fin du chapitre (là où la chanson retombe d'elle-même ; elle s'éteint sur les 3 dernières secondes).
-   Deux passages de 4 mesures y sont joués deux fois pour laisser le temps de lire (≈ 94 s au lieu de 74). */
+   quand il y a plus à lire : 24 temps pour le premier échange et pour la roue des « je t'aime », 20 pour « Ce qu'on se dit »,
+   16 sinon), NMFIN = la fin du chapitre (là où la chanson retombe d'elle-même ; elle s'éteint sur les 3 dernières secondes).
+   Trois passages de 4 mesures y sont joués deux fois pour laisser le temps de lire (≈ 104 s au lieu de 74). */
 const NMLOCK = 6,
   NMBT = [
     0.25, 0.877, 1.527, 2.154, 2.781, 3.431, 4.035, 4.592, 5.173, 5.8, 6.45, 7.077, 7.727, 8.354, 8.981, 9.608, 10.235, 10.862, 11.512,
@@ -47,11 +47,12 @@ const NMLOCK = 6,
     45.041, 45.668, 46.318, 46.945, 47.572, 48.222, 48.872, 49.476, 50.126, 50.753, 51.357, 52.007, 52.611, 53.238, 53.841, 54.422, 55.072,
     55.699, 56.349, 56.976, 57.626, 58.253, 58.88, 59.507, 60.157, 60.738, 61.295, 61.875, 62.456, 63.036, 63.663, 64.29, 64.917, 65.567,
     66.194, 66.821, 67.471, 68.098, 68.725, 69.352, 70.002, 70.583, 71.14, 71.72, 72.301, 72.881, 73.508, 74.135, 74.762, 75.412, 76.039,
-    76.666, 77.316, 77.943, 78.57, 79.22, 79.847, 80.474, 81.101, 81.751, 82.402, 83.029, 83.655, 84.282, 84.933, 85.56, 86.186, 86.813,
-    87.464, 88.09, 88.741, 89.368, 89.995, 90.621, 91.272, 91.899, 92.549, 93.176, 93.803, 94.453
+    76.666, 77.316, 77.943, 78.57, 79.22, 79.847, 80.474, 81.101, 81.751, 82.402, 83.029, 83.655, 84.282, 84.933, 85.583, 86.21, 86.837,
+    87.487, 88.114, 88.741, 89.391, 90.018, 90.645, 91.272, 91.922, 92.573, 93.2, 93.826, 94.453, 95.104, 95.731, 96.357, 96.984, 97.635,
+    98.261, 98.912, 99.539, 100.166, 100.792, 101.443, 102.07, 102.72, 103.347, 103.974, 104.624
   ],
-  NMDEB = [0.25, 18.013, 28.509, 38.702, 48.872, 61.295, 71.14, 83.655],
-  NMFIN = 93.803;
+  NMDEB = [0.25, 15.482, 25.954, 36.148, 46.318, 56.349, 71.14, 81.101, 93.826],
+  NMFIN = 103.974;
 
 const nmF = n => Number(n).toLocaleString('fr-FR');
 // une bulle de conversation (c = Célestine, à gauche, rose ; v = Valentin, à droite, bleu)
@@ -67,7 +68,7 @@ const NMCHAT = [
     ['c', 'mmhhh je crois pas qu’elle soit dans ma liste celle là ça me dit rien 🤣']
   ],
   NMCHATH = 'Jeudi 1er mai 2025 · 10:11',
-  nmChatT = i => 3.6 + i * Math.min(2.8, 10.4 / Math.max(1, NMCHAT.length)); // une bulle toutes les ≈ 2,6 s : le temps de la lire
+  nmChatT = i => 3.4 + i * Math.min(2.6, 9.2 / Math.max(1, NMCHAT.length)); // une bulle toutes les ≈ 2,3 s : le temps de la lire
 
 /* ---------- les pages (insérées dans RECAPPAGES par js/recap.js) ----------
    même forme que celles du récap : { h: D => html, go: (el, décor, D, minuteurs, lecteur), cl: classe de la page } ;
@@ -153,12 +154,53 @@ const NMPAGES = [
       ${rkMots('Les deux mots qu’on s’écrit le plus', 0.3, 'rk-lead')}
       <div class="rm-moitoi">${ra('ra-left', 1.8, '<b class="rk-geant">MOI</b>')}${ra('ra-pop', 3.4, rkForme('coeur', '#ff3d7f', 'rm-plus rk-bat'))}${ra('ra-right', 2.6, '<b class="rk-geant">TOI</b>')}</div>
       ${ra('ra-slam', 4.8, `<p class="rk-bloc" style="--c:#7a1fa2;--r:-2deg"><b>${nmF(NMD.moi + NMD.toi)} fois</b>, à nous deux</p>`)}
-      ${ra('ra-up', 6.1, '<p class="rk-it rk-it-l">Tout tourne autour de nous.</p>')}
-      ${ra('ra-slam', 7.4, `<p class="rk-bloc rk-fonce" style="--c:#ffd23f;--r:2deg">💘 Le tout premier « je t’aime » : <b>elle</b>, le ${NMD.jtm.prem}<small> · depuis, lui ${NMD.jtm.v} fois, elle ${NMD.jtm.c}</small></p>`)}
+      ${ra('ra-up', 6.6, '<p class="rk-it rk-it-l">Tout tourne autour de nous.</p>')}
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.4, 40, 'coeur'), 3500))
   },
-  // 6 · nos nuits
+  // 6 · 💘 la question qui fâche : qui aime le plus l'autre ? La roue tourne, ralentit, s'arrête presque sur le perdant…
+  //     puis passe d'un cran sur celui qui a dit le plus de « je t'aime » ; les deux compteurs, et qui l'a dit en premier
+  {
+    cl: 'rm-pjtm',
+    h: () => {
+      const J = NMD.jtm,
+        g = J.v >= J.c ? 'v' : 'c', // le gagnant : il est sur la case 0 (là où la roue s'arrête)
+        nom = { v: 'Valentin', c: 'Célestine' },
+        tete = { v: VIMG.v, c: PHTETE.celestine },
+        cases = Array.from({ length: 8 }, (_, k) => (k % 2 ? (g == 'v' ? 'c' : 'v') : g)),
+        sv = cases
+          .map((q, k) => {
+            const a0 = ((k * 45 - 90) * Math.PI) / 180,
+              a1 = (((k + 1) * 45 - 90) * Math.PI) / 180,
+              am = (((k + 0.5) * 45 - 90) * Math.PI) / 180,
+              P = a => `${(100 + 96 * Math.cos(a)).toFixed(2)},${(100 + 96 * Math.sin(a)).toFixed(2)}`;
+            return `<path d="M100,100L${P(a0)}A96,96 0 0 1 ${P(a1)}Z" fill="${q == 'v' ? '#3d7bff' : '#ff3d7f'}" stroke="#fff" stroke-width="2"/>
+              <image href="${tete[q]}" x="${(100 + 64 * Math.cos(am) - 17).toFixed(2)}" y="${(100 + 64 * Math.sin(am) - 19).toFixed(2)}" width="34" height="38" preserveAspectRatio="xMidYMid meet"/>`;
+          })
+          .join(''),
+        moi = J.v,
+        toi = J.c,
+        mx = Math.max(moi, toi);
+      return `<div class="ra-c">
+      ${ra('ra-fondu', 0.3, '<p class="rk-k">La question qui fâche</p>')}
+      ${rkMots('Qui aime le plus l’autre ?', 0.9, 'rk-h2')}
+      ${ra('ra-up', 2.2, '<p class="rk-it">On a compté nos « je t’aime »… La roue va trancher.</p>')}
+      <div class="rm-roue ra-a ra-pop" style="--d:2.8s"><i class="rm-rpt"></i><svg class="rm-rr" viewBox="0 0 200 200">${sv}<circle cx="100" cy="100" r="16" fill="#fff"/><text x="100" y="107" text-anchor="middle" font-size="20">💘</text></svg>
+        <p class="rm-rgagne"><b>${nom[g].toUpperCase()}</b></p></div>
+      <div class="rm-jtm">
+        ${ra('ra-left', 10.2, `<p><span>Moi</span><i><u style="--w:${(moi / mx).toFixed(3)}"></u></i><b>${moi}</b></p>`)}
+        ${ra('ra-left', 10.9, `<p class="rm-jc"><span>Toi</span><i><u style="--w:${(toi / mx).toFixed(3)}"></u></i><b>${toi}</b></p>`)}
+      </div>
+      ${ra('ra-slam', 12.3, `<p class="rk-bloc rk-fonce" style="--c:#ffd23f;--r:-2deg">Mais c’est <b>toi</b> qui l’as dit en premier 💘<small> · le ${J.prem}</small></p>`)}
+    </div>`;
+    },
+    // la roue part à 3,6 s et s'arrête à 9,2 s ; ses « tic » ralentissent avec elle
+    go: (el, f, D, P, E) => {
+      [3.7, 3.9, 4.1, 4.35, 4.65, 5, 5.45, 6, 6.7, 7.5, 8.5, 9.2].forEach(t => P.push(setTimeout(() => E.sfx('tic', 0.5), t * 1000)));
+      P.push(setTimeout(() => (el.classList.add('gagne'), E.sfx('tampon'), E.secoue(), f.eclat(0.5, 0.45, 90, 'coeur')), 9300));
+    }
+  },
+  // 7 · nos nuits
   {
     h: () => `<div class="ra-c">
       ${rkMots('Et la nuit…', 0.3, 'rk-h2')}
@@ -167,7 +209,7 @@ const NMPAGES = [
       ${ra('ra-slam', 6.2, `<p class="rk-bloc rk-fonce" style="--c:#ffe07a;--r:2deg">Après 2 h du matin : <b>lui ${NMD.nuit[1]}, elle ${NMD.nuit[0]}</b>. Le veilleur, c’est lui 🌙</p>`)}
     </div>`
   },
-  // 7 · ce qu'on se dit : trois cartes, l'une après l'autre
+  // 8 · ce qu'on se dit : trois cartes, l'une après l'autre
   {
     h: () => `<div class="ra-c">
       ${rkMots('Ce qu’on se dit le plus', 0.3, 'rk-lead')}
@@ -179,7 +221,7 @@ const NMPAGES = [
       </div>
     </div>`
   },
-  // 8 · et ça continue : 54 jours sans silence, et elle est en train d'écrire…
+  // 9 · et ça continue : 54 jours sans silence, et elle est en train d'écrire…
   {
     cl: 'rm-pfin',
     h: () => `<div class="ra-c">
@@ -201,11 +243,12 @@ const NMSC = [
   { m: 'ondes', c: ['#1b1035', '#ff6f9c', '#5d8bff', '#c6ff3d'], tx: '#fff' },
   { m: 'clavier', c: ['#2f43ff', '#2338d6', '#4655e8', '#ffd23f'], tx: '#fff' },
   { m: 'coeurs', c: ['#ffd6e5', '#ff9ebf', '#ff6f9c', '#b84dff'], tx: '#3a0a26' },
+  { m: 'coeurs', c: ['#2a0f3d', '#7a1fa2', '#ff3d7f', '#ffd27a'], tx: '#fff' },
   { m: 'nuit', c: ['#070b2a', '#1a2a7a', '#6f5bff', '#ffe07a'], tx: '#eef0ff' },
   { m: 'emojis', c: ['#ffe9a8', '#ffd23f', '#ffb21f', '#fff1a8'], tx: '#1b1035' },
   { m: 'bulles', c: ['#2a0f24', '#ff6f9c', '#b84dff', '#ffd27a'], tx: '#fff4e6' }
 ];
-const NMTR = ['balayage', 'monte', 'cercle', 'bulle', 'cercle', 'bulle', 'balayage', 'cercle', 'bulle'];
+const NMTR = ['balayage', 'monte', 'cercle', 'bulle', 'cercle', 'bulle', 'cercle', 'balayage', 'cercle', 'bulle'];
 
 /* ---------- les décors du chapitre (dessinés par recapScene, même forme que RECAPM) ---------- */
 // un rectangle aux coins arrondis, avec la petite queue d'une bulle de conversation (q = -1 à gauche, 1 à droite)
