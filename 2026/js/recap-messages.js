@@ -26,7 +26,9 @@ const NMD = {
   emoji: ['😂', 880],
   desole: [87, 10],
   exclam: [191, 1],
-  nuit: [41, 62]
+  nuit: [41, 62],
+  jtm: { v: 205, c: 115, prem: '3 août 2025 à 23 h 19' }, // « je t'aime » : lui, elle, et le tout premier (c'est elle)
+  nn: [0, 667] // « nn » : elle, lui
 };
 
 /* ---------- le temps ----------
@@ -54,7 +56,12 @@ const nmBulle = (q, txt, cl) => `<div class="rm-b rm-${q} ${cl || ''}">${txt}</d
 const nmEcrit = q => `<div class="rm-b rm-${q} rm-ecrit"><i></i><i></i><i></i></div>`;
 // 💬 notre tout premier échange (page 1), rejoué bulle par bulle : [qui ('v' = Valentin, 'c' = Célestine), texte] ;
 // NMCHATH = la date et l'heure au-dessus ; nmChatT(i) = quand le i-ième message commence à s'écrire (espacés pour tenir dans la page)
-const NMCHAT = [['v', '✉️ Le tout premier message, signé Valentin']],
+const NMCHAT = [
+    ['v', 'Encore merci pour m’avoir ramené dans mon bled baumé à ecculy'],
+    ['v', 'et bonne chance pour apprendre tes plantes, ça a l’air vrm passionnant 🤥'],
+    ['v', 'd’ailleurs contrôle surprise : c’est quoi cette plante'],
+    ['c', 'mmhhh je crois pas qu’elle soit dans ma liste celle là ça me dit rien 🤣']
+  ],
   NMCHATH = 'Jeudi 1er mai 2025 · 10:11',
   nmChatT = i => 3.4 + i * Math.min(1.6, 4.4 / Math.max(1, NMCHAT.length));
 
@@ -142,7 +149,8 @@ const NMPAGES = [
       ${rkMots('Les deux mots qu’on s’écrit le plus', 0.3, 'rk-lead')}
       <div class="rm-moitoi">${ra('ra-left', 1.8, '<b class="rk-geant">MOI</b>')}${ra('ra-pop', 3.4, rkForme('coeur', '#ff3d7f', 'rm-plus rk-bat'))}${ra('ra-right', 2.6, '<b class="rk-geant">TOI</b>')}</div>
       ${ra('ra-slam', 4.8, `<p class="rk-bloc" style="--c:#7a1fa2;--r:-2deg"><b>${nmF(NMD.moi + NMD.toi)} fois</b>, à nous deux</p>`)}
-      ${ra('ra-up', 6.6, '<p class="rk-it rk-it-l">Tout tourne autour de nous.</p>')}
+      ${ra('ra-up', 6.1, '<p class="rk-it rk-it-l">Tout tourne autour de nous.</p>')}
+      ${ra('ra-slam', 7.2, `<p class="rk-bloc rk-fonce" style="--c:#ffd23f;--r:2deg">💘 Le tout premier « je t’aime » : <b>elle</b>, le ${NMD.jtm.prem}<small> · depuis, lui ${NMD.jtm.v} fois, elle ${NMD.jtm.c}</small></p>`)}
     </div>`,
     go: (el, f, D, P) => P.push(setTimeout(() => f.eclat(0.5, 0.4, 40, 'coeur'), 3500))
   },
@@ -163,6 +171,7 @@ const NMPAGES = [
         ${ra('ra-flipin', 1.4, `<div class="rm-carte2"><b class="rm-e">${NMD.emoji[0]}</b><p><strong>${nmF(NMD.emoji[1])}</strong> fois<small>notre emoji n°1</small></p></div>`)}
         ${ra('ra-flipin', 3.4, `<div class="rm-carte2"><b class="rm-e">🙏</b><p>« Désolé »<small>elle : <strong>${NMD.desole[0]}</strong> · lui : <strong>${NMD.desole[1]}</strong></small></p></div>`)}
         ${ra('ra-flipin', 5.4, `<div class="rm-carte2"><b class="rm-e">❗</b><p>Les points d’exclamation<small>elle : <strong>${NMD.exclam[0]}</strong> · lui : <strong>${NMD.exclam[1]}</strong>. Il est précieux.</small></p></div>`)}
+        ${ra('ra-flipin', 7.2, `<div class="rm-carte2"><b class="rm-e">🙅</b><p>« nn »<small>lui : <strong>${NMD.nn[1]}</strong> · elle : <strong>${NMD.nn[0]}</strong>. Le roi du « nn ».</small></p></div>`)}
       </div>
     </div>`
   },

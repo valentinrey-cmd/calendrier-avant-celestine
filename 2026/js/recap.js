@@ -515,7 +515,7 @@ function recapScelle(o, E, go) {
 const RECAPEQ = [
   ['🚗', 'aller-retour Écully ⇄ Trévoux', 'allers-retours Écully ⇄ Trévoux', 3600, '#ffd23f', 1],
   ['🎬', 'film de Noël', 'films de Noël', 7200, '#ff5ca8'],
-  ['📺', 'épisode de notre série', 'épisodes de notre série', 2700, '#c6ff3d', 1]
+  ['📺', 'épisode de Lupin', 'épisodes de Lupin', 2700, '#c6ff3d', 1]
 ];
 // le haut d'une diapositive de chapitre : « Chapitre » + son grand numéro + son titre (délais en secondes)
 const recapChapH = (n, d) =>

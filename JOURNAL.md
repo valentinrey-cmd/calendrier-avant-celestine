@@ -4,6 +4,14 @@
 
 ---
 
+## 21/12/2026 (soir) — Récap : les vrais premiers messages, Lupin
+
+- Chapitre « Nos messages », page « Tout a commencé par un message » : les 4 vrais premiers messages du 1er mai 2025 (Valentin : le merci pour le retour à Écully, les plantes, le « contrôle surprise » ; Célestine : « elle ne me dit rien 🤣 ») au lieu d'une bulle générique (`NMCHAT`).
+- Page « MOI ♥ TOI » : le tout premier « je t'aime » (elle, le 3 août 2025 à 23 h 19) et le compte (lui 205, elle 115) (`NMD.jtm`).
+- Page « Ce qu'on se dit le plus » : 4e carte « nn » (lui 667, elle 0) (`NMD.nn`).
+- Temps de jeu : « épisodes de Lupin » au lieu de « notre série » (`RECAPEQ`).
+- Version 1797893087. Fichiers : `2026/js/recap-messages.js`, `2026/js/recap.js`.
+
 ## 21/12/2026 · Récap : 10 améliorations des diapositives, barre en 3 chapitres, un peu plus léger (v1797892836)
 - Ouverture : un dossier « CONFIDENTIEL » fermé par une bande de scellé rouge ; elle tire dessus avec le doigt, elle se déchire en deux, le dossier s'ouvre et la musique démarre pile à ce moment-là
 - Barre du haut : 3 morceaux (un par chapitre) et le nom du chapitre en cours en haut à gauche
