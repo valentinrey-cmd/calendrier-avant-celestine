@@ -150,6 +150,7 @@ const FICHIERS = {
     'media/recap/sons/whoosh-2.mp3',
     'media/recap/bracelet.webp',
     'media/recap/mot.jpg',
+    'media/recap/plante.jpg',
     'media/recap/mosaique.jpg',
     'media/recap/dessin-trait.jpg',
     'media/recap/dessin-couleur.jpg',

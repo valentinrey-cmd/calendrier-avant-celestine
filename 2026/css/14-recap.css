@@ -4118,3 +4118,16 @@ html.recap-on #pop .modal {
     800 calc(var(--u) * 6) 'RkTitre',
     system-ui;
 }
+/* la photo de la plante envoyée dans notre premier échange */
+.rm-b.rm-photo {
+  padding: 4px;
+  line-height: 0;
+}
+.rm-b.rm-photo img {
+  display: block;
+  width: calc(var(--u) * 44);
+  max-width: 100%;
+  aspect-ratio: 472 / 342;
+  object-fit: cover;
+  border-radius: calc(var(--u) * 3);
+}

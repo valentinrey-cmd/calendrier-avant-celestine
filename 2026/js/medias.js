@@ -55,6 +55,7 @@ const RECAP = {
     couleur: 'media/recap/dessin-couleur.jpg',
     photo: 'media/recap/dessin-photo.jpg'
   },
+  plante: 'media/recap/plante.jpg', // la photo de la plante de notre premier échange (recadrée depuis media/album/message.jpg)
   mosaique: 'media/recap/mosaique.jpg', // nos 42 photos en petites cases (la mosaïque en cœur du dernier chiffre, outils/recap/mosaique.py)
   // nos « premières fois » qui ne sont pas dans l'album (photos de Valentin recadrées en carré)
   premieres: {

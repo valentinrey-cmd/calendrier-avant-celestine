@@ -4,6 +4,12 @@
 
 ---
 
+## 22/12/2026 (matin) — Récap : « Golden Hour » sans coupure, la photo de la plante
+
+- **Musique des messages continue** : plus aucun passage rejoué ni raccord. « Golden Hour » est jouée d'un seul tenant depuis le début (refaite depuis la chanson entière envoyée par Valentin), jusqu'à la fin d'une phrase à ≈ 101 s, avec un fondu. Ce sont les pages qui se calent sur ses temps (premier échange et roue des « je t'aime » 15 s, les autres ≈ 10 s). Les autres chansons du récap (Levitating, sa chanson n°1, « Those Eyes ») n'ont aucune coupure à l'intérieur.
+- **Premier échange** : entre « c'est quoi cette plante » et la réponse de Célestine, la photo de la plante arrive dans une bulle (`media/recap/plante.jpg`, recadrée depuis la photo « Mon premier message » de l'album).
+- Version 1797921541. Fichiers : `2026/js/recap-messages.js`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/css/14-recap.css`, `2026/media/recap/messages-golden-hour.mp3`, `2026/media/recap/plante.jpg`, `outils/recap/messages.py`, `outils/recap/LISEZMOI.md`.
+
 ## 22/12/2026 (nuit) — Récap : la roue des « je t'aime », transitions plus propres
 
 - **Nouvelle page dans « Nos messages »** (juste après MOI ♥ TOI) : « La question qui fâche : qui aime le plus l'autre ? ». Une roue à 8 cases avec nos têtes tourne 5 tours, ralentit, s'arrête presque sur Célestine… puis passe d'un cran sur Valentin (celui qui a dit le plus de « je t'aime »). Ensuite les deux compteurs « Moi 205 / Toi 115 » et « Mais c'est toi qui l'as dit en premier 💘 · le 3 août 2025 à 23 h 19 ». Le bloc « je t'aime » de la page MOI ♥ TOI est retiré (il a sa page).
