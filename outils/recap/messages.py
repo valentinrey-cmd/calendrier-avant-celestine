@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique la musique du chapitre « Nos messages » du récap : 2026/media/recap/messages-golden-hour.mp3
+"""Fabrique la musique du chapitre « Nos messages » du récap : 2026/media/recap/golden-hour.mp3
 (« Golden Hour », JVKE), et écrit ses temps pour 2026/js/recap-messages.js (NMBT, NMDEB, NMFIN).
 
 La chanson est jouée d'un seul tenant, sans aucune coupure ni passage rejoué (22/12 : Valentin veut une musique continue,
@@ -27,7 +27,7 @@ gain = float(np.sqrt(np.mean(z**2))) / float(np.sqrt(np.mean(seg**2)))
 dur = fin + 0.4
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a0:.3f}', '-i', src, '-t', f'{dur:.3f}',
                 '-af', f'afade=t=out:st={dur - 3.9:.3f}:d=3.5,volume={gain:.3f}', '-ar', '44100', '-b:a', '96k',
-                '2026/media/recap/messages-golden-hour.mp3'], check=True)
+                '2026/media/recap/golden-hour.mp3'], check=True)
 deb = [B[sum(PAGES[:k])] for k in range(len(PAGES) + 1)]
 print('gain', round(gain, 3), 'durée', round(dur, 2))
 print('NMBT =', json.dumps(B))

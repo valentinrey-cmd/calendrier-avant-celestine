@@ -8,7 +8,8 @@
 
 - **Musique des messages continue** : plus aucun passage rejoué ni raccord. « Golden Hour » est jouée d'un seul tenant depuis le début (refaite depuis la chanson entière envoyée par Valentin), jusqu'à la fin d'une phrase à ≈ 101 s, avec un fondu. Ce sont les pages qui se calent sur ses temps (premier échange et roue des « je t'aime » 15 s, les autres ≈ 10 s). Les autres chansons du récap (Levitating, sa chanson n°1, « Those Eyes ») n'ont aucune coupure à l'intérieur.
 - **Premier échange** : entre « c'est quoi cette plante » et la réponse de Célestine, la photo de la plante arrive dans une bulle (`media/recap/plante.jpg`, recadrée depuis la photo « Mon premier message » de l'album).
-- Version 1797921541. Fichiers : `2026/js/recap-messages.js`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/css/14-recap.css`, `2026/media/recap/messages-golden-hour.mp3`, `2026/media/recap/plante.jpg`, `outils/recap/messages.py`, `outils/recap/LISEZMOI.md`.
+- Fichier renommé `media/recap/golden-hour.mp3` (l'ancien nom ne doit plus servir : un appareil qui l'aurait gardé en cache rejouerait la version avec les coupures).
+- Version 1797921565. Fichiers : `2026/js/recap-messages.js`, `2026/js/medias.js`, `2026/js/fichiers.js`, `2026/css/14-recap.css`, `2026/media/recap/golden-hour.mp3`, `2026/media/recap/plante.jpg`, `outils/recap/messages.py`, `outils/recap/video.py`, `outils/recap/LISEZMOI.md`.
 
 ## 22/12/2026 (nuit) — Récap : la roue des « je t'aime », transitions plus propres
 

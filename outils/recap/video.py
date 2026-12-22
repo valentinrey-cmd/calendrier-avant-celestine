@@ -39,7 +39,7 @@ FB = 'https://calendrier-celestine-default-rtdb.europe-west1.firebasedatabase.ap
 SALONS = ['c', 't']  # la vraie partie, la version de test
 FPS = 30
 SR = 44100
-MUS = {'lev': 'musique.mp3', 'msg': 'messages-golden-hour.mp3', 'calme': 'musique-calme.mp3'}
+MUS = {'lev': 'musique.mp3', 'msg': 'golden-hour.mp3', 'calme': 'musique-calme.mp3'}
 
 
 def serveur():
