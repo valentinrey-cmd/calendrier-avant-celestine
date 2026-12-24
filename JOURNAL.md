@@ -4,6 +4,11 @@
 
 ---
 
+## 24/12/2026 — Puzzle final : l'œuf avec la pièce du milieu
+
+- L'œuf du jour 24 (faire faire un tour complet à « la pièce du cœur ») ne marchait qu'avec une des 4 pièces du milieu de la **photo**, où qu'elle soit : Célestine tournait la pièce posée au milieu de la grille et rien ne se passait. Maintenant, ça marche aussi avec n'importe quelle pièce posée dans une des 4 cases du milieu (la grille fait 6 × 6, il n'y a pas une seule case au centre).
+- Version 1798113444. Fichier : `2026/js/jeux/j24-puzzle-final.js`.
+
 ## 22/12/2026 (matin) — Récap : « Golden Hour » sans coupure, la photo de la plante
 
 - **Musique des messages continue** : plus aucun passage rejoué ni raccord. « Golden Hour » est jouée d'un seul tenant depuis le début (refaite depuis la chanson entière envoyée par Valentin), jusqu'à la fin d'une phrase à ≈ 101 s, avec un fondu. Ce sont les pages qui se calent sur ses temps (premier échange et roue des « je t'aime » 15 s, les autres ≈ 10 s). Les autres chansons du récap (Levitating, sa chanson n°1, « Those Eyes ») n'ont aucune coupure à l'intérieur.

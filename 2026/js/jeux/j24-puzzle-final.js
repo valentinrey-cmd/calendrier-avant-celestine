@@ -17,7 +17,8 @@ GAMES.jigsaw = function (p, el, win, fail) {
   let z = 10,
     jt = 0,
     jg = 0;
-  // pièces du cœur de l'image (œuf 24) : la pièce du centre, ou les 4 du milieu quand le nombre de colonnes est pair
+  // pièces du cœur (œuf 24) : la pièce du centre, ou les 4 du milieu quand le nombre de colonnes est pair ; ça compte aussi bien
+  // pour une pièce du milieu de l'image (où qu'elle soit) que pour n'importe quelle pièce posée dans une case du milieu
   const m0 = Math.floor((n - 1) / 2),
     m1 = Math.floor(n / 2),
     EP = [m0 * n + m0, m0 * n + m1, m1 * n + m0, m1 * n + m1];
@@ -169,7 +170,7 @@ GAMES.jigsaw = function (p, el, win, fail) {
           try {
             SFX('tap');
           } catch (_) {}
-          if (EP.includes(o.i)) {
+          if (EP.includes(o.i) || EP.includes(o.s)) {
             if (o.i != jp) jt = 0;
             jp = o.i;
             if (++jt >= 4 && !jg) {
